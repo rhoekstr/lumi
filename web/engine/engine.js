@@ -16,9 +16,14 @@ let raf = 0,
   tp = 0,
   slow = 0,
   cnt = 0,
-  healT = 0;
+  healT = 0,
+  unsettled = 0; // seconds until the ground follows a change of shape
 function tick(dt) {
   if (!world.still) world.time += dt;
+  if (unsettled > 0 && (unsettled -= dt) <= 0) {
+    settle();
+    tp = 0; // this frame is slow, but it says nothing about the device
+  }
   world.scene.mood(mood, calm ? 0 : world.time, dt);
   surprises(dt);
   if ((healT += dt) > 0.5) {
@@ -31,7 +36,7 @@ function tick(dt) {
 function reshape() {
   const { x, w } = world.view;
   view();
-  if (world.view.x !== x || world.view.w !== w) settle();
+  if (world.view.x !== x || world.view.w !== w) unsettled = 0.2; // moving the ground takes a while, so wait for the last change
 }
 function loop(t) {
   raf = requestAnimationFrame(loop);

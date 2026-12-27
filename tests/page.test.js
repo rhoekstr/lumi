@@ -132,7 +132,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.setViewportSize({ width: 900, height: 400 });
     const { off, wide } = await page.evaluate(async () => {
       dispatchEvent(new Event('resize')); // the browser's own can arrive after this step
-      step(1);
+      step(12); // the ground follows a moment after the last change
       const { h, NX, NZ, CX, CZ } = await import('./engine/snowfield.js'), { Z0 } = await import('./engine/stage.js');
       let most = 0;
       for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) most = Math.max(most, Math.abs(h[j * NX + i] - Lumi.scene().ground((i + 0.5) * CX, (j + 0.5) * CZ + Z0)));
