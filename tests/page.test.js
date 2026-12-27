@@ -368,6 +368,7 @@ describe('the page', { concurrency: 4 }, () => {
       return bad;
     });
     assert.equal(hidden, 0);
+    await page.evaluate(() => { const v = Lumi.view(), last = Lumi.candles().at(-1); Lumi.candles().forEach((c, i) => Object.assign(c, c === last ? {} : { x: last.x + 120 * (i + 1), z: last.z })); });
     const where = () => page.evaluate(() => Lumi.candles().map(c => [c.x | 0, c.z | 0])), before = await where();
     await page.reload();
     await page.evaluate(() => step(2));

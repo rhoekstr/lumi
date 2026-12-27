@@ -111,10 +111,11 @@ export function gather() {
         z0 = Math.min(o.z, front),
         x0 = clamp(o.x, v.x + r, v.x + v.w - r),
         inward = x0 < v.x + v.w / 2 ? 1 : -1,
-        clear = (x, z) => placed.every(p => Math.hypot(p.x - x, (p.z - z) / 1.35) >= p.r + r); // lanterns are deeper than wide
+        wall = (x, z) => world.blocks.some(t => x > t.x0 - r && x < t.x1 + r && z > t.z - 100 && z < t.z + r),
+        clear = (x, z) => !wall(x, z) && placed.every(p => Math.hypot(p.x - x, (p.z - z) / 1.35) >= p.r + r); // lanterns are deeper than wide
       for (const off of [0, -50, 50, -100, 100, -150, 150, -200, 200, -250, 250, 300])
         for (let d = 0; d < v.w - 2 * r; d += 12)
-          if (z0 + off <= front && z0 + off > -300 && clear(x0 + d * inward, z0 + off))
+          if (z0 + off <= front && z0 + off >= -300 && clear(x0 + d * inward, z0 + off))
             return [x0 + d * inward, z0 + off];
       return [x0, z0]; // no room left anywhere
     };

@@ -107,7 +107,7 @@ export function start(canvas, place, { still = false } = {}) {
   cv.addEventListener('pointerup', onUp);
   cv.addEventListener('pointercancel', onCancel);
   // No click after a touch: a panel that just opened would get it, and shut again
-  cv.addEventListener('touchend', e => e.preventDefault(), { passive: false });
+  cv.addEventListener('touchend', e => e.cancelable && e.preventDefault(), { passive: false });
   cv.addEventListener('pointerleave', onLeave);
   addEventListener('resize', () => (world.needView = true));
   addEventListener('pagehide', putDown); // which saves

@@ -49,6 +49,7 @@ function openMap() {
   if (!sheet.firstChild) sheet.innerHTML = mapPicture(place.id);
   choose(place.id);
   $('d').showModal();
+  sheet.parentNode.scrollTop = 0; // the button has the focus, and on a small screen it pulls the panel down
   const here = MAP.find(p => p[0] === place.id)[5] / 1200;
   sheet.scrollLeft = sheet.scrollWidth * here - sheet.clientWidth / 2;
 }

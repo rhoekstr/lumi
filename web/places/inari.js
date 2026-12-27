@@ -1660,7 +1660,8 @@ export default {
     const n = v.w < 1000;
     post.x = v.x + v.w * (n ? 0.16 : 0.145);
     // Nailed to the lamp post, or low on the big pine where the picture is narrow
-    Object.assign(board, n ? { x: v.x + 160, z: 302, up: 66 } : { x: post.x - 2, z: -63, up: 166 });
+    Object.assign(board, n ? { x: v.x + 150, z: 302, up: 66 } : { x: post.x - 2, z: -63, up: 166 });
+    board.shadow = !n; // with the lights far behind it, a hard slab on the snow
     crate.x = post.x + (n ? 118 : 128);
     sign.x = v.x + v.w * (n ? 0.82 : 0.85);
     mail.x = v.x + v.w * (n ? 0.53 : 0.71);

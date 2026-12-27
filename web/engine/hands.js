@@ -105,13 +105,18 @@ function newCandle(x, z, y) {
   return c;
 }
 function tapTray() {
-  // somewhere in the open, away from the other candles, and not behind anything
+  // somewhere in the open: not behind anything, and with room for a lantern beside the others, and above all beside the box
   let best = [0, 0, -1];
-  const hidden = (x, z) => world.things.some(t => t.z > z && t.solidAt(x, groundY(z) - surf(x, z) - 8));
+  const hidden = (x, z) =>
+      world.things.some(t => {
+        const y = groundY(z) - surf(x, z) - 8;
+        return t.z > z && (t.solidAt(x, y) || t.snowAt(x, y));
+      }),
+    taken = [...world.candles, ...world.things.filter(t => t.tray)];
   for (let i = 0; i < 60 && best[2] <= 150; i++) {
     const x = world.view.x + world.view.w * rnd(0.2, 0.8),
       z = rnd(70, Math.min(330, zMax())),
-      room = Math.min(...world.candles.map(c => Math.hypot(c.x - x, (c.z - z) * 0.6)));
+      room = Math.min(...taken.map(c => Math.hypot(c.x - x, (c.z - z) * 0.6) * (c.tray ? 0.7 : 1)));
     if (room > best[2] && !hidden(x, z)) best = [x, z, room];
   }
   const [x, z] = best;
