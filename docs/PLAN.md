@@ -71,6 +71,14 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - The church, the town's most photographed building, is just outside the view. Leave it out?
   - Stars only, since the northern lights are Inari's. All right?
   - Someone from Greenland should read the page, the three Greenlandic words and the slips before launch. Nobody has been contacted.
+- [ ] Ushuaia, after checking it against sources (`docs/places/ushuaia.md`):
+  - The steam train is gone. It runs 7 km away and only by day, and prisoners once worked it. A snowplow passes instead. Keep it so?
+  - The prison built much of the town. One sober line about it, or nothing? Suggested: nothing on the board, and one plain sentence in the About text once someone local has read it. Nothing is said now.
+  - It is July there, so the page says so when you arrive. All right?
+  - The snow is deeper than most years, and in 2026 there was hardly any. A slip says so. Enough?
+  - Orange lamps in the town and white ones at the port. Orange is from photos of 2012, and many may be white by now. Keep it?
+  - A Malvinas war museum stands behind the view and a war memorial inside it. Both are left out, and the game says nothing about them. Or move to a made-up corner of the same shore?
+  - The About text says that this is the home of the Yagán people. The Yagán community of Ushuaia should read that, and someone from the town should read the Spanish word. Nobody has been contacted.
 - [ ] Rothenburg, before it is drawn. The research is done (`docs/places/rothenburg.md`), and it changes the idea:
   - The old hospital courtyard, the Spitalhof, in place of the famous Plönlein, which has no open ground. A care home stands in the courtyard today. The castle garden is out, because Jewish people were massacred there in 1298. Is the courtyard all right?
   - No source shows candles in the windows there. Light it with wall lanterns and a fir in warm white instead?
@@ -101,7 +109,16 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - Rows of snow ducks, made with a mold, as the thing to build? They were a craze in Seoul in January 2021, and need a new tool in the engine. Suggested: yes.
   - On December 26 there is usually no snow or a dusting, and at most about 6 cm falls in the week before. Is deep snow all right to show?
   - A Korean speaker from Seoul should read the slips, and one question to the house could settle its evening lights. Nobody has been contacted.
-- [ ] The notice boards: read the slips in all ten places. Are the jokes yours, and is anything missing?
+- [ ] Imlil, before it is drawn. The research is done (`docs/places/imlil.md`):
+  - The 2023 earthquake killed nobody in Imlil, but homes in the region are still being rebuilt. Draw it, and launch it only once someone from the valley has seen it? Suggested: yes.
+  - Two visitors were murdered on the trail above Imlil in December 2018, and an avalanche on the Toubkal route killed three people in January 2026. The view looks away from the trail and shows no tent. All right? Suggested: yes.
+  - The village was white around December 26 in only one of the last nine years. Is that enough, if a slip says so? Suggested: yes. If you want places where snow is usual, this is the one to swap.
+  - Stand at Aroumd, the next village up, and keep "Imlil" on the map? Suggested: yes.
+  - No pierced brass lanterns were found lighting the village. Windows and plain lamps, with one lantern on a guesthouse post? Suggested: yes.
+  - A mule after dark is not confirmed. Led, with no load, early in the evening? Suggested: yes, if someone from the valley agrees.
+  - A minaret stands in the view. Turn a little to leave it out? Suggested: yes.
+  - A Tashelhit speaker should check every word. Nobody has been contacted.
+- [ ] The notice boards: read the slips in all eleven places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] The icon, a lantern in the snow, and the sharing picture, Inari with a snowman (`web/icon.svg`, `web/share.jpg`). Are they right?
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
@@ -188,10 +205,11 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Québec City | 36 KB | 8 KB | 3 KB |
 | Zakopane | 26 KB | 8 KB | 3 KB |
 | Ilulissat | 27 KB | 7 KB | 3 KB |
+| Ushuaia | 27 KB | 7 KB | 3 KB |
 
 - The kit is 86 KB, and every place uses most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the groomer. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the groomer. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat. For Ushuaia it was the mountains, the town on its hill, the port, the two houses with the tower, the lamp, the bench, the mailbox, the plow and the heron.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So the plan for the rest holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
@@ -214,7 +232,8 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [x] Québec City: research, scene, notice board, sticker, both layouts
 - [x] Zakopane: research, scene, notice board, sticker, both layouts
 - [x] Ilulissat: research, scene, notice board, sticker, both layouts
-- [ ] The other 10, three to five at a time
+- [x] Ushuaia: research, scene, notice board, sticker, both layouts
+- [ ] The other 9, three to five at a time
 
 ## Step 5. Music and sound
 

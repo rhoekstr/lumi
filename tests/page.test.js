@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -593,6 +593,47 @@ describe('the page', { concurrency: 4 }, () => {
     assert.deepEqual(did, { dark: [true, true], jolt: true, dropped: 0, outside: [true, true], sits: true, past: true, sails: true });
     assert.deepEqual(faults, []);
     await close();
+  });
+
+  test('in Ushuaia a tap puts out a part of the town and the lamp but never the port, the heron lands and the plow goes by', async () => {
+    const { page, faults, close } = await open(null, null, '?place=ushuaia', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene();
+      const find = sheet => Lumi.things().find(t => t.sheet === sheet), before = Lumi.balls().length;
+      const [quarter, next, port, lamp] = [parts.town[1], parts.town[2], parts.port, parts.lamp].map(find), foot = t => t.y;
+      tap(quarter.x, foot(quarter) - 40); tap(lamp.x, lamp.y - 176 * lamp.k);
+      out.port = [[262, 48], [574, 44], [420, 21], [722, 30]].map(([x, y]) => { tap(port.x - 500 + x, foot(port) - y); return [port.solidAt(port.x - 500 + x, foot(port) - y), port.out > 0]; }); // a floodlight, the ship, a lamp on the causeway and the red one
+      out.dark = [quarter, next, lamp].map(t => t.out > 0);
+      out.dropped = Lumi.balls().length - before;
+      Lumi.fire('heron');
+      const [bird] = visitors.acts.at(-1).things(), was = [];
+      for (let i = 0; i < 240; i++) { wait(1); was.push(bird.x); }
+      out.sits = was.filter((x, i) => i && x === was[i - 1]).length > 60;
+      Lumi.fire('plow');
+      const [plow] = visitors.acts.at(-1).things(), from = plow.x;
+      wait(120); out.drives = Math.abs(plow.x - from) > 100;
+      return out;
+    });
+    assert.deepEqual(did, { port: Array(4).fill([true, false]), dark: [true, false, true], dropped: 0, sits: true, drives: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a place can say one thing first, and then how to play, unless something newer has been said', async () => {
+    // Long waits are kept until the test calls later()
+    const held = () => { const real = window.setTimeout, due = []; window.setTimeout = (f, ms, ...rest) => ms > 1000 ? -due.push(f) : real(f, ms, ...rest); window.later = () => due.splice(0).forEach(f => f()); };
+    for (const play of [false, true]) {
+      const { page, faults, close } = await open(null, held, '?place=ushuaia');
+      const hint = page.locator('#hint');
+      assert.equal(await hint.textContent(), await page.evaluate(() => Lumi.scene().arrival));
+      if (play) await page.evaluate(() => document.getElementById('clear').click());
+      await page.evaluate(() => later());
+      assert.match(await hint.textContent(), play ? /clean blanket/ : /^Press the snow and drag/);
+      assert.equal(await hint.evaluate(h => h.classList.contains('off')), play);
+      assert.deepEqual(faults, []);
+      await close();
+    }
   });
 
   for (const place of PLACES) test(`nobody walks through a house, a fence or a woodpile in ${place}`, async () => {

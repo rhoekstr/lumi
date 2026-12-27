@@ -19,7 +19,8 @@ const BUILT = [
   'wengen',
   'quebec',
   'zakopane',
-  'ilulissat'
+  'ilulissat',
+  'ushuaia'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
@@ -171,6 +172,11 @@ try {
 if (place) {
   for (const button of needPlace) button.disabled = false;
   $('where').textContent = place.name;
+  if (place.arrival) {
+    const how = $('hint').textContent; // what to know first here, and then how to play, which stays
+    say(place.arrival, 6000);
+    setTimeout(() => $('hint').textContent === place.arrival && say(how, 1e6), 6400);
+  }
   $('c').setAttribute(
     'aria-label',
     `${place.picture} Press the snow and drag to roll a snowball. With a keyboard, move your hand with the arrow keys, hold the space bar to press, and hold Shift as well to lift.`

@@ -190,8 +190,8 @@ export const P = [
     -54.8,
     432,
     540,
-    'Harbor lights at the end of the world',
-    'A little steam train'
+    'A whole town of lights, doubled in the bay',
+    'A snowplow, and a night heron'
   ]
 ];
 const X = l => ((l + 170) / 360) * 1200,
@@ -384,12 +384,28 @@ const PIC = {
     `<path d="M-13 13v-15l13 -10l13 10v15h-6v-10h-14v10z" fill="#7a4a2c"/><path d="M-16 -1L0 -13L16 -1" fill="none" stroke="${S}" stroke-width="4" stroke-linejoin="round"/><rect x="-7" y="3" width="14" height="10" fill="#1c1210"/>` +
     glow(0, 5, 8),
   ushuaia:
-    mt('M-30 2L-18 -20L-8 -6L4 -24L16 -6L24 -16L30 0V10H-30z') +
-    `<rect x="-30" y="13" width="60" height="18" fill="#17304a"/>` +
-    hut(-26, 13, 10, 5, 5, '#c98f3c') +
-    hut(-12, 13, 10, 5, 5, '#3f7f8c') +
-    `<path d="M4 13h6v-9h4v4h11v5z" fill="#22252c"/><circle cx="9" cy="14" r="2.2" fill="#8c3426"/><circle cx="20" cy="14" r="2.2" fill="#8c3426"/><path d="M12 2q-5 -5 1 -8q5 -3 1 -7" fill="none" stroke="${S}" stroke-width="2.4" opacity=".7"/>` +
-    glow(25, 9, 6)
+    mt('M-30 -2L-22 -12L-12 -5L2 -9L12 -27L20 -10L30 -6V10H-30z') +
+    `<path d="M-30 -3Q-8 -2 14 10H-30z" fill="#31406e"/><g fill="#ff9c3c">${[
+      [-27, 1],
+      [-21, 2],
+      [-15, 1.5],
+      [-24, 5],
+      [-18, 5],
+      [-11, 4.5],
+      [-5, 5],
+      [-27, 8.5],
+      [-20, 8.5],
+      [-13, 8.5],
+      [-6, 8.5],
+      [1, 8],
+      [6, 8.7]
+    ]
+      .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1"/>`)
+      .join(
+        ''
+      )}</g><rect x="-30" y="10" width="60" height="21" fill="#14264f"/><g stroke="#ff9c3c" stroke-width="1.6" opacity=".6">${[-27, -20, -13, -6, 1, 6].map(x => `<path d="M${x} 12v3.5"/>`).join('')}</g><path d="M-30 20Q0 14 30 19V31H-30z" fill="${S}"/>` +
+    hut(-6, 24, 20, 11, 10, '#d39a2e') +
+    glow(22, 14, 6)
 };
 const INK = '#6b4a28';
 // A little snowman pinned beside a place where you built something

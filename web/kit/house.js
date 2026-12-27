@@ -84,7 +84,8 @@ export function boarded(house, s, R) {
     gap = col.gap || 'rgba(16,20,26,.42)',
     P = (u, v) => house.pt(u, v),
     roofAt = u => hh + gable - (Math.abs(u - w / 2) * gable * 2) / w;
-  s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72);
+  if (house.long) endWall(house, s);
+  else s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72); // prettier-ignore
   s.fill(poly(P(0, -10), P(0, hh), P(w / 2, hh + gable), P(w, hh), P(w, -10)), col.front, z, 0, 0.05);
   for (let u = 6; u < w; u += R(10, 15)) {
     s.ink(poly(P(u, -10), P(u, roofAt(u))), 1.2, gap);

@@ -8,7 +8,7 @@ A sticker you save from the game is yours to keep and share, as long as you do n
 
 **Art, all rights reserved**
 - Every place, including its scene and its sticker: `web/places/`
-- The drawings that places share: `house.js`, `props.js`, `people.js`, `deer.js`, `fox.js`, `owl.js`, `sledge.js`, `snowman.js`, `lantern.js`, `trees.js` and `hills.js` in `web/kit/`
+- The drawings that places share: `house.js`, `props.js`, `people.js`, `deer.js`, `fox.js`, `owl.js`, `sledge.js`, `snowman.js`, `lantern.js`, `trees.js`, `hills.js` and `shore.js` in `web/kit/`
 - The paper map and its small pictures: `web/map/map.js`
 - The icon and the sharing picture: `web/icon.svg`, `web/icon.png` and `web/share.jpg`
 - Pictures of the game: `reference/`
