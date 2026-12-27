@@ -1,0 +1,275 @@
+// Whoever passes through: neighbors on foot, and shy animals. A place says how they look.
+import { Sheet, oval, path } from '../engine/sheet.js';
+import { clamp, ease, mix, rnd, scaleAt } from '../engine/stage.js';
+import { Thing } from '../engine/things.js';
+import { dent, footprint, puff, surf } from '../engine/snowfield.js';
+import { world } from '../engine/world.js';
+import { lantern } from './lantern.js';
+
+const tmp = {};
+// A sheet for something drawn afresh every frame
+export const live = (n, w, h) => (tmp[n] ||= new Sheet(w, h, { ss: 1.6, live: 1 }));
+// A figure that moves through the scene
+export class Actor extends Thing {
+  constructor(o) {
+    super({ flat: 1, clip: 1, sink: 2, fog: 0.5, hop: 0, tone: 0.14, ...o }); // dark enough to stand out against a lit window
+  }
+  solidAt(x, y) {
+    const w = this.hitW * this.k,
+      h = this.hitH * this.k;
+    return Math.abs(x - this.x) < w && y > this.y - h && y < this.y;
+  }
+  draw() {
+    this.paint(world.time);
+    super.draw();
+  }
+}
+// Someone walking to the right, with their feet at (70, 140)
+export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
+  const st = Math.sin(t * 7),
+    bob = Math.abs(Math.cos(t * 7)) * 2.4,
+    y = -bob,
+    down = look.long ? 18 : 0, // how much longer the coat is
+    leg = (a, c) => {
+      const kx = 66 + a * 9,
+        fx = 66 + a * 19,
+        fy = 136 - Math.max(0, a * (c ? 1 : -1)) * 5;
+      s.line(path(`M66 ${96 + y}Q${kx + 3} ${114 + y} ${fx} ${fy}`), 10, look.trouser, 0, 0.1);
+      s.fill(path(`M${fx - 6} ${fy - 6}h11q8 3 9 9h-21z`), '#4a3426', 2, 0, 0.2);
+    };
+  leg(-st, 0);
+  s.line(path(`M64 ${64 + y}Q${58 + st * 8} ${78 + y} ${58 + st * 14} ${90 + y}`), 9, look.coatD, 0, -0.2);
+  s.fill(oval(58 + st * 14, 91 + y, 5), look.mitten, 0);
+  leg(st, 1);
+  s.fill(
+    path(
+      `M52 ${60 + y}Q66 ${48 + y} 79 ${60 + y}L${83 + down / 9} ${101 + y + down}Q66 ${107 + y + down} ${48 - down / 9} ${101 + y + down}Z`
+    ),
+    look.coat,
+    2,
+    0.15,
+    0.1
+  );
+  s.ink(path(`M71 ${58 + y}Q74 ${80 + y} 75 ${102 + y}M54 ${84 + y}l12 2`), 1.6, 'rgba(0,0,0,.35)');
+  if (look.long)
+    for (let v = 68; v < 116; v += 10) s.ink(path(`M50 ${v + y}Q66 ${v + 5 + y} 82 ${v + y}`), 1.3, 'rgba(0,0,0,.3)'); // quilted
+  s.fill(oval(57, 53 + y, 10, 8), look.coatD, 1, -0.3, 0.2); // the hood, down
+  s.fill(oval(68, 40 + y, 12, 13), '#d9a17c', 2, 0.2, 0, '#3a2012'); // a face catches its own lantern
+  s.fill(path(`M79 ${39 + y}q5 3 0 6z`), '#d9a17c', 2, 0.5, 0, '#3a2012');
+  s.wash(oval(75, 38 + y, 1.6), '#20150f');
+  s.fill(
+    path(`M54 ${54 + y}Q68 ${62 + y} 82 ${53 + y}L82 ${60 + y}Q68 ${68 + y} 54 ${61 + y}Z`),
+    look.scarf,
+    4,
+    0,
+    0.1
+  );
+  s.fill(
+    path(
+      `M58 ${58 + y}Q${40 - st * 3} ${62 + y} ${32} ${70 + y + st * 3}L${34} ${77 + y + st * 3}Q48 ${70 + y} 60 ${66 + y}Z`
+    ),
+    look.scarf,
+    1,
+    -0.3
+  );
+  s.fill(path(`M54 ${36 + y}C54 ${18 + y} 80 ${16 + y} 82 ${35 + y}Q68 ${30 + y} 54 ${36 + y}Z`), look.hat, 4, 0, 0.4);
+  s.ink(path(`M54 ${35 + y}Q68 ${29 + y} 82 ${34 + y}`), 5, 'rgba(0,0,0,.22)');
+  s.line(path(`M72 ${64 + y}Q84 ${76 + y} 96 ${78 + y}`), 9, look.coatD, 5, 0.3);
+  s.fill(oval(97, 78 + y, 5), look.mitten, 6);
+  carry(99, 104 + y + st * 1.4, s);
+}
+
+// Someone steps out of one house, crosses the snow and goes in at another.
+//   from   the house to start at, or its number. Any house if left out
+export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
+  const any = list => list[(Math.random() * list.length) | 0],
+    A = houses[from] || from || any(houses),
+    B = any(houses.filter(h => h !== A));
+  if (A.open || B.open) return;
+  const look = any(looks);
+  const p = c => ({ x: c.wx(c.door + 23), z: c.z + 6 }),
+    s0 = p(A),
+    s3 = p(B),
+    out = 110,
+    P = [s0, { x: s0.x, z: s0.z + out }, { x: s3.x, z: s3.z + out }, s3],
+    len = i => Math.hypot(P[i + 1].x - P[i].x, (P[i + 1].z - P[i].z) * 0.7),
+    T = [len(0), len(1), len(2)],
+    sp = 62,
+    tot = (T[0] + T[1] + T[2]) / sp;
+  let last = 0,
+    al = 0,
+    foot = 1,
+    w = -0.8,
+    stop = 0,
+    dir = 1;
+  const me = new Actor({
+    sheet: live('person', 150, 146),
+    x: s0.x,
+    z: s0.z,
+    px: 66 / 150,
+    py: 140 / 146,
+    hitW: 26,
+    hitH: 128
+  });
+  me.paint = t => {
+    me.sheet.clear();
+    person(me.sheet, stop > 0 ? 0 : t, look, carry);
+  };
+  me.touch = () => {
+    stop = 1.4;
+    me.hop = 1;
+  };
+  me.onhit = () => {
+    stop = 2;
+    me.hop = 1;
+  };
+  return {
+    step(t, dt) {
+      if (stop > 0) stop -= dt;
+      else w += dt;
+      me.hop = Math.max(0, me.hop - dt * 1.6);
+      const d = clamp(w * sp, 0, tot * sp),
+        t0 = w + 0.8;
+      A.ajar = t0 < 0.8 ? ease(t0 / 0.8) : ease(1 - (w - 1.5) / 0.8);
+      B.ajar = w > tot - 2.1 ? (w < tot + 0.3 ? ease((w - tot + 2.1) / 0.8) : ease(1 - (w - tot - 0.3) / 0.8)) : 0;
+      let q = d,
+        i = 0;
+      while (i < 2 && q > T[i]) q -= T[i++];
+      const u = clamp(q / T[i], 0, 1),
+        ox = me.x,
+        m = P[i],
+        n = P[i + 1];
+      let nx = mix(m.x, n.x, u),
+        nz = mix(m.z, n.z, u);
+      if (i === 1) nz += Math.sin(u * Math.PI) * 50;
+      const e = w < 0.1 ? 1 : Math.min(1, dt * 7);
+      me.x = mix(me.x, nx, e);
+      me.z = mix(me.z, nz, e);
+      if (Math.abs(me.x - ox) > 0.05) dir = me.x > ox ? 1 : -1;
+      al = clamp(w * 4, 0, 1) * clamp((tot + 0.35 - w) * 4, 0, 1);
+      me.flip = dir < 0 ? 1 : 0;
+      me.k = scaleAt(me.z) * 0.82;
+      me.em = 3 * al;
+      me.up = Math.max(0, surf(me.x, me.z)) + Math.sin(me.hop * Math.PI) * 16;
+      if (w > 0 && w < tot && d - last > 15) {
+        last = d;
+        foot = -foot;
+        footprint(me.x + (i === 1 ? 0 : foot * 4), me.z + (i === 1 ? foot * 7 : 0), 4);
+      }
+      if (w > tot + 1.2) {
+        A.ajar = B.ajar = 0;
+        return false;
+      }
+    },
+    lights(add) {
+      if (al > 0.1)
+        add(
+          me.x + dir * 26 * me.k,
+          36 * me.k + me.up,
+          me.z + 4,
+          150 * me.k,
+          [1.2, 0.6, 0.21].map(c => c * al * glow)
+        );
+    },
+    things: () => (al > 0.05 ? [me] : [])
+  };
+}
+
+// Someone rides or pulls a sled from one side to the other, and hurries on if they are touched.
+//   paint(time)   draws them on the sheet, facing right with the runners at its foot
+//   lamp          where their light is, if they have one: how far along the sheet, and how high
+//   steps         they walk, so they leave footprints as well as two tracks
+export function crossing({ sheet, paint, z, k, speed, hitW, hitH, lamp, steps }) {
+  const dir = Math.random() < 0.5 ? 1 : -1,
+    v = world.view,
+    away = sheet.w / 2 + 25,
+    me = new Actor({
+      sheet,
+      x: dir > 0 ? v.x - away : v.x + v.w + away,
+      z,
+      k,
+      em: 3,
+      hitW,
+      hitH,
+      flip: dir < 0 ? 1 : 0
+    });
+  let last = 0,
+    foot = 1,
+    hurry = 0;
+  me.paint = t => {
+    sheet.clear();
+    paint(t);
+  };
+  me.touch = me.onhit = () => {
+    hurry = 1;
+  };
+  return {
+    step(t, dt) {
+      hurry = Math.max(0, hurry - dt * 0.35);
+      me.x += dir * speed * (1 + 1.16 * hurry) * dt;
+      me.up = surf(me.x, z) * 0.6 + 3;
+      if (Math.abs(me.x - last) > 14) {
+        last = me.x;
+        const X = me.x - dir * sheet.w * 0.28;
+        for (const side of [12, -16]) dent(X, z + side, 8, 4, 0.4, 14);
+        if (steps) footprint(me.x + dir * steps, z + (foot = -foot) * 7, 4);
+        puff(me.x + dir * sheet.w * 0.19, 6, z, (1 + hurry * 4) | 0, 50, 5);
+      }
+      return dir > 0 ? me.x < v.x + v.w + away + 20 : me.x > v.x - away - 20;
+    },
+    lights(add) {
+      if (lamp) add(me.x + dir * (lamp[0] - sheet.w / 2) * k, lamp[1] * k, z + 4, 250, [1.5, 0.75, 0.26]);
+    },
+    things: () => [me]
+  };
+}
+
+// A shy animal crosses, stops once to look around, and runs if it is touched.
+//   paint(sheet, still, stride)   draws it facing right
+export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74, hoof = 3 }) {
+  const dir = Math.random() < 0.5 ? 1 : -1,
+    v = world.view;
+  let stop = rnd(0.3, 0.7) * v.w + v.x,
+    wait = 0,
+    waited = 0,
+    ph = 0,
+    run = 0;
+  const me = new Actor({
+    sheet,
+    x: dir > 0 ? v.x - 50 : v.x + v.w + 50,
+    z,
+    k,
+    hitW,
+    hitH,
+    flip: dir < 0 ? 1 : 0
+  });
+  const bolt = () => {
+    run = 1;
+    wait = 0;
+    waited = 1;
+  };
+  me.touch = bolt;
+  me.onhit = bolt;
+  me.paint = () => {
+    sheet.clear();
+    paint(sheet, wait > 0, ph);
+  };
+  return {
+    step(t, dt) {
+      const go = wait <= 0;
+      if (!waited && (me.x - stop) * dir > 0) {
+        waited = 1;
+        wait = 2.6;
+      }
+      if (wait > 0) wait -= dt;
+      me.up = Math.max(0, surf(me.x, z));
+      if (go) {
+        me.x += dir * (speed + run * 130) * dt;
+        ph += dt * (13 + run * 10);
+        if (Math.random() < dt * 7) footprint(me.x, z, hoof);
+      }
+      if (dir > 0 ? me.x > v.x + v.w + 60 : me.x < v.x - 60) return false;
+    },
+    things: () => [me]
+  };
+}

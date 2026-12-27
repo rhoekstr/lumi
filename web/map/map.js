@@ -375,6 +375,8 @@ const PIC = {
     glow(25, 9, 6)
 };
 const INK = '#6b4a28';
+// A little snowman pinned beside a place where you built something
+const SNOWMAN = `<g class="yours" transform="translate(27 13)"><circle cy="3" r="8.500" fill="#fff" stroke="${INK}" stroke-width="1.300"/><circle cy="-9" r="6" fill="#fff" stroke="${INK}" stroke-width="1.300"/><path d="M-6 -13h12M-3.500 -13v-6h7v6" fill="#a5342a" stroke="#a5342a" stroke-width="1.500"/><path d="M0 -8.500l6 1.500l-6 .8z" fill="#d9762b"/><circle cx="-2" cy="-10.500" r=".9"/><circle cx="2.500" cy="-10.500" r=".9"/></g>`;
 function rose(x, y, r) {
   let s = `<g transform="translate(${x} ${y})"><circle r="${r}" fill="none" stroke="${INK}"/><circle r="${r * 0.82}" fill="none" stroke="${INK}" stroke-width=".7"/>`;
   for (let i = 0; i < 16; i++) {
@@ -383,7 +385,8 @@ function rose(x, y, r) {
   }
   return s + `<text y="${-r * 1.24}" text-anchor="middle" font-size="17">N</text></g>`;
 }
-export function svg(cur) {
+// `cur` is where you are, `built` the places you can go to, and `yours` those where you left something
+export function svg(cur, built, yours) {
   let rh = '';
   for (const [cx, cy] of [
     [112, 470],
@@ -400,7 +403,8 @@ export function svg(cur) {
 ${P.map(p => `<path d="M${X(p[3]).toFixed(1)} ${Y(p[4]).toFixed(1)}L${p[5]} ${p[6]}" stroke="#a5342a" stroke-width="1.100" stroke-dasharray="4 3"/><circle cx="${X(p[3]).toFixed(1)}" cy="${Y(p[4]).toFixed(1)}" r="3.400" fill="#a5342a" stroke="#f3e6c4"/>`).join('')}
 ${P.map(p => {
   const here = p[0] === cur,
+    mine = yours.includes(p[0]),
     k = here ? 1.16 : 1;
-  return `<g class="pl" data-id="${p[0]}" role="button" tabindex="0" aria-label="${p[1]}, ${p[2]}" transform="translate(${p[5]} ${p[6]})"><circle class="ring" r="${33 * k}"/><g transform="scale(${k})"><g clip-path="url(#r)"><rect x="-30" y="-30" width="60" height="60" fill="url(#n)"/><g fill="#dfe8f6"><circle cx="-17" cy="-20" r=".8"/><circle cx="6" cy="-23" r=".7"/><circle cx="20" cy="-15" r=".9"/><circle cx="-6" cy="-14" r=".6"/></g><path d="M-30 11Q-10 7 8 11T30 10V30H-30z" fill="#c9d6e8"/>${PIC[p[0]]}<path d="M-30 19Q-8 13 10 18T30 16V30H-30z" fill="#eef3fa"/></g><circle r="28" fill="none" stroke="${here ? '#a5342a' : INK}" stroke-width="${here ? 3 : 2}"/></g><text y="${28 * k + 16}" text-anchor="middle" font-size="15.500" class="nm">${p[1]}</text></g>`;
+  return `<g class="pl${built.includes(p[0]) ? '' : ' later'}" data-id="${p[0]}" role="button" tabindex="0" aria-label="${p[1]}, ${p[2]}${mine ? '. You built something here' : ''}" transform="translate(${p[5]} ${p[6]})"><circle class="ring" r="${33 * k}"/><g transform="scale(${k})"><g clip-path="url(#r)"><rect x="-30" y="-30" width="60" height="60" fill="url(#n)"/><g fill="#dfe8f6"><circle cx="-17" cy="-20" r=".8"/><circle cx="6" cy="-23" r=".7"/><circle cx="20" cy="-15" r=".9"/><circle cx="-6" cy="-14" r=".6"/></g><path d="M-30 11Q-10 7 8 11T30 10V30H-30z" fill="#c9d6e8"/>${PIC[p[0]]}<path d="M-30 19Q-8 13 10 18T30 16V30H-30z" fill="#eef3fa"/></g><circle r="28" fill="none" stroke="${here ? '#a5342a' : INK}" stroke-width="${here ? 3 : 2}"/></g><text y="${28 * k + 16}" text-anchor="middle" font-size="15.500" class="nm">${p[1]}</text>${mine ? SNOWMAN : ''}</g>`;
 }).join('')}</svg>`;
 }

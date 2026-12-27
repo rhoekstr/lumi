@@ -9,7 +9,7 @@ import { openFrame, render, view } from './frame.js';
 import { openSnowfield, settle } from './snowfield.js';
 import { openShaders } from './shaders.js';
 import { Sheet, oval } from './sheet.js';
-import { fresh, load, save } from './keep.js';
+import { builtIn, fresh, load, save } from './keep.js';
 import { look, onCancel, onDown, onLeave, onMove, onUp, putDown } from './hands.js';
 import { runLater } from './later.js';
 
@@ -133,6 +133,7 @@ export function start(canvas, place, { still = false } = {}) {
 // What the page, the tests, the picture tools (this one and the studio site's) and speed checks use
 export const api = {
   blend: [0.3, 0.08],
+  builtIn,
   fire,
   mk,
   gl: () => gl,

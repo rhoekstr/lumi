@@ -14,8 +14,8 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/draw.js`, `shaders.js`, `frame.js` | Light, and how a picture is made. The rough texture of snow and paint is made once, at the start |
 | `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
 | `engine/surprises.js`, `later.js`, `keep.js` | Visitors, things that happen a moment from now, and saving |
-| `places/inari.js` | Everything about Lapland, including its sticker |
-| `kit/roof.js`, `kit/snow.js`, `kit/solid.js`, `kit/trees.js` | Parts any place can use: roofs from measurements, snow on edges and against walls, boxes with depth, pines |
+| `places/inari.js`, `places/xuexiang.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
+| `kit/` | Parts any place can use: houses and roofs from measurements, snow on edges and against walls, boxes with depth, trees, hills, people and what they pull, snowmen, a lantern, the map board and the notice board |
 | `map/map.js` | The paper map, the 20 places and their small pictures |
 | `map/land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
 | `main.js` | The page: buttons, panels and hints |
@@ -38,7 +38,9 @@ Shadows, sky, far hills, ground, everything standing (far to near), glow, tone, 
 
 ## What a place provides
 
-`id`, `name`, `focus` (what to keep in view on a narrow screen), `build`, `ground(x, z)`, `things`, `lamps`, `parts`, `layout(view)`, `backdrop`, `lights`, `mood`, `sky`, `lanternAt`, `events`, `about` (a few words and links for the About panel), `notices` (the slips on its notice board) and `sticker`.
+`id`, `name`, `focus` (what to keep in view on a narrow screen), `build`, `ground(x, z)`, `things`, `lamps`, `parts`, `layout(view)`, `backdrop`, `lights`, `mood`, `sky`, `events`, `picture` (a sentence for people who cannot see it), `about` (a few words and links for the About panel), `notices` (the slips on its notice board) and `sticker`.
+
+Two more are optional: `lanternAt`, where the first snow lantern stands in a place that has them, and `board`, the colors of the notice board.
 
 ## Known faults
 

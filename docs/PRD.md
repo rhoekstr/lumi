@@ -97,7 +97,7 @@ Robert singled out the roofs. Picture 3 shows the prototype's faults, first with
 
 ## The map
 
-An old paper map of the world with a small picture for each place, joined to its spot by a dotted line. It shows what lights each place and who passes through. Choosing a place goes there. Your current place is marked.
+An old paper map of the world with a small picture for each place, joined to its spot by a dotted line. It shows what lights each place and who passes through. Choose a place, and the button takes you there. Your current place is marked, and so is every place where you have built something.
 
 - In every scene the map is a real object that fits: a signboard, a globe, a compass, a chart on a wall.
 - Places that are not built yet are left off at launch. The early draft shows them as "Not built yet".

@@ -1,48 +1,64 @@
-// A pitched roof with its gable toward us, worked out from a few measurements so that the slope,
-// the ridge and the walls always agree.
+// Pitched roofs, worked out from a few measurements so that the slope, the ridge and the walls always agree.
+// A roof shows us either its gable or its long side.
 import { SNOW, mix } from '../engine/stage.js';
 import { oval, path, poly } from '../engine/sheet.js';
 import { gable, lip } from './snow.js';
 
-// at(across, up) turns wall measurements into sheet positions.
+// The gable toward us. at(across, up) turns wall measurements into sheet positions.
 //   width, side   the front wall, and how far the side wall runs off to the right
 //   wall, gable   height of the walls, and of the gable above them
 //   overhang      how far the roof reaches past the walls
 export function roofShape(at, { width, side, wall, gable, overhang = 24 }) {
   const drop = overhang * (gable / (width / 2)),
     low = wall - drop;
+  const left = at(-overhang, low),
+    top = at(width / 2, wall + gable),
+    right = at(width + overhang, low),
+    backTop = at(width / 2 + side * 0.92, wall + gable + 2),
+    backRight = at(width + overhang + side, low + side * 0.13);
   return {
-    left: at(-overhang, low),
-    top: at(width / 2, wall + gable),
-    right: at(width + overhang, low),
-    backTop: at(width / 2 + side * 0.92, wall + gable + 2),
-    backRight: at(width + overhang + side, low + side * 0.13)
+    slope: [top, backTop, right, backRight],
+    edges: [
+      [right, backRight],
+      [left, top, right]
+    ]
   };
 }
 
+// The long side toward us, with the slope coming down over the door and a gable on the right
+export function longShape(at, { width, side, wall, gable, overhang = 24 }) {
+  const low = wall - overhang * (gable / (side / 2)) * 0.6,
+    eave = [at(-overhang, low), at(width + overhang, low)],
+    ridge = [at(-overhang + side * 0.5, wall + gable), at(width + overhang + side * 0.5, wall + gable)],
+    back = at(width + overhang + side, low + side * 0.13);
+  return { long: true, slope: [...ridge, ...eave], edges: [eave, [eave[1], ridge[1], back]] };
+}
+
 // The shadow the roof casts on the walls below it. Draw it after the walls and before the roof.
-export function roofShade(sheet, { left, top, right, backRight }) {
+export function roofShade(sheet, { long, edges: [eave, gable] }) {
   const under = (line, by) => path(line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y + by}`).join(''));
   for (const [by, wide, deep] of [
     [2, 60, 0.12],
     [2, 44, 0.16],
     [2, 28, 0.22]
   ]) {
-    sheet.shade(under([right, backRight], by + 8), wide, `rgba(9,10,30,${deep})`);
-    sheet.shade(under([left, top, right], by), wide * 0.7, `rgba(9,10,30,${deep})`);
+    sheet.shade(under(eave, long ? by : by + 8), wide, `rgba(9,10,30,${deep})`);
+    sheet.shade(under(gable, by), wide * 0.7, `rgba(9,10,30,${deep})`);
   }
 }
 
-export function roof(sheet, shape, { z, snow, trim = '#4a372c' }, roll) {
-  const { left, top, right, backTop, backRight } = shape,
+// `snow` is how thick the blanket lies, and `sag` how far it hangs over the eave
+export function roof(sheet, { long, slope, edges: [eave, front] }, { z, snow, sag = 0.5, trim = '#4a372c' }, roll) {
+  const [top, backTop, right, backRight] = slope,
     between = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)],
-    up = ([x, y], by) => [x, y - by];
+    up = ([x, y], by) => [x, y - by],
+    side = long ? 0 : 0.5; // how far the slope faces right
   // the boards reach a little way up into the snow, so a scoop along the ridge shows wood and not sky
   sheet.fill(
     poly(up(top, snow * 0.45), up(backTop, snow * 0.45), up(backRight, 3), up(right, 3)),
     '#5b4640',
     z - 30,
-    0.5,
+    side,
     0.3
   );
   for (let i = 1; i < 12; i++)
@@ -51,22 +67,30 @@ export function roof(sheet, shape, { z, snow, trim = '#4a372c' }, roll) {
       i % 2 ? 2 : 1.4,
       i % 2 ? 'rgba(10,6,10,.55)' : 'rgba(170,130,105,.3)'
     );
-  sheet.line(path(`M${left}L${top}L${right}`), 9, trim, z + 14, 0, 0.1);
+  sheet.line(path(`M${front.join('L')}`), 9, trim, long ? z - 20 : z + 14, long ? 0.6 : 0, 0.1);
+  if (long) sheet.line(path(`M${eave.join('L')}`), 9, trim, z + 14, 0, 0.1);
   for (let i = 0; i < 9; i++) {
     const [x, y] = between(right, backRight, roll(0.03, 0.97));
-    sheet.fill(poly([x - 1.8, y], [x + 1.8, y], [x, y + roll(8, 22)]), '#cfe4f4', z - 10, 0, 0.1);
+    sheet.fill(poly([x - 1.8, y], [x + 1.8, y], [x, y + roll(8, 22)]), '#cfe4f4', long ? z + 12 : z - 10, 0, 0.1);
   }
   // one blanket: the rolled edges first, then the slope running into the top of them
+  const [a, b, c] = front;
   lip(
     sheet,
-    [{ line: [right, backRight], z: z - 12, side: 0.5, sag: 0.5 }, ...gable(left, top, right, z + 16)],
+    long
+      ? [
+          { line: [b, c], from: b[0], z: z - 60, side: 0.8, sag: 0.3 },
+          { line: [a, b], to: b[0], z: z - 20, side: 0.6, sag: 0.3 },
+          { line: eave, z: z + 16, side: 0, sag, gap: 64 }
+        ]
+      : [{ line: eave, z: z - 12, side: 0.5, sag }, ...gable(a, b, c, z + 16)],
     snow,
     roll
   );
   const deep = snow * 0.86,
-    slope = poly(up(top, deep), up(backTop, deep), up(backRight, deep), up(right, deep));
-  sheet.fill(slope, SNOW, z - 24, 0.5, 0.74);
-  sheet.line(slope, snow * 0.28, SNOW, z - 24, 0.5, 0.74);
+    blanket = poly(up(top, deep), up(backTop, deep), up(backRight, deep), up(right, deep));
+  sheet.fill(blanket, SNOW, z - 24, side, 0.74);
+  sheet.line(blanket, snow * 0.28, SNOW, z - 24, side, 0.74);
   for (let i = 0; i < 14; i++) {
     const along = roll(0.1, 0.9),
       [x, y] = between(between(top, backTop, along), between(right, backRight, along), roll(0.15, 0.85));

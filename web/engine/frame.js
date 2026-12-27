@@ -194,9 +194,11 @@ export function render() {
   }
   for (const a of acts) a.lights && a.lights(light);
   world.scene.lights(light, world.time, flick);
-  const cs = world.lights.filter(l => l.cast).sort((a, b) => b.w - a.w);
-  world.lights = [...cs.slice(0, 4), ...world.lights.filter(l => !cs.slice(0, 4).includes(l))].slice(0, NL);
-  world.nCast = Math.min(4, cs.length);
+  // The four strongest that cast a shadow come first. If there are too many lights, the faintest are left out
+  world.lights.sort((a, b) => b.w - a.w);
+  const casting = world.lights.filter(l => l.cast).slice(0, 4);
+  world.lights = [...casting, ...world.lights.filter(l => !casting.includes(l))].slice(0, NL);
+  world.nCast = casting.length;
   world.lights.forEach((l, i) => {
     Lp.set(l.p, i * 4);
     Lc.set(l.c, i * 4);

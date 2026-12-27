@@ -1,5 +1,5 @@
 // The page around the scene: buttons, panels and hints.
-//   ?place=inari  opens one place
+//   ?place=inari  opens one place. Without it, somewhere other than last time
 //   &still        holds the clock and the dice, so every picture comes out the same. Nothing is loaded or saved
 //   &speed        shows how fast it runs
 import { api, start } from './engine/engine.js';
@@ -7,13 +7,26 @@ import { P as MAP, svg as mapPicture } from './map/map.js';
 import { board } from './notices.js';
 import { savePicture } from './save-picture.js';
 import { showSpeed } from './speed.js';
-import inari from './places/inari.js';
 
-const PLACES = [inari];
+// Each has a file in places/, and only the one you are in is loaded
+const BUILT = ['inari', 'xuexiang'];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
   still = asked.has('still');
-const place = PLACES.find(p => p.id === asked.get('place')) || PLACES[Math.floor(Math.random() * PLACES.length)];
+const LAST = 'lumi2:last';
+function anywhere() {
+  let last;
+  try {
+    last = localStorage.getItem(LAST);
+  } catch {}
+  const others = BUILT.filter(id => id !== last);
+  return others[Math.floor(Math.random() * others.length)];
+}
+const id = BUILT.find(id => id === asked.get('place')) || anywhere();
+if (!still)
+  try {
+    localStorage.setItem(LAST, id);
+  } catch {}
 
 /* ---------- Hints, one at a time ---------- */
 const HINTS = {
@@ -31,26 +44,29 @@ function say(text, ms) {
 }
 api.onscoop = () => {
   const hint = HINTS[++scoops];
-  if (hint) say(...hint);
+  if (hint && (scoops !== 6 || place.lanternAt)) say(...hint); // not every place builds snow lanterns
 };
 
 /* ---------- The map ---------- */
 const pictureOf = event => event.target.closest('.pl');
-function choose(id) {
-  const [, name, where, , , , , lit, passing] = MAP.find(p => p[0] === id);
-  const built = PLACES.some(p => p.id === id);
+let chosen;
+function choose(to) {
+  const [, name, where, , , , , lit, passing] = MAP.find(p => p[0] === to),
+    built = BUILT.includes(to);
+  chosen = built ? to : id;
   $('t').textContent = `${name}, ${where}`;
   $('l').textContent = `Lit by: ${lit}`;
   $('v').textContent = `Passing through: ${passing}${built ? '' : '. Not built yet.'}`;
-  for (const picture of $('w').querySelectorAll('.pl')) picture.classList.toggle('on', picture.dataset.id === id);
+  $('go').textContent = chosen === id ? 'Back to the snow' : `Go to ${name}`;
+  for (const picture of $('w').querySelectorAll('.pl')) picture.classList.toggle('on', picture.dataset.id === to);
 }
 function openMap() {
   const sheet = $('w');
-  if (!sheet.firstChild) sheet.innerHTML = mapPicture(place.id);
-  choose(place.id);
+  sheet.innerHTML = mapPicture(id, BUILT, BUILT.filter(api.builtIn)); // again each time, as you may have built something
+  choose(id);
   $('d').showModal();
   sheet.parentNode.scrollTop = 0; // the button has the focus, and on a small screen it pulls the panel down
-  const here = MAP.find(p => p[0] === place.id)[5] / 1200;
+  const here = MAP.find(p => p[0] === id)[5] / 1200;
   sheet.scrollLeft = sheet.scrollWidth * here - sheet.clientWidth / 2;
 }
 $('w').addEventListener('click', e => {
@@ -64,6 +80,13 @@ $('w').addEventListener('keydown', e => {
   choose(picture.dataset.id);
 });
 api.onmap = $('map').onclick = openMap;
+$('go').onclick = () => {
+  $('d').close();
+  if (chosen === id) return;
+  const there = new URL(location);
+  there.searchParams.set('place', chosen);
+  location.assign(there);
+};
 
 /* ---------- The mailbox ---------- */
 api.onmail = $('mailb').onclick = () => {
@@ -73,7 +96,7 @@ api.onmail = $('mailb').onclick = () => {
 };
 $('keep').onclick = async () => {
   try {
-    await savePicture(place.sticker(), `lumi-${place.id}-sticker.png`);
+    await savePicture(place.sticker(), `lumi-${id}-sticker.png`);
     $('sm').textContent = 'Saved. Stick it somewhere good.';
   } catch {
     $('sm').textContent = 'The sticker wasn’t saved. Press Save sticker to try again.';
@@ -83,25 +106,18 @@ $('keep').onclick = async () => {
 /* ---------- The notice board ---------- */
 api.onnotices = $('noticeb').onclick = () => {
   if (!$('slips').firstChild) $('slips').innerHTML = board(place.notices);
+  for (const [part, color] of Object.entries(place.board || {})) $('board').style.setProperty('--' + part, color);
   $('board').showModal();
   $('slips').scrollTop = 0;
 };
 
 /* ---------- Everything else ---------- */
-$('where').textContent = place.name;
-$('place').innerHTML =
-  `<p>${place.about.text}</p><ul>` +
-  place.about.links
-    .map(([name, to]) => `<li><a href="${to}" target="_blank" rel="noopener">${name}</a></li>`)
-    .join('') +
-  '</ul>';
 $('clear').onclick = () => {
   api.fresh();
   say('A clean blanket of snow', 2600);
 };
 $('logo').onclick = () => $('about').showModal();
 for (const [button, panel] of [
-  ['go', 'd'],
   ['sx', 's'],
   ['nx', 'board'],
   ['ax', 'about']
@@ -112,18 +128,37 @@ for (const panel of document.querySelectorAll('dialog'))
     if (e.target === panel) panel.close();
   });
 
-window.Lumi = api; // for the picture tool, the tests and anyone curious
 if (still) {
   let seed = 7;
   Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 }
-try {
-  start($('c'), place, { still });
-  if (asked.has('speed')) showSpeed(api);
-} catch (e) {
+function fail(e, why) {
   console.error(e);
   $('hint').hidden = $('clear').hidden = true;
   $('fail').hidden = false;
-  $('fail').textContent =
-    'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.';
+  $('fail').textContent = why;
 }
+let place;
+try {
+  place = (await import(`./places/${id}.js`)).default;
+} catch (e) {
+  $('mailb').hidden = $('noticeb').hidden = true; // both belong to the place. The map still leads elsewhere
+  fail(e, 'This place didn’t load. Check your connection, then reload the page.');
+}
+if (place) {
+  $('where').textContent = place.name;
+  $('c').setAttribute('aria-label', `${place.picture} Press the snow and drag to roll a snowball.`);
+  $('place').innerHTML =
+    `<p>${place.about.text}</p><ul>` +
+    place.about.links
+      .map(([name, to]) => `<li><a href="${to}" target="_blank" rel="noopener">${name}</a></li>`)
+      .join('') +
+    '</ul>';
+  try {
+    start($('c'), place, { still });
+    if (asked.has('speed')) showSpeed(api);
+  } catch (e) {
+    fail(e, 'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.');
+  }
+}
+window.Lumi = api; // for the picture tools, the tests and anyone curious, once the place is there

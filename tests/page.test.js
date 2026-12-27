@@ -21,7 +21,7 @@ describe('the page', { concurrency: 4 }, () => {
 
   // Frames only advance when a test asks, so a slow machine gives the same answer as a fast one.
   // Drawing is slow without a graphics card, so it is left out unless a test looks at the picture.
-  async function open(saved, before, link = '', drawn = false, screen = { width: 390, height: 700 }) {
+  async function open(saved, before, link = '?place=inari', drawn = false, screen = { width: 390, height: 700 }) {
     const context = await browser.newContext({ viewport: screen, hasTouch: true });
     context.setDefaultTimeout(90_000); // GitHub's machine has no graphics card, and draws slowly
     const page = await context.newPage(), faults = [];
@@ -38,13 +38,16 @@ describe('the page', { concurrency: 4 }, () => {
     if (saved) await page.addInitScript(text => localStorage.setItem('lumi2:inari', text), saved);
     if (before) await page.addInitScript(before);
     await page.goto(site.url + link);
+    await ready(page);
     await page.evaluate(async () => { await document.fonts.ready; step(3); });
     return { page, faults, close: () => context.close() };
   }
+  // The place loads after the page does
+  const ready = page => page.waitForFunction(() => window.Lumi, null, { polling: 20 });
   const loose = page => page.evaluate(() => Lumi.balls().filter(b => !b.lan).length);
 
   test('it starts, uses its own fonts and asks nobody else for anything', async () => {
-    const { page, faults, close } = await open(null, null, '', true);
+    const { page, faults, close } = await open(null, null, '?place=inari', true);
     assert.equal(await page.locator('#fail').isHidden(), true);
     assert.equal(await page.locator('#speed').count(), 0);
     const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('"', '')));
@@ -64,6 +67,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.mouse.up();
     assert.equal(await loose(page), 1);
     await page.reload();
+    await ready(page);
     await page.evaluate(() => step(2));
     assert.equal(await loose(page), 1);
     assert.deepEqual(faults, []);
@@ -116,7 +120,7 @@ describe('the page', { concurrency: 4 }, () => {
   test('with reduced motion, only the snow falls until something is touched', async () => {
     const { page, faults, close } = await open(null, () => {
       const real = window.matchMedia; window.matchMedia = q => q.includes('reduced-motion') ? { matches: true } : real.call(window, q);
-    }, '', true);
+    }, '?place=inari', true);
     await page.evaluate(() => {
       const gl = Lumi.gl(), draw = gl.drawArrays; // leave the snow out of the picture
       gl.drawArrays = function (kind, ...rest) { if (kind !== gl.POINTS) draw.call(gl, kind, ...rest); };
@@ -162,6 +166,7 @@ describe('the page', { concurrency: 4 }, () => {
         const at = () => ({ x: x - 400 + Math.random() * (w + 800), z: 120 + Math.random() * 250 });
         world.candles = [1, 2, 3].map(() => ({ ...at(), y: 0, glow: 1 })); world.balls = [];
         const before = world.candles.map(c => c.x); gather();
+        if (world.candles.some(c => c.x < x || c.x > x + w)) out.push(0); // left out of sight
         const moved = world.candles.map((c, i) => c.x !== before[i]); // two that were in view already may stand as close as they like
         world.candles.forEach((a, i) => world.candles.forEach((b, j) => { if (j < i && (moved[i] || moved[j])) out.push(Math.hypot(a.x - b.x, a.z - b.z)); }));
       }
@@ -270,6 +275,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.mouse.move(230, 620);
     await page.evaluate(() => step(4));
     await page.reload();
+    await ready(page);
     await page.evaluate(() => step(2));
     assert.equal(await loose(page), 1);
     assert.deepEqual(faults, []);
@@ -328,6 +334,7 @@ describe('the page', { concurrency: 4 }, () => {
     const again = page.waitForEvent('load');
     await page.evaluate(() => { const lose = Lumi.gl().getExtension('WEBGL_lose_context'); lose.loseContext(); setTimeout(() => lose.restoreContext(), 100); });
     await again;
+    await ready(page);
     await page.evaluate(() => step(2));
     assert.equal(await loose(page), 1);
     assert.deepEqual(faults, []);
@@ -335,7 +342,7 @@ describe('the page', { concurrency: 4 }, () => {
   });
 
   test('a finger on the mailbox opens the sticker, and it stays open', async () => {
-    const { page, faults, close } = await open(null, null, '', false, { width: 390, height: 844 });
+    const { page, faults, close } = await open(null, null, '?place=inari', false, { width: 390, height: 844 });
     const spots = await page.evaluate(() => {
       const v = Lumi.view(), mail = Lumi.things().find(t => t.sheet === Lumi.scene().parts.mail), found = [];
       for (let x = 0; x < 390; x += 6) for (let y = 300; y < 844; y += 12) if (mail.solidAt(v.x + (x / 390) * v.w, v.y + (y / 844) * v.h)) found.push([x, y]);
@@ -369,17 +376,71 @@ describe('the page', { concurrency: 4 }, () => {
     });
     assert.equal(hidden, 0);
     // the others go beside the one at the edge, where a push inward would have to move it far
-    await page.evaluate(() => { const v = Lumi.view(), last = Lumi.candles().at(-1); Lumi.candles().forEach((c, i) => Object.assign(c, c === last ? {} : { x: last.x + 120 * (i + 1), z: last.z })); });
+    await page.evaluate(() => { const last = Lumi.candles().at(-1); Lumi.candles().forEach((c, i) => Object.assign(c, c === last ? {} : { x: last.x + 120 * (i + 1), z: last.z })); });
     const where = () => page.evaluate(() => Lumi.candles().map(c => [c.x | 0, c.z | 0])), before = await where();
     await page.reload();
+    await ready(page);
     await page.evaluate(() => step(2));
     assert.deepEqual(await where(), before);
     assert.deepEqual(faults, []);
     await close();
   });
 
+  test('Xuexiang has no snow lantern. Its paper lanterns swing, and its ice lanterns go out', async () => {
+    const { page, faults, close } = await open(null, null, '?place=xuexiang');
+    await page.evaluate(fingers);
+    const did = await page.evaluate(() => {
+      const lamp = Lumi.lamps()[2], ice = Lumi.things().find(t => t.lit), out = { candles: Lumi.candles().length, balls: Lumi.balls().length };
+      tap(...onSheet(lamp.t, lamp.sheet.w / 2, lamp.sheet.h * 0.6)); wait(4); out.swings = Math.abs(lamp.a) > 0.01;
+      tap(...onSheet(ice, ice.sheet.w / 2, ice.sheet.h * 0.6)); wait(20); out.dark = ice.lit < 0.2;
+      out.extra = loose().length;
+      return out;
+    });
+    assert.deepEqual(did, { candles: 0, balls: 0, swings: true, dark: true, extra: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('without a link you never start where you were last time', async () => {
+    const { page, faults, close } = await open(null, null, '');
+    const seen = [];
+    for (let i = 0; i < 4; i++) { seen.push(await page.evaluate(() => Lumi.scene().id)); await page.reload(); await ready(page); }
+    seen.forEach((id, i) => assert.notEqual(id, seen[i - 1]));
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('the map takes you to another place, and marks where you built something', async () => {
+    const { page, faults, close } = await open();
+    const marks = () => page.evaluate(() => { document.getElementById('map').click(); return [...document.querySelectorAll('.pl')].filter(p => p.querySelector('.yours')).map(p => p.dataset.id); });
+    assert.deepEqual(await marks(), []);
+    await page.evaluate(() => { document.getElementById('d').close(); const v = Lumi.view(); Lumi.mk(v.x + v.w / 2, 250, 30); });
+    await page.locator('#map').click();
+    await page.locator('.pl[data-id=york]').click(); // not built yet, so there is no way there
+    assert.equal(await page.locator('#go').textContent(), 'Back to the snow');
+    await page.locator('.pl[data-id=xuexiang]').click();
+    assert.equal(await page.locator('#go').textContent(), 'Go to Xuexiang');
+    await Promise.all([page.waitForURL('**/?place=xuexiang'), page.locator('#go').click()]);
+    await ready(page);
+    assert.equal(await page.evaluate(() => Lumi.scene().id), 'xuexiang');
+    assert.deepEqual(await marks(), ['inari']);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a place that does not load says so, and the map still works', async () => {
+    const { page, close } = await open(null, null, '?place=inari');
+    await page.route('**/places/xuexiang.js', r => r.abort());
+    await page.goto(site.url + '?place=xuexiang');
+    await ready(page);
+    assert.match(await page.locator('#fail').textContent(), /didn’t load/);
+    await page.locator('#map').click();
+    assert.equal(await page.locator('#d').evaluate(d => d.open), true);
+    await close();
+  });
+
   test('the speed readout shows when asked for', async () => {
-    const { page, faults, close } = await open(null, null, '?speed');
+    const { page, faults, close } = await open(null, null, '?place=inari&speed');
     await page.evaluate(() => step(62));
     assert.match(await page.locator('#speed').textContent(), /^\d+ frames a second/);
     assert.deepEqual(faults, []);

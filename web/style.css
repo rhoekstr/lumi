@@ -238,6 +238,10 @@ dialog[open] {
   cursor: pointer;
   outline: none;
 }
+/* Not built yet */
+.pl.later > g {
+  opacity: 0.5;
+}
 .pl .ring {
   fill: #f3e6c4;
   stroke: none;

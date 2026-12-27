@@ -1,0 +1,407 @@
+// Houses any place can build: walls, a door that opens, windows that go dark for a while, a smoking chimney,
+// and a roof whose snow can slide off. A place gives the measurements, the colors and the kind of wall.
+import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
+import { SNOW, clamp, ease, gl, mix, rnd, scaleAt } from '../engine/stage.js';
+import { Thing } from '../engine/things.js';
+import { dent, puff } from '../engine/snowfield.js';
+import { draw, quad } from '../engine/draw.js';
+import { fire } from '../engine/surprises.js';
+import { longShape, roof, roofShade, roofShape } from './roof.js';
+import { bank, dice } from './snow.js';
+
+/* ---------- Walls ---------- */
+// Round logs, with the gable toward us
+export function logs(house, s, R) {
+  const { w, side: sd, hh, gable: g, z: fz, col: C } = house,
+    P = (u, v) => house.pt(u, v),
+    eb = hh + sd * 0.1;
+  s.fill(poly(P(w, -10), P(w + sd, sd * 0.2 - 10), P(w + sd, eb), P(w, hh)), C.side, fz - 30, 0.72, 0);
+  for (let v = 8; v < hh; v += 12)
+    s.ink(poly(P(w, v), P(w + sd, sd * 0.2 + (v * (eb - sd * 0.2)) / hh)), 2, 'rgba(8,8,16,.45)');
+  s.fill(poly(P(0, -10), P(w, -10), P(w, hh), P(w / 2, hh + g), P(0, hh)), C.front, fz, 0, 0);
+  for (let v = 0; v < hh + g - 12; v += 12) {
+    const e = v > hh ? (((v - hh) / g) * w) / 2 : 0,
+      y1 = P(0, v);
+    s.fill(box(P(e, 0)[0], y1[1] - 12, w - 2 * e, 11, 4), R() < 0.5 ? C.front : C.log, fz, 0, 0.22);
+    s.ink(poly(P(e, v), P(w - e, v)), 1.2, 'rgba(8,6,12,.42)');
+  }
+  for (let i = 0; i < 130; i++) {
+    const v = R(0, hh + g * 0.7),
+      e = v > hh ? (((v - hh) / g) * w) / 2 : 0,
+      u = R(e, w - e - 20),
+      l = R(14, 50);
+    s.ink(
+      poly(P(u, v), P(Math.min(w - e, u + l), v + R(-1, 1))),
+      R(2, 6),
+      ['rgba(255,190,130,.13)', 'rgba(20,10,40,.20)', 'rgba(70,90,150,.10)', 'rgba(230,120,70,.12)'][i % 4]
+    );
+  }
+  for (let i = 0; i < 60; i++) {
+    const t = R(),
+      v = R(4, hh - 4),
+      y0 = mix(0, sd * 0.2, t) + v;
+    s.ink(
+      poly(P(w + sd * t, y0), P(Math.min(w + sd, w + sd * t + R(10, 34)), y0 + 5)),
+      R(2, 5),
+      i % 2 ? 'rgba(10,8,34,.22)' : 'rgba(210,140,90,.12)'
+    );
+  }
+  if (C.trim) {
+    s.fill(box(...P(-3, hh), 9, hh + 10), C.trim, fz + 3, -0.1);
+    s.fill(box(...P(w - 6, hh), 9, hh + 10), C.trim, fz + 3, 0.1);
+  } else
+    for (let v = 6; v < hh; v += 12)
+      for (const u of [0, w]) {
+        s.fill(oval(...P(u, v), 6.4), C.end, fz + 4, 0, 0.1);
+        s.ink(oval(...P(u, v), 3.4), 0.8, 'rgba(20,10,5,.5)');
+      }
+}
+// Smooth plaster over a stone foot, with the long side toward us
+export function plaster(house, s, R) {
+  const { w, side, hh, gable, z, col } = house,
+    P = (u, v) => house.pt(u, v),
+    end = [
+      P(w, -10),
+      P(w + side, side * 0.2 - 10),
+      P(w + side, hh + side * 0.1),
+      P(w + side * 0.5, hh + gable),
+      P(w, hh)
+    ],
+    front = poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8));
+  s.fill(poly(...end), col.side, z - 30, 0.72, 0);
+  s.fill(front, col.front, z, 0, 0.05);
+  // where the trowel went, and where years of weather have
+  for (let i = 0; i < 90; i++) {
+    const [x, y] = P(R(14, w - 14), R(16, hh));
+    s.wash(
+      oval(x, y, R(8, 34), R(3, 9), R(-0.4, 0.4)),
+      ['rgba(255,236,170,.10)', 'rgba(70,40,30,.10)', 'rgba(60,70,120,.08)'][i % 3]
+    );
+  }
+  for (let i = 0; i < 30; i++) {
+    const t = R(0.05, 0.95),
+      [x, y] = P(w + side * t, side * 0.2 * t + R(14, hh - 8));
+    s.wash(oval(x, y, R(5, 16), R(3, 8), -0.2), i % 2 ? 'rgba(40,24,40,.14)' : 'rgba(255,220,150,.08)');
+  }
+  s.fill(poly(P(-4, -10), P(w, -10), P(w, 17), P(-4, 17)), col.foot, z + 4, 0, 0.15);
+  s.fill(
+    poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, side * 0.2 + 15), P(w, 17)),
+    col.foot,
+    z - 28,
+    0.72,
+    0.1
+  );
+  for (let u = R(10, 26); u < w; u += R(20, 40)) s.ink(poly(P(u, 0), P(u + R(-3, 3), 16)), 1.4, 'rgba(8,8,16,.5)');
+  for (const u of [0, w - 8]) s.fill(box(...P(u, hh + 6), 8, hh + 12), col.post, z + 5, 0, 0.1); // corner posts
+}
+
+/* ---------- What the glass shows ---------- */
+function curtains(s, x, y, w, h) {
+  const cu = (c, d) => {
+    for (const q of [s.a, s.e]) {
+      q.fillStyle = c;
+      q.fill(d);
+    }
+  };
+  cu('#a04a2a', path(`M${x} ${y}h${w * 0.3}q-1 ${h * 0.5} -${w * 0.3} ${h * 0.75}z`));
+  cu('#a04a2a', path(`M${x + w} ${y}h-${w * 0.3}q1 ${h * 0.5} ${w * 0.3} ${h * 0.75}z`));
+  if (w > 30) {
+    cu('#5c2f18', path(`M${x + w * 0.3} ${y + h}v-9h${w * 0.4}v9z`));
+    for (let i = -3; i < 4; i++)
+      cu('#fff6d8', oval(x + w * (0.5 + i * 0.07), y + h - 18 + Math.abs(i) * 2.4, 1.3, 2.8));
+  }
+}
+// Thin wooden bars in squares, over glowing glass
+function lattice(s, x, y, w, h, color, z) {
+  const across = Math.max(2, Math.round(w / 15)),
+    down = Math.max(2, Math.round(h / 15));
+  for (let i = 1; i < across; i++) s.fill(box(x + (w * i) / across - 1, y, 2, h), color, z);
+  for (let i = 1; i < down; i++) s.fill(box(x, y + (h * i) / down - 1, w, 2), color, z);
+}
+
+/* ---------- The house ---------- */
+// x is where its left wall meets the ground. The side runs off to the right, or to the left when it is flipped.
+//   w, side, hh, gable   how wide, how deep, how high the walls are, and the roof above them
+//   long                 the long side faces us, and the roof slopes down over the door
+//   door                 how far along the front it is
+//   win, sideWin         windows on the front [along, up, wide, high], and on the side with along as a share of it
+//   adorn(sheet, at, z)  draws what hangs on or leans against the front
+//   snow, sag            how thick it lies on the roof, and how far it hangs over the eave
+export class House extends Thing {
+  constructor(o) {
+    const c = { w: 210, side: 170, hh: 122, gable: 92, snow: 20, sag: 0.5, walls: logs, sideWin: [], ...o },
+      ox = 42 + Math.max(0, c.snow - 20) * 0.7, // room for the eaves, and more under thick snow
+      cw = c.w + c.side + 2 * ox + 6,
+      ch = c.hh + c.gable + 90;
+    super({
+      ...c,
+      sheet: new Sheet(cw, ch, { ss: 1.6, snow: 1 }),
+      k: scaleAt(c.z),
+      px: ox / cw,
+      py: (ch - 14) / ch,
+      sink: 9,
+      fog: 0.45,
+      block: 1
+    });
+    Object.assign(this, {
+      cw,
+      ch,
+      ox,
+      oy: ch - 14,
+      open: 0,
+      lit: 1,
+      dark: 0,
+      slide: 0,
+      doorDrawn: -1,
+      doorS: new Sheet(60, 116, { ss: 1.4, live: 1 })
+    });
+    this.spots = this.spotsToTouch();
+    this.body();
+    this.roof();
+  }
+  // where its left and right ends stand
+  get ends() {
+    const a = this.wx(-10),
+      b = this.wx(this.w + this.side + 10);
+    return a < b ? [a, b] : [b, a];
+  }
+  wx(u) {
+    return this.x + (this.flip ? -1 : 1) * u * this.k;
+  }
+  pt(u, v) {
+    return [this.ox + u, this.oy - v];
+  }
+  body() {
+    const { w, side: sd, hh, gable: g, z: fz, col: C } = this,
+      s = this.sheet,
+      P = (u, v) => this.pt(u, v);
+    this.walls(this, s, dice((5 + this.x) | 0));
+    for (const q of this.sideWin) this.sideWindow(s, q);
+    for (const q of this.win) this.window(s, q, fz);
+    this.shape = (this.long ? longShape : roofShape)(P, { width: w, side: sd, wall: hh, gable: g });
+    const d = this.door;
+    s.fill(box(...P(d - 5, 101), 56, 111, 2), C.trim || '#5a4636', fz + 3);
+    this.leaf(s, ...P(d, 96), 46, 104, 0);
+    this.adorn && this.adorn(s, P, fz);
+    const flue = w * 0.72 + sd * 0.3;
+    s.fill(
+      poly(P(flue, hh + g * 0.62), P(flue + 26, hh + g * 0.62), P(flue + 26, hh + g + 30), P(flue, hh + g + 30)),
+      '#6b5a55',
+      fz - 40,
+      0.2
+    );
+    roofShade(s, this.shape);
+    this.ch0 = [flue + 13, hh + g + 34];
+  }
+  window(s, [u, v, ww, wh], z) {
+    const [x, y] = this.pt(u, v + wh),
+      T = this.col.trim || '#8a6a4c';
+    s.fill(box(x - 5, y - 5, ww + 10, wh + 10, 2), T, z + 3);
+    const g = s.e.createLinearGradient(0, y, 0, y + wh);
+    g.addColorStop(0, '#d9822f');
+    g.addColorStop(0.55, '#ffc163');
+    g.addColorStop(1, '#ffdf98');
+    s.fill(box(x, y, ww, wh, 1), '#5a3a1c', z + 2, 0, 0, g);
+    s.fill(
+      path(`M${x - 8} ${y + wh + 5}q${ww / 2 + 8} -13 ${ww + 16} 0q2 5 -5 5h-${ww + 6}q-7 0 -5 -5z`),
+      SNOW,
+      z + 10,
+      0,
+      0.8
+    );
+    if (this.lattice) return lattice(s, x, y, ww, wh, T, z + 4);
+    curtains(s, x, y, ww, wh);
+    s.fill(box(x + ww / 2 - 1.5, y, 3, wh), T, z + 4);
+    s.fill(box(x, y + wh * 0.42, ww, 3), T, z + 4);
+  }
+  onSide(t, up) {
+    // a point on the side wall: how far along it, and how high
+    const { side, hh } = this,
+      low = side * 0.2 * t,
+      high = hh + side * 0.1 * t;
+    return this.pt(this.w + side * t, low + ((high - low) * up) / hh);
+  }
+  spotsToTouch() {
+    const [x, y] = this.pt(this.door - 5, 101),
+      around = (...points) => {
+        const xs = points.map(p => p[0]),
+          ys = points.map(p => p[1]),
+          left = Math.min(...xs) - 5,
+          top = Math.min(...ys) - 5;
+        return [left, top, Math.max(...xs) + 5 - left, Math.max(...ys) + 5 - top];
+      },
+      dark = () => (this.dark = this.dark > 0 ? 0 : 20);
+    return [
+      { box: [x, y, 56, 111], act: () => this.knock() },
+      ...this.win.map(([u, v, w, h]) => ({ box: around(this.pt(u, v), this.pt(u + w, v + h)), act: dark })),
+      ...this.sideWin.map(([a, v, len, h]) => ({
+        box: around(this.onSide(a, v), this.onSide(a + len, v), this.onSide(a, v + h), this.onSide(a + len, v + h)),
+        act: dark
+      }))
+    ];
+  }
+  knock() {
+    // someone comes out, or looks out if a neighbor is already on the way
+    if (!fire('walk', this) && !this.open) this.peek = 1.6;
+  }
+  sideWindow(s, [a, v, len, wh]) {
+    const Q = (t, up) => this.onSide(t, up),
+      b = a + len;
+    s.fill(
+      poly(Q(a - 0.03, v - 5), Q(b + 0.03, v - 5), Q(b + 0.03, v + wh + 5), Q(a - 0.03, v + wh + 5)),
+      this.col.trim || '#8a6a4c',
+      this.z - 20,
+      0.72
+    );
+    s.fill(poly(Q(a, v), Q(b, v), Q(b, v + wh), Q(a, v + wh)), '#5a3a1c', this.z - 20, 0.72, 0, '#f3a54a');
+    s.fill(
+      poly(
+        Q((a + b) / 2 - 0.008, v),
+        Q((a + b) / 2 + 0.008, v),
+        Q((a + b) / 2 + 0.008, v + wh),
+        Q((a + b) / 2 - 0.008, v + wh)
+      ),
+      this.col.trim || '#8a6a4c',
+      this.z - 18,
+      0.72
+    );
+  }
+  leaf(s, x, y, w, h, open) {
+    // the door, swinging toward us
+    const q = Math.cos(open * 1.35),
+      ww = Math.max(5, w * q),
+      dy = Math.sin(open * 1.35) * 9;
+    const p = poly([x, y], [x + ww, y - dy * 0.3], [x + ww, y + h + dy], [x, y + h]);
+    s.fill(p, this.col.door, this.z + 5, open * 0.6, 0);
+    for (let i = 1; i < 4; i++)
+      s.ink(poly([x + (ww * i) / 4, y], [x + (ww * i) / 4, y + h + (dy * i) / 4]), 1.2, 'rgba(0,0,0,.4)');
+    s.fill(oval(x + ww * 0.84, y + h * 0.55, 2.2), '#d9b36a', this.z + 8);
+  }
+  roof() {
+    const { sheet, z, snow, w, side } = this,
+      roll = dice(99 + (this.x | 0));
+    roof(sheet, this.shape, { z, snow, sag: this.sag, trim: this.col.trim }, roll);
+    const [x, y] = this.pt(this.ch0[0], this.ch0[1] - 4);
+    const cap = 7 + snow * 0.3;
+    sheet.fill(
+      path(`M${x - 16} ${y + 1}q-3 -${cap * 0.8} 6 -${cap}q10 -5 20 0q9 ${cap * 0.2} 6 ${cap}q-16 5 -32 0z`),
+      SNOW,
+      z - 38,
+      0,
+      0.7
+    );
+    // drifts against the walls, with the door left clear
+    const foot = 13 + 4 / this.k; // farther cabins stand deeper
+    const drift = (a, b, high, z, side) => bank(sheet, [this.pt(a, foot), this.pt(b, foot)], high, z, roll, side);
+    if (this.door > 50) drift(-16, this.door - 12, 20, z + 12);
+    if (this.door + 60 < w) drift(this.door + 62, w + 8, 24, z + 12);
+    drift(w - 4, w + side + 16, 24, z - 10, 0.3);
+  }
+  tick(dt) {
+    this.peek = Math.max(0, (this.peek || 0) - dt);
+    this.open = Math.max(this.ajar || 0, ease(Math.min(1, 1.6 - this.peek, this.peek) * 1.4) * 0.6); // ajar: a neighbor is at the door
+    if (this.dark > 0) {
+      this.dark -= dt;
+      this.lit = Math.max(0.03, this.lit - dt * 5);
+    } else this.lit = Math.min(1, this.lit + dt * 0.8);
+    this.em = 2.3 * this.lit;
+    if (this.slide > 0) {
+      this.slide -= dt;
+      const [b, br, c, er] = this.shape.slope,
+        k = 1 - this.slide / 1.1;
+      for (let i = 0; i < 4; i++) {
+        const q = Math.random(),
+          v = clamp(1 - k + rnd(-0.25, 0.1), 0, 1),
+          X = mix(mix(b[0], br[0], q), mix(c[0], er[0], q), v) - this.ox,
+          Y = this.oy - mix(b[1], er[1], v),
+          x = this.wx(X),
+          ex = this.wx(mix(c[0], er[0], q) - this.ox),
+          ey = (this.oy - mix(c[1], er[1], q)) * this.k;
+        this.carve(x, this.y - Y * this.k, 36 * this.k);
+        puff(ex, ey, this.z + 24, 3, 46, 11);
+        if (Math.random() < 0.5) dent(ex, this.z + 34, 34 * this.k, -2.6);
+      }
+      // the last of it goes with the rest, so no crumbs hang along that slope's edges
+      if (this.slide <= 0)
+        for (const [p, q, up] of [
+          [c, er, 0.4],
+          [c, er, -0.8], // the icicles
+          [b, br, 0.3],
+          [b, br, 1.2],
+          [br, er, 0.3],
+          [b, c, 0.3]
+        ])
+          for (let t = 0; t <= 1; t += 0.07)
+            this.carve(
+              this.wx(mix(p[0], q[0], t) - this.ox),
+              this.y - (this.oy - mix(p[1], q[1], t) + this.snow * up) * this.k,
+              this.snow * 1.9 * this.k
+            );
+    }
+  }
+  shed() {
+    if (this.slide > 0 || !this.mask.full) return false;
+    this.slide = 1.1;
+    return true;
+  }
+  onhit() {
+    Math.random() < 0.35 && this.shed();
+  }
+  extra() {
+    if (this.open > 0) {
+      const s = this.doorS;
+      if (this.doorDrawn !== this.open) {
+        this.doorDrawn = this.open;
+        s.clear();
+        const g = s.e.createLinearGradient(0, 10, 0, 110);
+        g.addColorStop(0, '#e08a35');
+        g.addColorStop(1, '#ffd58a');
+        s.fill(box(6, 10, 46, 104), '#7a4a20', this.z + 4, 0, 0, g);
+        this.leaf(s, 6, 10, 46, 104, this.open);
+      }
+      draw(s, this.wx(this.door + 23), this.y, {
+        k: this.k,
+        px: 29 / 60,
+        py: 106 / 116,
+        flip: this.flip,
+        sz: this.z,
+        clip: 1,
+        em: 2.2 * Math.min(1, this.open * 2)
+      });
+    }
+    const [u, v] = this.ch0,
+      k = this.k;
+    quad('smoke', this.wx(u) - 70 * k, this.y - v * k - 270 * k, 140 * k, 274 * k, q =>
+      gl.uniform4f(q.uC, this.x, 0, this.z, 0)
+    );
+  }
+  lights(add, t, fl) {
+    for (const q of this.win) {
+      const f = fl(q[0] + this.x, 0.05) * this.lit;
+      if (f > 0.05)
+        add(
+          this.wx(q[0] + q[2] / 2),
+          (q[1] + q[3] * 0.45) * this.k,
+          this.z + 6,
+          165 * this.k,
+          [2.9 * f, 1.4 * f, 0.5 * f],
+          q[2] * 0.5 * this.k,
+          q === this.win[0] && this.z > -400 ? 1 : 0
+        );
+    }
+    if (this.open > 0.02)
+      add(
+        this.wx(this.door + 23),
+        44 * this.k,
+        this.z + 8,
+        230 * this.k,
+        [3 * this.open, 1.5 * this.open, 0.55 * this.open],
+        24 * this.k
+      );
+  }
+}
+// The snow on one of the roofs lets go
+export function slideOff(houses) {
+  const full = houses.filter(h => h.mask.full);
+  return full.length && full[(Math.random() * full.length) | 0].shed() ? { step: t => t < 1.2 } : null;
+}

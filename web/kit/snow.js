@@ -1,5 +1,5 @@
 // Snow that settles on built things: a rolled lip along an edge, and a bank against a wall.
-import { oval } from '../engine/sheet.js';
+import { box, oval } from '../engine/sheet.js';
 import { SNOW } from '../engine/stage.js';
 
 // A row of random numbers that comes out the same every time
@@ -31,35 +31,38 @@ function curve(steps) {
   return line;
 }
 
-// The rounded edge of a snow blanket. Each edge is { line: corners, z, side: how far it faces right, sag }.
+// The rounded edge of a snow blanket. Each edge is { line: corners, z, side: how far it faces right, sag, gap: how long its waves are }.
+// `to` and `from` cut it off straight at a ridge, where two of them meet.
 // It rolls from its underside up to a top that faces the way the blanket does, so the two meet without a seam.
 export function lip(sheet, edges, thick, roll) {
-  const rows = edges.map(e => ({ ...e, steps: walk(e.line, 24).map(p => [...p, roll(0, 1)]) })),
+  const rows = edges.map(e => ({ ...e, steps: walk(e.line, e.gap ?? 24).map(p => [...p, roll(0, 1)]) })),
     LAYERS = 8;
   for (let i = 0; i < LAYERS; i++) {
     const q = i / (LAYERS - 1), // 0 under the lip, 1 on top of it
       low = -0.12 + 0.8 * q * q;
-    for (const { steps, z, side, sag } of rows)
-      sheet.line(
-        curve(
-          steps.map(([x, y, drop], n) => {
-            const end = n === 0 || n === steps.length - 1;
-            return [x, y - (thick * (1 + low)) / 2 + (end ? 0 : drop * sag * thick * (1 - q))];
-          })
-        ),
-        thick * (1 - low),
-        SNOW,
-        z,
-        side * (0.3 + 0.7 * q),
-        -0.3 + 1.04 * q
+    for (const { steps, z, side, sag, from = -999, to = 9999 } of rows)
+      sheet.within(box(from, 0, to - from, sheet.h), () =>
+        sheet.line(
+          curve(
+            steps.map(([x, y, drop], n) => {
+              const end = n === 0 || n === steps.length - 1;
+              return [x, y - (thick * (1 + low)) / 2 + (end ? 0 : drop * sag * thick * (1 - q))];
+            })
+          ),
+          thick * (1 - low),
+          SNOW,
+          z,
+          side * (0.3 + 0.7 * q),
+          -0.3 + 1.04 * q
+        )
       );
   }
 }
 
 // The two sloping edges at the front of a gable, for `lip`
 export const gable = (left, top, right, z) => [
-  { line: [left, top], z, side: -0.5, sag: 0.3 },
-  { line: [top, right], z, side: 0.5, sag: 0.3 }
+  { line: [left, top], to: top[0], z, side: -0.5, sag: 0.3 },
+  { line: [top, right], from: top[0], z, side: 0.5, sag: 0.3 }
 ];
 
 // Smaller and smaller layers, each facing further up, so a flat shape catches light like a round one

@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { P as MAP } from '../web/map/map.js';
 import inari from '../web/places/inari-notices.js';
+import xuexiang from '../web/places/xuexiang-notices.js';
 
 const web = new URL('../web/', import.meta.url);
 const files = readdirSync(web, { recursive: true }).filter(f => /\.(js|css|html)$/.test(f));
 const read = file => readFileSync(new URL(file, web), 'utf8');
 
 test('the page mentions no outside address except the studio, the SVG namespace and a place\'s own links', () => {
-  const allowed = new Set(['awrylabs.com', 'www.w3.org', 'siida.fi', 'samediggi.fi']); // the last two are links in the About panel and on the notice board
+  const allowed = new Set(['awrylabs.com', 'www.w3.org', 'siida.fi', 'samediggi.fi', 'commons.wikimedia.org']); // the last three are links in the About panel and on the notice boards
   for (const file of files)
     for (const [, host] of read(file).matchAll(/https?:\/\/([^/"'\s)`]+)/g))
       assert.ok(allowed.has(host), `${file} mentions ${host}`);
@@ -28,7 +29,7 @@ test('the engine never names a place, and never imports one', () => {
 });
 
 test('every true slip on a notice board has its source in the notes, and no made-up one is about the Sámi', () => {
-  for (const [place, notices] of Object.entries({ inari })) {
+  for (const [place, notices] of Object.entries({ inari, xuexiang })) {
     const notes = readFileSync(new URL(`../docs/places/${place}.md`, import.meta.url), 'utf8');
     for (const slip of notices) {
       if (slip.true) assert.ok(notes.includes(`| ${slip.title} |`), `${place}: no source noted for "${slip.title}"`);

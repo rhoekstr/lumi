@@ -2,8 +2,10 @@ import { SNOWS, clamp, gl } from './stage.js';
 
 /* ---------- Sheets: painted colour + shape (depth, facing) + glow, with the snow kept on a layer of its own ---------- */
 export class Sheet {
+  // `side` is spare room to the left and right, for snow that hangs over. Drawing still starts from 0
   constructor(w, h, o = {}) {
-    this.w = w;
+    const side = o.side || 0;
+    this.w = w + side * 2;
     this.h = h;
     this.ss = o.ss || 1;
     this.mip = !o.live;
@@ -11,14 +13,15 @@ export class Sheet {
     this.t = null;
     [this.a, this.g, this.e] = [0, 1, 2].map(() => {
       const c = document.createElement('canvas');
-      c.width = Math.ceil(w * this.ss);
+      c.width = Math.ceil(this.w * this.ss);
       c.height = Math.ceil(h * this.ss);
       const x = c.getContext('2d');
       x.scale(this.ss, this.ss);
+      x.translate(side, 0);
       x.lineCap = x.lineJoin = 'round';
       return x;
     });
-    if (o.snow) this.over = new Sheet(w, h, { ss: o.ss });
+    if (o.snow) this.over = new Sheet(w, h, { ss: o.ss, side });
   }
   clear() {
     for (const c of [this.a, this.g, this.e]) {
@@ -106,8 +109,15 @@ export class Sheet {
   }
   through(matrix, draw) {
     // everything drawn inside is moved, turned or mirrored by the matrix. Facing left or right is not
+    this.wrap(c => c.transform(...matrix), draw);
+  }
+  within(shape, draw) {
+    // nothing drawn inside shows beyond the shape
+    this.wrap(c => c.clip(shape), draw);
+  }
+  wrap(set, draw) {
     const layers = [this, this.over].filter(Boolean).flatMap(s => [s.a, s.g, s.e]);
-    for (const c of layers) (c.save(), c.transform(...matrix));
+    for (const c of layers) (c.save(), set(c));
     draw();
     for (const c of layers) c.restore();
   }

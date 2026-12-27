@@ -20,9 +20,12 @@ const STATES = {
   'lantern-out': `Lumi.lamps()[0].poke(3)`,
   scooped: `for (const t of Lumi.things()) if (t.block) t.carve(t.x + (t.flip ? -1 : 1) * 200 * t.k, t.y - 165 * t.k, 34 * t.k)`,
   tree: `const t = Lumi.things().find(t => t.bend && t.z > 0 && t.z < 400); t.shake(t.x, t.y - t.sheet.h * t.k * .5, 1)`,
-  walker: `Lumi.fire('walk', 0); __step(110)`, sleigh: `Lumi.fire('sleigh'); __step(190)`,
+  walker: `Lumi.fire('walk', 0); __step(110)`,
   map: `document.getElementById('map').click()`, sticker: `document.getElementById('mailb').click()`, notices: `document.getElementById('noticeb').click()`, about: `document.getElementById('logo').click()`
 };
+// Whoever crosses only one of the places, caught halfway
+const VISITORS = { inari: { sleigh: 190, fox: 170 }, xuexiang: { seller: 330, child: 330, deer: 260 } };
+for (const [who, steps] of Object.entries(VISITORS[place] || {})) STATES[who] = `Lumi.fire('${who}'); __step(${steps})`;
 const pick = (all, want) => want ? want.split(',').map(k => { if (!all[k]&&all[k]!=='') throw Error(`No such choice: ${k}. Choose from ${Object.keys(all).join(', ')}`); return k; }) : Object.keys(all);
 const site = await serve(dir);
 const browser = await openBrowser();
@@ -31,7 +34,7 @@ for (const size of pick(SIZES, arg('size'))) for (const state of pick(STATES, ar
   const [width, height] = SIZES[size], page = await browser.newPage({ viewport: { width, height } });
   page.on('pageerror', e => { bad++; console.error(`${size} ${state}: ${e.message}`); });
   await page.addInitScript(() => { let s = 7, now = 0, id = 0, q = new Map(); Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; performance.now = () => now; window.requestAnimationFrame = f => (q.set(++id, f), id); window.cancelAnimationFrame = i => q.delete(i); window.__step = n => { for (let i = 0; i < n; i++) { now += 33; const c = [...q.values()]; q.clear(); c.forEach(f => f(now)); } }; });
-  await page.goto(site.url + '?place=' + place); await page.evaluate(() => document.fonts.ready);
+  await page.goto(site.url + '?place=' + place); await page.waitForFunction(() => window.Lumi, null, { polling: 20 }); await page.evaluate(() => document.fonts.ready);
   await page.evaluate(code => { __step(3); new Function(code)(); __step(8); document.getAnimations().forEach(a => a.finish()); }, STATES[state]);
   await page.screenshot({ path: `${out}/${size}-${state}.png`, timeout: 120000 }); console.log(`${size}-${state}.png`); await page.close();
 }

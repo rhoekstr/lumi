@@ -237,8 +237,9 @@ export class Lamp {
     } else this.lit = Math.min(1, this.lit + dt * (this.lit < 0.5 ? 0.5 : 0.9));
     this.place();
   }
-  poke(f = 0) {
-    this.v += f || (Math.random() < 0.5 ? -1 : 1) * 2.6;
+  poke(f = (Math.random() < 0.5 ? -1 : 1) * 2.6) {
+    this.v += f;
+    if (this.next) later(0.12, () => this.next.poke(f * 0.8)); // the one hanging below follows
     if (this.tap === 'douse' && this.out <= 0) {
       this.out = 20;
       const [x, y] = this.pos();
@@ -257,15 +258,20 @@ export class Lamp {
         });
     }
   }
-  pos() {
+  // a point on the lamp, this far below what it hangs from
+  along(d) {
     const [x, y] = this.at();
-    return [x - Math.sin(this.a) * this.len, y - Math.cos(this.a) * this.len];
+    return [x - Math.sin(this.a) * d, y - Math.cos(this.a) * d];
+  }
+  pos() {
+    return this.along(this.len);
   }
   hit(x, y, least = 0) {
     const [a, b] = this.pos();
     return Math.hypot(x - a, y - (groundY(this.z) - b)) < Math.max(this.grab, least);
   }
   light() {
+    if (!this.color) return; // it glows, and leaves lighting the snow to its neighbors
     const [x, y] = this.pos(),
       f = this.lit * flick(this.seed, this.lit < 0.9 ? 0.5 : 0.06);
     if (f > 0.02)

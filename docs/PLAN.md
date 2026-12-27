@@ -2,7 +2,7 @@
 
 The PRD says what Lumi should be. This says what to do next, in order. Tick things off here as they land, and stop at the end of each step to show Robert.
 
-**Now: finishing Inari (Step 1), then Xuexiang (Step 2).** What is left of Step 0 needs Robert.
+**Now: York (Step 3).** What is left of Steps 0, 1 and 2 needs Robert.
 
 **Overnight, December 26 to 27, 2026.** Robert asked for the work to go on through the night: build a piece, review it, push it if the review is clean, tell the awrylabs session, take the next. After Inari, go on with the next places. For this one night the stops at the end of each step do not hold the work up. They wait for him in the list below.
 
@@ -14,14 +14,20 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - What is the sleigh ride? Suggested: a ride from a nearby reindeer farm, which is true today.
   - Should the map card show the Sámi names too: Aanaar, Anár, Aanar? They need checking with a Sámi source first.
   - Should someone in Inari, such as the Sámi Parliament, be asked to look before launch? Nobody has been contacted.
-- [ ] The notice board: read the slips in Inari. Are the jokes yours, and is anything missing?
+- [ ] Xuexiang, after checking it against sources (`docs/places/xuexiang.md`):
+  - It shows the old, low village, not today's resort with its tall hotels, crowds and colored lights. Is that right?
+  - A hawthorn seller with a stall is real. One who walks through pulling a sled is ours. Keep it?
+  - Ice lanterns made in a bucket are a custom of the region. No source puts them in this village. Keep them as its own light?
+  - Reindeer pull sleds there now, as a show for visitors. They were left out, because reindeer herding in China belongs to the Ewenki, far away.
+  - Someone who reads Chinese should check the name before 雪乡 goes on the sticker or the map.
+- [ ] The notice boards: read the slips in Inari and Xuexiang. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
 ## What could sink it
 
 1. **Speed on phones.** A frame now takes about 5 ms on a fast laptop, but nobody has tried a phone. It has to hold up there before more places depend on it.
-2. **The cost of a place.** Inari is 69 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
+2. **The cost of a place.** If every place took as much drawing as Inari did at first, 20 would not happen. Step 2 measured it: see "What a place costs" below.
 3. **Taking paint off shows flat drawing underneath.** Do light, snow and materials first, then lower the paint, and compare pictures at each stage.
 
 ## Step 0. Set up
@@ -39,7 +45,7 @@ Where the modules go:
 | Folder | Holds |
 | --- | --- |
 | `web/engine/` | Stage, sheets, snow, lamps, balls, touch, surprises, saving, and the drawing passes |
-| `web/kit/` | Things many places share: roofs, snow, solid boxes and trees so far. Windows, fences and people next |
+| `web/kit/` | Things many places share: houses, roofs, snow, trees, hills, people, snowmen, the map board and the notice board |
 | `web/places/` | Two files for each place: the scene with its sticker, and its notices |
 | `web/map/` | The paper map and coastlines |
 
@@ -76,14 +82,28 @@ In this order, because each one changes how the next looks.
 
 The snow lantern stays in Finland. Robert, December 26: everything in a scene should match the local area.
 
-- [ ] Research, with sources
-- [ ] The scene, from the kit. Add to the kit what the next place will also need.
-- [ ] A place can leave out the snow lantern, its candle box and the hint about them
-- [ ] Swinging lanterns, with light and shadows that follow
-- [ ] Its map object, mailbox object, notice board, sticker, and both layouts
-- [ ] The map moves between places. Only the current place is loaded. The random start works.
-- [ ] The map marks where you have built something
-- [ ] Write down what this place cost in code and effort, and revisit the plan for the other 17
+- [x] Research, with sources
+- [x] The scene, from the kit. Add to the kit what the next place will also need.
+- [x] A place can leave out the snow lantern, its candle box and the hint about them
+- [x] Swinging lanterns, with light and shadows that follow
+- [x] Its map object, mailbox object, notice board, sticker, and both layouts
+- [x] The map moves between places. Only the current place is loaded. The random start works.
+- [x] The map marks where you have built something
+- [x] Write down what this place cost in code and effort, and revisit the plan for the other 17
+
+### What a place costs
+
+| | Scene | Sticker | Notices |
+| --- | --- | --- | --- |
+| Inari, before the shared kit | 58 KB | 15 KB | 3 KB |
+| Inari now | 22 KB | 15 KB | 3 KB |
+| Xuexiang | 28 KB | 18 KB | 4 KB |
+
+- The kit is 61 KB, and both places use most of it.
+- You download only the place you are in, so 20 places load as fast as one.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns, the deer and the sleds.
+- Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
+- So the plan for the other 17 holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
 ## Step 3. York, then launch
 

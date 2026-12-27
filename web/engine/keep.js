@@ -4,12 +4,21 @@ import { smooth, surf } from './snowfield.js';
 import { forget } from './later.js';
 
 /* ---------- Keeping your snowman ---------- */
-const KEY = () => 'lumi2:' + world.scene.id;
+const key = id => 'lumi2:' + id;
+// Whether someone built anything in a place. The lantern that a fresh scene starts with does not count
+export function builtIn(id) {
+  try {
+    const { b, c } = JSON.parse(localStorage.getItem(key(id)));
+    return c.length > 1 || b.some(ball => !ball[6]);
+  } catch {
+    return false;
+  }
+}
 export function save() {
   if (world.still) return; // pictures never touch what someone built
   try {
     localStorage.setItem(
-      KEY(),
+      key(world.scene.id),
       JSON.stringify({
         b: world.balls
           .filter(b => b !== world.held)
@@ -33,7 +42,7 @@ export function save() {
 const sound = r => r.length === 9 && r.every(Number.isFinite) && world.scene.parts.hats[r[8]];
 export function load() {
   try {
-    const d = JSON.parse(localStorage.getItem(KEY()));
+    const d = JSON.parse(localStorage.getItem(key(world.scene.id)));
     if (!d || !d.b.every(sound) || !d.c.every(c => c.length === 2 && c.every(Number.isFinite))) return false;
     world.candles = d.c.map(([x, z]) => ({ x, z, y: surf(x, z), glow: 0 }));
     const m = {};
@@ -63,6 +72,7 @@ export function fresh() {
   world.candles = [];
   world.splats = [];
   smooth();
+  if (!world.scene.lanternAt) return; // not every place builds snow lanterns
   const [x, z] = world.scene.lanternAt(world.view),
     c = { x, z, y: surf(x, z), glow: 1.5, done: 1 };
   world.candles.push(c);

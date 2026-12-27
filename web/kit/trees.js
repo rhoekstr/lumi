@@ -1,6 +1,6 @@
 // Trees any place can plant. Each gives back a sheet with its snow on a layer of its own.
-import { Sheet, oval, path } from '../engine/sheet.js';
-import { SNOW, mix } from '../engine/stage.js';
+import { Sheet, box, oval, path } from '../engine/sheet.js';
+import { SNOW, clamp, mix } from '../engine/stage.js';
 import { dice } from './snow.js';
 
 const NEEDLES = ['#1b3a36', '#22463c', '#16302f', '#2c5344', '#1e3d42', '#38604a'];
@@ -134,6 +134,119 @@ export function pine(wide, high, seed, { bare = 0.42 } = {}) {
   return sheet;
 }
 
+// A spruce, laid in bough by bough. `load` is how many boughs carry snow.
+export function spruce(w, h, seed, load) {
+  const R = dice(seed),
+    s = new Sheet(w, h, { ss: 1.3, snow: 1 }),
+    cx = w / 2,
+    n = Math.round(h / 15),
+    G = ['#16302c', '#1d3b34', '#12262a', '#274a3d', '#1a2f36', '#30533f'];
+  s.fill(box(cx - w * 0.03, h * 0.86, w * 0.06, h * 0.14), '#2b211c', 0);
+  for (let i = n; i >= 0; i--) {
+    const t = i / n,
+      y = h * 0.035 + t * h * 0.87,
+      half = (3 + w * 0.47 * t ** 0.82) * R(0.7, 1.06),
+      droop = half * R(0.3, 0.46),
+      m = 3 + Math.round(t * 5),
+      fs = [];
+    for (let j = 0; j < m; j++) fs.push(clamp(((j + 0.5) / m) * 2 - 1 + R(-0.18, 0.18), -1, 1));
+    fs.sort((a, b) => Math.abs(b) - Math.abs(a));
+    for (const f of fs) {
+      const d = f < 0 ? -1 : 1,
+        ex = cx + f * half,
+        ey = y + droop * (0.45 + 0.55 * Math.abs(f)) + R(-5, 5),
+        th = 5 + t * 8 + (1 - Math.abs(f)) * 5,
+        mx = mix(cx, ex, 0.5),
+        my = mix(y, ey, 0.42) - 3,
+        c = G[R(6) | 0];
+      s.fill(
+        path(
+          `M${cx} ${y - 7}Q${mx} ${my - 4} ${ex} ${ey}Q${mix(cx, ex, 0.72)} ${ey + th * 0.9} ${mx} ${my + th * 1.7}T${cx} ${y + th}Z`
+        ),
+        c,
+        0,
+        f * 0.55,
+        0.12
+      );
+      for (let q = 0; q < 6; q++) {
+        const u = R(0.15, 1),
+          x0 = mix(cx, ex, u),
+          y0 = mix(y, ey, u ** 1.15) + 3;
+        s.line(
+          path(`M${x0} ${y0}q${d * R(2, 6)} ${R(5, 9)} ${d * R(3, 10)} ${R(9, 17) * (0.6 + t * 0.6)}`),
+          R(2, 4.2),
+          G[R(6) | 0],
+          0,
+          f * 0.5,
+          0.1
+        );
+      }
+      if (R() < load) {
+        const a = R(0.05, 0.4),
+          b = R(0.82, 1.03),
+          P = u => [mix(cx, ex, u), mix(y, ey, u ** 1.15)],
+          [ax, ay] = P(a),
+          [bx, by] = P(b),
+          [qx, qy] = P((a + b) / 2),
+          T = (4 + t * 9) * R(0.7, 1.35);
+        s.fill(
+          path(
+            `M${ax} ${ay + 2}Q${mix(ax, qx, 0.5)} ${mix(ay, qy, 0.5) - T * 1.1} ${qx} ${qy - T}T${bx} ${by - T * 0.15}Q${bx + d * 5} ${by + T * 0.5} ${bx - d * 3} ${by + T * 0.6}Q${mix(bx, qx, 0.5)} ${mix(by, qy, 0.5) + T * R(0.3, 0.9)} ${qx} ${qy + T * R(0.2, 0.6)}T${ax} ${ay + 2}Z`
+          ),
+          SNOW,
+          0,
+          f * 0.5,
+          0.68
+        );
+        s.tint(
+          path(`M${ax} ${ay + 3}Q${qx} ${qy + T * 0.1} ${bx} ${by + T * 0.1}L${bx} ${by + T}L${qx} ${qy + T}Z`),
+          'rgba(92,118,172,.34)'
+        );
+      }
+    }
+  }
+  s.fill(
+    path(`M${cx - 4} ${h * 0.05}Q${cx} -4 ${cx + 4} ${h * 0.05}Q${cx} ${h * 0.062} ${cx - 4} ${h * 0.05}Z`),
+    SNOW,
+    0,
+    0,
+    0.8
+  );
+  return s;
+}
+
+// A bare birch, white with frost
+export function birch(w, h, seed) {
+  const R = dice(seed),
+    s = new Sheet(w, h, { ss: 1.4, snow: 1 });
+  const go = (x, y, a, l, t) => {
+    const x1 = x + Math.cos(a) * l,
+      y1 = y + Math.sin(a) * l,
+      bx = R(-6, 6);
+    s.line(path(`M${x} ${y}q${bx} ${-l * 0.5} ${x1 - x} ${y1 - y}`), t, t > 3.4 ? '#b9b2ab' : '#5d4c49', 0, 0.1, 0.1);
+    if (t > 3.4)
+      for (let i = 0; i < 4; i++) {
+        const u = R();
+        s.ink(path(`M${mix(x, x1, u) - t * 0.4} ${mix(y, y1, u)}h${t * 0.7}`), 1.6, 'rgba(30,24,30,.75)');
+      }
+    if (Math.abs(Math.cos(a)) > 0.35 && l > 16)
+      s.line(
+        path(`M${mix(x, x1, 0.15)} ${mix(y, y1, 0.15) - t * 0.6}L${mix(x, x1, 0.9)} ${mix(y, y1, 0.9) - t * 0.6}`),
+        2.6,
+        SNOW,
+        0,
+        0,
+        0.8
+      );
+    if (t < 1.1) return;
+    const n = t > 5 ? 3 : 2;
+    for (let i = 0; i < n; i++) go(x1, y1, a + R(-0.62, 0.62), l * R(0.62, 0.86), t * 0.66);
+    if (t > 3) go(mix(x, x1, 0.6), mix(y, y1, 0.6), a + (R() < 0.5 ? -1 : 1) * R(0.6, 1), l * 0.6, t * 0.5);
+  };
+  go(w / 2, h, -1.5708, h * 0.24, 9);
+  return s;
+}
+
 // Boughs reaching into the picture from its edge. Each is [x, y, tip x, tip y, thickness].
 export function boughs(wide, high, seed, branches) {
   const sheet = new Sheet(wide, high, { ss: 1.2, snow: 1 }),
@@ -172,4 +285,12 @@ export function farPine(x, foot, high, roll) {
       `Q${x - w * 0.9} ${top + high * 0.08} ${x} ${top}Q${x + w * 0.8} ${top + high * 0.06} ${x + w * 0.9} ${foot - high * 0.6}` +
       `Q${x + w * 1.1} ${foot - high * 0.42} ${x + 0.8} ${foot - high * 0.45}V${foot}Z`
   );
+}
+
+// Snow comes down off one of the trees
+export function sift(things) {
+  const trees = things.filter(t => t.bend && t.z < 0),
+    t = trees[(Math.random() * trees.length) | 0];
+  t.shake(t.x, t.y - t.sheet.h * t.k * 0.6, 0.7);
+  return { step: t => t < 1 };
 }
