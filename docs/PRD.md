@@ -15,7 +15,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
-- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme and Bukchon came the same day, and the other five follow as they are done.
+- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon and Imlil came the same day, and the other four follow as they are done.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
@@ -200,7 +200,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Zakopane, Poland | Warm windows, and the lights of a town far below | A sleigh with bells and torches, a sledge, a deer |
 | Suzdal, Russia | Lamps behind carved windows | A troika |
 | Göreme, Turkey | Oil lamps in rooms cut from rock | A donkey with firewood, neighbors with firewood, a cat, a fox, a little owl |
-| Imlil, Morocco | Pierced brass lanterns | A mule and driver |
+| Imlil, Morocco | A pierced brass lantern | A mule and its driver, a neighbor, a fox, a cat |
 | Semonkong, Lesotho | Paraffin lamps, cooking fires | Riders in blankets |
 | Bukchon, Seoul | Red and blue silk lanterns at a gate | Friends with a box of wedding gifts, a night seller, children with a sled, a magpie, a cat |
 | Ginzan Onsen, Japan | Gas lamps along the river, and rows of paper windows | Guests in long lent coats, one under an umbrella, someone clearing the path, a raccoon dog |

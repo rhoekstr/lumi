@@ -4,13 +4,13 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 ## In short
 
+- **Settled:** an evening after heavy snow, some decades ago, before the electric light came. See the end. Where older advice below differs, on waiting, the spot, the name, the houses, how deep the snow is, lamps, clothes, the mule, dishes or street lamps, "What the scene shows" is what we did.
 - **Should it wait? Yes, for Robert's word, not for an event to pass.** The 2023 earthquake killed nobody in Imlil itself, and visitors are back. But rebuilding goes on in the region, and some people there were still in tents this year.
 - **Snow is the weak point.** In the last nine years the village was white around December 26 only once, in 2025. On December 26, 2026 it was bare. Going up to Tacheddirt does not help.
 - **Pierced brass lanterns: not found.** The true light is windows, plain lamps by doors, a few street lamps, and a village scattered up a dark slope. A pierced lantern is fair only as one guesthouse ornament.
 - **Best spot:** the edge of the gravel plain just below **Aroumd**, the next village up the valley, **looking north-northeast.**
 - **A mule and driver: true by day.** After dark is **unconfirmed.** In winter many mules stay in stables under the houses.
 - **Two more sad things near by.** Two visitors were murdered on the trail above Imlil in December 2018, and an avalanche on the Toubkal route killed three people in January 2026. The view looks away from the trail and shows no tent.
-- **For Robert to decide:** the earthquake, the snow, the lantern, the mule, and whether the view keeps far enough from that trail.
 
 ## What has happened lately
 
@@ -222,29 +222,69 @@ Notices 3 and 10 go out of date. Notices 6 to 8 come from a hotel's own book.
 - **Private homes and businesses.** Change the details of any real house. Name no hotel, shop or guide.
 - **Someone from the valley** should see the words, the mule and the lantern before launch. That is for Robert to arrange.
 
-## What the scene could show
+## Before the electric light
 
-**The view.** A still, clear, moonless night in a snowy year. A pink house stands at the left, cut by the edge, with one lamp by its metal door. Open snow lies in front, with stones showing. On the right, closer than in life, is an older stone and earth house with a flat roof. Between them the village climbs a black slope in a dozen small lights. Pale peaks close the low gap behind.
+Added on December 27, 2026, when the scene was moved back in time.
 
-**Light, in order:** warm windows, the door lamp, one cooler street lamp, village lights, stars. One pierced lantern on the guesthouse post throws a small pattern on the snow. That pattern is the one place the PRD's idea can live.
+- **Candles.** In Tacheddirt, up the next valley, candles were the only light and stories the entertainment until less than two years before May 2012 ([a visitor's account](https://buzztrips.co.uk/posts/the-changing-face-of-the-high-atlas-mountains/)).
+- **When the light came.** The hotel's book says 1997 in its text and 1998 in its timeline. Say "in the late 1990s", or give no date.
+- **A house with animals below.** An account from the late 1970s has two cattle, a mule and chickens in a pen below the kitchen, in Aroumd ([Yorkshire Ramblers' Club journal, 1979](https://yrc.org.uk/?p=4398)).
+- **Pierced lanterns.** Real Moroccan work: a tin lantern with a pierced top and foot, for one candle ([Penn Museum](https://collections.penn.museum/collections/object/298370)), and brass ones sold in Marrakech ([photo](https://www.encirclephotos.com/image/metal-lanterns-displayed-at-souk-haddadine-in-marrakech-morocco/)). **We found none in a village.** So there is one, and it is ours.
+- **Bread.** *Tafarnout*, a flat bread from a wood-fired clay oven, eaten warm with a walnut from the family's tree ([National Geographic](https://www.nationalgeographic.com/travel/article/taste-tagines-and-traditions-in-moroccos-atlas-mountains)). Shared ovens stand near the end of the road in Imlil ([National Geographic](https://www.nationalgeographic.com/travel/article/berber-fervor-in-the-high-atlas)).
+- **Tea.** Wormwood takes the place of mint in winter, and is bitter ([Wikipedia](https://en.wikipedia.org/wiki/Artemisia_arborescens)).
+- **New Year.** A date is hidden in the porridge, called *tagoula*, and whoever finds it has luck all year ([Yabiladi](https://en.yabiladi.com/articles/details/158332/yennayer-tagoula-ancestral-specialty-amazigh.html)). The page is about the Souss, south of here. The slip does not say "here".
+- **The hooded cloak.** A *djellaba* is long, loose and hooded, of coarse wool in winter. Men and women wear it, the hood keeps off snow, and people carry bread in it ([Wikipedia](https://en.wikipedia.org/wiki/Djellaba)). Everyday wear, so it is in the scene: plain brown and gray, with no pattern.
+- **"Balak!"** is what mule drivers call to clear the way in Imlil (National Geographic, second link).
+- **A story.** A woman takes the millstone on her own lap to spare her tired donkey, and rides on. Told in Tashelhit, but not in this valley ([Stroomer, 2001](https://archive.org/download/bs-02-anthology-of--textes/BS_02_Anthology%20of%20Tachelhit%20textes_djvu.txt)). Retold in our own words.
+- **Never a mule alone after dark.** A folk tale from the southeast has a mule that haunts cemeteries at night ([study](https://revues.imist.ma/index.php/FLS/article/download/41115/21110/110911)). Ours always walks with its person.
+- **The valley in January 1983,** by eye: dry-stone walls, bare trees, low earth-colored houses with flat roofs, and no poles or wires ([one](https://commons.wikimedia.org/wiki/File:Imlil_(1983)_03.jpg), [another](https://commons.wikimedia.org/wiki/File:Imlil_(1983)_04.jpg)).
 
-**Passers:** a neighbor with a flashlight, door to door. A person leading a mule across the whole scene, early in the evening. A fox. A shooting star.
+## What the scene shows
 
-**To touch:** snow on the wall tops, on the walnut branches and on the lantern's cap. Tapping a window or a village light turns it off and on.
+- **An evening after heavy snow, some decades ago.** The page says so, and says that snow this deep is rare. Four houses with flat roofs: two of earth plaster with a second floor, one smaller, and an older one of field stones with brushwood along the edge of its roof. More houses climb a dark slope at the right, under white peaks with a low gap between them.
+- **Light.** One pierced brass lantern on a post throws spots of light on the snow, and they go out with it. A plain lantern by a door, the fire in a clay oven, the lamp on the map board, and warm windows. A tap puts out any of them.
+- **Things in the lane.** A dry-stone wall, a loaf in the mouth of the oven, two clay jars and a basket of walnuts, a bare walnut tree, and a small yellow mailbox with no mark on it.
+- **Who passes.** Someone in a hooded wool cloak, leading a mule under a plain striped blanket. A tap, and the mule stops for a moment. A neighbor with a lantern, a fox, a cat and a shooting star. Snow slips off a roof or a tree.
+- **Made up.** The lantern on its post, the notice board, the map board, the mailbox, the jars, and how the houses stand to each other.
+- **Not shown.** Any real house or hotel, the minaret, the trail, a tent, a crack or a sagging roof, a rider, a load, symbols or patterns, and any modern building.
 
-**To build:** a snowman, as everywhere. We found no local snow figure, so add nothing else.
+## About text
 
-**Sticker:** a dark mule and a person walking in front of a slope of small lights, one star above. Five colors: night blue, snow, pink plaster, lamp yellow, dark brown.
+The link goes to photos of Imlil on Wikimedia Commons. The text says when the scene is set and that snow this deep is rare.
 
-## Open questions for Robert
+## Notices
 
-1. **Draw it now, or wait?** Suggestion: draw it after you say yes, and do not launch it until someone from the valley has seen it. If that cannot be arranged, let another place go first.
-2. **Is one white December 26 in nine enough?** Suggestion: yes, if the notice board says so. If you want places where snow is usual, this is the one to swap. Moving higher would not fix it.
-3. **Imlil or Aroumd?** Suggestion: stand at Aroumd and keep "Imlil" on the map. Aroumd has level ground and holds its snow longer.
-4. **The lantern?** Suggestion: one, on a guesthouse post, never brass by the dozen. Change the PRD's light to "Windows and a village on a dark slope".
-5. **The mule after dark?** Suggestion: keep it, led, unloaded, early in the evening. Ask someone from the valley. If they say no, use the fox and the neighbor.
-6. **The minaret?** Suggestion: leave it out by turning the view a little to the left. If it stays, keep it small, dark and out of play.
-7. **The words?** Suggestion: use *adfl*, and have a Tashelhit speaker check every word first.
+The slips pinned with a round pin are true. Their sources are under "Before the electric light", except where the table says otherwise:
+
+| Slip | Where it comes from |
+| --- | --- |
+| Tonight | Candles. True of Tacheddirt, so the slip says "a village near here" |
+| Balak! | "Balak!" |
+| Room for the night | A house with animals below |
+| Bread with a walnut | Bread |
+| What a hood is for | The hooded cloak |
+| Find the date | New Year |
+| An old story | A story |
+| Winter tea | Tea. The sugar is ours |
+| Two small words | "Names and language" |
+
+The taped slips are only for fun: the mule and the snowman, the snowball rules, and the lost spots of light.
+
+## Sticker
+
+A mule and someone in a hooded cloak under a brass lantern, with flat-roofed houses and white peaks behind. It says Imlil, High Atlas and Morocco, in the open font El Messiri.
+
+## Questions, and how they were settled
+
+Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, that sad events do not stop a place being drawn, and that the pictures should show the culture's history more than today's building. So:
+
+1. **Draw it now?** Yes.
+2. **Is there enough snow?** Now and then. The page says it is rare.
+3. **Imlil or Aroumd?** Imlil, as in the list. The view is made up from both.
+4. **The lantern:** one, on a post.
+5. **The mule after dark:** kept, always with its person.
+6. **The minaret:** left out.
+7. **The words:** only the ones with a source under "Names and language".
 
 ## What could not be checked
 

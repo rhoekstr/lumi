@@ -17,7 +17,7 @@ import { lands } from '../kit/owl.js';
 import { crossing, handsUp, live, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
-import { dice, lip } from '../kit/snow.js';
+import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { block, cap, round } from '../kit/solid.js';
 import { TileHouse, tileRoof } from '../kit/tiled.js';
@@ -252,7 +252,8 @@ function buildParts() {
 function persimmons() {
   const s = birch(420, 470, 23, { bark: '#54463f', twig: '#463a37', thick: 15 }),
     R = dice(12);
-  for (const [x, y] of [[132, 150], [180, 96], [236, 128], [268, 118], [310, 160], [208, 172], [158, 214], [286, 214]]) { // prettier-ignore
+  // prettier-ignore
+  for (const [x, y] of [[132, 150], [180, 96], [236, 128], [268, 118], [310, 160], [208, 172], [158, 214], [286, 214]]) {
     s.ink(path(`M${x} ${y - 16}V${y - 6}`), 1.6, '#463a37');
     s.fill(oval(x, y, 8.4, 7.6), '#e8692a', 6, R(-0.2, 0.2), 0.25);
     s.fill(path(`M${x - 7} ${y - 4}Q${x} ${y - 13} ${x + 7} ${y - 4}Q${x} ${y - 1} ${x - 7} ${y - 4}Z`), SNOW, 8, 0, 0.8); // prettier-ignore
@@ -507,7 +508,7 @@ export default {
     Object.assign(perch, [old.x + 96 * old.k, 322 * old.k]);
     at(jars, n ? 0.2 : 0.17, n ? 330 : 90, n ? 0.72 : 0.95);
     at(stove, n ? 0.36 : 0.345, n ? 60 : 0, n ? 0.84 : 0.92);
-    at(coal, n ? 0.47 : 0.265, n ? 210 : 80, n ? 0.72 : 0.8);
+    at(coal, n ? 0.47 : 0.28, n ? 210 : 80, n ? 0.72 : 0.8);
     at(mail, n ? 0.075 : 0.455, n ? 90 : 10, n ? 0.8 : 0.9);
     at(board.legs, n ? 0.61 : 0.66, n ? 90 : 0, n ? 0.84 : 0.95);
     Object.assign(board, { x: board.legs.x - 5 * board.legs.k, z: board.legs.z + 1, k: board.legs.k, up: 74 * board.legs.k }); // prettier-ignore
@@ -536,7 +537,7 @@ export default {
   },
   sky: () => 'star',
   events: {
-    walk: { odds: 5, start: from => visit(houses, LOOKS, from, { around: [row] }) },
+    walk: { odds: 5, start: from => visit(houses.slice(0, 3), LOOKS, from, { around: [row, houses[3]] }) },
     gifts: { odds: 4, start: unless('seller', giftBox) },
     seller: { odds: 3, start: unless('gifts', seller) },
     sled: { odds: 3, start: sledding },

@@ -24,7 +24,8 @@ export function tileRoof(s, at, { w, side, low, high, over, lift, z, snow, roll 
     along = (f, n) => path(`M${line(f, n).join('L')}`),
     back = at(w + over + side * 0.9, low + lift + side * 0.13),
     neck = on(1, 0.42), // where the gable ends and the side of the roof begins
-    behind = [mix(ridge(1)[0], back[0], 0.42), mix(ridge(1)[1], back[1], 0.42)];
+    to = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)],
+    behind = to(ridge(1), back, 0.42);
   // under the eave: the ends of the rafters
   s.fill(poly(...line(eave), at(w + 4, low - 16), at(-4, low - 16)), '#2b2228', z + 6, 0, -0.5);
   for (let u = -over + 12; u < w + over - 6; u += 15) {
@@ -37,7 +38,7 @@ export function tileRoof(s, at, { w, side, low, high, over, lift, z, snow, roll 
   // the side, with a small gable above it
   s.fill(poly(ridge(1), neck, behind), '#b9a98e', z - 26, 0.75, 0);
   s.fill(poly(neck, eave(1), back, behind), GAP, z - 24, 0.7, 0.35);
-  for (let i = 1; i < 9; i++) s.line(poly([mix(neck[0], behind[0], i / 9), mix(neck[1], behind[1], i / 9)], [mix(eave(1)[0], back[0], i / 9), mix(eave(1)[1], back[1], i / 9)]), 4, TILE, z - 23, 0.6, 0.4); // prettier-ignore
+  for (let i = 1; i < 9; i++) s.line(poly(to(neck, behind, i / 9), to(eave(1), back, i / 9)), 4, TILE, z - 23, 0.6, 0.4);
   // the front, in rows from the ridge to the eave
   s.fill(poly(...line(ridge), ...line(eave).reverse()), GAP, z - 20, 0, 0.35);
   const rows = Math.round((w + 2 * over) / 15);
@@ -70,7 +71,6 @@ export function tileRoof(s, at, { w, side, low, high, over, lift, z, snow, roll 
   for (const by of [-3, 2]) s.ink(along(t => up(ridge(t), by)), 1.4, 'rgba(214,220,232,.34)');
   s.line(along(v => on(1, v), 8), 10, RIDGE, z - 3, 0.3, 0.2);
   s.line(along(t => up(ridge(t), 8)), snow * 0.5, SNOW, z - 2, 0, 0.8);
-  const to = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)];
   return {
     slope: [ridge(0), ridge(1), eave(0), eave(1)],
     edges: [[eave(0), eave(1)], [eave(1), ridge(1), back]],

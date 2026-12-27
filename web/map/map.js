@@ -91,7 +91,7 @@ export const P = [
     'Oil lamps in rooms cut from rock',
     'A donkey loaded with firewood'
   ],
-  ['imlil', 'Imlil', 'High Atlas, Morocco', -7.9, 31.1, 470, 294, 'Pierced brass lanterns', 'A mule and its driver'],
+  ['imlil', 'Imlil', 'High Atlas, Morocco', -7.9, 31.1, 478, 306, 'A brass lantern full of holes', 'A mule and its driver'],
   [
     'semonkong',
     'Semonkong',

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -992,6 +992,36 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { stove: true, pole: true, silk: true, slides: true, alone: true, opened: 1, stood: true, goes: true, shut: true, gently: true, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Imlil the brass lantern takes its spots of light with it, the oven goes out, and the mule stops when it is touched', async () => {
+    const { page, faults, close } = await open(null, null, '?place=imlil', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
+      for (const [name, y] of [['brass', 66], ['oven', 40]]) {
+        const lamp = find(parts[name]);
+        tap(lamp.x, lamp.y - y * lamp.k);
+        out[name] = lamp.out > 0;
+      }
+      wait(30); out.spots = find(parts.brass).lit < 0.05;
+      find(parts.post).touch(); wait(60); out.back = find(parts.brass).lit > 0.9;
+      const roof = Lumi.things().find(t => t.upper);
+      tap(roof.wx(300), roof.y - (roof.hh + 6) * roof.k);
+      out.slides = roof.slide > 0;
+      Lumi.fire('mule');
+      const [me] = visitors.acts.at(-1).things();
+      wait(300);
+      const walks = me.x; wait(10); out.walks = me.x !== walks;
+      me.touch(); wait(30);
+      const stands = me.x; wait(20); out.stands = me.x === stands;
+      wait(240); out.goes = me.x !== stands;
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { brass: true, oven: true, spots: true, back: true, slides: true, walks: true, stands: true, goes: true, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

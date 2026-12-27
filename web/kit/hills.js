@@ -92,3 +92,44 @@ export function haze(far, y, strong = 0.8) {
   low.addColorStop(1, `rgba(150,164,206,${strong})`);
   far.wash(box(0, y, far.w, far.h - y), low);
 }
+
+// High snowy mountains with a broken ridge, through the points given. Every summit, large or small, has a lit side and a side
+// in shadow, with a spur coming down between them. The moon stands to the left
+export function peaks(far, pts, R, { lit = '#c6d1f2', shade = '#8d9ac8', rock = 'rgba(70,78,122,.45)' } = {}) {
+  let line = pts;
+  for (let rough = 0.2, i = 0; i < 4; i++, rough *= 0.86)
+    line = line.flatMap(([x, y], n) => {
+      if (!n) return [[x, y]];
+      const [px, py] = line[n - 1],
+        t = R(0.35, 0.65);
+      return [[mix(px, x, t), mix(py, y, t) + R(-1, 1) * rough * (x - px)], [x, y]]; // prettier-ignore
+    });
+  const all = path(`M${line[0][0]} ${far.h}L${line.join('L')}V${far.h}Z`);
+  far.fill(all, lit, -1000, -0.2, 0.6);
+  // a zigzag down from a point, leaning one way
+  const down = ([x, y], deep, lean) => {
+    const way = [];
+    for (let t = 0.14, side = 1; t < 1; t += R(0.1, 0.18), side = -side) way.push([x + lean * deep * t + side * deep * R(0.02, 0.07), y + deep * t]); // prettier-ignore
+    return way;
+  };
+  far.a.save();
+  far.a.clip(all);
+  line.forEach((top, n) => {
+    if (!n || top[1] > line[n - 1][1] || top[1] >= (line[n + 1]?.[1] ?? 0)) return;
+    // to the right, as far as the ridge goes on falling
+    let to = n + 1;
+    while (line[to + 1]?.[1] > line[to][1] || line[to + 2]?.[1] > line[to][1] + 3) to++;
+    const [x, y] = line[to] || top,
+      deep = 34 + (y - top[1]) * R(2.2, 3.4),
+      spur = down(top, deep, R(-0.12, 0.2));
+    far.wash(poly(top, ...line.slice(n + 1, to + 1), [x + deep * 0.1, y + deep * 0.3], ...spur.reverse()), shade);
+    // bare rock below the summit, where it is too steep for snow
+    for (let i = 0; i < deep / 22; i++) {
+      const t = R(0.1, 0.7),
+        [u, v] = [top[0] + deep * R(-0.3, 0.3) * t, top[1] + deep * t],
+        w = R(3, 9);
+      far.wash(poly([u, v], [u + w, v + w * 1.1], [u + w * 0.7, v + w * 2.6], [u - w * 0.3, v + w * 1.2]), rock);
+    }
+  });
+  far.a.restore();
+}
