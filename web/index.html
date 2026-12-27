@@ -38,6 +38,7 @@ dialog[open]{animation:open .45s cubic-bezier(.2,.8,.3,1)}
 .paper{position:relative;background:#dcc48f radial-gradient(120% 100% at 50% 45%,#ecd9ab 0,#e0c892 55%,#c5a263 88%,#a57f45 100%);box-shadow:0 24px 80px rgba(0,0,0,.6);border-radius:5px 9px 4px 8px;display:flex;flex-direction:column;max-height:96dvh;overflow:hidden}
 .paper::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 24.8%,rgba(90,58,22,.20) 25%,rgba(255,244,214,.28) 25.25%,transparent 26%,transparent 49.8%,rgba(90,58,22,.20) 50%,rgba(255,244,214,.28) 50.25%,transparent 51%,transparent 74.8%,rgba(90,58,22,.20) 75%,rgba(255,244,214,.28) 75.25%,transparent 76%),linear-gradient(transparent 49.7%,rgba(90,58,22,.18) 50%,rgba(255,244,214,.25) 50.4%,transparent 51.2%)}
 .wrap{overflow:auto;padding:12px 12px 0;overscroll-behavior:contain}
+.wrap:focus-visible{outline-offset:-3px}
 .wrap svg{display:block;width:100%;height:auto;min-width:940px;max-height:calc(96dvh - 128px)}
 .nm{fill:#3f2a14;paint-order:stroke;stroke:#ead6a8;stroke-width:4px;stroke-linejoin:round}
 .pl{cursor:pointer;outline:none}
@@ -92,7 +93,7 @@ async function png() { const u = URL.createObjectURL(new Blob([Lumi.scene().stic
 $('keep').onclick = async () => { const filename = 'lumi-' + Lumi.scene().id + '-sticker.png'; try { const b = await png(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); $('sm').textContent = 'Saved. Stick it somewhere good.'; } catch (e) { $('sm').textContent = 'The sticker wasn\u2019t saved. Press Save sticker to try again.'; } };
 Lumi.onmap = openMap; let n = 0;
 Lumi.onscoop = () => { n++; if (n === 1) say('Let go on top of another ball to stack them', 6000); if (n === 3) say('Tap a tree, a lantern or a door', 7000); if (n === 6) say('Tap the candle box, then tap the snow near the new candle to build a lantern around it', 8000); };
-try { Lumi.start($('c')); } catch (e) { console.error(e); hint.hidden = true; $('fail').hidden = false; $('fail').textContent = 'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.'; }
+try { Lumi.start($('c')); } catch (e) { console.error(e); hint.hidden = $('clear').hidden = true; $('fail').hidden = false; $('fail').textContent = 'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.'; }
 }
 </script>
 </body>

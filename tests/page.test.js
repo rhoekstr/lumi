@@ -13,7 +13,7 @@ describe('the page', { concurrency: 4 }, () => {
   after(async () => { await browser?.close(); site?.close(); });
 
   // Frames only advance when a test asks, so a slow machine gives the same answer as a fast one.
-  async function open(saved) {
+  async function open(saved, before) {
     const context = await browser.newContext({ viewport: { width: 390, height: 700 } });
     const page = await context.newPage(), faults = [];
     page.on('pageerror', e => faults.push(e.message));
@@ -26,6 +26,7 @@ describe('the page', { concurrency: 4 }, () => {
       window.step = n => { while (n--) { now += 33; const due = waiting; waiting = []; due.forEach(f => f(now)); } };
     });
     if (saved) await page.addInitScript(text => localStorage.setItem('lumi2:inari', text), saved);
+    if (before) await page.addInitScript(before);
     await page.goto(site.url);
     await page.evaluate(async () => { await document.fonts.ready; step(3); });
     return { page, faults, close: () => context.close() };
@@ -61,6 +62,7 @@ describe('the page', { concurrency: 4 }, () => {
   const damaged = {
     'cut short': '{"b":[[1,2',
     'missing its candles': '{"b":[]}',
+    'with a candle in no real place': '{"b":[],"c":[["a",200]]}',
     'with a ball in no real place': '{"b":[[1,900,200,15,1,0,1,99,0]],"c":[[900,200]]}'
   };
   for (const [how, saved] of Object.entries(damaged)) test(`saved data ${how} gives a fresh scene`, async () => {
@@ -78,6 +80,32 @@ describe('the page', { concurrency: 4 }, () => {
       return Lumi.balls().filter(b => !b.lan).map(b => !!b.thrown);
     });
     assert.deepEqual(thrown, [false]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('without WebGL 2 it says so and leaves saved snowmen alone', async () => {
+    const saved = '{"b":[[1,900,200,40,1,0,0,0,0]],"c":[]}';
+    const { page, faults, close } = await open(saved, () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind === 'webgl2' ? null : real.call(this, kind, ...rest); }; });
+    assert.equal(await page.locator('#fail').isVisible(), true);
+    assert.equal(await page.locator('#clear').isVisible(), false);
+    assert.equal(await page.evaluate(() => localStorage.getItem('lumi2:inari')), saved);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('with reduced motion, only the snow falls until something is touched', async () => {
+    const { page, faults, close } = await open(null, () => {
+      const real = window.matchMedia; window.matchMedia = q => q.includes('reduced-motion') ? { matches: true } : real.call(window, q);
+    });
+    const same = await page.evaluate(() => {
+      const gl = Lumi.gl(), draw = gl.drawArrays; // leave the snow out of the picture
+      gl.drawArrays = function (kind, ...rest) { if (kind !== gl.POINTS) draw.call(gl, kind, ...rest); };
+      const look = () => { step(1); const { width: w, height: h } = gl.canvas, p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
+      step(1); const before = look(); step(8); const after = look();
+      return before.every((v, i) => Math.abs(v - after[i]) < 3);
+    });
+    assert.equal(same, true);
     assert.deepEqual(faults, []);
     await close();
   });

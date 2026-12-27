@@ -49,9 +49,9 @@ Robert's notes and the drawing faults are in the PRD. These are in the code.
 
 ## What was tested
 
-All of it used simulated mouse input. `npm test` now repeats part of it: starting, rolling a ball, keeping it after a reload, surviving damaged saved data, and opening each panel.
+All of it used simulated mouse input. `npm test` now repeats part of it: starting, rolling a ball, keeping it after a reload, surviving damaged saved data, putting the ball down when a touch is cancelled, and opening each panel.
 
 - **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the mailbox, and saving the sticker in Chrome.
 - **The first version only,** before the snow and touch code was rewritten: stacking three, building a snow lantern by hand, and remembering a scene after a reload.
 
-**Not tested:** real phones, Safari, Firefox, touch input, and long sessions.
+**Not tested:** real phones, Safari, Firefox, real touch input, and long sessions.
