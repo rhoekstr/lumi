@@ -193,7 +193,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Srinagar, Kashmir | Lamps on houseboats | A shikara |
 | Namche Bazaar, Nepal | Butter lamps | A yak train |
 | Ilulissat, Greenland | Paper stars in windows | A dog sled |
-| Québec City, Canada | Iron street lanterns | A toboggan |
+| Québec City, Canada | Golden hoops of lights over a toboggan slide, and globe lamps | A toboggan, people with hot drinks, an owl |
 | Ushuaia, Argentina | Harbor lights | A little steam train |
 
 ## Order of work

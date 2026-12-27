@@ -88,3 +88,8 @@ export function bank(sheet, corners, high, z, roll, side = 0) {
 export function heap(sheet, x, y, wide, high) {
   for (const [k, up] of ROUNDED) sheet.fill(oval(x, y, (wide / 2) * k, high * k), SNOW, 6, 0, up);
 }
+
+// The foot of a long bank of snow runs out into the ground unevenly
+export function ragged(sheet, foot, roll) {
+  for (let x = -20; x < sheet.w + 10; x += roll(16, 44)) sheet.cut(oval(x, foot, roll(20, 60), roll(3, 13)));
+}

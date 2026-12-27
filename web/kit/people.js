@@ -198,9 +198,11 @@ export function visit(houses, looks, from, { carry, glow = [1.2, 0.6, 0.21], hig
 //   lamp          where their light is, if they have one: how far along the sheet, and how high
 //   glow, reach   the color of that light, and how far it goes
 //   tracks        how far to each side the runners or wheels leave a line, and `every` how close together its marks are
+//   from          { x, dir } to set out from somewhere in the view, and which way. From either edge if left out
 //   steps         whoever walks leaves footprints. Each is [how far ahead of the middle, size]
 //   tone          how light it is, if not as dark as the other figures. 1 is as painted
 export function crossing({
+  from,
   sheet,
   paint,
   z,
@@ -216,12 +218,12 @@ export function crossing({
   steps = [],
   tone
 }) {
-  const dir = Math.random() < 0.5 ? 1 : -1,
+  const dir = from ? from.dir : Math.random() < 0.5 ? 1 : -1,
     v = world.view,
     away = sheet.w / 2 + 25,
     me = new Actor({
       sheet,
-      x: dir > 0 ? v.x - away : v.x + v.w + away,
+      x: from ? from.x : dir > 0 ? v.x - away : v.x + v.w + away,
       z,
       k,
       em: 3,

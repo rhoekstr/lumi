@@ -49,13 +49,29 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - The view is south, to the Jungfrau. The Eiger cannot be seen from the meadow. More chalets climb the slope than really do on that side, and the fullest slope is to the north. Keep it so?
   - The ice rink, the practice slope and the big hotels are left out. Too much tidied away?
   - The meadow lies in an avalanche zone, and people have died in the village. One plain notice is about the snow fences, and nothing ever slides off the mountain. Is the place all right?
-- [ ] Rothenburg, before it is drawn. The research is done, and it changes the idea:
+- [ ] Québec City, after checking it against sources (`docs/places/quebec.md`):
+  - The scene turns its back on the famous hotel and shows the toboggan slide on the Terrasse Dufferin. Is that all right?
+  - The lamps there are iron posts with white globes, not lanterns. For true lanterns the scene would have to move to Place Royale, with no slide and no river. Keep it so?
+  - Riders come down by themselves, and a tap puts out a third of the hoops. Is that right, or should a tap send a toboggan down?
+  - The ferry crosses out of view, so no ship is shown. May one pass on the river?
+  - Snow is not certain. On December 24, 2026, it was 12.6 °C there with 1 cm on the ground. Should a notice say so?
+  - Should a slip name the Huron-Wendat Nation, whose home is there? Only in words the Nation has checked.
+  - A French speaker from there should read the page and the slips. Nobody has been contacted.
+- [ ] Rothenburg, before it is drawn. The research is done (`docs/places/rothenburg.md`), and it changes the idea:
   - The old hospital courtyard, the Spitalhof, in place of the famous Plönlein, which has no open ground. A care home stands in the courtyard today. The castle garden is out, because Jewish people were massacred there in 1298. Is the courtyard all right?
+  - No source shows candles in the windows there. Light it with wall lanterns and a fir in warm white instead?
   - The night watchman is a tour guide today, and no tour is shown to pass the courtyard. May he walk home through it, or should someone else lead?
   - No snow was measured there from December 24 to 31 since 2020. Should the page say that snow is now rare?
   - Should the page say anything about 1298 and 1938, or only stay away from those spots?
   - What happened under the Nazis to the people in the hospital's care could not be found out. May someone ask the town archive?
-- [ ] The notice boards: read the slips in all seven places. Are the jokes yours, and is anything missing?
+- [ ] Ginzan Onsen, before it is drawn. The research is done (`docs/places/ginzan.md`):
+  - The tall inns with their lamps stand round a bend from the only open snow. May the scene open up that bend, and say so in its notes?
+  - It is a village that asks for fewer winter visitors and limits who comes in. Is it the right one, with few people and no words that send anyone there?
+  - A sign by that snow says not to enter. Does it matter for the game?
+  - An inn lent a guest an umbrella with many ribs in 2017. No source says it was paper. Draw that one, or a plain one?
+  - Everyone calls the lamps gas lamps, but no source says what they burn. Say "gas lamps"?
+  - One email to the tourist office there could settle the lamps, the sign, the board and the pine at the doors. A local should read the dialect. Nobody has been contacted.
+- [ ] The notice boards: read the slips in all eight places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
@@ -134,14 +150,15 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Inari now | 20 KB | 14 KB | 3 KB |
 | Xuexiang | 25 KB | 17 KB | 3 KB |
 | York | 30 KB | 10 KB | 3 KB |
-| Woodstock | 28 KB | 12 KB | 3 KB |
+| Woodstock | 25 KB | 12 KB | 3 KB |
 | Khövsgöl | 29 KB | 15 KB | 3 KB |
 | Reine | 21 KB | 13 KB | 3 KB |
 | Wengen | 28 KB | 14 KB | 2 KB |
+| Québec City | 36 KB | 8 KB | 3 KB |
 
-- The kit is 76 KB, and every place uses most of it.
+- The kit is 79 KB, and every place uses most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox, the board and the owl. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train, the groomer and the sledge.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train, the groomer and the sledge. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So the plan for the rest holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
@@ -160,7 +177,8 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [x] Khövsgöl: research, scene, notice board, sticker, both layouts
 - [x] Reine: research, scene, notice board, sticker, both layouts, and water that doubles what stands behind it
 - [x] Wengen: research, scene, notice board, sticker, both layouts
-- [ ] The other 13, three to five at a time
+- [x] Québec City: research, scene, notice board, sticker, both layouts
+- [ ] The other 12, three to five at a time
 
 ## Step 5. Music and sound
 

@@ -5,10 +5,13 @@
 import { clamp } from '../engine/stage.js';
 import { Thing } from '../engine/things.js';
 
+// Puts a light out for a while, or lights it again
+export const putOut = t => (t.out = t.out > 0 ? 0 : 20);
+
 export class Flame extends Thing {
   constructor(o) {
     super({ flat: 1, fog: 0, lit: 1, out: 0, bright: 1.5, cast: 0, ...o });
-    this.touch = () => (this.out = this.out > 0 ? 0 : 20);
+    this.touch = () => putOut(this);
     this.onhit = () => (this.out = 20);
   }
   tick(dt) {

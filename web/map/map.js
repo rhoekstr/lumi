@@ -25,7 +25,17 @@ export const P = [
     'Warm windows doubled in the water, and a paper star',
     'A small fishing boat, and an otter'
   ],
-  ['york', 'York', 'England', -1.1, 54, 474, 76, 'Old gas lanterns by the Minster', 'A cyclist, and someone walking a dog'],
+  [
+    'york',
+    'York',
+    'England',
+    -1.1,
+    54,
+    474,
+    76,
+    'Old gas lanterns by the Minster',
+    'A cyclist, and someone walking a dog'
+  ],
   [
     'rothenburg',
     'Rothenburg',
@@ -140,7 +150,17 @@ export const P = [
     'Paper stars in the windows of bright houses',
     'A dog sled'
   ],
-  ['quebec', 'Québec City', 'Canada', -71.2, 46.8, 246, 92, 'Iron street lanterns', 'A toboggan, going too fast'],
+  [
+    'quebec',
+    'Québec City',
+    'Canada',
+    -71.2,
+    46.8,
+    246,
+    92,
+    'Golden hoops of lights over the slide, and globe lamps',
+    'A toboggan, going too fast, and an owl'
+  ],
   [
     'woodstock',
     'Woodstock',
@@ -354,14 +374,8 @@ const PIC = {
     glow(-18.5, 9, 6) +
     glow(-0.5, 9, 6),
   quebec:
-    `<path d="M-14 12v-18h28v18z" fill="#8a6a55"/><path d="M-17 -5L-9 -19H9L17 -5z" fill="#4d7a72"/><path d="M-4 -12v-14l4 -5l4 5v14z" fill="#7c5f4d"/>` +
-    win(-10, -1) +
-    win(-2, -1) +
-    win(6, -1) +
-    win(-10, 6) +
-    win(6, 6) +
-    lamp(-22, 14, 14) +
-    lamp(22, 14, 14),
+    `<path d="M4 14L13 -24H19L18 14z" fill="${S}"/><path d="${[-20, -15, -9, -2, 6].map((y, i) => `M${12 - i * 1.7} ${y}q${3.4 + i * 0.7} -${4 + i} ${6.6 + i * 1.5} 0`).join('')}" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray=".5 2.600" stroke-linecap="round"/>` +
+    `<path d="M-23 14V0M-17 14V1M-7 14V1M-1 14V0" stroke="#2c5a4b" stroke-width="1.600"/><path d="M-12 -15Q-15 -5 -27 0H3Q-9 -5 -12 -15z" fill="#e8e3d4"/><path d="M-12 -15Q-14 -5 -20 0H-15.500zM-12 -15Q-10 -5 -4 0H-8.500z" fill="#2f6a58"/>`,
   woodstock:
     tree(-22, 10, 20) +
     tree(24, 9, 17) +

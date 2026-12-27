@@ -7,7 +7,7 @@ import { puff } from '../engine/snowfield.js';
 import { ring } from '../engine/water.js';
 import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
-import { relight } from '../kit/flame.js';
+import { putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
 import { House, boarded, endWall, slideOff } from '../kit/house.js';
@@ -300,7 +300,7 @@ function build() {
     shadow: false,
     clip: 0,
     touch() {
-      this.out = this.out ? 0 : 20; // the whole street goes dark, and the water with it
+      putOut(this); // the whole street goes dark, and the water with it
     }
   });
   O(parts.beacon, 1712, -919, { k: 1, up: groundY(-919) - water.y, sink: 0, fog: 0.15, shadow: false, clip: 0 });

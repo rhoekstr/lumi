@@ -6,7 +6,7 @@ import { draw } from '../engine/draw.js';
 import { surf } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
-import { Flame, relight } from '../kit/flame.js';
+import { Flame, putOut, relight } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
@@ -14,7 +14,7 @@ import { House, boarded, shutters, slideOff } from '../kit/house.js';
 import { Actor, crossing, live, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
-import { dice, lip } from '../kit/snow.js';
+import { dice, lip, ragged } from '../kit/snow.js';
 import { cap } from '../kit/solid.js';
 import { snowman } from '../kit/snowman.js';
 import { farSpruce, sift, spruce } from '../kit/trees.js';
@@ -285,7 +285,7 @@ function build() {
       const z = low ? -640 + n : -654 + n;
       return O(sheet, mid - 80, z, { k: 1, up: groundY(z) - 566, sink: 0, fog: 0.18, shadow: false, clip: 0 });
     });
-    for (const t of both) t.touch = () => both.forEach(b => (b.out = b.out ? 0 : 20));
+    for (const t of both) t.touch = () => both.forEach(putOut);
     return both;
   });
   fir = O(parts.fir, 868, -480, {
@@ -293,7 +293,7 @@ function build() {
     bend: 0.02,
     sink: 10,
     touch() {
-      this.out = this.out ? 0 : 20;
+      putOut(this);
       this.shake(this.x, this.y - 160, 0.5);
     }
   });
@@ -363,8 +363,7 @@ function buildParts() {
     s.fill(path(d + 'V84Z'), SNOW, 9, 0, 0.9);
     for (const x of stakes)
       s.fill(path(`M${x - 15} 68Q${x - 8} 57 ${x} 56Q${x + 9} 57 ${x + 16} 68Z`), SNOW, 10, 0, 0.8);
-    // its foot runs out into the meadow unevenly
-    for (let x = -20; x < 2090; x += R(16, 44)) s.cut(oval(x, 78, R(20, 60), R(3, 13)));
+    ragged(s, 78, R);
   }
   {
     // a lamp on a post. Cool white, as they are here

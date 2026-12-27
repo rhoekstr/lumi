@@ -1,9 +1,8 @@
 // Woodstock, Vermont, from the edge of the Green. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, clamp, groundY, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
 import { fire } from '../engine/surprises.js';
 import { deer } from '../kit/deer.js';
@@ -11,7 +10,8 @@ import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, brick, endWall, shutters, slideOff } from '../kit/house.js';
-import { Actor, live, passer, visit } from '../kit/people.js';
+import { live, passer, visit } from '../kit/people.js';
+import { owl } from '../kit/owl.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { bank, dice, heap, lip } from '../kit/snow.js';
@@ -547,73 +547,6 @@ const whitetail = () =>
     hitH: 96,
     speed: 66
   });
-// A barred owl glides in, sits on the bridge for a while, and goes on. The snow it lands on slips off
-function owl() {
-  const s = live('owl', 150, 110),
-    dir = Math.random() < 0.5 ? 1 : -1,
-    perch = [bridge.wx(bridge.peak), (bridge.hh + bridge.gable - 6) * bridge.k],
-    IN = 5,
-    me = new Actor({ sheet: s, x: perch[0] - dir * 900, z: bridge.z + 14, k: 0.5, hitW: 30, hitH: 60, flip: dir < 0 ? 1 : 0 }); // prettier-ignore
-  let sat = 0,
-    gone = 0,
-    landed = false;
-  const leave = () => {
-    if (landed) sat = 99;
-  };
-  me.touch = me.onhit = leave;
-  me.paint = t => {
-    s.clear();
-    landed && !gone ? perched(s, t) : gliding(s, t);
-  };
-  return {
-    step(t, dt) {
-      if (!landed) {
-        const q = ease(clamp(t / IN, 0, 1));
-        me.x = perch[0] - dir * 900 * (1 - q);
-        me.up = perch[1] + Math.sin(q * Math.PI) * -26 + 150 * (1 - q) ** 2;
-        if (t < IN) return true;
-        landed = true;
-        bridge.carve(perch[0], bridge.y - perch[1] + 6, 15);
-        puff(perch[0], perch[1], bridge.z + 20, 12, 40, 7);
-        return true;
-      }
-      sat += dt;
-      if (sat < 6) return true;
-      gone += dt;
-      me.x = perch[0] + dir * (40 * gone + 90 * gone * gone);
-      me.up = perch[1] + 26 * gone * gone;
-      return gone < 4;
-    },
-    things: () => [me]
-  };
-}
-const BARRED = '#c4b3a0';
-function perched(s, t) {
-  const x = 75,
-    turn = Math.sin(t * 0.8) * 5;
-  s.fill(path(`M${x - 17} 62Q${x - 21} 98 ${x - 4} 108H${x + 5}Q${x + 21} 96 ${x + 17} 62Q${x} 50 ${x - 17} 62Z`), BARRED, 0, 0, 0.2); // prettier-ignore
-  for (let i = 0; i < 5; i++) s.ink(path(`M${x - 9 + i * 4.5} 72v28`), 2, 'rgba(70,50,36,.6)');
-  s.fill(oval(x, 52, 18, 16), '#b7a693', 2, 0, 0.3);
-  for (const d of [-7, 7]) {
-    s.fill(oval(x + d + turn, 53, 7.6, 8.4), '#d8cbb8', 3, 0, 0.1);
-    s.wash(oval(x + d + turn, 53, 3.1), '#17110d');
-  }
-  s.fill(path(`M${x - 2.4 + turn} 57h4.8l-2.4 7z`), '#d9a93f', 4);
-}
-function gliding(s, t) {
-  const beat = Math.sin(t * 5) * (Math.sin(t * 0.9) > 0 ? 1 : 0.25),
-    // long, broad and round at the tip, one to each side of the body. (x, y) is the middle of the tip
-    wing = (x, y, z, c) => {
-      const d = y < 60 ? -1 : 1;
-      s.fill(path(`M58 62Q${x - 14} ${mix(62, y, 0.5)} ${x - 14} ${y - d * 6}Q${x - 10} ${y + d * 5} ${x + 4} ${y + d * 3}Q${x + 17} ${y - d * 2} ${x + 18} ${y - d * 12}Q${x + 22} ${mix(62, y, 0.4)} 92 62Z`), c, z, 0, 0.4); // prettier-ignore
-      for (const q of [0.45, 0.68]) s.ink(path(`M${mix(58, x - 14, q)} ${mix(62, y, q)}L${mix(92, x + 18, q)} ${mix(62, y - d * 6, q)}`), 2.4, 'rgba(70,50,36,.45)'); // prettier-ignore
-    };
-  wing(62, 26 - beat * 12, 0, '#8d7c6c');
-  s.fill(path('M44 64Q70 50 100 58Q104 66 92 70Q68 78 44 68Z'), BARRED, 1, 0, 0.2);
-  s.fill(oval(102, 60, 12, 11), '#b7a693', 2, 0, 0.3);
-  s.wash(oval(107, 59, 2), '#17110d');
-  wing(52, 88 - beat * 12, 3, '#9d8b7a');
-}
 
 /* ---------- The sticker, a luggage label in the shape of the bridge's front ---------- */
 const sticker = () => {
@@ -722,7 +655,7 @@ export default {
   events: {
     walk: { odds: 5, start: from => visit(houses, LOOKS, from, { carry: () => {}, glow: 0 }) },
     deer: { odds: 2.5, start: whitetail },
-    owl: { odds: 2, start: owl },
+    owl: { odds: 2, start: () => owl(bridge, [bridge.wx(bridge.peak), (bridge.hh + bridge.gable - 6) * bridge.k]) },
     shed: { odds: 2, start: () => slideOff(houses) },
     tree: { odds: 1.6, start: () => sift(things) },
     star: { odds: 1.2, start: shootingStar }
