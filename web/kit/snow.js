@@ -56,6 +56,12 @@ export function lip(sheet, edges, thick, roll) {
   }
 }
 
+// The two sloping edges at the front of a gable, for `lip`
+export const gable = (left, top, right, z) => [
+  { line: [left, top], z, side: -0.5, sag: 0.3 },
+  { line: [top, right], z, side: 0.5, sag: 0.3 }
+];
+
 // Smaller and smaller layers, each facing further up, so a flat shape catches light like a round one
 const ROUNDED = [
   [1, 0.45],

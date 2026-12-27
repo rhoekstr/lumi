@@ -14,7 +14,7 @@ export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v),
 export const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const SNOW = '#dfe8f4',
-  SNOWS = new Set([SNOW, '#b9c8dd', '#eaf1fa', '#eef4fb']);
+  SNOWS = new Set([SNOW, '#b9c8dd', '#cfe4f4']); // the last is ice, which hangs from the snow and goes with it
 export let gl, cv;
 export function openStage(canvas) {
   cv = canvas;

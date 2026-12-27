@@ -80,10 +80,8 @@ export function settle() {
 }
 // a clean blanket: the ground as the place describes it, and full snow on everything that holds it
 export function smooth() {
-  for (let j = 0; j < NZ; j++)
-    for (let i = 0; i < NX; i++) h0[j * NX + i] = world.scene.ground((i + 0.5) * CX, (j + 0.5) * CZ + Z0);
+  settle();
   h.set(h0);
-  world.hDirty = true;
   for (const t of world.things)
     if (t.mask) {
       t.mask.d.fill(255);

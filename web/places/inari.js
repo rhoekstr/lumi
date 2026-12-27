@@ -5,7 +5,7 @@ import { Lamp, Thing } from '../engine/things.js';
 import { dent, footprint, puff, surf } from '../engine/snowfield.js';
 import { draw, quad } from '../engine/draw.js';
 import { roof, roofShade, roofShape } from '../kit/roof.js';
-import { bank, dice, heap, lip } from '../kit/snow.js';
+import { bank, dice, gable, heap, lip } from '../kit/snow.js';
 import { fire } from '../engine/surprises.js';
 import { api } from '../engine/engine.js';
 import { world } from '../engine/world.js';
@@ -371,7 +371,7 @@ class Cabin extends Thing {
         puff(ex, ey, this.z + 24, 3, 46, 11);
         if (Math.random() < 0.5) dent(ex, this.z + 34, 34 * this.k, -2.6);
       }
-      // the last of it goes with the rest, so no crumbs hang along the edges
+      // the last of it goes with the rest, so no crumbs hang along that slope's edges
       if (this.slide <= 0)
         for (const [p, q] of [
           [c, er],
@@ -382,8 +382,8 @@ class Cabin extends Thing {
           for (let t = 0; t <= 1; t += 0.08)
             this.carve(
               this.wx(mix(p[0], q[0], t) - this.ox),
-              this.y - (this.oy - mix(p[1], q[1], t) + this.snow * 0.5) * this.k,
-              this.snow * 1.7 * this.k
+              this.y - (this.oy - mix(p[1], q[1], t) + this.snow * 0.3) * this.k,
+              this.snow * 1.9 * this.k
             );
     }
   }
@@ -541,16 +541,14 @@ function ground(x, z) {
     [post, -19],
     [sign, -61],
     [sign, 63],
-    [mail, 1],
-    [crate, -36],
-    [crate, 0],
-    [crate, 36]
+    [mail, 1]
   ]) {
     const X = (x - t.x) / t.k - side,
       Z = (z - t.z) / t.k;
-    h += (t === crate ? 9 : 19) * t.k * Math.exp(-(X * X) / 700 - (Z * Z) / 1300);
+    h += 19 * t.k * Math.exp(-(X * X) / 700 - (Z * Z) / 1300);
   }
-  return h;
+  // and lies level around the candle box, wherever the box ends up
+  return mix(h, 17, Math.exp(-(((x - crate.x) / 80) ** 4) - ((z - crate.z) / 45) ** 2));
 }
 
 /* ---------- Build ---------- */
@@ -748,31 +746,7 @@ function build() {
     for (let i = 0; i < 9; i++) s.ink(poly([60 + i * 2, 264 - i * 11], [78 + i * 2, 262 - i * 11]), 2.6, '#8f7355');
     s.ink(poly([60, 266], [80, 162]), 3, '#8f7355');
     s.ink(poly([78, 266], [98, 162]), 3, '#8f7355');
-    lip(
-      s,
-      [
-        {
-          line: [
-            [18, 96],
-            [105, 25]
-          ],
-          z: 6,
-          side: -0.5,
-          sag: 0.3
-        },
-        {
-          line: [
-            [105, 25],
-            [192, 96]
-          ],
-          z: 6,
-          side: 0.5,
-          sag: 0.3
-        }
-      ],
-      15,
-      dice(31)
-    );
+    lip(s, gable([18, 96], [105, 25], [192, 96], 6), 15, dice(31));
     s.fill(path('M26 164q80 -12 158 0q0 6 -10 5h-140q-10 0 -8 -5z'), SNOW, 8, 0, 0.8);
     for (const x of [60, 154]) heap(s, x, 262, 46, 13);
   }
@@ -920,31 +894,7 @@ function buildParts() {
     ])
       s.fill(oval(...p, 2.4), '#c9b27c', 9);
     s.line(path('M18 66L121 22L224 66'), 9, '#54402f', 5, 0, 0.1);
-    lip(
-      s,
-      [
-        {
-          line: [
-            [16, 66],
-            [121, 20]
-          ],
-          z: 8,
-          side: -0.5,
-          sag: 0.3
-        },
-        {
-          line: [
-            [121, 20],
-            [226, 66]
-          ],
-          z: 8,
-          side: 0.5,
-          sag: 0.3
-        }
-      ],
-      17,
-      dice(47)
-    );
+    lip(s, gable([16, 66], [121, 20], [226, 66], 8), 17, dice(47));
     s.fill(path('M42 184q80 -9 158 0q-2 5 -10 3h-140q-8 1 -8 -3z'), SNOW, 8, 0, 0.8);
     s.line(path('M52 96H36Q30 96 30 104'), 3, '#3b3a3d', 4);
   }

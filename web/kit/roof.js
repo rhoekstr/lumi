@@ -2,7 +2,7 @@
 // the ridge and the walls always agree.
 import { SNOW, mix } from '../engine/stage.js';
 import { oval, path, poly } from '../engine/sheet.js';
-import { lip } from './snow.js';
+import { gable, lip } from './snow.js';
 
 // at(across, up) turns wall measurements into sheet positions.
 //   width, side   the front wall, and how far the side wall runs off to the right
@@ -59,11 +59,7 @@ export function roof(sheet, shape, { z, snow, trim = '#4a372c' }, roll) {
   // one blanket: the rolled edges first, then the slope running into the top of them
   lip(
     sheet,
-    [
-      { line: [right, backRight], z: z - 12, side: 0.5, sag: 0.5 },
-      { line: [left, top], z: z + 16, side: -0.5, sag: 0.3 },
-      { line: [top, right], z: z + 16, side: 0.5, sag: 0.3 }
-    ],
+    [{ line: [right, backRight], z: z - 12, side: 0.5, sag: 0.5 }, ...gable(left, top, right, z + 16)],
     snow,
     roll
   );
