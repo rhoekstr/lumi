@@ -109,6 +109,96 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('the arrow keys and the space bar play too', async () => {
+    const { page, faults, close } = await open(null, () => {
+      // How fast the hand goes decides whether a ball lifts, so the clock keeps to the frames
+      let now = 0;
+      const { step } = window;
+      performance.now = () => now;
+      window.step = n => { while (n--) { now += 33; step(1); } };
+    }, '?place=inari', false, { width: 1000, height: 700 });
+    const step = n => page.evaluate(n => step(n), n), held = async (keys, n) => {
+      for (const key of keys) await page.keyboard.down(key);
+      await step(n);
+      for (const key of keys) await page.keyboard.up(key);
+    };
+    const see = () => page.evaluate(() => {
+      const ring = document.getElementById('hand'), { x, y } = ring.getBoundingClientRect(), [ball] = Lumi.balls().slice(-1);
+      return { on: ring.classList.contains('on'), x, y, balls: Lumi.balls().length, r: ball && ball.r, up: ball && ball.y };
+    });
+    assert.equal((await see()).on, false, 'no hand until the keyboard is used');
+    await page.keyboard.press('Tab');
+    const first = await see();
+    assert.ok(first.on, 'the first Tab goes to the scene, and shows the hand');
+    await held(['ArrowDown', 'ArrowLeft'], 12);
+    const moved = await see();
+    assert.ok(moved.x < first.x - 40 && moved.y > first.y + 20, 'the arrow keys move it');
+    await page.keyboard.down(' ');
+    await held(['ArrowRight'], 40);
+    const rolling = await see();
+    await page.keyboard.up(' ');
+    assert.equal(rolling.balls, first.balls + 1, 'the space bar picks up snow');
+    assert.ok(rolling.r > 16, `which grows as it rolls: ${rolling.r}`);
+    await page.keyboard.down(' ');
+    await step(12);
+    await held(['ArrowUp'], 6);
+    const pushed = await see();
+    await held(['Shift', 'ArrowUp'], 6);
+    const lifted = await see();
+    await page.keyboard.press('Escape');
+    const holds = () => page.evaluate(async () => !!(await import('./engine/world.js')).world.held);
+    assert.equal(await holds(), false, 'Escape puts it down');
+    await page.keyboard.up(' ');
+    assert.ok(lifted.balls === rolling.balls && pushed.up < rolling.up + 40 && lifted.up > pushed.up + 40, `it comes off the ground only with Shift: ${rolling.up}, ${pushed.up}, ${lifted.up}`);
+    // letting go while the hand moves drops a ball, and only throws it with Shift
+    for (const shift of [false, true]) {
+      await page.mouse.click(500, 560, { button: 'right' }); // the hand starts from where the mouse was last pressed
+      await page.keyboard.down(' ');
+      await step(12);
+      await page.keyboard.down('ArrowLeft');
+      if (shift) await page.keyboard.down('Shift');
+      await step(shift ? 4 : 20);
+      await page.keyboard.up(' ');
+      assert.equal(await page.evaluate(() => !!Lumi.balls().at(-1).thrown), shift, `thrown: ${shift}`);
+      for (const key of ['ArrowLeft', 'Shift']) await page.keyboard.up(key);
+    }
+    // the mouse takes over at any time
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.down(' ');
+    await step(12);
+    await page.mouse.click(500, 500, { button: 'right' });
+    assert.deepEqual([(await see()).on, await holds()], [false, false], 'a mouse press puts the hand and its ball down');
+    await page.keyboard.up(' ');
+    await page.mouse.click(500, 560, { button: 'right' });
+    await step(40);
+    assert.ok(await page.evaluate(async () => (await import('./engine/world.js')).world.warm), 'what a mouse rests on stays lit after a press');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.down(' ');
+    await page.keyboard.press('Tab'); // the hand goes away, and leaves nothing hanging
+    await page.keyboard.up(' ');
+    assert.deepEqual(await page.evaluate(async () => { const { world } = await import('./engine/world.js'); step(20); return [document.getElementById('hand').className, world.held, world.warm, document.activeElement.id]; }), ['', null, null, 'map']);
+    // the mailbox opens at a press, and closing it comes back to the scene
+    const target = await page.evaluate(() => {
+      const v = Lumi.view(), c = document.getElementById('c'), box = Lumi.things().find(t => String(t.touch).includes('onmail'));
+      return [(box.x - v.x) / v.w * c.clientWidth, (box.y - box.sheet.h * box.k * 0.65 - v.y) / v.h * c.clientHeight];
+    });
+    await page.mouse.click(...target, { button: 'right' });
+    await page.keyboard.press(' ');
+    assert.ok(await page.evaluate(() => document.getElementById('s').open), 'a press on the mailbox opens it');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'c', 'and closing it comes back to the scene');
+    assert.ok((await see()).on, 'and to the hand');
+    await page.mouse.click(...target);
+    assert.ok(await page.evaluate(() => document.getElementById('s').open), 'a click opens it too');
+    await page.keyboard.press('Escape');
+    assert.equal((await see()).on, false, 'and Escape brings no hand to someone with a mouse');
+    for (const key of ['Meta', 'Shift', 'a', 'Meta+Tab']) await page.keyboard.press(key);
+    await page.evaluate(() => { const c = document.getElementById('c'); c.blur(); c.focus(); });
+    assert.equal((await see()).on, false, 'nor does a key that is not for playing, such as one that switches windows');
+    await close();
+    assert.deepEqual(faults, []);
+  });
+
   test('a touch the phone takes away puts the ball down', async () => {
     const { page, faults, close } = await open();
     const thrown = await page.evaluate(() => {

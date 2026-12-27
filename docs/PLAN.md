@@ -174,7 +174,8 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 ## Step 3. York, then launch
 
 - [x] York: research, scene, notice board, sticker, both layouts
-- [ ] Keyboard play, and a pass with a screen reader
+- [x] Keyboard play: arrow keys, the space bar, and Shift to lift or throw
+- [ ] A pass with a screen reader
 - [ ] Try it in Safari and Firefox, and on an older iPhone and an Android phone
 - [ ] Ten minutes of steady play without slowing down
 - [ ] Icon, sharing picture and page description

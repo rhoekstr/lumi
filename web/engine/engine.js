@@ -12,6 +12,7 @@ import { openShaders } from './shaders.js';
 import { Sheet, oval } from './sheet.js';
 import { builtIn, fresh, load, save } from './keep.js';
 import { look, onCancel, onDown, onLeave, onMove, onUp, putDown } from './hands.js';
+import { openKeys, stepHand } from './keys.js';
 import { runLater } from './later.js';
 
 let raf = 0,
@@ -31,6 +32,7 @@ function tick(dt) {
   world.scene.mood(mood, calm ? 0 : world.time, dt);
   surprises(dt);
   runLater(dt);
+  stepHand(dt);
   stepWater(dt);
   if ((healT += dt) > 0.5) {
     healT = 0;
@@ -104,6 +106,7 @@ export function start(canvas, place, { still = false } = {}) {
   settle();
   (!still && load()) || fresh();
   gather();
+  openKeys(); // before the pointer, so that the hand lets go first
   cv.addEventListener('pointerdown', onDown);
   cv.addEventListener('pointermove', onMove);
   cv.addEventListener('pointerup', onUp);

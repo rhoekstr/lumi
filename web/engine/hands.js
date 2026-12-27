@@ -164,11 +164,15 @@ function down(x, y, reach) {
   if (press.k.ground !== undefined && !press.k.trick) puff(x, surf(x, press.k.ground) + 2, press.k.ground, 3, 40);
   later(HOLD, () => press === mine && take(false));
 }
-function move(x, y, slack, pull) {
+function move(x, y, slack, pull, speed) {
   const now = performance.now(),
     dt = Math.max(8, now - (ptr.t || 0)) / 1000;
-  ptr.vx = mix(ptr.vx, (x - ptr.x) / dt, 0.5);
-  ptr.vy = mix(ptr.vy, (y - ptr.y) / dt, 0.5);
+  if (speed)
+    [ptr.vx, ptr.vy] = speed; // the keyboard's hand says how fast it goes, as frames are too uneven to measure it by
+  else {
+    ptr.vx = mix(ptr.vx, (x - ptr.x) / dt, 0.5);
+    ptr.vy = mix(ptr.vy, (y - ptr.y) / dt, 0.5);
+  }
   Object.assign(ptr, { t: now, x, y });
   if (!press) return;
   if (!press.took && Math.hypot(x - press.x, y - press.y) > slack) take(true);
@@ -237,7 +241,7 @@ export function onDown(e) {
 export function onMove(e) {
   if (e.pointerType === 'mouse') mouse = { clientX: e.clientX, clientY: e.clientY };
   if (finger !== null) {
-    if (e.pointerId === finger) move(...at(e), points(MOVED), points(PULL));
+    if (e.pointerId === finger) move(...at(e), points(MOVED), points(PULL), e.speed);
     return;
   }
   look();

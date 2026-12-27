@@ -152,7 +152,7 @@ These are targets. **Nobody has measured it on a real phone yet.** On Robert's M
 
 - With reduced motion on, the only thing that moves without a touch is a slow, light snowfall.
 - Every button and panel works by keyboard and with a screen reader.
-- Playing works by keyboard too: arrow keys move a hand, and the space bar presses and lets go.
+- Playing works by keyboard too: arrow keys move a hand, and the space bar presses and lets go. Shift makes the hand quick enough to lift or throw, and Escape puts down what it holds.
 - No flashing. Lights fade and flicker gently.
 - Text over the scene is readable against the brightest snow.
 

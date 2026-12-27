@@ -50,6 +50,14 @@ api.onscoop = () => {
   const hint = HINTS[++scoops];
   if (hint && (scoops !== 6 || place.lanternAt)) say(...hint); // not every place builds snow lanterns
 };
+api.onhand = () => {
+  api.onhand = null; // once is enough
+  HINTS[1][0] = 'Let go on top of another ball to stack them. While you hold one, Shift and the up arrow lift it.';
+  HINTS[3][0] = 'Press the space bar on a lantern, a window or a door';
+  HINTS[6][0] =
+    'Press the space bar on the candle box, then on the snow near the new candle to build a lantern around it';
+  say('Move with the arrow keys. Hold the space bar and move to roll a snowball.', 9000);
+};
 
 /* ---------- The map ---------- */
 const pictureOf = event => event.target.closest('.pl');
@@ -150,7 +158,10 @@ try {
 if (place) {
   for (const button of needPlace) button.disabled = false;
   $('where').textContent = place.name;
-  $('c').setAttribute('aria-label', `${place.picture} Press the snow and drag to roll a snowball.`);
+  $('c').setAttribute(
+    'aria-label',
+    `${place.picture} Press the snow and drag to roll a snowball. With a keyboard, move your hand with the arrow keys, hold the space bar to press, and hold Shift as well to lift.`
+  );
   $('place').innerHTML =
     `<p>${place.about.text}</p><ul>` +
     place.about.links

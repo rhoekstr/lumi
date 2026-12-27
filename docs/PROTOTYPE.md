@@ -14,6 +14,7 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/draw.js`, `shaders.js`, `frame.js` | Light, and how a picture is made. The rough texture of snow and paint is made once, at the start |
 | `engine/water.js` | Still water that doubles what stands behind it, and its rings and splashes |
 | `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
+| `engine/keys.js` | The keyboard: a hand that the arrow keys move and the space bar presses |
 | `engine/surprises.js`, `later.js`, `keep.js` | Visitors, things that happen a moment from now, and saving |
 | `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
 | `kit/` | Parts any place can use: houses and roofs from measurements, snow on edges and against walls, boxes with depth, trees, hills, people and what they pull, deer, a fox, an owl, snowmen, a lantern, lights that stand still, the map board and the notice board |
@@ -48,16 +49,17 @@ Three more are optional: `lanternAt`, where the first snow lantern stands in a p
 
 Robert's notes and the drawing faults are in the PRD. These are in the code.
 
-- Everything under the pointer is worked out again on every mouse move, and twice a second while the mouse rests.
+- Everything under the pointer is worked out again each time the mouse or the keyboard's hand moves, and twice a second while it rests.
 - A lost graphics context reloads the page, in the same place and with what was built. Loose snow and visitors start over.
 - `Fresh snow` clears everything at once, with no way back.
 - `roll()` never corrects small errors in a ball's rotation.
 
 ## What was tested
 
-All of it used simulated mouse and touch input. `npm test` repeats part of it. The names of the tests say what.
+All of it used simulated input. `npm test` repeats part of it. The names of the tests say what.
 
 - **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the mailbox, saving the sticker in Chrome, and building a snow lantern by hand.
+- **With the keyboard:** rolling, lifting and throwing with Shift, putting a ball down with Escape, and opening the mailbox.
 - **The first version only,** before the snow and touch code was rewritten: stacking three.
 
-**Not tested:** real phones, Safari, Firefox, real touch input, and long sessions.
+**Not tested:** real phones, Safari, Firefox, a screen reader, real touch input, and long sessions.
