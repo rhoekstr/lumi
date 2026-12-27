@@ -5,19 +5,19 @@ import { SNOW, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
-import { puff } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
 import { dog } from '../kit/dog.js';
 import { FlatHouse } from '../kit/flat.js';
-import { Flame, putOut, relight } from '../kit/flame.js';
+import { Flame, putOut } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { haze, ridge } from '../kit/hills.js';
 import { sitter } from '../kit/horse.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { hungLantern, oilLamp } from '../kit/lantern.js';
-import { Actor, crossing, handsUp, live, person, visit } from '../kit/people.js';
-import { boardLegs, lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { crossing, handsUp, live, person, visit } from '../kit/people.js';
+import { boardLegs, lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
 import { RoundHouse } from '../kit/roundhouse.js';
+import { Sleeper } from '../kit/sleeper.js';
 import { drawStar, milkyWay, shootingStar } from '../kit/sky.js';
 import { block, cap, fieldstone, round } from '../kit/solid.js';
 import { dice } from '../kit/snow.js';
@@ -193,7 +193,6 @@ function buildParts() {
     s.fill(oval(57, 72, 2.6), '#5b4632', 4, 0, 0.3);
     cap(s, 14, 42, 54, 14, 12, 4, R);
   }
-  // prettier-ignore
   parts.board = noticeBoard({ wood: '#58453a', back: '#8d7a62', snow: 9 });
   parts.legs = boardLegs('#4b3a31', R);
   parts.sign = mapBoard({ post: '#4b3a31', wood: '#76604e', snow: 13 });
@@ -206,7 +205,6 @@ function buildParts() {
 const cut = () => {
   putOut(bulb);
   for (const h of electric) h.dark = bulb.out;
-  town.out = bulb.out;
 };
 const dark = () => 1 - bulb.lit;
 
@@ -255,35 +253,6 @@ function pony(s, x0, Y, step, low = 0, { coat, shag, mane } = BAY) {
   const at = (u, v) => [px + u * c - v * d, py + u * d + v * c];
   return at(50, -24); // where the reins are tied
 }
-// One that dozes in the snow. A tap wakes it, and it shakes off what has fallen on it
-class Sleeper extends Actor {
-  constructor(o) {
-    super({ sheet: new Sheet(210, 160, { ss: 1.7, live: 1 }), hitW: 70, hitH: 100, tone: 0.8, sink: 3, snowy: 1, ...o });
-    this.awake = handsUp();
-    this.touch = this.onhit = () => {
-      this.awake.raise();
-      this.shaking = 1;
-    };
-  }
-  tick(dt) {
-    this.awake.tick(dt);
-    this.shaking = Math.max(0, (this.shaking || 0) - dt);
-    if (this.shaking > 0.2 && this.snowy > 0.05) for (let i = 0; i < 2; i++) puff(this.x + (Math.random() - 0.5) * 110 * this.k, 78 * this.k, this.z + 6, 2, 80, 7); // prettier-ignore
-    this.snowy = this.shaking ? Math.max(0, this.snowy - dt * 2.4) : Math.min(1, this.snowy + dt / 60);
-  }
-  paint(t) {
-    // drawn again only while something about it changes
-    const now = [this.awake.up.toFixed(2), this.snowy.toFixed(2), this.shaking ? t : 0].join();
-    if (now === this.was) return;
-    this.was = now;
-    const s = this.sheet,
-      up = this.awake.up,
-      jolt = this.shaking ? Math.sin(t * 42) * 3 * this.shaking : 0;
-    s.clear();
-    pony(s, 24 + jolt, 156, undefined, 1 - up + jolt * 0.03);
-    if (this.snowy > 0.03) s.line(path(`M34 ${74 + jolt}Q52 ${62 + jolt} 80 ${69 + jolt}Q104 ${62 + jolt} 122 ${70 + jolt}`), 9 * this.snowy, SNOW, 7, 0, 0.8); // prettier-ignore
-  }
-}
 
 /* ---------- Putting it together ---------- */
 function build() {
@@ -294,10 +263,10 @@ function build() {
   const O = standIn(things),
     hut = houses[6],
     firs = [[1858, -250, 1.05], [70, -520, 0.8], [1470, -640, 0.62]].map(([x, z, k]) => O(parts.fir, x, z, { k: k * scaleAt(z), sink: 14, sway: 0.001, bend: 0.02 })); // prettier-ignore
-  pole = O(parts.pole, 0, -40, { px: 38 / 130, sink: 12, solid: 1, fog: 0, touch: cut });
+  // no shadow from it, since its bulb hangs right against its own shade
+  pole = O(parts.pole, 0, -40, { px: 38 / 130, sink: 12, solid: 1, fog: 0, shadow: false, touch: cut });
   mail = O(parts.mail, 0, -39, { tone: 1.1, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
-  const legs = O(parts.legs, 0, -60, { sink: 16, solid: 1, fog: 0 });
-  board = O(parts.board, 0, -59, { sink: 0, solid: 1, fog: 0, shadow: false, legs, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
+  board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1660);
   // the bulb is drawn on the pole. This is only its light, and the glow that goes out with it
   parts.glow = new Sheet(40, 40, { ss: 2 });
@@ -308,7 +277,13 @@ function build() {
   wallLamp = new Flame({ sheet: parts.shelf, x: hut.wx(186), z: hut.z + 13, k: hut.k * 0.94, up: 34 * hut.k, high: 54, range: 400, color: [1.35, 0.66, 0.22], solid: 1, shadow: false }); // prettier-ignore
   pot = new Flame({ sheet: parts.pot, x: 0, z: 0, high: 22, range: 330, color: [1.35, 0.44, 0.12], solid: 1, sink: 10 }); // prettier-ignore
   flames = [bulb, wallLamp, pot];
-  sleeper = new Sleeper({ x: 0, z: -190 });
+  sleeper = new Sleeper({
+    sheet: new Sheet(210, 160, { ss: 1.7, live: 1 }), x: 0, z: -190, hitW: 70, hitH: 100, tone: 0.8, high: 78, // prettier-ignore
+    paint(s, up, jolt, snow) {
+      pony(s, 24 + jolt, 156, undefined, 1 - up + jolt * 0.03);
+      if (snow) s.line(path(`M34 ${74 + jolt}Q52 ${62 + jolt} 80 ${69 + jolt}Q104 ${62 + jolt} 122 ${70 + jolt}`), 9 * snow, SNOW, 7, 0, 0.8); // prettier-ignore
+    }
+  });
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.15, 0.64, 0.25] }))];
   things.push(...flames, ...houses, sleeper);
   feet = [
@@ -316,7 +291,7 @@ function build() {
     [mail, 0],
     [pot, 0],
     ...mapFeet(sign),
-    ...[-67, 67].map(d => [legs, d]),
+    ...[-67, 67].map(d => [board.legs, d]),
     ...firs.map(f => [f, 0])
   ];
 }
@@ -470,7 +445,7 @@ export default {
     at(pot, n ? 0.2 : 0.57, n ? 330 : 30, n ? 0.78 : 0.86);
     at(sleeper, n ? 0.4 : 0.735, n ? -190 : -170, n ? 0.92 : 1);
     at(board.legs, n ? 0.57 : 0.155, n ? 90 : 0, n ? 0.84 : 0.95);
-    Object.assign(board, { x: board.legs.x, z: board.legs.z + 1, k: board.legs.k, up: 62 * board.legs.k });
+    board.hang();
     at(sign, n ? 0.87 : 0.9, n ? 60 : 90, n ? 0.86 : 1);
     signLamp.z = sign.z + 16;
   },
@@ -491,7 +466,7 @@ export default {
     for (const h of houses) h.tick(dt);
     for (const f of flames) f.tick(dt);
     pole.em = 2.4 * bulb.lit; // the glass of the bulb is part of the pole
-    relight(dt, [[town, 1.7]]);
+    town.em = 1.7 * bulb.lit;
     sleeper.tick(dt);
     // with the town dark, the sky itself lights the snow a little
     const d = dark() * 0.4;

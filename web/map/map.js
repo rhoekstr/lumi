@@ -148,7 +148,7 @@ export const P = [
     'Guests in long coats, and a raccoon dog'
   ],
   ['srinagar', 'Srinagar', 'Kashmir, India', 74.8, 34.1, 806, 300, 'Lamps on the houseboats', 'A shikara sliding past'],
-  ['namche', 'Namche Bazaar', 'Nepal', 86.7, 27.8, 912, 334, 'Butter lamps', 'A yak train with bells'],
+  ['namche', 'Namche Bazaar', 'Nepal', 86.7, 27.8, 862, 352, 'A bowl of lit windows', 'A zopkyok with a bell, on its way home'],
   [
     'ilulissat',
     'Ilulissat',
@@ -376,7 +376,7 @@ const PIC = {
           win(x + 5, y - 5, 3, 3)
       )
       .join('') +
-    '<path d="M-24 -4Q-4 6 24 -8" fill="none" stroke="#eee" stroke-width=".6"/><path d="M-18 -2v4M-10 0v4M-2 0v4M6 -1v4M14 -4v4" stroke="#d5382c" stroke-width="2.600" stroke-dasharray="3 9"/>',
+    `<path d="M-30 16Q0 10 30 16V32H-30z" fill="${S}"/>`,
   quebec:
     `<path d="M4 14L13 -24H19L18 14z" fill="${S}"/><path d="${[-20, -15, -9, -2, 6].map((y, i) => `M${12 - i * 1.7} ${y}q${3.4 + i * 0.7} -${4 + i} ${6.6 + i * 1.5} 0`).join('')}" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray=".5 2.6" stroke-linecap="round"/>` +
     `<path d="M-23 14V0M-17 14V1M-7 14V1M-1 14V0" stroke="#2c5a4b" stroke-width="1.6"/><path d="M-12 -15Q-15 -5 -27 0H3Q-9 -5 -12 -15z" fill="#e8e3d4"/><path d="M-12 -15Q-14 -5 -20 0H-15.5zM-12 -15Q-10 -5 -4 0H-8.5z" fill="#2f6a58"/>`,

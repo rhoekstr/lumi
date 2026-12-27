@@ -10,7 +10,7 @@ import { drifts, mounds, open } from '../kit/ground.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
-import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -567,8 +567,7 @@ function build() {
   const trees = [old, tree(300, 330, 9, 8, 1122, -400, 0.95), tree(420, 460, 21, 13, 1790, -330, 1, { flip: 1 })];
   wall = O(parts.wall, 0, -40, { sink: 14, solid: 1, fog: 0 });
   mail = O(parts.mail, 0, -39, { sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onmail && api.onmail() });
-  const legs = O(parts.legs, 0, -60, { sink: 16, solid: 1, fog: 0 });
-  board = O(parts.board, 0, -59, { sink: 0, solid: 1, fog: 0, shadow: false, legs, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
+  board = standBoard(O, parts);
   bench = O(parts.bench, 0, 100, { sink: 36, solid: 1 });
   sign = standMap(O, parts.sign, 1660);
   post = O(parts.post, 0, -90, { sink: 14, solid: 1, fog: 0 });
@@ -587,7 +586,7 @@ function build() {
     [post, 0],
     ...mapFeet(sign),
     ...[-150, -50, 50, 130].map(d => [wall, d]),
-    ...[-67, 67].map(d => [legs, d]),
+    ...[-67, 67].map(d => [board.legs, d]),
     ...[-90, 0, 90].map(d => [bench, d]),
     ...trees.map(t => [t, 0])
   ];
@@ -749,7 +748,7 @@ export default {
     at(wall, n ? 0.13 : 0.2, n ? 10 : -30, n ? 0.86 : 1);
     Object.assign(mail, { x: wall.x + 118 * wall.k, z: wall.z + 1, k: wall.k, up: 42 * wall.k });
     at(board.legs, n ? 0.56 : 0.655, n ? 120 : 10, n ? 0.84 : 0.95);
-    Object.assign(board, { x: board.legs.x, z: board.legs.z + 1, k: board.legs.k, up: 62 * board.legs.k });
+    board.hang();
     at(bench, n ? 0.27 : 0.15, n ? 280 : 150);
     at(post, n ? 0.36 : 0.355, n ? 50 : 20);
     Object.assign(flames[0], { x: post.x, z: post.z + 1, k: post.k, up: 254 * post.k - 14 });

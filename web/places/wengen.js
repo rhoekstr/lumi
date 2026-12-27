@@ -1,7 +1,7 @@
 // The meadow in the middle of Wengen, in the Bernese Oberland, looking up to the Jungfrau. Everything special to
 // this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, groundY, scaleAt } from '../engine/stage.js';
+import { SNOW, groundY, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { world } from '../engine/world.js';
@@ -14,16 +14,15 @@ import { House, boarded, shutters, slideOff } from '../kit/house.js';
 import { Actor, live, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { byHeadTorch, sledge, torchRun } from '../kit/sledge.js';
-import { drawStar, shootingStar } from '../kit/sky.js';
+import { cloudBank, drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip, ragged } from '../kit/snow.js';
 import { cap } from '../kit/solid.js';
 import { snowman } from '../kit/snowman.js';
 import { farSpruce, sift, spruce } from '../kit/trees.js';
 import notices from './wengen-notices.js';
 
-let far, peak, mist, feet, chalet, barn, sign, signLamp, fir;
-let cloud = 0, // from 0 to 1, when the valley's cloud hides the mountain
-  houses = [],
+let far, peak, cloud, feet, chalet, barn, sign, signLamp, fir;
+let houses = [],
   things = [],
   lamps = [],
   posts = [], // the lamps on posts around the meadow
@@ -77,24 +76,7 @@ function mountains() {
       far.fill(farSpruce(x, y, R(22, 36) + row, R), ['#16203a', '#1a2643', '#121a31'][R(3) | 0], -990 + row, 0, 0.25);
     }
   for (let x = 1290; x < 2090; x += R(5, 11)) far.fill(farSpruce(x, 432 - R(0, 12) - 26 * Math.sin((x - 1290) / 420) ** 2, R(24, 44), R), '#18223d', -980, 0, 0.25); // prettier-ignore
-  // cloud, in soft billows with the moon on them
-  mist = new Sheet(1000, 420, { ss: 0.6 });
-  for (let i = 0; i < 240; i++) {
-    const along = R(-1, 1),
-      y = 330 - R() * (1 - along ** 2) * 230,
-      x = 480 + along * 330 + (340 - y) * 0.45, // it leans to the right
-      r = R(36, 120),
-      pale = R(0.8, 1.35) * (1.2 - y / 700);
-    for (const [c, color] of [[mist.a, [196, 208, 240]], [mist.e, [92, 104, 142]]]) {
-      const soft = c.createRadialGradient(x, y, 0, x, y, r),
-        tint = color.map(n => (n * pale) | 0);
-      soft.addColorStop(0, `rgba(${tint},.4)`);
-      soft.addColorStop(0.5, `rgba(${tint},.16)`);
-      soft.addColorStop(1, `rgba(${tint},0)`);
-      c.fillStyle = soft;
-      c.fill(oval(x, y, r));
-    }
-  } // prettier-ignore
+  cloud = cloudBank(R);
 }
 // How high the hillside stands behind the meadow, in its own sheet
 const slope = x => 46 + 146 * (1 - Math.exp(-(((x + 60) / 1050) ** 2))) + 6 * Math.sin(x / 70);
@@ -459,8 +441,6 @@ function train() {
     things: () => [me]
   };
 }
-// Cloud drifts up from the valley, hides the mountain, and clears again
-const drift = () => ({ step: t => ((cloud = Math.sin(clamp(t / 20, 0, 1) * Math.PI) ** 0.6), t < 20) });
 
 /* ---------- The sticker, a luggage label under a chalet's wide roof ---------- */
 const sticker = () => {
@@ -535,15 +515,7 @@ export default {
   backdrop() {
     drawStar();
     draw(far, 960, 0, { py: 0, sz: -4000, fog: 0.05, em: 1 }); // so far off that no lamp here lights it
-    if (cloud > 0.01)
-      draw(mist, 1190 - 60 * (1 - cloud), 520 - 60 * cloud, {
-        py: 1,
-        sz: -4000,
-        al: cloud,
-        k: 1.15,
-        fog: 0.05,
-        em: 0.5
-      });
+    cloud.draw(1190, 520);
   },
   lights(add, t, fl) {
     for (const h of houses) h.lights(add, t, fl);
@@ -573,7 +545,7 @@ export default {
     train: { odds: 3, start: train },
     sledge: { odds: 2.6, start: () => sledge(LOOKS[0], LOOKS[1]) },
     fox: { odds: 1.8, start: () => fox(-370, [0.2, 0.42]) },
-    cloud: { odds: 1.5, start: drift },
+    cloud: { odds: 1.5, start: () => cloud.drift() },
     shed: { odds: 1.8, start: () => (Math.random() < 0.5 ? slideOff(houses) : sift(things)) },
     star: { odds: 1.4, start: at => shootingStar({ low: 80, left: 0.62, ...at }) } // clear of the high ridge
   }

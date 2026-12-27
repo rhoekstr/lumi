@@ -15,7 +15,7 @@ import { haze, peaks, ridge } from '../kit/hills.js';
 import { slideOff } from '../kit/house.js';
 import { hungLantern, lantern } from '../kit/lantern.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
-import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { block, cap, fieldstone, round } from '../kit/solid.js';
 import { dice, lip } from '../kit/snow.js';
@@ -272,8 +272,7 @@ function build() {
   wall = O(parts.wall, 0, -40, { sink: 14, solid: 1, fog: 0 });
   post = O(parts.post, 0, -40, { sink: 14, solid: 1, fog: 0 });
   mail = O(parts.mail, 0, -39, { tone: 1.1, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
-  const legs = O(parts.legs, 0, -60, { sink: 16, solid: 1, fog: 0 });
-  board = O(parts.board, 0, -59, { sink: 0, solid: 1, fog: 0, shadow: false, legs, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
+  board = standBoard(O, parts);
   jars = O(parts.jars, 0, 60, { sink: 12, solid: 1 });
   sign = standMap(O, parts.sign, 1660);
   oven = new Flame({ sheet: parts.oven, x: 0, z: 60, high: 30, range: 380, color: [1.5, 0.6, 0.18], cast: 1, solid: 1, sink: 12 }); // prettier-ignore
@@ -299,7 +298,7 @@ function build() {
     [oven, 0],
     ...mapFeet(sign),
     ...[-120, -40, 40, 110].map(d => [wall, d]),
-    ...[-67, 67].map(d => [legs, d]),
+    ...[-67, 67].map(d => [board.legs, d]),
     ...[-50, 0, 50].map(d => [jars, d]),
     ...trees.map(t => [t, 0])
   ];
@@ -414,7 +413,7 @@ export default {
     Object.assign(brass, { x: post.x + 33 * post.k, z: post.z + 1, k: post.k, up: 84 * post.k });
     at(mail, n ? 0.15 : 0.47, n ? 110 : 10, n ? 0.8 : 0.9);
     at(board.legs, n ? 0.61 : 0.66, n ? 90 : 0, n ? 0.84 : 0.95);
-    Object.assign(board, { x: board.legs.x, z: board.legs.z + 1, k: board.legs.k, up: 62 * board.legs.k });
+    board.hang();
     at(oven, n ? 0.24 : 0.12, n ? 330 : 130, n ? 0.8 : 0.95);
     at(jars, n ? 0.85 : 0.775, n ? 330 : 40, n ? 0.76 : 0.9);
     at(sign, n ? 0.87 : 0.9, n ? 60 : 90, n ? 0.86 : 1);

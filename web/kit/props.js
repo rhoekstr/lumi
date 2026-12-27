@@ -150,6 +150,21 @@ export function boardLegs(color, roll) {
   for (const x of [16, 150]) cap(s, x, 12, 12, 10, 8, 2, roll);
   return s;
 }
+// Stands the board and its legs in a place. The place says where `board.legs` go, and then `board.hang()` puts the board on
+// them, `up` from their foot and `right` to the side
+export const standBoard = (O, { board, legs }, up = 62, right = 0) =>
+  O(board, 0, -59, {
+    sink: 0,
+    solid: 1,
+    fog: 0,
+    shadow: false,
+    legs: O(legs, 0, -60, { sink: 16, solid: 1, fog: 0 }),
+    hang() {
+      const { x, z, k } = this.legs;
+      Object.assign(this, { x: x + right * k, z: z + 1, k, up: up * k });
+    },
+    touch: () => api.onnotices && api.onnotices()
+  });
 
 // A wooden pole with a bulb under a tin shade, at (88, 69) on its sheet. `R` is a dice
 export function lampPole(R) {

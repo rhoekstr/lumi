@@ -15,7 +15,7 @@ import { House, slideOff } from '../kit/house.js';
 import { hungLantern, lantern, oilLamp } from '../kit/lantern.js';
 import { owl } from '../kit/owl.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
-import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -492,8 +492,7 @@ function build() {
   wall = O(parts.wall, 0, -40, { sink: 14, solid: 1, fog: 0 });
   pillar = O(parts.pillar, 0, -30, { sink: 12, solid: 1, fog: 0 });
   mail = O(parts.mail, 0, -39, { tone: 1.2, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
-  const legs = O(parts.legs, 0, -60, { sink: 16, solid: 1, fog: 0 });
-  board = O(parts.board, 0, -59, { sink: 0, solid: 1, fog: 0, shadow: false, legs, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
+  board = standBoard(O, parts);
   pile = O(parts.pile, 0, 100, { sink: 16, solid: 1 });
   jars = O(parts.jars, 0, 60, { sink: 12, solid: 1 });
   sign = standMap(O, parts.sign, 1660);
@@ -512,7 +511,7 @@ function build() {
     [mail, 0],
     ...mapFeet(sign),
     ...[-120, -40, 40, 110].map(d => [wall, d]),
-    ...[-67, 67].map(d => [legs, d]),
+    ...[-67, 67].map(d => [board.legs, d]),
     ...[-70, 0, 70].map(d => [pile, d]),
     ...[-30, 30].map(d => [jars, d]),
     ...trees.map(t => [t, 0])
@@ -636,7 +635,7 @@ export default {
     Object.assign(perch, [pillar.x, 163 * pillar.k]);
     at(mail, n ? 0.15 : 0.4, n ? 110 : 10, n ? 0.8 : 0.92);
     at(board.legs, n ? 0.6 : 0.655, n ? 90 : 0, n ? 0.84 : 0.95);
-    Object.assign(board, { x: board.legs.x, z: board.legs.z + 1, k: board.legs.k, up: 62 * board.legs.k });
+    board.hang();
     at(pile, n ? 0.24 : 0.13, n ? 330 : 190, n ? 0.8 : 0.95);
     at(jars, n ? 0.85 : 0.765, n ? 330 : 40, n ? 0.7 : 0.86);
     at(sign, n ? 0.86 : 0.89, n ? 60 : 90, n ? 0.86 : 1);

@@ -15,7 +15,7 @@ import { slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { lands } from '../kit/owl.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
-import { lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -255,8 +255,7 @@ function build() {
   const trees = [old, tree(pine(270, 470, 8), 610, -690, 1), tree(pine(230, 380, 19), 1450, -640, 1.1, { flip: 1 }), tree(pine(260, 430, 27), 1850, -520, 1)], // prettier-ignore
     [left, , right, gate] = houses;
   mail = O(parts.mail, 0, -39, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
-  const legs = O(parts.legs, 0, -60, { sink: 16, solid: 1, fog: 0 });
-  board = O(parts.board, 0, -59, { sink: 0, solid: 1, fog: 0, shadow: false, legs, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
+  board = standBoard(O, parts, 74, -5);
   jars = O(parts.jars, 0, 60, { sink: 12, solid: 1 });
   coal = O(parts.coal, 0, 60, { sink: 6, solid: 1 });
   const wall = O(parts.wall, 1276, -404, { k: gate.k, sink: 12, solid: 1 });
@@ -277,7 +276,7 @@ function build() {
     [coal, 0],
     ...[-150, -50, 50, 150].map(d => [wall, d]),
     ...mapFeet(sign),
-    ...[-67, 67].map(d => [legs, d]),
+    ...[-67, 67].map(d => [board.legs, d]),
     ...[-80, 0, 80].map(d => [jars, d]),
     ...trees.map(t => [t, 0])
   ];
@@ -484,7 +483,7 @@ export default {
     at(coal, n ? 0.47 : 0.28, n ? 210 : 80, n ? 0.72 : 0.8);
     at(mail, n ? 0.075 : 0.455, n ? 90 : 10, n ? 0.8 : 0.9);
     at(board.legs, n ? 0.61 : 0.66, n ? 90 : 0, n ? 0.84 : 0.95);
-    Object.assign(board, { x: board.legs.x - 5 * board.legs.k, z: board.legs.z + 1, k: board.legs.k, up: 74 * board.legs.k }); // prettier-ignore
+    board.hang();
     at(sign, n ? 0.86 : 0.89, n ? 60 : 90, n ? 0.86 : 1);
     pole.x = n ? 850 : 680;
     signLamp.z = sign.z + 16;

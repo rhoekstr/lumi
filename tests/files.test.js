@@ -19,6 +19,7 @@ import ginzan from '../web/places/ginzan-notices.js';
 import bukchon from '../web/places/bukchon-notices.js';
 import imlil from '../web/places/imlil-notices.js';
 import semonkong from '../web/places/semonkong-notices.js';
+import namche from '../web/places/namche-notices.js';
 import goreme from '../web/places/goreme-notices.js';
 
 const web = new URL('../web/', import.meta.url);
@@ -61,7 +62,7 @@ test('the engine never names a place, and never imports one', () => {
 });
 
 test('every true slip on a notice board has its source in the notes, and no made-up one is about the Sámi', () => {
-  for (const [place, notices] of Object.entries({ inari, xuexiang, york, woodstock, khovsgol, reine, wengen, quebec, zakopane, ilulissat, ushuaia, rothenburg, ginzan, goreme, bukchon, imlil, semonkong })) {
+  for (const [place, notices] of Object.entries({ inari, xuexiang, york, woodstock, khovsgol, reine, wengen, quebec, zakopane, ilulissat, ushuaia, rothenburg, ginzan, goreme, bukchon, imlil, semonkong, namche })) {
     const notes = readFileSync(new URL(`../docs/places/${place}.md`, import.meta.url), 'utf8');
     for (const slip of notices) {
       if (slip.true) assert.ok(notes.includes(`| ${slip.title} |`), `${place}: no source noted for "${slip.title}"`);

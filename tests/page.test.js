@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -1052,6 +1052,37 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { dark: 7, bulb: true, lamp: true, douses: true, back: true, slides: true, wakes: true, shakes: true, dozes: true, walks: true, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+  test('in Namche Bazaar one terrace goes dark and not the village, the dog wakes, and the zopkyok stops when it is touched', async () => {
+    const { page, faults, close } = await open(null, null, '?place=namche', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts, events } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
+      tap(960, 440);
+      wait(40);
+      out.dark = parts.terraces.filter(t => t.lit < 0.05).length; out.lit = parts.terraces.filter(t => t.lit > 0.9).length;
+      for (const y of [300, 340, 380, 415, 455, 500]) { tap(960, y); wait(10); }
+      wait(20); out.most = parts.terraces.filter(t => t.out > 0).length;
+      const bulb = find(parts.glow);
+      tap(bulb.x, bulb.y);
+      wait(40); out.bulb = bulb.lit < 0.05;
+      const dog = Lumi.things().find(t => t.awake);
+      tap(dog.x, dog.y - 30 * dog.k);
+      wait(30); out.wakes = dog.awake.up > 0.5; out.shakes = dog.snowy < 0.2;
+      out.star = 'star' in events;
+      Lumi.fire('zopkyok');
+      const [me] = visitors.acts.at(-1).things();
+      wait(400);
+      const walks = me.x; wait(10); out.walks = me.x !== walks;
+      me.touch(); wait(30);
+      const stands = me.x; wait(10); out.stands = me.x === stands;
+      wait(240); out.goes = me.x !== stands;
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { dark: 1, lit: 5, most: 3, bulb: true, wakes: true, shakes: true, star: false, walks: true, stands: true, goes: true, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

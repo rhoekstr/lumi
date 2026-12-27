@@ -117,11 +117,9 @@ class Ger extends RoundHouse {
   constructor(o) {
     super({
       w: 330,
-      side: 0,
       hh: 122,
       gable: 70,
       door: 142,
-      win: [],
       snow: 8,
       col: { door: '#c9642c', trim: '#a34a20', felt: '#d8d4ca' },
       ...o

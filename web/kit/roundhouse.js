@@ -1,5 +1,5 @@
 // Round houses: a wall that curves away from us on both sides, under a roof that comes to a point
-import { SNOW, mix } from '../engine/stage.js';
+import { SNOW, clamp, mix } from '../engine/stage.js';
 import { oval, path, poly } from '../engine/sheet.js';
 import { House } from './house.js';
 import { dice, lip } from './snow.js';
@@ -87,12 +87,13 @@ export class RoundHouse extends House {
       edge = Array.from({ length: 27 }, (_, i) => this.thatch(0.02, (i / 26 - 0.5) * Math.PI * 0.98)),
       up = ([x, y], by) => [x, y - by];
     lip(s, [{ line: edge, z: z + 12, side: 0, sag: 0.4 }], snow, R);
-    s.within(poly(...edge.map(p => up(p, snow * 0.6)), up(this.thatch(0.97, 1.2), 4), up(this.thatch(1, 0), 14), up(this.thatch(0.97, -1.2), 4)), () => { // prettier-ignore
+    const top = [up(this.thatch(0.97, 1.2), 4), up(this.thatch(1, 0), 14), up(this.thatch(0.97, -1.2), 4)];
+    s.within(poly(...edge.map(p => up(p, snow * 0.6)), ...top), () => {
       const { w, hh, gable, over } = this;
       this.band(s, [w / 2 + over + 6, hh - 18], [2, hh + gable + 12], SNOW, z + 11, 0.62);
     });
     // drifted against the wall, with the door left clear
-    const door = Math.asin(Math.max(-1, Math.min(1, (this.door + 23 - this.w / 2) / (this.w / 2)))),
+    const door = Math.asin(clamp((this.door + 23 - this.w / 2) / (this.w / 2), -1, 1)),
       clear = 46 / this.w;
     for (const [a, b] of [[-1.45, door - clear * 1.3], [door + clear * 1.3, 1.45]]) // prettier-ignore
       for (let i = 0; i < 9; i++) {

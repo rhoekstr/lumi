@@ -27,7 +27,8 @@ const BUILT = [
   'goreme',
   'bukchon',
   'imlil',
-  'semonkong'
+  'semonkong',
+  'namche'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),

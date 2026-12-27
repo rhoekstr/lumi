@@ -1,9 +1,10 @@
-// The northern lights, and a shooting star any place's sky can have. Draw the star before the hills.
+// The sky: the northern lights, the Milky Way, cloud over a mountain, and a shooting star any place can have. Draw the star
+// before the hills.
 //   x, y        where it passes, if someone touched the sky
 //   low, left   the lowest it may start, and how far along the view at the least, from 0 to 1. For places with high
 //               mountains
 import { Sheet, box, oval } from '../engine/sheet.js';
-import { ease, mix, rnd } from '../engine/stage.js';
+import { clamp, ease, mix, rnd } from '../engine/stage.js';
 import { draw } from '../engine/draw.js';
 import { world } from '../engine/world.js';
 
@@ -91,4 +92,41 @@ export function milkyWay(w, h, line, wide, R) {
   for (let i = 0; i < 140; i++) patch(at(i / 140, side(wide * 0.1) + wide * 0.05 * Math.sin(i / 9)), R(8, 34), ['12,15,40', '6,8,24'], R(0.12, 0.34)); // prettier-ignore
   for (let i = 0; i < 3000; i++) s.fill(oval(...at(R(), side(wide * (i % 2 ? 0.55 : 0.3))), R() ** 5 * 1.6 + 0.5), '#fff', -990, 0, 0, R() < 0.2 ? '#ffe2c0' : '#dfe8ff'); // prettier-ignore
   return s;
+}
+
+// Cloud that comes up out of the valley, hides the mountain, and clears again. It is drawn in soft billows, with the moon on
+// them. `drift()` sets it off, and `draw(x, y)` goes in the backdrop, with the point where its foot rests when it is highest
+export function cloudBank(R) {
+  const s = new Sheet(1000, 420, { ss: 0.6, side: 220 }); // room for the billows at its ends
+  // three heaps of unlike height, and smaller billows toward the top so that its outline is ragged
+  const heaps = [[320, 250, 150], [480, 250, 240], [640, 250, 180]]; // prettier-ignore
+  for (let i = 0; i < 260; i++) {
+    const [mid, wide, high] = heaps[i % 3],
+      along = R(-1, 1),
+      rise = R() * (1 - along ** 2),
+      y = 336 - rise * high,
+      x = mid + along * wide + rise * 60, // it leans to the right
+      r = R(26, 100) * (1.15 - rise * 0.6),
+      pale = R(0.8, 1.35) * (1.2 - y / 700);
+    for (const [c, color] of [[s.a, [196, 208, 240]], [s.e, [92, 104, 142]]]) {
+      const soft = c.createRadialGradient(0, 0, 0, 0, 0, r),
+        tint = color.map(n => (n * pale) | 0);
+      soft.addColorStop(0, `rgba(${tint},.4)`);
+      soft.addColorStop(0.5, `rgba(${tint},.16)`);
+      soft.addColorStop(1, `rgba(${tint},0)`);
+      c.save();
+      c.translate(x, y);
+      c.scale(1.5, 0.75); // drawn out sideways, as cloud lies
+      c.fillStyle = soft;
+      c.fill(oval(0, 0, r));
+      c.restore();
+    }
+  }
+  let up = 0; // from 0 to 1
+  return {
+    drift: () => ({ step: t => ((up = Math.sin(clamp(t / 20, 0, 1) * Math.PI) ** 0.6), t < 20) }),
+    draw(x, y) {
+      if (up > 0.01) draw(s, x - 60 * (1 - up), y - 60 * up, { py: 1, sz: -4000, al: up, k: 1.15, fog: 0.05, em: 0.5 });
+    }
+  };
 }
