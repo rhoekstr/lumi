@@ -8,7 +8,7 @@ const P = [
   ['york', 'York', 'England', -1.1, 54, 474, 76, 'Gas lamps', 'The lamplighter, and a horse-drawn cab'],
   ['rothenburg', 'Rothenburg', 'Germany', 10.2, 49.4, 508, 152, 'Candles in half-timbered windows', 'The night watchman with his horn and lantern'],
   ['wengen', 'Wengen', 'Switzerland', 7.9, 46.6, 438, 214, 'Chalets lit up the mountainside', 'Skiers winding down by torchlight'],
-  ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 734, 130, 'Flaming torches', 'A bell-hung sleigh ride'],
+  ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 786, 148, 'Flaming torches', 'A bell-hung sleigh ride'],
   ['suzdal', 'Suzdal', 'Russia', 40.4, 56.4, 772, 66, 'Lamps behind carved wooden windows', 'A troika, three horses abreast'],
   ['goreme', 'Göreme', 'Cappadocia, Turkey', 34.8, 38.6, 716, 240, 'Oil lamps in cave houses', 'A donkey loaded with firewood'],
   ['imlil', 'Imlil', 'High Atlas, Morocco', -7.9, 31.1, 470, 294, 'Pierced brass lanterns', 'A mule and its driver'],
