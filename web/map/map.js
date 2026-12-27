@@ -44,8 +44,8 @@ export const P = [
     49.4,
     508,
     152,
-    'Candles in half-timbered windows',
-    'The night watchman with his horn and lantern'
+    'Iron lanterns, and candles behind small panes',
+    'The night watchman with his horn and lantern, and a cat'
   ],
   [
     'wengen',
@@ -145,7 +145,7 @@ export const P = [
     1106,
     144,
     'Gas lamps along the river',
-    'Bathers under paper umbrellas'
+    'Guests in long coats, and a raccoon dog'
   ],
   ['srinagar', 'Srinagar', 'Kashmir, India', 74.8, 34.1, 806, 300, 'Lamps on the houseboats', 'A shikara sliding past'],
   ['namche', 'Namche Bazaar', 'Nepal', 86.7, 27.8, 912, 334, 'Butter lamps', 'A yak train with bells'],
@@ -243,8 +243,9 @@ const PIC = {
       '#e4d5b0',
       '<path d="M-24 -2h17M-24 6h17M-15.500 12v-26M-24 12l8 -8M-7 12l-8 -8" stroke="#5a3322" stroke-width="1.500"/>'
     ) +
-    hut(8, 12, 16, 13, 11, '#c98f5c') +
-    `<path d="M-5 12v-24h11v24z" fill="#8a7a68"/><path d="M-7 -12L.5 -27L8 -12z" fill="#8c3426"/><circle cx=".5" cy="-7" r="2.600" fill="${W}"/>`,
+    `<path d="M-1 12v-14h23v14z" fill="#dd9d44"/><path d="M-5 -1Q7 -8 10 -27Q14 -8 26 -1z" fill="#8c3426"/><path d="M-5 -1Q3 -5 7 -13h7Q17 -5 26 -1z" fill="${S}"/><path d="M-9 12v-28h8.500v28z" fill="#c98534"/><path d="M-10.500 -16h11.500q0 -5 -5.750 -9q-5.750 4 -5.750 9z" fill="#4f8f78"/><circle cx="-4.750" cy="-10" r="2.200" fill="${W}"/>` +
+    win(4, 3, 4, 4) +
+    win(13, 3, 4, 4),
   wengen:
     mt('M-30 12L-10 -26L4 -6L14 -20L30 8V12z') +
     `<path d="M-10 -26L-16 -14L-10 -17L-5 -12z" fill="${S}"/><path d="M-2 4L26 -3" stroke="#ffcf7a" stroke-width="2.600" stroke-dasharray="2.200 1.800"/>` +

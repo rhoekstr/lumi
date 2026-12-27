@@ -189,7 +189,8 @@ nav button:hover {
   pointer-events: none;
   text-shadow:
     0 1px 10px rgba(6, 14, 30, 0.9),
-    0 0 3px rgba(6, 14, 30, 0.8);
+    0 0 6px rgba(6, 14, 30, 0.9),
+    0 0 3px rgba(6, 14, 30, 0.9); /* it may lie over lit windows */
   transition: opacity 0.9s;
 }
 #hint.off {

@@ -15,7 +15,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
-- **It launched with eleven places** on December 27, 2026. The other nine follow as they are done.
+- **It launched with eleven places** on December 27, 2026. Rothenburg and Ginzan Onsen came the same day, and the other seven follow as they are done.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
@@ -195,7 +195,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | **Woodstock, Vermont** | A covered bridge, village lamps and a star on the hill | A neighbor crossing the bridge, a deer |
 | **Khövsgöl, Mongolia** | Lamps in felt gers, a shop's bulb and the stars | A rider, a big dog, a neighbor with firewood |
 | Reine, Norway | Warm windows doubled in the water, a paper star, northern lights | Someone rowing home with a lantern, an otter, a neighbor |
-| Rothenburg, Germany | Candlelit windows | The night watchman |
+| Rothenburg, Germany | Iron lanterns, and candles behind small panes | The night watchman with his horn, a child with a sledge, a cat |
 | Wengen, Switzerland | Chalet windows up the mountainside, a fir full of lights | Sledges with torches, the cog train, a child pulled home on a sledge |
 | Zakopane, Poland | Warm windows, and the lights of a town far below | A sleigh with bells and torches, a sledge, a deer |
 | Suzdal, Russia | Lamps behind carved windows | A troika |
@@ -203,7 +203,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Imlil, Morocco | Pierced brass lanterns | A mule and driver |
 | Semonkong, Lesotho | Paraffin lamps, cooking fires | Riders in blankets |
 | Bukchon, Seoul | Red and blue silk lanterns | Children with a sled |
-| Ginzan Onsen, Japan | Gas lamps along the river | Bathers with paper umbrellas |
+| Ginzan Onsen, Japan | Gas lamps along the river, and rows of paper windows | Guests in long lent coats, one under an umbrella, someone clearing the path, a raccoon dog |
 | Srinagar, Kashmir | Lamps on houseboats | A shikara |
 | Namche Bazaar, Nepal | Butter lamps | A yak train |
 | Ilulissat, Greenland | Orange paper stars in windows, northern lights | A raven, a small boat between the icebergs, an arctic fox |
@@ -226,7 +226,7 @@ Stop at the end of each step and show Robert. The tasks for each step are in `do
 **Step 3. York, then launch.** Finish keyboard play and the sharing picture.
 *Done when* the launch list below is complete.
 
-**Step 4. The other 17,** Woodstock, Khövsgöl and Reine first, then three to five at a time. Each batch can go live by itself.
+**Step 4. The other 17,** Woodstock, Khövsgöl and Reine first, then the rest as they are done. Each can go live by itself.
 
 **Step 5. Music and sound,** from Timbrel. Not before.
 

@@ -10,7 +10,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 - **The famous street has no open ground.** It is a narrow path, a river in a stone channel, and another narrow path. The honest open snow is at the top end, by the entrance to the park.
 - **Snow is likely, not certain.** The normal depth nearby on December 27 is 44 cm. Today it is 5 cm.
 - **This village has too many visitors in winter** and limits who comes in.
-- **For Robert to decide:** the spot, whether to open up a bend in the street, the umbrella, and what to say about crowds.
+- **Settled:** the spot, the bend, the umbrella and the crowds. See the end.
 
 ## Which spot
 
@@ -30,7 +30,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 ## Buildings
 
 - **Shape.** Wooden inns of [three and four stories](https://www.ginzanonsen.jp/ginzan/historyspa.html), mostly from the 1920s and 30s, side by side on both banks, with [wooden balconies](https://ja.wikipedia.org/wiki/%E9%8A%80%E5%B1%B1%E6%B8%A9%E6%B3%89).
-- **Colors, by eye** ([January 2022](https://commons.wikimedia.org/wiki/File:Afternoon_in_Ginzan_Onsen_Town_in_January_2022_A.jpg)). White plaster between nearly black timber. Dark roofs with deep eaves at every floor and a row of white rafter ends like dots. Rows of sliding windows. Snow lies on the roofs in one thick, rounded slab.
+- **Colors, by eye** ([January 2022](https://commons.wikimedia.org/wiki/File:Afternoon_in_Ginzan_Onsen_Town_in_January_2022_A.jpg)). White plaster between nearly black timber. Dark roofs with deep eaves at every floor and a row of white rafter ends like dots. Rows of sliding windows, some with paper panes in thin wooden squares ([night, January 2022](https://commons.wikimedia.org/wiki/File:Night_in_Ginzan_Onsen_town_January_2022_A.jpg)). Snow lies on the roofs in one thick, rounded slab.
 - **Ground floor, by eye.** A porch with its own small roof, some curved like a wave, a wooden sliding door, a short green cloth over the window, a paper or glass lantern. Shops sell tofu, sweets and [wooden kokeshi dolls](https://www.mlit.go.jp/tagengo-db/en/R3-00478.html).
 - **Plaster pictures (*kote-e*, 鏝絵).** Colored reliefs made by plasterers with a trowel. One inn has a [row of ten under its eaves](https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_Kozankaku_Front_view.jpg), showing the year: [kites at New Year, dolls, cherry blossom, carp streamers, rice planting, harvest, a treasure ship](https://4travel.jp/travelogue/11629765).
 - **At the top end, by eye.** Lower and plainer: two and three stories, red metal roofs, white boards, a half-timbered inn beside the [red arched bridge](https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_Takimi_Bridge.jpg). In winter that bridge gets a clear plastic tunnel.
@@ -128,22 +128,58 @@ Spare: in summer this snowy town is known for [watermelons](https://www.mlit.go.
 
 ## With care
 
-- **Roof snow kills.** By December 27, 2022, falling snow had killed two people in Yamagata [that winter](https://www.pref.yamagata.jp/documents/31481/041227.pdf). Snow may slide off a roof in our scene, but never near a person, and no jokes about it.
+- **Roof snow kills.** By December 27, 2022, falling snow had killed two people in Yamagata [that winter](https://www.pref.yamagata.jp/documents/31481/041227.pdf). Snow may slide off a roof in our scene, but never onto a person, and no jokes about it.
 - **The flood.** One plain slip. No rising river. Whether anyone died is unconfirmed.
 - **Bathing.** Show nobody bathing. Feet in the foot bath are fine.
 - **Shrines and stones.** A [shrine and a guardian statue](https://www.ginzanonsen.jp/ginzan/walk.html) stand along the park trail. Leave them out.
 - **Films.** Do not mention *Spirited Away*. Miyazaki has said [no single place was the model](https://kinarino.jp/cat8/5669). Skip *Oshin* too.
 - **Names.** No inn, shop or architect. Inn signs are large and lit, so ours should be blank or a simple pattern. Any Japanese needs a reader's check.
 
-## What I would draw
+## First ideas
 
-The top end late on a snowy evening, looking down the river. Snow in front, a lamp with a single lantern, the red bridge without its plastic, a round red mailbox. **Changed on purpose:** the bend is opened so that tall inns show on both banks, the power pole and metal siding are gone, and the snow is as deep as in a good year. On phones, the middle must hold the river, one double lamp and one tall inn. Change the PRD row and the map card to match: guests in long coats, and no "bathers" or "paper".
+The top end late on a snowy evening, looking down the river. Snow in front, a lamp with a single lantern, the red bridge without its plastic, a round red mailbox. **Changed on purpose:** the bend is opened so that tall inns show on both banks, the power pole and metal siding are gone, and the snow is as deep as in a good year. On phones, the middle must hold the river, one double lamp and one tall inn.
 
-## Open questions for Robert
+## What the scene shows
 
-1. **Is it all right to open the bend?** The true view from the snow shows plainer houses. Moving the famous street into it is a big change, and we should say so.
-2. **The umbrella: plain, or many-ribbed as an inn once lent?** My advice: one many-ribbed umbrella, never called paper.
-3. **Say "gas lamps"?** Everyone does. The fuel is unconfirmed.
-4. **Is this the right village at all?** It is asking for fewer winter visitors. My view is yes, with few people, no "visit" wording and slip 8.
-5. **Does the "no entry" sign matter?** We would be rolling snow where a sign may say not to walk.
-6. **Who could check this?** One email to the tourist information office could settle the fuel and number of lamps, the sign, the board and the pine at the doors. A local should read the dialect.
+- **Changed on purpose.** We stand in the snow at the top end, look down the river, and see the tall inns of the famous street straight ahead. In truth a bend hides them, and the houses near the snow are plainer. The river runs under the open place and comes out at the railing. The foot bath is at the other end of the village. The power pole, the metal siding and the "no entry" sign are left out, and the snow is as deep as in a good year.
+- **The inns are nobody's portrait.** Two face us and ten stand along the banks, with parts seen on many of them: plaster between dark timber, balconies, rafter ends in white dots, porches with an arched roof, a short green cloth over the door, thick rounded snow. No signs, no names and no plaster pictures.
+- **Light.** Gas lamps: one lantern on a plain post near us, and pairs by the railing and on the red bridge. Round lanterns at the doors, the lamp on the map board, and rows of windows, with their light broken up on the water. A tap puts out a lamp or a whole inn. When an inn on the bank goes dark, so does its light on the river. No floodlights.
+- **Who passes.** Guests in long lent coats, each with a cloth bundle. One guest under a red umbrella with many ribs, with a blue and white robe showing under the coat. A tap, and it spins its snow off. Someone from an inn clearing the path. A raccoon dog. That one comes through this village is our guess.
+- **Made up.** The railing with its two small snowmen, the notice board under its small tiled roof, the map board, the lanterns' shape and the wooden bath with its spout.
+- **Not shown.** Anyone bathing, day visitors and cameras, dressing up by the hour, shrines, inn names, and anything from a film.
+- **The flood and the roofs** get one plain slip each, and no jokes.
+
+## About text
+
+The link goes to photos of the village on Wikimedia Commons. The text says that a bend was opened up.
+
+## Notices
+
+The slips pinned with a round pin are true. The numbers are those under "Eight true notices", with their sources:
+
+| Slip | Where it comes from |
+| --- | --- |
+| Rebuilt, and taller | Number 1 |
+| A word for tonight | Number 3 |
+| Warm your feet | Number 6 |
+| The silver mine | Number 5, and "Name, history and language" for what the name means |
+| Mind the roofs, please | Number 2 |
+| Pictures in plaster | Number 4, and "Buildings", under "Plaster pictures" |
+| Thunder before the first snow | Number 7 |
+| A small street | Number 8, and "Crowding" |
+
+The taped slips are only for fun: the two snowmen, the thanks for clearing the path, and the mitten.
+
+## Sticker
+
+A tall inn in snow behind a red bridge, with a double lamp. The name is in English and in Japanese, 銀山温泉, both in the open font Kaisei Tokumin.
+
+## Questions, and how they were settled
+
+Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, and that the pictures should show the culture more than today's building. So:
+
+1. **Opening the bend:** yes, and the page says so.
+2. **The umbrella:** one, with many ribs, and never called paper.
+3. **"Gas lamps":** yes. That is what everyone calls them.
+4. **The right village?** Yes, with few people about and nothing that says "go".
+5. **The "no entry" sign:** left out. The open place is partly invented.

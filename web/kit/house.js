@@ -274,7 +274,7 @@ export class House extends Thing {
   }
   window(s, [u, v, ww, wh], z) {
     const [x, y] = this.pt(u, v + wh),
-      T = this.col.trim || '#8a6a4c';
+      T = this.col.frame || this.col.trim || '#8a6a4c';
     s.fill(box(x - 5, y - 5, ww + 10, wh + 10, 2), T, z + 3);
     const g = s.e.createLinearGradient(0, y, 0, y + wh);
     this.glass.forEach((color, i) => g.addColorStop([0, 0.55, 1][i], color));
@@ -365,7 +365,7 @@ export class House extends Thing {
     s.fill(oval(x + ww * 0.84, y + h * 0.55, 2.2), '#d9b36a', this.z + 8);
   }
   roof() {
-    const { sheet, z, snow, w, side } = this,
+    const { sheet, z, snow } = this,
       roll = dice(99 + (this.x | 0));
     roof(sheet, this.shape, { z, snow, sag: this.sag, trim: this.col.trim, boards: this.col.roof }, roll);
     if (this.ch0) {
@@ -379,10 +379,14 @@ export class House extends Thing {
         0.7
       );
     }
-    // drifts against the walls, with the door left clear
-    const foot = 13 + 4 / this.k; // farther cabins stand deeper
-    const drift = (a, b, high, z, side) =>
-      bank(sheet, [this.pt(a, foot), this.pt(b, foot)], high * this.banked, z, roll, side);
+    this.drift(roll);
+  }
+  // snow against the walls, with the door left clear
+  drift(roll) {
+    const { sheet, z, w, side } = this,
+      foot = 13 + 4 / this.k, // farther cabins stand deeper
+      drift = (a, b, high, z, side) =>
+        bank(sheet, [this.pt(a, foot), this.pt(b, foot)], high * this.banked, z, roll, side);
     if (this.door > 50) drift(-16, this.door - 12, 20, z + 12);
     if (this.door + 60 < w) drift(this.door + 62, w + 8, 24, z + 12);
     drift(w - 4, w + side + 16, 24, z - 10, 0.3);
@@ -399,8 +403,12 @@ export class House extends Thing {
       this.slide -= dt;
       const [b, br, c, er] = this.shape.slope,
         k = 1 - this.slide / 1.1;
-      const area = Math.hypot(br[0] - b[0], br[1] - b[1]) * Math.hypot(c[0] - b[0], c[1] - b[1]); // a larger roof needs more to clear it
-      for (let i = 0; i < Math.max(4, area / 7000); i++) {
+      // a larger roof needs more to clear it, and more snow lands below. A pointed roof has no width at the top, so it is
+      // cleared by the width of its foot, but it holds less snow
+      const down = Math.hypot(c[0] - b[0], c[1] - b[1]) / 7000,
+        top = Math.hypot(br[0] - b[0], br[1] - b[1]) * down,
+        foot = Math.hypot(er[0] - c[0], er[1] - c[1]) * down;
+      for (let i = 0; i < Math.max(4, top, foot); i++) {
         const q = Math.random(),
           v = clamp(1 - k + rnd(-0.25, 0.1), 0, 1),
           X = mix(mix(b[0], br[0], q), mix(c[0], er[0], q), v) - this.ox,
@@ -410,10 +418,12 @@ export class House extends Thing {
           ey = (this.oy - mix(c[1], er[1], q)) * this.k;
         this.carve(x, this.y - Y * this.k, 36 * this.k);
         puff(ex, ey, this.z + 24, 3, 46, 11);
-        if (Math.random() < 0.5) dent(ex, this.z + 34, 34 * this.k, -2.6);
+        if (i < Math.max(4, top) && Math.random() < 0.5) dent(ex, this.z + 34, 34 * this.k, -2.6);
       }
-      // the last of it goes with the rest, so no crumbs are left on that slope
-      if (this.slide <= 0)
+      // the last of it goes with the rest, so no crumbs are left on that slope. A tall one needs more rows to be cleared
+      if (this.slide <= 0) {
+        const count = Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) / 30),
+          rows = Array.from({ length: count - 1 }, (_, i) => (i + 1) / count);
         this.crumbs = [
           ...(this.long ? [0, 0.6, 1.2].map(up => [...this.shape.edges[1].slice(1), up]) : []), // the slope behind
           [c, er, 0.4],
@@ -422,8 +432,9 @@ export class House extends Thing {
           [b, br, 1.2],
           [br, er, 0.3],
           [b, c, 0.3],
-          ...[0.2, 0.4, 0.6, 0.8].map(v => [b.map((n, i) => mix(n, c[i], v)), br.map((n, i) => mix(n, er[i], v)), 0.2])
+          ...rows.map(v => [b.map((n, i) => mix(n, c[i], v)), br.map((n, i) => mix(n, er[i], v)), 0.2])
         ];
+      }
     }
     const row = this.crumbs?.pop(); // one row at a time, since a large roof takes a while
     if (row) {

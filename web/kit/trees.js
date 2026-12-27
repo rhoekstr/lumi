@@ -228,8 +228,9 @@ export function birch(w, h, seed, { bark = '#b9b2ab', twig = '#5d4c49', thick = 
     s.line(path(`M${x} ${y}q${bx} ${-l * 0.5} ${x1 - x} ${y1 - y}`), t, t > 3.4 ? bark : twig, 0, 0.1, 0.1);
     if (t > 3.4)
       for (let i = 0; i < 4; i++) {
-        const u = R();
-        s.ink(path(`M${mix(x, x1, u) - t * 0.4} ${mix(y, y1, u)}h${t * 0.7}`), 1.6, 'rgba(30,24,30,.75)');
+        const u = R(),
+          bend = 2 * u * (1 - u); // the branch curves, and its marks stay on it
+        s.ink(path(`M${x + bend * bx + u * u * (x1 - x) - t * 0.4} ${y - bend * l * 0.5 + u * u * (y1 - y)}h${t * 0.7}`), 1.6, 'rgba(30,24,30,.75)'); // prettier-ignore
       }
     if (Math.abs(Math.cos(a)) > 0.35 && l > 16)
       s.line(

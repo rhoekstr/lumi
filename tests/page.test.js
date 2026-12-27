@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -762,19 +762,27 @@ describe('the page', { concurrency: 4 }, () => {
       await close();
     });
 
-  test('it starts over once, and only once, if it holds an old file next to new ones', async () => {
-    for (const mended of [true, false]) {
+  // An old file can lack a name that a new one wants, or have every name but do something else
+  for (const [file, age, link, place] of [
+    ['kit/sky.js', () => 'export const old = 1;', '', PLACES[PLACES.length >> 1]],
+    ['kit/house.js', now => now.replace('  drift(roll) {', '  other(roll) {'), '?place=rothenburg', 'rothenburg']
+  ]) test(`it starts over once, and only once, if it holds an old ${file} next to new files`, async () => {
+    const old = age(await (await fetch(site.url + file)).text());
+    // it never gets better, or only the second time, or the browser hides whether it has started over
+    for (const how of ['never', 'mended', 'hidden']) {
       const context = await browser.newContext({ viewport: { width: 390, height: 700 } }), page = await context.newPage();
       let asked = 0, loads = 0;
       page.on('domcontentloaded', () => loads++);
-      await page.route('**/kit/sky.js', r => (asked++ && mended ? r.continue() : r.fulfill({ contentType: 'text/javascript', body: 'export const old = 1;' })));
-      await page.addInitScript(() => { Math.random = () => (location.search ? 0 : 0.5); }); // the dice say Reine, and would say Inari next time
-      await page.goto(site.url, { waitUntil: 'commit' });
-      await page.waitForFunction(() => performance.getEntriesByType('navigation')[0].type === 'reload' && window.Lumi, null, { polling: 20 });
-      assert.equal(await page.locator('#fail').isHidden(), mended);
-      assert.match(page.url(), /[?]place=reine$/);
+      await page.route(`**/${file}`, r => (asked++ && how === 'mended' ? r.continue() : r.fulfill({ contentType: 'text/javascript', body: old })));
+      await page.addInitScript(() => { Math.random = () => (location.search ? 0 : 0.5); }); // the dice say the middle place, and would say Inari next time
+      if (how === 'hidden') await page.addInitScript(() => { performance.getEntriesByType = () => []; });
+      await page.goto(site.url + link, { waitUntil: 'commit' });
+      await page.waitForFunction(once => (once || performance.getEntriesByType('navigation')[0].type === 'reload') && window.Lumi, how === 'hidden', { polling: 20 });
+      assert.equal(await page.locator('#fail').isHidden(), how === 'mended');
+      if (how !== 'mended') assert.match(await page.locator('#fail').textContent(), /^This place didn’t load/);
+      if (how !== 'hidden') assert.ok(page.url().endsWith(`?place=${place}`), page.url());
       await page.waitForTimeout(300);
-      assert.equal(loads, 2);
+      assert.equal(loads, how === 'hidden' ? 1 : 2);
       await context.close();
     }
   });
@@ -855,6 +863,77 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { port: Array(4).fill([true, false]), dark: [true, false, true], dropped: 0, sits: true, drives: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Rothenburg the watchman stops to blow the horn, bare tiles shed the snow below them, and the lantern goes out', async () => {
+    const { page, faults, close } = await open(null, null, '?place=rothenburg', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene();
+      const kitchen = Lumi.things().find(t => t.tip), before = Lumi.balls().length;
+      tap(...onSheet(kitchen, kitchen.tip[0], kitchen.tip[1] + 70));
+      out.slides = kitchen.slide > 0;
+      // once it is over there is no snow left halfway up any of the four roofs
+      const roofs = Lumi.things().filter(t => t.shed);
+      out.left = 0;
+      for (const r of roofs) r.shed();
+      wait(100);
+      for (const r of roofs) {
+        const [b, br, c, er] = r.shape.slope, m = r.mask, half = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+        for (let v = 0.1; v < 0.95; v += 0.1) for (let q = 0.1; q < 0.95; q += 0.1) {
+          const [x, y] = half(half(b, br, q), half(c, er, q), v);
+          if (m.d[((y / r.sheet.h) * m.h | 0) * m.w + ((x / r.sheet.w) * m.w | 0)] > 128) out.left++;
+        }
+      }
+      const post = Lumi.things().find(t => t.sheet === parts.post), light = Lumi.things().find(t => t.sheet === parts.lamp);
+      tap(post.x, post.y - 100 * post.k);
+      out.dark = light.out > 0;
+      out.dropped = Lumi.balls().length - before;
+      Lumi.fire('watchman');
+      const [me] = visitors.acts.at(-1).things();
+      wait(400);
+      const walks = me.x; wait(10); out.walks = me.x !== walks;
+      me.touch(); wait(30);
+      const stands = me.x; wait(20); out.stands = me.x === stands;
+      wait(240); out.goes = me.x !== stands;
+      return out;
+    });
+    assert.deepEqual(did, { slides: true, left: 0, dark: true, dropped: 0, walks: true, stands: true, goes: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Ginzan Onsen a lamp and a whole inn go dark, the bath and the umbrella answer, and the light on the river goes with the windows', async () => {
+    const { page, faults, close } = await open(null, null, '?place=ginzan', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), { world } = await import('./engine/world.js'), out = {}, { parts } = Lumi.scene();
+      const lamp = Lumi.things().find(t => t.sheet === parts.single), before = Lumi.balls().length;
+      tap(lamp.x, lamp.y - 270 * lamp.k);
+      out.lamp = lamp.out > 0;
+      // the second inn on the left, seen past the first
+      const inns = Lumi.things().filter(t => t.touch && t.sheet.x0 !== undefined), river = Lumi.things().filter(t => t.missed);
+      out.inns = inns.length;
+      tap(740, 392); wait(2);
+      out.dark = inns.filter(t => t.out > 0).length;
+      const brightest = () => { let most = 0; for (let i = 0; i < 80; i++) { wait(1); most = Math.max(most, ...river.map(t => t.em)); } return most; };
+      const lit = brightest();
+      for (const t of inns) t.touch();
+      wait(30);
+      out.dimmer = brightest() < lit * 0.7;
+      const bath = Lumi.things().find(t => t.sheet === parts.bath), bits = world.bits.length;
+      tap(bath.x - 60, bath.y - 30 * bath.k); out.steam = world.bits.length > bits;
+      Lumi.fire('umbrella');
+      const [me] = visitors.acts.at(-1).things();
+      wait(300);
+      const more = world.bits.length; me.touch(); out.spins = world.bits.length > more;
+      const x = me.x; wait(10); out.walks = me.x !== x;
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { lamp: true, inns: 10, dark: 1, dimmer: true, steam: true, spins: true, walks: true, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

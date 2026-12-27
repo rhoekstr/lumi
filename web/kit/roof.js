@@ -65,7 +65,7 @@ export function roof(
   // On a long roof the ridge ends at the peak of the gable, and they have to meet it there
   const tall = long ? 4 : snow * 0.45;
   if (under) sheet.fill(poly(...under), '#33262a', z - 34, 0.6, -0.4);
-  sheet.fill(poly(up(top, tall), up(backTop, tall), up(backRight, 3), up(right, 3)), boards, z - 30, side, 0.3);
+  sheet.fill(poly(top, up(top, tall), up(backTop, tall), up(backRight, 3), up(right, 3), right), boards, z - 30, side, 0.3); // prettier-ignore
   for (let i = 1; i < 12; i++)
     sheet.ink(
       poly(between(top, right, i / 12), between(backTop, backRight, i / 12)),

@@ -24,7 +24,8 @@ export class Actor extends Thing {
     super.draw();
   }
 }
-// Someone walking to the right, with their feet at (70, 140)
+// Someone walking to the right, with their feet at (70, 140). With `look.oneArm` they have no arm on this side, and the
+// place draws it
 export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
   const st = Math.sin(t * 7),
     bob = Math.abs(Math.cos(t * 7)) * 2.4,
@@ -74,6 +75,7 @@ export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
   );
   s.fill(path(`M54 ${36 + y}C54 ${18 + y} 80 ${16 + y} 82 ${35 + y}Q68 ${30 + y} 54 ${36 + y}Z`), look.hat, 4, 0, 0.4);
   s.ink(path(`M54 ${35 + y}Q68 ${29 + y} 82 ${34 + y}`), 5, 'rgba(0,0,0,.22)');
+  if (look.oneArm) return;
   s.line(path(`M72 ${64 + y}Q84 ${76 + y} 96 ${78 + y}`), 9, look.coatD, 5, 0.3);
   s.fill(oval(97, 78 + y, 5), look.mitten, 6);
   carry(99, 104 + y + st * 1.4, s);
@@ -265,6 +267,7 @@ export function crossing({
   };
   return {
     step(t, dt) {
+      // once there, they stay until done, even if the spot moves on
       if (stop && (there || (me.x - stop.at(dir)) * dir >= 0)) {
         if (stop.busy((there += dt))) return true;
         stop = 0;

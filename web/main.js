@@ -21,7 +21,9 @@ const BUILT = [
   'quebec',
   'zakopane',
   'ilulissat',
-  'ushuaia'
+  'ushuaia',
+  'rothenburg',
+  'ginzan'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
@@ -42,6 +44,12 @@ function anywhere() {
 // People type these by hand, so Québec will do for quebec, and so will Québec City
 const plain = (asked.get('place') || '').normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase(),
   id = BUILT.find(id => plain.startsWith(id)) || anywhere();
+// This page's address, with everything else in it kept, at another place
+function addressOf(place) {
+  const there = new URL(location);
+  there.searchParams.set('place', place);
+  return there;
+}
 if (!still) {
   try {
     localStorage.setItem(LAST, id);
@@ -112,9 +120,7 @@ api.onmap = $('map').onclick = openMap;
 $('go').onclick = () => {
   $('d').close();
   if (chosen === id) return;
-  const there = new URL(location);
-  there.searchParams.set('place', chosen);
-  location.assign(there);
+  location.assign(addressOf(chosen));
 };
 
 /* ---------- The mailbox ---------- */
@@ -176,18 +182,17 @@ function fail(e, why) {
   $('fail').textContent = why;
 }
 // Just after an update a browser can hold old files next to new ones, which then ask each other for things that are not
-// there. Fetching them all again and starting over puts that right. Once only, or a real mistake would never stop
-async function startAfresh(e) {
-  if (!(e instanceof SyntaxError) || performance.getEntriesByType('navigation')[0]?.type === 'reload') return;
+// there. Fetching them all again and starting over puts that right. Once only, or a real mistake would never stop, and
+// not at all in a browser that does not say whether this is the second time
+async function startAfresh() {
+  if ((performance.getEntriesByType('navigation')[0]?.type ?? 'reload') === 'reload') return;
   const files = performance.getEntriesByType('resource').filter(f => f.name.endsWith('.js'));
   try {
     await Promise.all(files.map(f => fetch(f.name, { cache: 'reload' })));
   } catch {
     return; // no connection
   }
-  const here = new URL(location);
-  here.searchParams.set('place', id); // or a visit with no place in its link would start over somewhere else
-  history.replaceState(null, '', here);
+  history.replaceState(null, '', addressOf(id)); // or a visit with no place in its link would start over somewhere else
   location.reload();
   await new Promise(() => {}); // nothing more to do on this page
 }
@@ -197,7 +202,7 @@ for (const button of needPlace) button.disabled = true; // until it is there
 try {
   place = (await import(`./places/${id}.js`)).default;
 } catch (e) {
-  await startAfresh(e);
+  if (e instanceof SyntaxError) await startAfresh(); // a name that one file wants is not in the other
   $('mailb').hidden = $('noticeb').hidden = true; // both belong to the place. The map still leads elsewhere
   fail(e, 'This place didn’t load. Check your connection, then reload the page.');
 }
@@ -223,7 +228,10 @@ if (place) {
     start($('c'), place, { still });
     if (asked.has('speed')) showSpeed(api);
   } catch (e) {
-    fail(e, 'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.');
+    if (e instanceof TypeError) {
+      await startAfresh(); // the names are all there, but one does not do what the other expects
+      fail(e, 'This place didn’t load. Reload the page in a few minutes.');
+    } else fail(e, 'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.');
   }
 }
 window.Lumi = api; // for the picture tools, the tests and anyone curious, once the place is there

@@ -5,8 +5,8 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 ## In short
 
 - **Draw the Spitalhof,** the old hospital courtyard at the south end of town. It has a wide open lawn, half-timbering, big bare trees and an odd little house with a pointed roof and a round tower. The famous Plönlein has no open ground at all.
-- **Drop the candles in the windows.** No source or photo shows them. The town has a rule instead: warm white lights only, none that blink.
-- **The night watchman is a tour guide, not a watchman.** The real job ended in 1920. The guide who made it famous did a last round on November 14, 2026.
+- **Candles in the windows are our own.** No source or photo shows them. The town has a rule instead: warm white lights only, none that blink.
+- **The night watchman is a tour guide, not a watchman.** The real job ended in 1920. The guide who made it famous did a last round on November 14, 2026. The scene shows the old office: see "What the scene shows".
 - **Snow between Christmas and New Year is now unusual here.** None has been measured in that week since 2020.
 - **The town's past needs care.** Several of its prettiest spots are where Jewish people were murdered or driven out.
 - **Main gap:** no night photo of the Spitalhof was found.
@@ -134,9 +134,43 @@ Ordinary dark winter coats in the 2010 photo. The rest is general knowledge for 
 - **Names to leave off:** the Christmas shop, hotels, bakeries, the hostel, the care home, the post company, the parking sign, and any link to the *Pinocchio* film.
 - **No** torture, plague or executioner jokes.
 
-## Proposal
+## What the scene shows
 
-Everything below is a proposal, built on the facts above.
+- The Spitalhof under deep, fresh snow, from the lawn. Left to right: a big bare tree, a low barn, the Steinhaus, the Hegereiterhaus with its stair tower, and the long former wash and brew house. Behind them are the town wall, two of its towers, and roofs.
+- **Seen from two sides at once.** The houses follow the photo from [the other side](https://commons.wikimedia.org/wiki/File:Spitalhof_2,_3,_6_Rothenburg_ob_der_Tauber_20210213_001.jpg), because the tower and the brew house show best there. They stand farther apart than they do, and the white hospital is left out.
+- **The brew house,** number 6, once the wash house and brewery: a long house of two floors with a steep roof and crane dormers three floors high, marked 1619 and 1661 ([monument list on Wikipedia](https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Rothenburg_ob_der_Tauber/Altstadt)). We draw one of them. The two low dormers are ours.
+- **Made up.** Candlelight in every window, the lantern on the Hegereiterhaus and the one on the brew house, smoke from the chimneys, the barn, the wall with the mailbox, the notice board and the map. The snow is deeper than most winters bring.
+- **Light.** An iron lantern on a gray post, three more on the houses, the lamp on the map board, and the windows. A tap puts out a lantern or a window. No floodlights and no Christmas lights.
+- **Who passes.** The night watchman, as in the days before 1920, with halberd and horn. The long cloak and the lantern follow the tours. A tap, and the lantern goes down in the snow and the horn is blown. There is no sound yet. The hat is a plain wide one, not the three-cornered one of the tours, so that it is nobody's likeness. That a watchman crossed this yard is our idea. Also a child with a sack on a sledge, a cat along the foot of the houses, and neighbors with a covered basket.
+- **Not shown.** The tour and its guide, the Christmas market and its shops, cars, dirndl and lederhosen.
+
+## About text
+
+The link goes to photos of the Spitalhof on Wikimedia Commons.
+
+## Notices
+
+The slips pinned with a round pin are true:
+
+| Slip | Where it comes from |
+| --- | --- |
+| This house has the wrong name | "Buildings", number 3, and under "The name is a mistake" |
+| The night watchman | "The night watchman", under "A real old office" |
+| Snowballs, fresh today | "Christmas customs and dates", under "Schneeball" |
+| New roof? | "Buildings", under "Roofs must be" |
+| Over the hospital gate | "First ideas", number 8 under "Notices that teach". The town's page gives the Latin and this translation |
+| Sweep your path, please | "Snow, cold and daylight", under "Clearing" |
+| Next door: the brewery | "What the scene shows", under "The brew house" |
+
+The taped slips are only for fun: the cat, the snowman's sugar, the choir and the note to the watchman.
+
+## Sticker
+
+The Hegereiterhaus and its tower in snow, over a dark blue ribbon. The lettering is not blackletter, on purpose.
+
+## First ideas
+
+These came before the scene was drawn. Where they differ from "What the scene shows", that section is right.
 
 **Wide picture.** Stand on the lawn, looking north-east. Snow rises gently from the viewer's feet to the lane. Low wall and benches near left, with the post lantern. One big bare tree left of center. Then the Steinhaus gable, the Hegereiterhaus as the star right of center, and the white hospital gable at the right behind bare branches.
 
@@ -177,12 +211,10 @@ Everything below is a proposal, built on the facts above.
 
 **Sticker.** A tall shape following the pointed roof and round tower. Orange, brick red, copper green, night blue. Ribbon: "Rothenburg".
 
-**Map card.** "Rothenburg ob der Tauber, Germany. Lit by: old-style wall lanterns and a fir in warm white. Passing through: a night watchman going home, a dog walker." Change the PRD row to match.
-
 ## Open questions for Robert
 
 1. The Spitalhof instead of the famous Plönlein: is that all right? It is less known, but it is the only one with room to play.
-2. Is it fair to let the watchman cross a yard the tour is not shown to use? If not, use the brass player as the lead surprise.
+2. Is it fair to let the watchman cross this yard? Settled: yes. The scene goes with the old and warm choice.
 3. Should the page say that snow in this week is now rare here?
 4. Should the page say anything about 1298 and 1938, or only avoid those places?
 5. May someone write one email to the town archive or tourist office? It could settle the yard's night lighting, the fir, the blue postbox and the hospital's history under the Nazis.
