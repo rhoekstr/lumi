@@ -415,7 +415,7 @@ function build() {
   buildHouses();
   const O = standIn(things),
     flat = { k: 1, sink: 16, fog: 0.12, shadow: false, clip: 0 };
-  O(parts.dome, 300, -606, { ...flat, sink: 20 });
+  O(parts.dome, 300, -606, { ...flat, sink: 20, touch: () => putOut(upper) }); // the rock and its stair answer with the houses on top
   // the houses up there, and the stars in their windows
   upper = O(parts.upper, 172, -604, { ...flat, sink: 0, up: 204, touch: () => putOut(upper) });
   shed = O(parts.shed, 1408, -600, { ...flat, k: 0.86, sink: 10, touch: () => putOut(shed) });
@@ -424,7 +424,7 @@ function build() {
   };
   upper.hollow = x => Math.abs(x - upper.x - 1) < 18; // the gap between the two houses
   O(parts.stones, 960, -611, { ...flat, sink: 28, fog: 0.1 });
-  for (const [x, y, k, flip] of [[1290, 500, 0.8, 0], [700, 476, 0.6, 1], [1800, 486, 0.7, 1]]) adrift(O(parts.floes, x, -611.6, { k, flip }), y); // prettier-ignore
+  for (const [x, y, k, flip] of [[1290, 500, 0.8, 0], [700, 476, 0.6, 1], [1800, 486, 0.7, 1]]) adrift(O(parts.floes, x, -611.6, { k, flip, solid: 1 }), y); // prettier-ignore
   globe = new Flame({ sheet: parts.globe, x: 566, z: -420, k: 0.86 * scaleAt(-420), sink: 10, fog: 0.3, high: 190, range: 420, bright: 2.2, color: [0.72, 0.6, 0.42], cast: 1 }); // prettier-ignore
   things.push(globe);
   sled = O(parts.sled, 1118, -236, {
@@ -440,7 +440,7 @@ function build() {
     }
   });
   const k = 0.86 * scaleAt(-250);
-  const legs = O(parts.legs, 650, -254, { k, sink: 10, fog: 0, py: 1 });
+  const legs = O(parts.legs, 650, -254, { k, sink: 10, fog: 0, py: 1, solid: 1 });
   O(parts.board, 654, -250, { k, up: 48 * k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   O(parts.post, yellow.wx(132), yellow.z + 7, { k: 0.8 * yellow.k, up: 48 * yellow.k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onmail && api.onmail() }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);

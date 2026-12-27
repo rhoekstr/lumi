@@ -566,6 +566,6 @@ export default {
     deer: { odds: 2, start: hind },
     fox: { odds: 1.6, start: () => fox(-370, [0.46, 0.56]) },
     shed: { odds: 1.8, start: () => (Math.random() < 0.5 ? slideOff(houses) : sift(things)) },
-    star: { odds: 1.4, start: () => shootingStar({ low: 80, left: 0.62 }) }
+    star: { odds: 1.4, start: at => shootingStar({ low: 80, left: 0.62, ...at }) }
   }
 };

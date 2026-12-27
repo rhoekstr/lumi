@@ -304,13 +304,20 @@ export class House extends Thing {
       },
       dark = () => this.darken();
     return [
-      { box: [x, y, 56, 111], act: () => this.knock() },
+      { box: [x, y, 56, 111], act: () => this.knock(), door: 1 },
       ...this.win.map(([u, v, w, h]) => ({ box: around(this.pt(u, v), this.pt(u + w, v + h)), act: dark })),
       ...this.sideWin.map(([a, v, len, h]) => ({
         box: around(this.onSide(a, v), this.onSide(a + len, v), this.onSide(a, v + h), this.onSide(a + len, v + h)),
         act: dark
       }))
     ];
+  }
+  // Snow on the roof slides off. A knock on the wall is a knock at the door
+  trickAt(x, y) {
+    const hit = super.trickAt(x, y);
+    if (hit && !hit.mild) return hit;
+    if (!this.snowAt(x, y)) return { trick: () => this.knock(), spot: this.spots.find(s => s.door), mild: 1 };
+    return y < this.y - this.hh * this.k ? { trick: () => this.shed(), mild: 1 } : null;
   }
   darken() {
     this.dark = this.dark > 0 ? 0 : 20;
@@ -425,12 +432,12 @@ export class House extends Thing {
     }
   }
   shed() {
-    if (this.slide > 0 || !this.mask.full) return false;
+    if (this.slide > 0) return false;
     this.slide = 1.1;
     return true;
   }
   onhit() {
-    Math.random() < 0.35 && this.shed();
+    Math.random() < 0.35 && this.mask.full && this.shed();
   }
   extra() {
     if (this.open > 0) {

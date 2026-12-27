@@ -6,6 +6,8 @@ import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
+import { fire } from '../engine/surprises.js';
+import { later } from '../engine/later.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { House, boarded, slideOff } from '../kit/house.js';
@@ -408,7 +410,7 @@ function buildParts() {
   pavilion();
   {
     // the iron railing at the edge of the terrace, with a bank of snow against it
-    const s = (parts.rail = new Sheet(1080, 110, { ss: 1.6 }));
+    const s = (parts.rail = new Sheet(1080, 110, { ss: 1.6, snow: 1 }));
     let d = 'M0 110V70';
     const iron = '#2b5648';
     for (let x = 8; x < 1062; x += 11.5) {
@@ -575,16 +577,18 @@ function build() {
   set(parts.wall, 1110, 566, -655);
   const ramp = set(parts.ramp, 920, 600, -646, { fog: 0.05 });
   hoops = parts.hoops.map((sheet, i) => set(sheet, 920, 600, -640 + i, { fog: 0 }));
-  // a tap anywhere on the slide puts out the hoops there
-  ramp.spots = [[20, 270, 155, 180], [70, 130, 115, 140], [115, 0, 90, 130]].map((box, i) => ({ box, act: () => putOut(hoops[i]) })); // prettier-ignore
-  for (const [i, h] of hoops.entries()) h.touch = ramp.spots[i].act;
+  for (const t of [ramp, ...hoops]) t.touch = send;
   set(parts.lane, 840, 695, FOOT, { fog: 0.05 });
-  O(parts.rail, 384, -612, { k: 1, sink: 16, fog: 0.15, shadow: false });
+  O(parts.rail, 384, -612, { k: 1, sink: 16, fog: 0.15, shadow: false, solid: 1 });
   O(parts.bank, 1600, -618, { k: 1, sink: 16, fog: 0.15, shadow: false });
   // the riders pass in front of one fence and behind the other
-  set(parts.fence[0], 850, 690, FOOT - 11, { fog: 0.2 });
-  set(parts.fence[1], 980, 690, END, { fog: 0.2 });
-  kiosk = O(parts.kiosk, 632, -470, { k: 0.95 * scaleAt(-470), sink: 6, solid: 1, touch: () => putOut(kiosk) }); // prettier-ignore
+  set(parts.fence[0], 850, 690, FOOT - 11, { fog: 0.2, solid: 1 });
+  set(parts.fence[1], 980, 690, END, { fog: 0.2, solid: 1 });
+  kiosk = O(parts.kiosk, 632, -470, { k: 0.95 * scaleAt(-470), sink: 6, solid: 1 });
+  kiosk.touch = () => {
+    putOut(kiosk);
+    kiosk.shake(kiosk.x, kiosk.y - 300 * kiosk.k); // and the snow on its roof comes loose
+  };
   const benches = [[196, -540], [352, -545]].map(([x, z]) => O(parts.bench, x, z, { sink: 12, solid: 1 })), // prettier-ignore
     trees = [[1500, -470, 0.9], [1610, -520, 0.75], [1716, -440, 1.05, 1]].map(([x, z, k, flip = 0]) => O(parts.tree, x, z, { k: k * scaleAt(z), flip, bend: 0.03, sink: 12 })), // prettier-ignore
     post = O(parts.post, 742, -205, { k: 0.9 * scaleAt(-205), sink: 14, solid: 1, touch: () => api.onmail && api.onmail() }), // prettier-ignore
@@ -733,6 +737,12 @@ function ride() {
     },
     things: () => (after ? after.things() : [me])
   };
+}
+// A tap on the slide sends a toboggan down, and the lights go out and on again as it passes under them.
+// While riders are still in view, only the lights answer, all at once
+function send() {
+  const sent = fire('ride');
+  hoops.forEach((h, i) => later(sent ? 0.2 + (2 - i) * 0.7 : 0, () => (h.out = 0.9))); // long enough for the glow to go
 }
 // The wind lifts the snow that has already fallen
 function poudrerie() {

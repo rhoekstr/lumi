@@ -3,15 +3,18 @@
 //   range   how far the light reaches, and `color` how strong it is
 //   bright  how bright the drawing of it glows
 import { clamp } from '../engine/stage.js';
-import { Thing } from '../engine/things.js';
+import { Thing, sparks } from '../engine/things.js';
 
-// Puts a light out for a while, or lights it again
+// Puts a light out for a while, or lights it again. Says how long it stays out
 export const putOut = t => (t.out = t.out > 0 ? 0 : 20);
 
 export class Flame extends Thing {
   constructor(o) {
     super({ flat: 1, fog: 0, lit: 1, out: 0, bright: 1.5, cast: 0, ...o });
-    this.touch = () => putOut(this);
+    this.touch = () => {
+      if (!putOut(this)) return;
+      sparks(this.x, (this.up || 0) + this.high * this.k, this.z + 4);
+    };
     this.onhit = () => (this.out = 20);
   }
   tick(dt) {

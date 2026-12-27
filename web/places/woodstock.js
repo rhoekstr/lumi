@@ -123,7 +123,7 @@ class Bridge extends House {
   }
   spotsToTouch() {
     const over = ({ u, w, h }, act) => ({ box: [this.ox + u, this.oy - h, w, h], act });
-    return [over(ROAD, () => this.darken()), over(WALK, () => this.knock())];
+    return [over(ROAD, () => this.darken()), { ...over(WALK, () => this.knock()), door: 1 }];
   }
   extra() {}
   lights(add, t, fl) {
@@ -451,7 +451,7 @@ function build() {
   buildHouses();
   buildParts();
   const O = standIn(things);
-  for (const x of [880, 1760]) O(parts.river, x, -440, { k: 0.78, sink: 16, fog: 0.3, shadow: false }); // it runs under the bridge
+  for (const x of [880, 1760]) O(parts.river, x, -440, { k: 0.78, sink: 16, fog: 0.3, shadow: false, solid: 1 }); // it runs under the bridge
   const MAPLE = { bark: '#544a44', twig: '#443b38' },
     big = birch(760, 900, 11, { ...MAPLE, thick: 20, tall: 760 }),
     small = birch(380, 420, 23, { ...MAPLE, thick: 9 }),
@@ -498,6 +498,7 @@ function build() {
   star = new Flame({ sheet: parts.star, x: 860, z: -900, up: 184, k: 0.62, bright: 2, shadow: false, clip: 0 }); // prettier-ignore
   star.solidAt = (x, y) => star.inBox(star.outline(), x, y); // all of it, not only its bulbs
   flames = [lamp(post, { cast: 1 }), lamp(second, { range: 340, color: [1.1, 0.68, 0.3] })];
+  [post, second].forEach((p, i) => (p.touch = flames[i].touch));
   lamps = [
     (signLamp = mapLamp(sign, {
       sheet: parts.hung,

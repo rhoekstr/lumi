@@ -644,6 +644,7 @@ function build() {
       shadow: false
     })
   ];
+  post.touch = flames[0].touch;
   lamps = [
     (signLamp = mapLamp(sign, {
       sheet: parts.hung,

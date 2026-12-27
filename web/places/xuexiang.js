@@ -631,6 +631,11 @@ function build() {
       color: [1.6, 0.85, 0.34]
     }))
   ];
+  pole.touch = () => string[0].poke();
+  stall.touch = () => {
+    stallLamp.poke();
+    stall.shake(stall.x, stall.y - 250 * stall.k); // and snow comes off its roof
+  };
 }
 
 /* ---------- Visitors ---------- */

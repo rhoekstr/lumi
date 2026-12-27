@@ -2,7 +2,7 @@
 
 Robert asked on December 26, 2026 whether Lumi needs a better structure underneath, or a core written in Rust. This is what was measured, what changed that night, and what is left to choose.
 
-Everything here was measured in Chrome on an M4 MacBook, with other work running. **No phone has been measured yet.** "Phone size" means a phone's window on the same laptop. The slowed row makes the processor four times slower. It leaves the graphics card alone, so it says little about a phone's frame rate.
+Everything here was measured in Chrome on an M4 MacBook, with other work running. **No phone has been measured yet.** Robert says it runs well on his iPhone, but has no numbers. "Phone size" means a phone's window on the same laptop. The slowed row makes the processor four times slower. It leaves the graphics card alone, so it says little about a phone's frame rate.
 
 ## Where the time goes
 
@@ -22,7 +22,7 @@ Everything here was measured in Chrome on an M4 MacBook, with other work running
 | First picture, phone size | 313 ms | 198 ms |
 | First picture, processor slowed 4 times | 1,083 ms | 582 ms |
 
-Frame times are the middle of about 90 frames. They move with whatever else the laptop is doing: a later run on a busier machine gave 6.1 ms for the quiet desk scene. Loading was timed once for each row, so treat it as a rough guide.
+Frame times are the middle of about 90 frames. They were taken before the snow fell thicker, and have not been measured again. They move with whatever else the laptop is doing: a later run on a busier machine gave 6.1 ms for the quiet desk scene. Loading was timed once for each row, so treat it as a rough guide.
 
 - **The rough texture of snow and paint is made once.** It used to be worked out again for every point of every frame, though the view never moves. With no texture at all, a frame takes 4.5 ms at desk size, so little is left to win here.
 - **The snow is shaped once,** and faster.
@@ -32,11 +32,11 @@ Frame times are the middle of about 90 frames. They move with whatever else the 
 
 ## Choices from here
 
-1. **Measure a real iPhone first (suggested).** Open lumi.awrylabs.com/?speed and send the numbers. Everything below depends on them.
+1. **Do nothing more for now (suggested).** Robert's iPhone runs it well. If an older phone does not, open lumi.awrylabs.com/?speed on it and start from the numbers.
 2. **Draw the sky and the glow at half size.** Both are soft, so it should not show. The sky costs about 0.7 ms at desk size. A small job.
 3. **Fewer lights for each point.** Every point goes through every light in use, though it skips the far ones early. That is 5 lights in a quiet Reine, 6 in Khövsgöl, 8 in Inari, 10 in York and Wengen, 11 in Woodstock and Québec City, 14 in Xuexiang, and 16 at most. Zakopane, Ilulissat and Ushuaia have not been counted yet. Xuexiang takes about 0.2 ms longer for each frame at phone size, and 0.6 ms at desk size, with a few more objects too. Sorting the lights by area first might win some of that back. A medium job for a small gain.
 4. **Only redraw what changed.** The view is still, so objects nobody has touched could be kept as a picture. But the lights flicker, and light falls on everything, so less can be kept than it seems. A large job. Not worth it before a phone shows the need.
 5. **WebGPU instead of WebGL.** Newer and better at heavy work, but older phones do not have it, so both versions would be needed.
 6. **A core in Rust.** Rust would replace our own code, not the graphics card's work. Even if it took no time at all, a frame would be a few percent faster, or perhaps 10% with many loose snowballs. It would add a build step, a larger download and a second language, against our rule of plain files. It would make sense if Lumi grew something heavy to calculate, such as thousands of loose snowballs or snow that flows.
 
-**Suggestion:** 1, then 2 and 3 if the phone needs them. No Rust.
+**Suggestion:** 1, then 2 and 3 if an older phone needs them. No Rust.

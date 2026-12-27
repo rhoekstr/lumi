@@ -39,10 +39,12 @@ function anywhere() {
   return others[Math.floor(Math.random() * others.length)];
 }
 const id = BUILT.find(id => id === asked.get('place')) || anywhere();
-if (!still)
+if (!still) {
   try {
     localStorage.setItem(LAST, id);
   } catch {}
+  api.tidy(BUILT);
+}
 
 /* ---------- Hints, one at a time ---------- */
 const HINTS = {

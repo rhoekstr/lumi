@@ -256,7 +256,7 @@ The slips pinned with a round pin are true:
 
 The taped slips are only for fun: the mitten, the hot milk, the snowman's hat and the bench.
 
-No slip is about the Yagán people or the prison. The first should wait until the Yagán community of Ushuaia has read it, and Robert has to decide about the second. The About text does say that this is their home. PLAN asks for that to be read too.
+No slip is about the Yagán people or the prison. The first should wait until the Yagán community of Ushuaia has read it, and Robert has to decide about the second. The About text does say that this is their home.
 
 ## Sticker
 

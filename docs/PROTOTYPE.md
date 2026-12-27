@@ -15,7 +15,7 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/water.js` | Still water that doubles what stands behind it, and its rings and splashes |
 | `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
 | `engine/keys.js` | The keyboard: a hand that the arrow keys move and the space bar presses |
-| `engine/surprises.js`, `later.js`, `keep.js` | Visitors, things that happen a moment from now, and saving |
+| `engine/surprises.js`, `later.js`, `keep.js`, `bury.js` | Visitors, things that happen a moment from now, saving, and the snow that covers what people made |
 | `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js`, `places/ilulissat.js`, `places/ushuaia.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
 | `kit/` | Parts any place can use: houses and roofs from measurements, snow on edges and against walls, boxes with depth, trees, hills, people and what they pull, deer, a fox, an owl, snowmen, a lantern, lights that stand still, things that float, stones along a shore, the map board and the notice board |
 | `map/map.js` | The paper map, the 20 places and their small pictures |
@@ -28,7 +28,7 @@ Run it with `npm start`, then open http://localhost:8000.
 
 - **Three pictures per object.** Each is painted once as color, shape (depth and facing) and glow. The light is worked out from the shape, so a drawn cabin reacts to a real lamp. This is the `Sheet` class.
 - **Snow is its own layer.** Each object keeps its snow separate, with a small mask that says how much is left. Scooping lowers the mask, and time raises it. This is the `Thing` class.
-- **One snowfield.** The ground is a height map from the horizon to your feet. Balls, footprints and sled tracks press into it, and it slowly fills back in.
+- **One snowfield.** The ground is a height map from the horizon to your feet. Balls, footprints and sled tracks press into it, and it fills back in: slowly while somebody plays, faster when nobody does.
 - **Depth is one number.** `x` is across, `z` is depth and `y` is height. `groundY(z)` and `scaleAt(z)` turn depth into a place and a size on screen.
 - **Shadows are thrown outlines.** The outlines of standing objects are projected onto the ground, away from each of the four strongest lights. When a lamp swings, its shadows swing. Balls use exact round shadows instead.
 - **Lamps are pendulums.** The `Lamp` class takes `tap: 'douse'` or `tap: 'swing'`.

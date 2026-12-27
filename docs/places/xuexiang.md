@@ -6,7 +6,7 @@ The photos are on Wikimedia Commons ([76 in the category](https://commons.wikime
 
 ## In short
 
-The scene is the old, low village: yellow plaster and log houses, no tall hotels, crowds or neon. Most of it is in the photos. What is ours: the map board, the notice board, the ice lanterns, and a hawthorn seller who walks. What is still open is in the "Waiting for Robert" list in `docs/PLAN.md`.
+The scene is the old, low village: yellow plaster and log houses, no tall hotels, crowds or neon. Most of it is in the photos. What is ours: the map board, the notice board, the ice lanterns, and a hawthorn seller who walks.
 
 ## Buildings
 

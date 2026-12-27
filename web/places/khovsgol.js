@@ -203,7 +203,7 @@ class Ger extends House {
     const [x, y] = this.pt(this.door - 8, 105),
       [cx, cy] = this.pt(this.w / 2, this.hh + this.gable);
     return [
-      { box: [x, y, 62, 121], act: () => this.knock() },
+      { box: [x, y, 62, 121], act: () => this.knock(), door: 1 },
       { box: [cx - 50, cy - 16, 100, 34], act: () => this.darken() } // the lamp, never the stove
     ];
   }

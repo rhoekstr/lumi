@@ -350,6 +350,7 @@ function build() {
       color: [2.3, 1.1, 0.36]
     })
   ];
+  post.touch = () => lamps[0].poke();
 }
 function buildParts() {
   const post = (parts.post = new Sheet(150, 420, { ss: 1.6, snow: 1 }));

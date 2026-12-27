@@ -20,7 +20,7 @@ import { snowman } from '../kit/snowman.js';
 import { spruce } from '../kit/trees.js';
 import notices from './ushuaia-notices.js';
 
-let far, scorpion, feet, red, yellow, sign, signLamp, lamp, bench, pillar;
+let far, scorpion, feet, red, yellow, sign, signLamp, lamp, bench, pillar, tower;
 let houses = [],
   things = [],
   lamps = [],
@@ -397,14 +397,22 @@ function build() {
   });
   O(parts.port, 1540, -919, { ...onShore, up: groundY(-919) - water.y });
   O(parts.stones, 960, -611, { k: 1, sink: 28, fog: 0.1, shadow: false, clip: 0 });
-  O(parts.tower, red.wx(94), red.z + 4, { k: red.k, up: 96 * red.k, sink: 0, solid: 1, fog: 0.2, shadow: false });
+  tower = O(parts.tower, red.wx(94), red.z + 4, {
+    k: red.k,
+    up: 96 * red.k,
+    sink: 0,
+    solid: 1,
+    fog: 0.2,
+    shadow: false
+  });
+  tower.touch = () => red.darken(); // one switch for the whole house
   for (const [x, z, k, flip] of [[66, -500, 0.86, 0], [560, -480, 0.7, 1], [1520, -470, 0.86, 1], [1640, -400, 1, 0]]) O(parts.tree, x, z, { k: k * scaleAt(z), flip, bend: 0.03, sink: 12 }); // prettier-ignore
   lamp = new Flame({ sheet: parts.lamp, x: 1030, z: -210, k: 0.94 * scaleAt(-210), sink: 10, fog: 0.1, high: 176, range: 460, bright: 2.2, color: [1.15, 0.72, 0.36], cast: 1 }); // prettier-ignore
   things.push(lamp);
   bench = O(parts.bench, 1106, -232, { k: 0.86 * scaleAt(-232), sink: 9, solid: 1, fog: 0 });
   pillar = O(parts.pillar, 966, -262, { k: 0.92 * scaleAt(-262), sink: 8, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() }); // prettier-ignore
   const k = 0.86 * scaleAt(-250),
-    legs = O(parts.legs, 592, -254, { k, sink: 10, fog: 0, py: 1 });
+    legs = O(parts.legs, 592, -254, { k, sink: 10, fog: 0, py: 1, solid: 1 });
   O(parts.board, 596, -250, { k, up: 48 * k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.shade, k: 0.8, py: 0, len: 44, color: [1.5, 0.92, 0.42] }))];
@@ -583,6 +591,7 @@ export default {
   mood(m, t, dt) {
     for (const h of houses) h.tick(dt);
     lamp.tick(dt);
+    tower.em = 2.4 * red.lit;
     relight(
       dt,
       town.map(part => [part, 2.6])
@@ -602,6 +611,6 @@ export default {
     heron: { odds: 2.6, start: heron },
     wind: { odds: 1.6, start: gust },
     shed: { odds: 2, start: () => slideOff(houses) },
-    star: { odds: 1.6, start: shootingStar }
+    star: { odds: 1.6, start: at => shootingStar({ low: 90, ...at }) }
   }
 };

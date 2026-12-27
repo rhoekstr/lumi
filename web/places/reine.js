@@ -305,10 +305,12 @@ function build() {
     }
   });
   O(parts.beacon, 1712, -919, { k: 1, up: groundY(-919) - water.y, sink: 0, fog: 0.15, shadow: false, clip: 0 });
-  afloat(O(parts.moored, 590, -611.5, { k: 0.72 }), 500);
+  afloat(O(parts.moored, 590, -611.5, { k: 0.72, solid: 1 }), 500);
   O(parts.stones, 960, -611, { k: 1, sink: 16, fog: 0.1, shadow: false });
-  const racks = [466, 726].map((x, i) => O(parts.rack, x, -440 - i * 30, { k: 0.8 * scaleAt(-430), sink: 10 })),
-    boat = O(parts.boat, 640, -40, { sink: 12, solid: 1 }),
+  const racks = [466, 726].map((x, i) =>
+      O(parts.rack, x, -440 - i * 30, { k: 0.8 * scaleAt(-430), sink: 10, bend: 0.02 })
+    ),
+    boat = O(parts.boat, 640, -40, { sink: 12, solid: 1, bend: 0.012 }),
     post = O(parts.post, 868, -200, { sink: 12, solid: 1, touch: () => api.onmail && api.onmail() });
   O(parts.board, cabin.wx(305), cabin.z + 6, { k: 0.72 * cabin.k, up: 30 * cabin.k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);

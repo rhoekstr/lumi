@@ -90,9 +90,11 @@ describe('the page', { concurrency: 4 }, () => {
 
   const damaged = {
     'cut short': '{"b":[[1,2',
-    'missing its candles': '{"b":[]}',
-    'with a candle in no real place': '{"b":[],"c":[["a",200]]}',
-    'with a hat nobody has': '{"b":[[1,900,200,15,1,0,0,0,99]],"c":[[900,200]]}'
+    'missing its candles': `{"t":${Date.now()},"q":0,"b":[]}`,
+    'with a candle in no real place': `{"t":${Date.now()},"q":0,"b":[],"c":[["a",200,0,0]]}`,
+    'with a hat nobody has': `{"t":${Date.now()},"q":0,"b":[[1,900,200,15,1,0,0,0,99,0]],"c":[[900,200,0,0]]}`,
+    'from before snow covered things': '{"b":[[1,900,200,15,1,0,0,0,0]],"c":[[900,200]]}',
+    'from longer ago than snow takes': `{"t":${Date.now() - 11 * 60_000},"q":0,"b":[[1,900,200,15,1,0,0,0,0,0]],"c":[[900,200,0,0]]}`
   };
   for (const [how, saved] of Object.entries(damaged)) test(`saved data ${how} gives a fresh scene`, async () => {
     const { page, faults, close } = await open(saved);
@@ -102,7 +104,7 @@ describe('the page', { concurrency: 4 }, () => {
   });
 
   test('a snow lantern saved with more balls than fit now keeps those that do', async () => {
-    const lantern = JSON.stringify({ b: [...Array(19).keys()].map(i => [i + 1, 900, 200, 15, 1, 0, 1, i, 0]), c: [[900, 200]] });
+    const lantern = JSON.stringify({ t: Date.now(), q: 0, b: [...Array(19).keys()].map(i => [i + 1, 900, 200, 15, 1, 0, 1, i, 0, 0]), c: [[901, 200, 0, 0]] });
     const { page, faults, close } = await open(lantern);
     assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [17, 1]);
     assert.deepEqual(faults, []);
@@ -212,7 +214,7 @@ describe('the page', { concurrency: 4 }, () => {
   });
 
   test('without WebGL 2 it says so and leaves saved snowmen alone', async () => {
-    const saved = '{"b":[[1,900,200,40,1,0,0,0,0]],"c":[]}';
+    const saved = `{"t":${Date.now()},"q":0,"b":[[1,900,200,40,1,0,0,0,0,0]],"c":[]}`;
     const { page, faults, close } = await open(saved, () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind === 'webgl2' ? null : real.call(this, kind, ...rest); }; });
     assert.equal(await page.locator('#fail').isVisible(), true);
     assert.equal(await page.locator('#clear').isVisible(), false);
@@ -309,15 +311,153 @@ describe('the page', { concurrency: 4 }, () => {
       const [door, front, , side] = cabin.spots, out = {};
       tap(...middle(cabin, front.box)); out.front = cabin.dark > 0; cabin.dark = 0;
       tap(...middle(cabin, side.box)); out.side = cabin.dark > 0; cabin.dark = 0;
-      const other = things.filter(t => t.spots)[1]; // high on its front wall, away from the door and the window
-      tap(...onSheet(other, other.ox + 215, other.oy - 120)); wait(4); out.bareWall = other.dark > 0 || other.open > 0;
+      const { w, h } = cabin.sheet, grid = [...Array(400).keys()].map(i => onSheet(cabin, w * ((i % 20) + .5) / 20, h * ((i / 20 | 0) + .5) / 20));
+      // bare wall: no snow, no roof, and no door or window there
+      const wall = grid.find(([x, y]) => cabin.solidAt(x, y) && !cabin.snowAt(x, y) && y > cabin.y - cabin.hh * cabin.k && cabin.trickAt(x, y)?.mild);
+      tap(...wall); for (let i = 0; i < 90 && !cabin.open; i++) wait(1); out.bareWall = cabin.open > 0 && !(cabin.dark > 0); // a knock, and someone comes out
       tap(...onSheet(tree, tree.sheet.w * .5, tree.sheet.h * .3)); out.tree = !!tree.br;
       tap(...onSheet(box, box.sheet.w * .45, box.sheet.h * .55)); out.candles = Lumi.candles().length;
       out.balls = loose().length;
       tap(...middle(cabin, door.box)); wait(20); out.door = cabin.open > 0;
       return out;
     });
-    assert.deepEqual(did, { front: true, side: true, bareWall: false, tree: true, candles: 2, balls: 0, door: true });
+    assert.deepEqual(did, { front: true, side: true, bareWall: true, tree: true, candles: 2, balls: 0, door: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  // Whatever stands in a scene answers a tap, so nothing looks like it should do something and then does not
+  for (const place of PLACES) test(`nothing you can touch in ${place} is dead`, async () => {
+    const { page, faults, close } = await open(null, null, `?place=${place}`, false, { width: 1440, height: 900 });
+    const dead = await page.evaluate(async () => {
+      const cv = Lumi.gl().canvas, v = Lumi.view(), found = new Set();
+      const things = Lumi.things().filter(t => t.solidAt && !(t.hollow && t.hollow(t.x, t.y - 5))).sort((a, b) => b.z - a.z); // grass is hollow all over, and never in the way
+      for (let y = 5; y < 900; y += 10) for (let x = 5; x < 1440; x += 10) {
+        const X = v.x + x / 1440 * v.w, Y = v.y + y / 900 * v.h, t = things.find(t => t.solidAt(X, Y) || t.snowAt(X, Y));
+        cv.dispatchEvent(new PointerEvent('pointermove', { clientX: x, clientY: y, pointerType: 'mouse' }));
+        const lamp = Lumi.lamps().some(l => l.hit(X, Y)), hand = cv.style.cursor;
+        // past the far end of the snow there is only scenery, which may let a tap through to the sky or the water
+        if (t && t.z > -600 && !lamp && hand !== 'pointer' && !t.snowAt(X, Y)) found.add(`${x},${y}: ${t.z}`);
+      }
+      return [...found];
+    });
+    assert.deepEqual(dead, []);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Québec City a tap on the slide sends a toboggan down, and its lights go out and on again', async () => {
+    const { page, faults, close } = await open(null, null, '?place=quebec', false, { width: 1440, height: 900 });
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), { parts } = Lumi.scene(), out = {};
+      const [ramp, ...hoops] = [parts.ramp, ...parts.hoops].map(s => Lumi.things().find(t => t.sheet === s));
+      ramp.trickAt(ramp.x, ramp.y - 100).trick();
+      out.ride = visitors.acts.some(a => a.n === 'ride');
+      const dark = new Set(); for (let i = 0; i < 90; i++) { step(1); hoops.forEach((h, j) => h.lit < 0.3 && dark.add(j)); }
+      out.dark = dark.size; step(120); out.lit = hoops.every(h => h.lit > 0.95);
+      // the riders are still in view, so no other toboggan can start, but the lights answer
+      ramp.trickAt(ramp.x, ramp.y - 100).trick(); step(25); out.again = [visitors.acts.some(a => a.n === 'ride'), hoops.every(h => h.lit < 0.3)];
+      return out;
+    });
+    assert.deepEqual(did, { ride: true, dark: 3, lit: true, again: [true, true] });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('what you made stays while you play, and snow covers it once nobody has touched it for ten minutes', async () => {
+    const { page, faults, close } = await open();
+    const did = await page.evaluate(async () => {
+      const { bury, touched } = await import('./engine/bury.js'), { builtIn } = await import('./engine/keep.js');
+      const v = Lumi.view(), x = v.x + v.w / 2, mine = () => Lumi.balls().filter(b => !b.lan).length, out = {};
+      const minutes = n => { for (let i = 0; i < n * 60; i++) bury(1); step(3); dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); };
+      const a = Lumi.mk(x, 330, 50), b = Lumi.mk(x, 332, 36); b.on = a; b.dress = 1; Lumi.mk(x - 90, 250, 30);
+      Lumi.candles().push({ x: x + 90, z: 330, y: 0 });
+      Lumi.balls().find(b => b.lan).dead = 1; // one is missing from the lantern that belongs here
+      for (let i = 0; i < 12; i++) { minutes(1.5); touched(); } // somebody plays now and then, for 18 minutes
+      out.played = [mine(), a.low || 0, Lumi.candles().length];
+      minutes(5); out.sinking = a.low > 20 && mine() === 3;
+      minutes(5); out.gone = [mine(), Lumi.candles().length, Lumi.balls().length, builtIn('inari')];
+      return out;
+    });
+    assert.deepEqual(did, { played: [3, 0, 2], sinking: true, gone: [0, 1, 17, false] });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('it snows while the page is closed', async () => {
+    const saved = ago => JSON.stringify({ t: Date.now() - ago * 60_000, q: 0, b: [[1, 900, 300, 40, 1, 0, 0, 0, 0, 0], [2, 900, 302, 30, 1, 1, 0, 0, 0, 0]], c: [] });
+    for (const [ago, balls, low] of [[1, 2, false], [6, 2, true], [11, 0, false]]) {
+      const { page, faults, close } = await open(saved(ago));
+      const seen = await page.evaluate(() => { const mine = Lumi.balls().filter(b => !b.lan); return [mine.length, mine.some(b => b.low > 0)]; });
+      assert.deepEqual(seen, [balls, low], `${ago} minutes`);
+      assert.deepEqual(faults, []);
+      await close();
+    }
+  });
+
+  test('a reload does not bury a snowman any deeper', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(async () => {
+      const { bury } = await import('./engine/bury.js');
+      Lumi.mk(Lumi.view().x + 200, 300, 40);
+      for (let i = 0; i < 5 * 60; i++) bury(1);
+    });
+    const low = () => page.evaluate(() => Lumi.balls().find(b => !b.lan)?.low), first = await low();
+    for (let i = 0; i < 2; i++) { await page.reload(); await page.waitForFunction(() => window.Lumi, null, { polling: 50 }); }
+    const last = await low();
+    assert.ok(first > 10 && Math.abs(last - first) < 4, `${first}, then ${last}`);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a sixth candle never takes the place of the lantern that belongs in Inari', async () => {
+    const { page, faults, close } = await open();
+    const did = await page.evaluate(() => {
+      const box = Lumi.things().find(t => t.tray), v = Lumi.view(), cv = Lumi.gl().canvas;
+      for (let i = 0; i < 6; i++) {
+        for (const type of ['pointerdown', 'pointerup']) cv.dispatchEvent(new PointerEvent(type, { clientX: (box.x - v.x) / v.w * innerWidth, clientY: (box.y - 14 - v.y) / v.h * innerHeight, pointerType: 'mouse', pointerId: 1, button: 0 }));
+        step(2);
+      }
+      return [Lumi.candles().length, Lumi.candles().filter(c => c.home).length];
+    });
+    assert.deepEqual(did, [5, 1]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a page closed after an hour in the background saves nothing', async () => {
+    const { page, faults, close } = await open();
+    const saved = await page.evaluate(() => {
+      const leave = () => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false })), real = Date.now;
+      Lumi.mk(Lumi.view().x + 200, 300, 30); step(1); leave();
+      const before = localStorage.getItem('lumi2:inari') !== null;
+      Date.now = () => real() + 36e5; leave(); // no frame has run since
+      return [before, localStorage.getItem('lumi2:inari')];
+    });
+    assert.deepEqual(saved, [true, null]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('nothing stays saved once snow has covered it', async () => {
+    const old = `{"t":${Date.now() - 11 * 60_000},"q":0,"b":[[1,900,200,15,1,0,0,0,0,0]],"c":[]}`;
+    const { page, faults, close } = await open();
+    const did = await page.evaluate(async old => {
+      const { bury } = await import('./engine/bury.js'), { tidy } = await import('./engine/keep.js');
+      const here = 'lumi2:inari', leave = () => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+      const now = old.replace(/\d+/, Date.now());
+      localStorage.setItem('lumi2:york', old); localStorage.setItem('lumi2:reine', '{"b":[],"c":[]}'); localStorage.setItem('lumi2:wengen', now);
+      localStorage.setItem('lumi2:quebec', old.slice(0, 20)); localStorage.setItem('lumi2:zakopane', old.replace(/\d+/, Date.now() + 36e5)); // cut short, and from a clock set back since
+      const others = ['york', 'reine', 'wengen', 'quebec', 'zakopane'];
+      tidy(others);
+      const elsewhere = others.map(id => localStorage.getItem('lumi2:' + id) !== null);
+      Lumi.mk(Lumi.view().x + 200, 300, 30); leave();
+      const played = localStorage.getItem(here) !== null;
+      for (let i = 0; i < 11 * 60; i++) bury(1);
+      leave();
+      return { elsewhere, played, covered: localStorage.getItem(here) };
+    }, old);
+    assert.deepEqual(did, { elsewhere: [false, false, true, false, false], played: true, covered: null });
     assert.deepEqual(faults, []);
     await close();
   });
@@ -952,7 +1092,7 @@ describe('the page', { concurrency: 4 }, () => {
       const go = (what, persisted) => dispatchEvent(new PageTransitionEvent(what, { persisted }));
       go('pagehide', true);
       const later = JSON.parse(localStorage.getItem(key)); // another visit rolls a ball
-      later.b.push([99, 700, 300, 30, 0.5, 0, 0, 0, 0]);
+      later.b.push([99, 700, 300, 30, 0.5, 0, 0, 0, 0, 0]);
       localStorage.setItem(key, JSON.stringify(later));
       const before = loose(); go('pageshow', true); const back = loose(); go('pagehide', true);
       return { before, back, saved: JSON.parse(localStorage.getItem(key)).b.length === later.b.length };

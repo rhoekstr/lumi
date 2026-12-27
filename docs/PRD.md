@@ -15,13 +15,23 @@ Robert has played the Lapland prototype and loves the scene, the northern lights
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place.
-- **It launches with three places:** Inari, Xuexiang and York.
+- **It was to launch with three places:** Inari, Xuexiang and York. Eleven are done, so `docs/PLAN.md` asks again.
 - **Until launch, the address shows an early draft,** marked as one and hidden from search engines.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
 - **Drawn with WebGL,** an agreed exception to the usual SVG rule. Stickers and the map stay SVG.
 - **Music comes later.** It is not in the first version.
+
+## What Lumi is for
+
+Robert, December 27, 2026. This settles most questions about places, and wins over anything older in this document or in `docs/places/`.
+
+- **It celebrates cultures, with joy and coziness.** Politics, or something bad that once happened in a place, is no reason to leave the place out.
+- **Show a place's cultural history, not its modern development.** A scene does not have to look like today. When a choice is open, take the older, warmer thing.
+- **Generally supported is good enough.** Check facts as well as we can from here. Nobody local has to approve a scene.
+- **The only line is gross or offensive misrepresentation.**
+- **The first ideas for each place were drafts.** Drop or swap them freely.
 
 ## The look
 
@@ -37,13 +47,13 @@ The engine uses `blend: [.30, .08]`, down from `[.46, .15]` in the prototype. Co
 
 ## Playing with snow
 
-- **Scoop** from the ground, roofs, posts, fences, trees and anything else that holds snow. The bare surface shows underneath, and the snow slowly grows back.
+- **Scoop** from the ground, roofs, posts, fences, trees and anything else that holds snow. The bare surface shows underneath, and the snow grows back, slowly while you play.
 - **Roll** a ball along the ground and it grows and leaves a trail.
 - **Stack** two or more and they become a snowman with a face, a scarf and a hat. Tap the head to change the hat.
 - **Throw** by flicking. A ball splats on walls, knocks snow off trees and can put out a lantern.
 - **Build a snow lantern,** in Inari only: place a candle and pack snowballs around it. It is hollow, with a way in at the front, gaps between the balls and an open top, so the candle has air and the heat gets out. It glows from inside.
 - **Apart from snowmen, everything you can build or light belongs to the place.** Each place gets something of its own, or nothing.
-- **Snowmen stay.** What you build in a place is there when you come back on the same device. Because visits start somewhere random, the map marks the places where you have built something, so you can find it again.
+- **It stays while you play, and then the snow takes it back.** Two minutes after the last touch, the snow falls thicker and what you made begins to sink into it: tracks first, then loose snowballs, then snowmen and lanterns. After ten minutes the place is as it was, and until then the map marks the places where you have built something. It snows while the page is closed too. Robert asked for about ten minutes, and the rest is our choice.
 
 ## Things to touch
 
@@ -55,9 +65,12 @@ Everything here changes the light and the shadows, not just the picture.
 | A paper or silk lantern | It swings, and its light and shadows swing with it |
 | A tree or branch, above all in the foreground | It sways a little and drops its snow |
 | A lit window | The lights go out for 20 seconds |
-| A door | Someone comes out and walks to another door |
+| A door, or the wall around it | Someone comes out and walks to another door |
+| A roof | Its snow slides off |
+| A lamp post | Its lamp goes out, or its lanterns swing |
+| Anything else that stands in the scene | It drops its snow. Dry grass, and scenery beyond the snow, let a tap through |
 | A passer-by | They notice you |
-| The sky | Something small, such as a shooting star |
+| The sky | Something small, such as a shooting star, where you touched it |
 | Still water | A ring spreads and breaks up the reflections |
 | The map | The paper map opens |
 | The mailbox, or its local equivalent | The travel sticker |
@@ -70,7 +83,8 @@ Open fires are not decided. Suggestion: a tap sends up sparks and the fire flare
 Robert asked for the interaction to be cleaner. In practice:
 
 - **One gesture, one meaning.** Tap makes a thing do its trick. Press and drag moves snow. The prototype blurs these on trees, where a tap first makes a snowball and then deletes it.
-- **You always know what you will touch.** With a mouse, the thing under the pointer warms up slightly. On a phone, it reacts the moment your finger lands.
+- **Nothing looks touchable and then does nothing.** It does what it looks like it does, and you can see that it did: a slide sends a toboggan down. A test checks every place, as far back as the snow goes.
+- **You always know what you will touch.** With a mouse, the thing under the pointer warms up slightly, and the pointer is a hand only over things that answer. The sky answers too, but keeps the plain arrow. On a phone, it reacts the moment your finger lands.
 - **What you see is what you hit.** Touch areas follow the drawn shape and are at least 44 points across on a phone. In the prototype, tapping any part of a cabin's side wall counts as its window.
 - **Carrying is predictable.** Dragging up the screen rolls a ball into the distance, and lifting only happens over another ball or a wall. That is hard to guess. Try a clear lift, for example a quick upward pull, and test it with people who have not seen it.
 - **Balls do not grow while you carry them to a snowman.** Growth is for slow rolling on the ground.
@@ -200,8 +214,8 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 
 Stop at the end of each step and show Robert. The tasks for each step are in `docs/PLAN.md`.
 
-**Step 0. Set up.** Publish the early draft. Split the code into small files. Measure it on a real iPhone.
-*Done when* it plays on Robert's phone and he has the numbers.
+**Step 0. Set up.** Publish the early draft. Split the code into small files. Try it on a real iPhone.
+*Done when* it plays on Robert's phone.
 
 **Step 1. Get Lapland right.** The still view, the lighter paint, the roofs, the cleaner interaction and a proper phone layout.
 *Done when* Robert says this is the look. It becomes the standard for every other place.
@@ -233,8 +247,4 @@ Music or sound, an app, playing together, accounts, daytime scenes, moving aroun
 
 ## Questions for Robert
 
-1. **Open fires.** Khövsgöl has none, because fire there belongs in the stove (`docs/places/khovsgol.md`). Are sparks and a flare right where fires are real, such as Semonkong's cooking fires?
-2. **A picture of your snowman.** Should people be able to save one? It is easy to add and easy to share, but he has not asked for it.
-3. **Playing offline.** Lumi asks nothing of the network once it has loaded, so it could work without one, as Thallo does. Worth adding before launch?
-4. **Suzdal.** Is a cozy scene in Russia right, given its war on Ukraine? A Ukrainian village in the Carpathians is one alternative. Needed before its batch in Step 4.
-5. **Srinagar.** The map says "Kashmir, India", and Kashmir is disputed. Plain "Kashmir" takes no side.
+They are in one list, in `docs/PLAN.md` under "Waiting for Robert".

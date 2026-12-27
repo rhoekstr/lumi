@@ -9,7 +9,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 - **We look at the north edge of Khatgal,** the village at the south end of the lake, where fenced yards, log houses and gers meet the shore.
 - **The ice is new and dangerous in late December.** Horse sleds on the ice belong to late winter. In December 2026, officials put up "no entry" signs on the ice at Khatgal.
 - **The snow is thin and blown about.** It is a dry place, near −20 °C on an average December day.
-- **For Robert to decide:** giving up the open fires, what stands in for a mailbox, and whether to ask someone in Khatgal. See `docs/PLAN.md`.
+- **For Robert to decide:** giving up the open fires. See `docs/PLAN.md`.
 
 ## Which spot
 

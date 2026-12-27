@@ -3,10 +3,11 @@ import { world } from './world.js';
 import { Bb, Lc, Lp, draw, flick, light, maskTex, mood, quad, tex, tri, use } from './draw.js';
 import { GRID, NB, NL, progs } from './shaders.js';
 import { acts } from './surprises.js';
-import { LR, Rad, SLOTS, above, freeSlot, ptr, sy, tower, seat } from './balls.js';
+import { LR, Rad, SLOTS, above, foot, freeSlot, ptr, sy, tower, seat } from './balls.js';
 import { NX, NZ, h, hTex, surf } from './snowfield.js';
 import { api } from './engine.js';
 import { drawWater } from './water.js';
+import { STAYS } from './bury.js';
 
 /* ---------- Frame ---------- */
 let fb = {},
@@ -264,6 +265,7 @@ export function render() {
           z: c.z,
           em: 5 * flick(c.x, 0.15),
           fog: 0,
+          clip: 1,
           k: 0.6 * scaleAt(c.z)
         })
     });
@@ -326,12 +328,14 @@ export function render() {
     gl.uniform2f(u.uMix, ...api.blend);
   });
   gl.enable(gl.BLEND);
-  flakes(420, 3, 3, calm ? 16 : 44, -420, 0.55, calm ? 0 : 9);
+  // it falls thicker while it covers things
+  const thick = calm ? 1 : 1.25 + 0.75 * clamp((world.quiet - STAYS) / 40, 0, 1);
+  flakes(420 * thick, 3, 3, calm ? 16 : 78, -420, 0.55, calm ? 0 : 9);
   points(world.bits, p => [p.x, groundY(p.z) - p.y, p.s, p.z, 0.95, 0.97, 1, (1 - p.t / p.l) * (p.up ? 0.35 : 0.9)]);
   if (!calm) {
-    flakes(300, 11, 4.4, 70, -60, 0.7, 14);
-    flakes(90, 23, 8, 112, 260, 0.42, 26);
-    flakes(12, 31, 26, 165, 400, 0.1, 40);
+    flakes(300 * thick, 11, 4.4, 125, -60, 0.7, 14);
+    flakes(90 * thick, 23, 8, 200, 260, 0.42, 26);
+    flakes(12, 31, 26, 290, 400, 0.1, 40);
   }
 }
 function one(b) {
@@ -343,7 +347,13 @@ function one(b) {
   gl.uniform4f(u.uR, b.x - R, y - R, R * 2, R * 2);
   gl.uniform4f(u.uQ, 0, 0, 0, 0);
   gl.uniform4f(u.uC, b.x, b.y, b.z, R0);
-  gl.uniform4f(u.uP, 0, (b.lan ? 0.26 : 0) + (world.warm && world.warm.ball === b ? 0.85 : 0), b.seed, b.on ? 1 : 0);
+  gl.uniform4f(
+    u.uP,
+    0,
+    (b.lan ? 0.26 : 0) + (world.warm && world.warm.ball === b ? 0.85 : 0),
+    b.seed,
+    b.on && !foot(b).low ? 1 : 0
+  );
   gl.uniformMatrix3fv(u.uRo, false, b.m);
   gl.uniform1i(u.uI, i < 0 ? 99 : i);
   tri();
@@ -368,7 +378,7 @@ function dress(t) {
     ly = clamp((ptr.y - hy) / 500, -1, 1) * hr * 0.1,
     z = hd.z + hr * 1.1,
     wave = (calm ? 0 : 1) * Math.sin(world.time * 7) * 0.35 * Math.max(0, 1 - Math.abs((world.time % 19) - 1.2)) + wb,
-    D = (s, x, y, o) => draw(s, x, y, { fog: 0, sz: hd.z, z, ...o });
+    D = (s, x, y, o) => draw(s, x, y, { fog: 0, sz: hd.z, z, clip: t[0].low ? 1 : 0, ...o }); // what is under the snow is hidden
   D(p.arm, bd.x - br * 0.82, by - br * 0.25, {
     px: 1,
     py: 0.8,

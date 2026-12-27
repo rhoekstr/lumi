@@ -3,6 +3,7 @@ import { CX, CZ, NX, NZ, dent, h, h0, puff, surf } from './snowfield.js';
 import { world } from './world.js';
 import { acts } from './surprises.js';
 import { splash } from './water.js';
+import { STAYS } from './bury.js';
 
 /* ---------- Balls, snowmen, snow lanterns ---------- */
 let bid = 1;
@@ -63,7 +64,7 @@ export const Rad = b => b.r * scaleAt(b.z),
     world.balls.push(b);
     return b;
   };
-const foot = b => {
+export const foot = b => {
   while (b.on) b = b.on;
   return b;
 };
@@ -77,7 +78,7 @@ export const sy = b => groundY(b.z) - b.y,
 // Where a ball of a lantern sits, from its candle. The ring at the bottom follows the ground, and each higher ring less.
 export function seat(c, [x, y, z]) {
   const k = scaleAt(c.z);
-  return [x * k, y * k + (surf(c.x + x * k, c.z + z * k) - c.y) * Math.max(0, 1 - y / 70), z * k];
+  return [x * k, y * k + (surf(c.x + x * k, c.z + z * k) - (c.low || 0) - c.y) * Math.max(0, 1 - y / 70), z * k];
 }
 export const freeSlot = c => {
   for (let i = 0; i < SLOTS.length; i++) if (!world.balls.some(b => b.lan === c && b.slot === i)) return i;
@@ -232,29 +233,35 @@ export function letGo(b) {
     if (!toLantern(b, 110) && o) stackOn(b, o);
   }
 }
-let healRow = 0; // the row of snow that fills in next
+let healRow = 0, // the row of snow that fills in next
+  healed = false;
 export function step(dt) {
+  const fill = world.quiet > STAYS ? 0.022 : 0.002; // tracks last minutes while somebody plays, then about one
   for (let q = 0; q < 6; q++) {
     healRow = (healRow + 1) % NZ;
     for (let i = 0, k = healRow * NX; i < NX; i++, k++) {
       const d = h0[k] - h[k];
       if (d) {
-        h[k] = Math.abs(d) < 0.05 ? h0[k] : h[k] + d * 0.022;
-        world.hDirty = true;
+        h[k] = Math.abs(d) < 0.05 ? h0[k] : h[k] + d * fill;
+        healed = true;
       }
     }
+    if (healRow || !healed) continue;
+    healed = false; // the picture of it is sent over once for all the rows, since so little changes
+    world.hDirty = true;
   }
   for (const l of world.lamps) l.step(dt);
   for (const t of world.things) t.bend && t.spring(dt);
   for (const c of world.candles) {
     if (c !== world.tray) {
-      const s = surf(c.x, c.z);
+      const s = surf(c.x, c.z) - (c.low || 0);
       c.vy = (c.vy || 0) - 1500 * dt;
       c.y = Math.max(s, (c.y ?? s) + c.vy * dt);
       if (c.y === s) c.vy = 0;
     }
     const n = world.balls.filter(b => b.lan === c && b.fly >= 1).length;
     c.glow = mix(c.glow ?? 0, 0.6 + (0.5 * n) / SLOTS.length + (n === SLOTS.length ? 0.4 : 0), Math.min(1, dt * 2));
+    if (c.low) c.glow *= clamp(1.6 - c.low / (32 * scaleAt(c.z)), 0, 1); // the snow puts the flame out
     if (n === SLOTS.length && !c.done) {
       c.done = 1;
       c.glow = 2.4;
@@ -341,7 +348,7 @@ export function step(dt) {
     b.z += b.vz * dt;
     b.y += b.vy * dt;
     const G = surf(b.x, b.z),
-      rest = G + R * 0.78;
+      rest = G + R * 0.78 - (b.low || 0);
     if (b.thrown) {
       for (const l of world.lamps)
         if (Math.abs(b.z - l.z) < 60 && l.hit(b.x, sy(b))) {

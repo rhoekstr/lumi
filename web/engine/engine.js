@@ -10,10 +10,11 @@ import { openFrame, render, view } from './frame.js';
 import { openSnowfield, settle } from './snowfield.js';
 import { openShaders } from './shaders.js';
 import { Sheet, oval } from './sheet.js';
-import { builtIn, fresh, load, save } from './keep.js';
+import { builtIn, catchUp, fresh, load, save, tidy } from './keep.js';
 import { look, onCancel, onDown, onLeave, onMove, onUp, putDown } from './hands.js';
 import { openKeys, stepHand } from './keys.js';
 import { runLater } from './later.js';
+import { bury, covering, touched } from './bury.js';
 
 let raf = 0,
   tp = 0,
@@ -22,9 +23,14 @@ let raf = 0,
   patience = 600, // frames of easy going before the picture gets sharper again
   sharpened = false, // whether the last change was for the sharper
   healT = 0,
+  healTurn = 0,
   unsettled = 0; // seconds until the ground follows a change of shape
 function tick(dt) {
-  if (!world.still) world.time += dt;
+  if (!world.still) {
+    world.time += dt;
+    if (bury(dt)) save(); // or the map would still say something stands here
+  }
+  world.seen = Date.now();
   if (unsettled > 0 && (unsettled -= dt) <= 0) {
     settle();
     tp = 0; // this frame is slow, but it says nothing about the device
@@ -37,7 +43,7 @@ function tick(dt) {
   if ((healT += dt) > 0.5) {
     healT = 0;
     look();
-    world.things.forEach(t => t.heal());
+    if (covering() || ++healTurn % 4 === 0) world.things.forEach(t => t.heal()); // slower while somebody plays
   }
   const n = Math.ceil(dt / 0.012);
   for (let i = 0; i < n; i++) step(dt / n);
@@ -117,7 +123,11 @@ export function start(canvas, place, { still = false } = {}) {
   addEventListener('resize', () => (world.needView = true));
   addEventListener('pagehide', putDown); // which saves
   // The Back button can bring this page back as it was left. Something newer may have been built here since
-  addEventListener('pageshow', e => e.persisted && !still && load() && gather());
+  addEventListener('pageshow', e => {
+    if (!e.persisted || still) return;
+    load() || catchUp();
+    gather();
+  });
   cv.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     cancelAnimationFrame(raf);
@@ -132,7 +142,9 @@ export function start(canvas, place, { still = false } = {}) {
   document.addEventListener('visibilitychange', () => {
     cancelAnimationFrame(raf);
     tp = 0;
-    if (!document.hidden) raf = requestAnimationFrame(loop);
+    if (document.hidden) return;
+    catchUp();
+    raf = requestAnimationFrame(loop);
   });
   raf = requestAnimationFrame(loop);
 }
@@ -141,6 +153,7 @@ export function start(canvas, place, { still = false } = {}) {
 export const api = {
   blend: [0.3, 0.08],
   builtIn,
+  tidy,
   fire,
   mk,
   gl: () => gl,
@@ -152,6 +165,7 @@ export const api = {
   candles: () => world.candles,
   fresh: () => {
     putDown();
+    touched();
     fresh();
     save();
   },

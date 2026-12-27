@@ -1,4 +1,5 @@
 // A shooting star any place's sky can have. Draw it before the hills.
+//   x, y        where it passes, if someone touched the sky
 //   low, left   the lowest it may start, and how far along the view at the least, from 0 to 1. For places with high mountains
 import { Sheet, box } from '../engine/sheet.js';
 import { rnd } from '../engine/stage.js';
@@ -7,13 +8,16 @@ import { world } from '../engine/world.js';
 
 const streak = new Sheet(200, 6, { ss: 1 });
 let star = null;
-export function shootingStar({ low = 150, left = 0.2 } = {}) {
-  const v = world.view;
+export function shootingStar({ low = 150, left = 0.2, x, y } = {}) {
+  const v = world.view,
+    d = Math.random() < 0.5 ? 1 : -1,
+    lowest = Math.max(v.y + 40, low);
   star = {
     t: 0,
-    x: v.x + v.w * rnd(left, 0.8),
-    y: rnd(v.y + 14, Math.max(v.y + 40, low)),
-    d: Math.random() < 0.5 ? 1 : -1
+    // half a second in, when it is brightest, it is at the finger, or above it where that is behind a hill
+    x: x === undefined ? v.x + v.w * rnd(left, 0.8) : x - d * 310,
+    y: y === undefined ? rnd(v.y + 14, lowest) : Math.min(y, lowest) - 100,
+    d
   };
   return { step: t => ((star.t = t), t < 1.1 || ((star = null), false)) };
 }

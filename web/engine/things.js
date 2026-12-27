@@ -45,12 +45,14 @@ export class Thing {
     return this.at(this.sheet.over.cover(), u, v) > 90 && m.d[((v * m.h) | 0) * m.w + ((u * m.w) | 0)] > 120;
   }
   // What a tap here does. `spots` are parts of the sheet with a trick of their own, each { box: [x, y, wide, high], act },
-  // `touch` is a trick for the whole thing, and anything that bends can be shaken.
+  // `touch` is a trick for the whole thing. Anything else that bends, holds snow or is `solid` gets shaken, so nothing is dead.
+  // `mild` gives way to a small thing with a trick of its own under the same fingertip.
   trickAt(x, y) {
     const spot = this.spots && this.spots.find(s => this.inBox(s.box, x, y));
     if (spot) return { trick: spot.act, spot };
     if (this.touch) return { trick: () => this.touch() };
-    return this.bend ? { trick: () => this.shake(x, y) } : null;
+    const trick = () => this.shake(x, y);
+    return this.bend ? { trick } : this.solid || this.mask ? { trick, mild: 1 } : null;
   }
   // Whether a point is in a box on the sheet, once the box is at least `least` to each side of its middle
   inBox([a, b, w, h], x, y, least = 0) {
@@ -119,9 +121,9 @@ export class Thing {
     return n * 9 * this.k * this.k;
   }
   shake(x, y, f = 1) {
-    // snow lets go in clumps and the whole thing sways
-    if (!this.bend) return;
-    this.bv = (this.bv || 0) + (Math.random() < 0.5 ? -1 : 1) * this.bend * f * 9;
+    // snow lets go in clumps, and a thing that bends sways
+    puff(x, groundY(this.z) - y, this.z + 14, 6, 40, 7);
+    if (this.bend) this.bv = (this.bv || 0) + (Math.random() < 0.5 ? -1 : 1) * this.bend * f * 9;
     const s = this.sheet,
       m = this.mask;
     if (!m) return;
@@ -199,6 +201,12 @@ export const standIn = things => (sheet, x, z, o) => {
   return t;
 };
 
+// What flies up from a light as it goes out
+export function sparks(x, y, z) {
+  for (let i = 0; i < 9; i++)
+    world.bits.push({ x, y, z, vx: rnd(-8, 8), vy: rnd(18, 60), vz: 0, s: rnd(5, 10), l: rnd(0.9, 1.8), t: 0, up: 1 });
+}
+
 export class Lamp {
   // a hanging light: it swings when touched, and some kinds go out for a while
   constructor(o) {
@@ -252,20 +260,7 @@ export class Lamp {
     if (this.next) later(0.12, () => this.next.poke(f * 0.8)); // the one hanging below follows
     if (this.tap === 'douse' && this.out <= 0) {
       this.out = 20;
-      const [x, y] = this.pos();
-      for (let i = 0; i < 9; i++)
-        world.bits.push({
-          x,
-          y,
-          z: this.z + 4,
-          vx: rnd(-8, 8),
-          vy: rnd(18, 60),
-          vz: 0,
-          s: rnd(5, 10),
-          l: rnd(0.9, 1.8),
-          t: 0,
-          up: 1
-        });
+      sparks(...this.pos(), this.z + 4);
     }
   }
   // a point on the lamp, this far below what it hangs from

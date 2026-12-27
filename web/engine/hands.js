@@ -8,6 +8,7 @@ import { api } from './engine.js';
 import { later } from './later.js';
 import { save } from './keep.js';
 import { ring } from './water.js';
+import { touched } from './bury.js';
 
 const MOVED = 9, // a finger that slides this many points means to drag
   HOLD = 0.25, // and so does one that rests this many seconds
@@ -37,15 +38,17 @@ function under(x, y) {
   const z = zAt(y);
   if (z > -600) return { ground: clamp(z, Z0, zMax()) };
   const { water } = world.scene;
-  if (water && y > water.y) return { trick: () => ring(x, y) };
+  // a ring only where the water shows, not behind a rock or a boat. What stands beyond -900 is the far shore
+  if (water && y > water.y && !world.things.some(t => t.z > -900 && t.solidAt && t.solidAt(x, y)))
+    return { trick: () => ring(x, y) };
   const sky = world.scene.sky && world.scene.sky(x, y);
-  return sky ? { trick: () => fire(sky) } : {};
+  return sky ? { sky, trick: () => fire(sky, { x, y }) } : {};
 }
 // A fingertip covers more than a point, so a small thing answers from a little outside its shape.
 // `beside` keeps what is right under the finger, for when it turns out to be a drag.
 function near(x, y, least) {
   const k = under(x, y);
-  if (!least || k.lamp || k.ball || (k.thing && k.trick)) return k;
+  if (!least || k.lamp || k.ball || (k.thing && k.trick && !k.mild)) return k;
   for (const lamp of world.lamps) if (lamp.hit(x, y, least)) return { lamp, trick: () => lamp.poke(), beside: k };
   for (const thing of order()) {
     if (k.thing && k.thing.z > thing.z) break;
@@ -102,7 +105,12 @@ function tapGround(x, z) {
   } else Object.assign(b, { vy: 240, vx: rnd(-30, 30), vz: rnd(10, 40) });
 }
 function newCandle(x, z, y) {
-  if (world.candles.length >= 5) world.candles.shift().lost = 1;
+  // the oldest makes room, but never the one that belongs to the place
+  if (world.candles.length >= 5)
+    world.candles.splice(
+      world.candles.findIndex(c => !c.home),
+      1
+    )[0].lost = 1;
   const c = { x, z, y, glow: 0.4 };
   world.candles.push(c);
   return c;
@@ -147,6 +155,7 @@ function take(moved) {
     b.on = null;
     b.dress = 0;
     b.lift = up ? b.z : undefined;
+    b.low = 0;
     world.held = b;
   } else if (k.snow) {
     world.held = scoop(k.thing, x, y, z => ({ src: k.thing, lift: z }));
@@ -158,6 +167,7 @@ function take(moved) {
   if (press.took) world.warm = null;
 }
 function down(x, y, reach) {
+  touched();
   Object.assign(ptr, { x, y, vx: 0, vy: 0, t: performance.now() });
   const mine = (press = { x, y, k: near(x, y, reach) });
   world.warm = press.k;
@@ -214,7 +224,7 @@ function up(calledOff) {
   } else if (!calledOff) {
     if (k.trick) k.trick();
     else if (k.snow)
-      scoop(k.thing, x, y, () => ({ vy: 30, vz: 70, vx: rnd(-20, 20) })); // a clump comes loose and rolls off
+      scoop(k.thing, x, y, () => ({ r: 12, vy: 170, vz: 90, vx: rnd(-30, 30) })); // a clump jumps loose and rolls off
     else if (k.ground !== undefined) tapGround(x, k.ground);
   }
   save();
@@ -247,10 +257,11 @@ export function onMove(e) {
   look();
 }
 // What the mouse rests on. Figures walk past under it, so the engine asks again now and then.
+// The sky answers too, but a hand over every hill and mountain would promise too much.
 export function look() {
   if (finger !== null || !mouse) return;
   const k = (world.warm = under(...at(mouse)));
-  cv.style.cursor = k.trick ? 'pointer' : k.snow || k.ground !== undefined ? 'grab' : 'default';
+  cv.style.cursor = k.trick && !k.sky ? 'pointer' : k.snow || k.ground !== undefined ? 'grab' : 'default';
 }
 const lift = (e, calledOff) => {
   if (e.pointerId !== finger) return;

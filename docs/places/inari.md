@@ -4,7 +4,7 @@ Checked on December 26, 2026. Every linked page was opened. "Unconfirmed" means 
 
 ## In short
 
-The scene was corrected to match these notes. What is still open is in the "Waiting for Robert" list in `docs/PLAN.md`: Sámi place names, what the sleigh ride is, and a check by someone in Inari.
+The scene was corrected to match these notes.
 
 ## Buildings
 
@@ -235,4 +235,4 @@ The Sámi Duodji association says it is hard to set one rule for outsiders who a
 - No "magical" or "mythical" people in the text, and no northern lights legend presented as Sámi.
 - Do not label anyone in the scene as Sámi, and do not hint at it through clothes.
 
-Whether to invite a comment from Inari is still open. The Sámi Parliament's address is info@samediggi.fi. Nobody has been contacted.
+The Sámi Parliament's address is info@samediggi.fi. Nobody has been contacted.

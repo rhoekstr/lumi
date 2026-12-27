@@ -11,8 +11,6 @@ The scene is College Green today, on a rare night of snow. We stand on the lawn 
 - The notice board and the map board are ours. The green does have public boards.
 - The street, the houses and the green stand closer together than they do.
 
-What is still open is in the "Waiting for Robert" list in `docs/PLAN.md`.
-
 ## Which street
 
 | Place | Lamps not listed as LED (2024) | View of the Minster | Open ground for snow |

@@ -4,7 +4,7 @@ A small, free web game about playing in the snow by lantern light, in real place
 
 **Play the early draft at [lumi.awrylabs.com](https://lumi.awrylabs.com/).** It has eleven places so far: Inari in Finnish Lapland, Xuexiang in northeast China, York in England, Woodstock in Vermont, Khövsgöl in Mongolia, Reine in Norway, Wengen in Switzerland, Québec City in Canada, Zakopane in Poland, Ilulissat in Greenland, and Ushuaia in Argentina. Expect rough edges. Play with a finger, a mouse or the keyboard.
 
-No account, no ads, no tracking. What you build, and the last place you were in, stay on your device.
+No account, no ads, no tracking. What you build stays on your device until the snow covers it, about ten minutes after you last play there. It is deleted then, or the next time you open Lumi after that. The last place you were in stays there too.
 
 ## Run it
 

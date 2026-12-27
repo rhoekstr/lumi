@@ -166,7 +166,7 @@ Sources are in the sections above.
 
 - The south part of the terrace on a still, cold evening in a good snow year, looking south. River and railing on the left, a striped kiosk, the lit slide, a white hill, a stone wall with town houses above it, and two huts at the slide's foot.
 - **Changed on purpose.** No hotel, flags, cannon, fort, signs or names. Far fewer people. Kiosk, slide and houses stand closer together than they do. The slide ends sooner, and only one toboggan comes down at a time. The second kiosk, the steps and the snow fences along the lanes are left out. The café hut is plain and has only a cup on its sign. The mailbox and the poster column are ours, since none was found there. The map board stands in for the low green stand by the steps. The three firs and the smaller hut are ours too.
-- **Light.** Five lamp posts with white globes, the hoops of small lamps over the slide, a soft light under the kiosk's roof, windows in the houses, the café's window and lamp, and the lamp on the map board. All electric. A tap puts out one lamp post, a hanging lamp, the café's window, a third of the slide, the kiosk or the row of houses.
+- **Light.** Five lamp posts with white globes, the hoops of small lamps over the slide, a soft light under the kiosk's roof, windows in the houses, the café's window and lamp, and the lamp on the map board. All electric. A tap puts out one lamp post, a hanging lamp, the café's window, the kiosk or the row of houses. A tap on the slide sends a toboggan down, and its lamps go out and on again as it passes.
 - **Who passes.** A grown-up and a child on a toboggan, who come down the slide, stop, get off and pull it away. Two people with hot drinks. A neighbor who goes home to one of the huts. A barred owl, on the smaller hut's roof. Wind that lifts the loose snow. A shooting star, and snow sliding off a roof or down from a tree.
 - **On the river,** broken plates of ice drift by. No ship.
 - **Not shown.** Bonhomme, the ice canoes, horses, sugar on snow, soldiers, fur traders and the arrow sash.
@@ -200,7 +200,7 @@ The kiosk's striped roof with snow on it. Under it, the river with ice, the lit 
 
 1. **Is it all right to turn our back on the hotel?** We think the slide says "Québec" well enough.
 2. **Globes instead of lanterns: yes or no?** For true lanterns, the scene must move to Place Royale and lose the slide.
-3. **Is the slide right?** Riders come down by themselves, and a tap puts out a third of the hoops.
+3. **Is the slide right?** Settled: riders come down by themselves, and a tap sends one down.
 4. **May one ship pass on the river?** The ferry crosses out of view, so there is none now.
 5. **Should a slip name the Huron-Wendat Nation?** Only with words that the Nation has checked.
 6. **Who could check this?** A local French speaker for the slips, and the slide's operator for its length and lights.
