@@ -805,8 +805,7 @@ function build() {
   post = O(parts.post, 230, -64, { k: 1.02, sink: 22, solid: 1, fog: 0 });
   board = O(parts.board, 0, -63, {
     k: 1.02,
-    px: 145 / 168, // its right edge, which is nailed to the post
-    up: 166,
+    px: 153 / 176, // its right edge
     sink: 0,
     solid: 1,
     fog: 0,
@@ -914,23 +913,23 @@ function buildParts() {
     s.fill(path('M66 94q22 -9 42 0q2 4 -4 4h-36q-6 0 -2 -4z'), SNOW, 6, 0, 0.8);
   }
   // The notice board, nailed to the lamp post
-  const slips = (parts.board = new Sheet(168, 130, { ss: 2.4, snow: 1 }));
+  const slips = (parts.board = new Sheet(176, 130, { ss: 2.4, snow: 1 }));
   {
     const s = slips,
       roll = dice(29);
-    block(s, 6, 26, 136, 92, 9, '#5d4330');
-    s.fill(box(13, 33, 122, 78, 1), '#4a3425', -1, 0, 0.05);
-    for (const y of [52, 72, 92]) s.ink(path(`M13 ${y}H135`), 1.3, 'rgba(20,10,5,.6)');
+    block(s, 14, 26, 136, 92, 9, '#5d4330');
+    s.fill(box(21, 33, 122, 78, 1), '#4a3425', -1, 0, 0.05);
+    for (const y of [52, 72, 92]) s.ink(path(`M21 ${y}H143`), 1.3, 'rgba(20,10,5,.6)');
     // [x, y, wide, high, how far it is turned, color, lines of writing]
     for (const [x, y, w, h, turn, color, lines] of [
-      [18, 38, 30, 36, -0.04, '#ecd9a6', 4],
-      [54, 36, 25, 27, 0.06, '#f4efe2', 3],
-      [86, 38, 21, 20, -0.07, '#e9d08a', 1],
-      [111, 37, 20, 32, 0.05, '#dfe6e6', 4],
-      [21, 80, 25, 25, 0.07, '#f4efe2', 3],
-      [53, 69, 29, 36, -0.03, '#f6f0de', 5],
-      [87, 64, 20, 41, 0.04, '#ecd9a6', 4],
-      [112, 77, 19, 25, -0.08, '#e9d08a', 2]
+      [26, 38, 30, 36, -0.04, '#ecd9a6', 4],
+      [62, 36, 25, 27, 0.06, '#f4efe2', 3],
+      [94, 38, 21, 20, -0.07, '#e9d08a', 1],
+      [119, 37, 20, 32, 0.05, '#dfe6e6', 4],
+      [29, 80, 25, 25, 0.07, '#f4efe2', 3],
+      [61, 69, 29, 36, -0.03, '#f6f0de', 5],
+      [95, 64, 20, 41, 0.04, '#ecd9a6', 4],
+      [120, 77, 19, 25, -0.08, '#e9d08a', 2]
     ])
       s.through([Math.cos(turn), Math.sin(turn), -Math.sin(turn), Math.cos(turn), x, y], () => {
         s.wash(box(1.5, 2.5, w, h), 'rgba(12,6,2,.5)');
@@ -939,7 +938,7 @@ function buildParts() {
           s.ink(path(`M4 ${9 + i * 6}H${w - 4 - roll(0, 7)}`), i ? 1.1 : 2, 'rgba(60,40,25,.75)');
         s.fill(oval(w / 2, 2.6, 1.9), '#b5382a', 2);
       });
-    cap(s, 6, 26, 136, 9, 11, 3, roll);
+    cap(s, 14, 26, 136, 9, 11, 3, roll);
   }
   // The map board: a little roofed shelter. It is flipped to show its left side, so the map is drawn mirrored.
   const sign = (parts.sign = new Sheet(326, 290, { ss: 1.8, snow: 1 }));
@@ -1660,7 +1659,8 @@ export default {
   layout(v) {
     const n = v.w < 1000;
     post.x = v.x + v.w * (n ? 0.16 : 0.145);
-    board.x = post.x - 2;
+    // Nailed to the lamp post, or low on the big pine where the picture is narrow
+    Object.assign(board, n ? { x: v.x + 160, z: 302, up: 66 } : { x: post.x - 2, z: -63, up: 166 });
     crate.x = post.x + (n ? 118 : 128);
     sign.x = v.x + v.w * (n ? 0.82 : 0.85);
     mail.x = v.x + v.w * (n ? 0.53 : 0.71);

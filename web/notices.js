@@ -1,7 +1,7 @@
 // The notice board, opened up: each place's slips of paper, pinned or taped to the planks.
 // A place gives a list of { look, title, html }. `true` marks the ones that are facts, and `strips` adds tear-off strips.
 const slip = ({ look, title, html, strips, true: fact }) =>
-  `<article class="slip ${look} ${fact ? 'pinned' : 'taped'}"><h3>${title}</h3>${html}` +
+  `<article class="slip ${look} ${fact ? 'pinned' : 'taped'}"><div class="sheet"><h3>${title}</h3>${html}</div>` +
   (strips ? `<div class="strips" aria-hidden="true">${`<span>${strips}</span>`.repeat(6)}</div>` : '') +
   '</article>';
 

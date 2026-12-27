@@ -21,8 +21,8 @@ describe('the page', { concurrency: 4 }, () => {
 
   // Frames only advance when a test asks, so a slow machine gives the same answer as a fast one.
   // Drawing is slow without a graphics card, so it is left out unless a test looks at the picture.
-  async function open(saved, before, link = '', drawn = false) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 700 } });
+  async function open(saved, before, link = '', drawn = false, screen = { width: 390, height: 700 }) {
+    const context = await browser.newContext({ viewport: screen, hasTouch: true });
     context.setDefaultTimeout(90_000); // GitHub's machine has no graphics card, and draws slowly
     const page = await context.newPage(), faults = [];
     page.on('pageerror', e => faults.push(e.message));
@@ -330,6 +330,48 @@ describe('the page', { concurrency: 4 }, () => {
     await again;
     await page.evaluate(() => step(2));
     assert.equal(await loose(page), 1);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a finger on the mailbox opens the sticker, and it stays open', async () => {
+    const { page, faults, close } = await open(null, null, '', false, { width: 390, height: 844 });
+    const spots = await page.evaluate(async () => {
+      const { api } = await import('./engine/engine.js'), v = Lumi.view(), mail = Lumi.things().find(t => t.touch === api.onmail || String(t.touch).includes('onmail')), found = [];
+      for (let x = 0; x < 390; x += 6) for (let y = 300; y < 844; y += 12) if (mail.solidAt(v.x + (x / 390) * v.w, v.y + (y / 844) * v.h)) found.push([x, y]);
+      return found;
+    });
+    assert.ok(spots.length > 8, `${spots.length} spots`);
+    for (const [x, y] of spots) {
+      await page.touchscreen.tap(x, y);
+      await page.waitForTimeout(20); // the click a browser makes of a tap comes a moment later
+      const opened = await page.evaluate(() => { const shown = [...document.querySelectorAll('dialog')].filter(d => d.open).map(d => d.id); document.querySelectorAll('dialog').forEach(d => d.close()); return shown; });
+      assert.deepEqual(opened, ['s'], `at ${x}, ${y}`);
+    }
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a new candle never lands behind something, nor moves on a reload', async () => {
+    const { page, faults, close } = await open();
+    const hidden = await page.evaluate(async () => {
+      const { groundY } = await import('./engine/stage.js'), { surf } = await import('./engine/snowfield.js'), v = Lumi.view(), w = innerWidth, h = innerHeight;
+      const tray = Lumi.things().find(t => t.tray), c = document.getElementById('c');
+      const go = (type, x, y) => c.dispatchEvent(new PointerEvent(type, { pointerId: 9, pointerType: 'mouse', bubbles: true, clientX: ((x - v.x) / v.w) * w, clientY: ((y - v.y) / v.h) * h }));
+      let bad = 0;
+      for (let i = 0; i < 120; i++) {
+        go('pointerdown', tray.x, tray.y - 30); go('pointerup', tray.x, tray.y - 30);
+        const n = Lumi.candles().at(-1), y = groundY(n.z) - surf(n.x, n.z) - 8;
+        if (Lumi.things().some(t => t.z > n.z && t.solidAt(n.x, y))) bad++;
+      }
+      go('pointerdown', tray.x, tray.y - 30); go('pointermove', tray.x - 60, tray.y - 90); go('pointermove', v.x, 860); step(1); go('pointerup', v.x, 860); step(3);
+      return bad;
+    });
+    assert.equal(hidden, 0);
+    const where = () => page.evaluate(() => Lumi.candles().map(c => [c.x | 0, c.z | 0])), before = await where();
+    await page.reload();
+    await page.evaluate(() => step(2));
+    assert.deepEqual(await where(), before);
     assert.deepEqual(faults, []);
     await close();
   });

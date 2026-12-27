@@ -105,13 +105,14 @@ function newCandle(x, z, y) {
   return c;
 }
 function tapTray() {
-  // somewhere in the open, away from the other candles
+  // somewhere in the open, away from the other candles, and not behind anything
   let best = [0, 0, -1];
+  const hidden = (x, z) => world.things.some(t => t.z > z && t.solidAt(x, groundY(z) - surf(x, z) - 8));
   for (let i = 0; i < 60 && best[2] <= 150; i++) {
     const x = world.view.x + world.view.w * rnd(0.2, 0.8),
       z = rnd(70, Math.min(330, zMax())),
       room = Math.min(...world.candles.map(c => Math.hypot(c.x - x, (c.z - z) * 0.6)));
-    if (room > best[2]) best = [x, z, room];
+    if (room > best[2] && !hidden(x, z)) best = [x, z, room];
   }
   const [x, z] = best;
   newCandle(x, z, surf(x, z) + 50);
@@ -166,7 +167,8 @@ function move(x, y, slack, pull) {
   const b = world.held;
   if (world.tray) {
     const z = clamp(zAt(y + 20), -560, zMax()),
-      X = clamp(x, world.view.x + 40, world.view.x + world.view.w - 40);
+      edge = 68 * scaleAt(z), // room for the lantern that may grow around it
+      X = clamp(x, world.view.x + edge, world.view.x + world.view.w - edge);
     Object.assign(world.tray, { x: X, z, y: surf(X, z) + 16 });
   } else if (b && b.src && b.src.snowAt(x, y)) {
     const n = b.src.carve(x, y, 26 * Math.max(0.6, b.src.k));

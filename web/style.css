@@ -402,7 +402,19 @@ dialog[open] {
 [hidden] {
   display: none !important;
 }
-@media (max-width: 700px) {
+@media (max-width: 860px) {
+  header {
+    column-gap: 14px;
+  }
+  nav {
+    gap: 6px;
+    margin-left: 0;
+  }
+  nav button {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 760px) {
   header {
     padding-inline: 16px;
     padding-bottom: 20px;
@@ -420,10 +432,6 @@ dialog[open] {
     bottom: max(14px, env(safe-area-inset-bottom));
     margin: 0;
     justify-content: center;
-    gap: 6px;
-  }
-  nav button {
-    padding: 0 12px;
   }
   .card {
     flex-direction: column;
