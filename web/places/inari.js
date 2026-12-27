@@ -543,10 +543,10 @@ function ground(x, z) {
     h += 19 * c.k * Math.exp(-q / 24) * k;
   }
   // snow gathers around the feet of whatever stands in the open
-  for (const [t, side] of feet) {
+  for (const [t, side, much = 1] of feet) {
     const X = (x - t.x) / t.k - side,
       Z = (z - t.z) / t.k;
-    if (X * X < 4000 && Z * Z < 8000) h += 19 * t.k * Math.exp(-(X * X) / 700 - (Z * Z) / 1300);
+    if (X * X < 4000 && Z * Z < 8000) h += 19 * much * t.k * Math.exp(-(X * X) / 700 - (Z * Z) / 1300);
   }
   for (const t of rails) {
     const X = (x - t.x) / t.k + 242, // from the first post. They stand 61 apart
@@ -694,7 +694,8 @@ function build() {
       pine(200, 400, 47, { bare: 0.5 }),
       pine(300, 560, 83),
       spruce(210, 460, 29, 0.95),
-      pine(360, 700, 57, { bare: 0.45 })
+      pine(360, 800, 57, { bare: 0.6 }),
+      pine(320, 760, 83, { bare: 0.6 })
     ],
     bi = [birch(260, 380, 9), birch(240, 360, 77)];
   const T = (x, z, s, k = 1, o = {}) => {
@@ -737,8 +738,8 @@ function build() {
   T(1095, -520, bi[0], 0.72, { bend: 0.045 });
   T(250, -400, bi[1], 0.8, { bend: 0.045 });
   bigL = T(0, 300, sp[4], 1.12, { bend: 0.02, flip: 0 });
-  bigR = T(1900, 210, sp[2], 1.2, { bend: 0.02, flip: 1 });
-  const trees = things.filter(t => t.z > -450);
+  bigR = T(1900, 210, sp[5], 1.2, { bend: 0.02, flip: 1 });
+  const trees = things.filter(t => t.z > -450); // only trees so far. The ones farther back are too small for a mound
   store = new Sheet(210, 270, { ss: 1.5, snow: 1 });
   {
     const s = store;
@@ -788,7 +789,7 @@ function build() {
     solid: 1,
     fog: 0,
     flip: 1,
-    px: 150 / 326,
+    px: 150 / 326, // the middle of the board. The sheet runs on to the right for the eave
     touch: () => () => api.onmap && api.onmap()
   });
   crate = O(parts.crate, 350, 170, { k: 1.1, sink: 12, solid: 1, fog: 0, tray: 1 });
@@ -820,8 +821,8 @@ function build() {
     shadow: false
   });
   things.push(...cabins);
-  // [thing, how far to the side its foot is]
-  feet = [[post, -19], [sign, -61], [sign, 63], [mail, 8], ...trees.map(t => [t, 0])];
+  // [thing, how far to the side its foot is, how much snow gathers]. The two big pines stand in a thin drift
+  feet = [[post, -19], [sign, -61], [sign, 63], [mail, 8], ...trees.map(t => [t, 0, t.z > 0 ? 0.4 : 1])];
   lamps = [
     new Lamp({
       sheet: parts.lamp,
@@ -1089,7 +1090,7 @@ function buildParts() {
   parts.hats = [knit, felt, rider];
   parts.bough = boughs(560, 380, 31, [
     [-10, 60, 235, 235, 12],
-    [-10, 10, 390, 110, 14],
+    [-10, 10, 285, 104, 14],
     [60, -20, 330, 30, 12]
   ]);
 }
@@ -1595,8 +1596,8 @@ export default {
     mail.x = v.x + v.w * (n ? 0.53 : 0.71);
     mail.z = n ? 30 : 46;
     mail.k = 0.98 * scaleAt(mail.z);
-    bigL.x = v.x + (n ? -84 : 6);
-    bigR.x = v.x + v.w - (n ? -88 : 2);
+    bigL.x = v.x + (n ? 14 : 6);
+    bigR.x = v.x + v.w - (n ? 10 : 2);
     const k = n ? 0.66 : 1;
     bouL.k = k;
     bouR.k = k * 0.9;

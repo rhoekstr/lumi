@@ -35,7 +35,6 @@ Niliaitta appears to be the Finnish word for a njalla, but the encyclopedia page
 
 **So which is it?** Ours is an aitta on several posts, not a njalla. The Sámi used that form too, so it needs no label as Sámi or Finnish. It is a working farm building, not a sacred or personal object, so showing it plainly seems respectful. That last point is a judgment, not a Sámi institution's ruling.
 
-**So**
 - In code, notes and alt text call it a "storehouse" or "aitta", never a "njalla".
 - Do not redraw it as a one-post njalla for effect. If one is ever wanted, follow the Siida building closely.
 
@@ -178,6 +177,7 @@ These are shops, not institutions, so treat this as good but not strong evidence
 - The village is at 68°54′20″ N, 27°01′40″ E ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Inari_(village))). Decimal: 68.906, 27.028.
 - Finnish and three Sámi languages are official in the municipality ([Inari municipality](https://www.inari.fi/en/services/make-inari-your-home/living-in-inari/mixture-of-cultures.html)).
 
+**So**
 - "Inari, Finnish Lapland" is correct.
 - The Sámi names would sit well on the map card, for example "Inari · Aanaar · Anár · Aanar", once checked.
 
@@ -217,4 +217,4 @@ The Sámi Duodji association says it is hard to set one rule for outsiders who a
 - No "magical" or "mythical" people in the text, and no northern lights legend presented as Sámi.
 - Do not label anyone in the scene as Sámi, and do not hint at it through clothes.
 
-Someone in Inari should be invited to comment before launch. The Sámi Parliament's address is info@samediggi.fi. Nobody has been contacted.
+Whether to invite a comment from Inari is still open. The Sámi Parliament's address is info@samediggi.fi. Nobody has been contacted.
