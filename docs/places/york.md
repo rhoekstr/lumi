@@ -4,11 +4,12 @@ Checked on December 26, 2026. Every linked page was opened. "Unconfirmed" means 
 
 ## In short
 
-The scene is College Green today, on a rare night of snow. We stand on the lawn and look west along College Street. St William's College is on the right, and the east end of York Minster is behind. Most of it is in the photos. What is ours:
+The scene is College Green on a rare night of snow, with the green as it is today and two passers-by from its past. We stand on the lawn and look west along College Street. St William's College is on the right, and the east end of York Minster is behind. Most of it is in the photos. What is ours:
 
 - The red wall box is really around the corner. We moved it here, into a piece of wall that we made up.
 - The lamp post is copied from one north of the Minster. No source shows a post in this spot. The lamp on the wall and the small one by the map are ours too.
 - The notice board and the map board are ours. The green does have public boards.
+- The lamplighter and the hansom cab are from an older York. No source puts a cab on this street.
 - The street, the houses and the green stand closer together than they do.
 
 ## Which street
@@ -88,12 +89,13 @@ The scene shows the sundial with its round seat, the curved bench and a row of b
 
 ## Who passes through
 
-**The scene shows** a neighbor with a shopping bag, a cyclist and someone walking a dog. Our first list had a lamplighter and a horse-drawn cab. Neither could be shown to be true now, so both went.
+**The scene shows** a neighbor with a shopping bag, someone walking a dog, a lamplighter and a hansom cab. The last two are not there now. Robert chose them over a cyclist on December 27, 2026: the pictures should follow a place's history more than its present.
 
-- **Lamplighter: not shown to be true today.** Lamplighters tended York's gas lamps as the network grew ([York Civic Trust](https://yorkcivictrust.co.uk/news/shining-a-light-on-yorks-overlooked-heritage/)). With 379 gas lamps left in 1958 the job may have lasted until about then, but that is a guess. **Unconfirmed:** when the last one stopped.
+- **Lamplighter: true of the past, not of today.** Lamplighters tended York's gas lamps as the network grew ([York Civic Trust](https://yorkcivictrust.co.uk/news/shining-a-light-on-yorks-overlooked-heritage/)). With 379 gas lamps left in 1958 the job may have lasted until about then, but that is a guess. **Unconfirmed:** when the last one stopped. The long pole with a small flame is how the job was done in general, not a detail from York.
 - **Horse-drawn carriage: true until recently, not now.** The council used to license horse-drawn carriages for a city tour, with a stand at Duncombe Place on the west side of the Minster. Its November 2024 policy says the route and the stand are no longer available ([taxi licensing policy, 14.6](https://www.york.gov.uk/downloads/file/137/hackney-carriage-and-private-hire-licensing-policy-november-2024)). A plan from March 2022 still listed a space for one ([Minster Precinct plan](https://www.york.gov.uk/downloads/file/7535/york-minster-precinct-neighbourhood-plan-referendum-version)). Those were tourist rides, not cabs.
+- **Hansom cab: a York story, but not shown on this street.** Joseph Hansom, an architect from York, patented it in 1834, with two wheels, one horse and the driver in front. John Chapman's design of 1836 moved the driver high up behind, and ours follows that one ([Wikipedia](https://en.wikipedia.org/wiki/Hansom_cab)). Ours has no number or name.
 
-**Today or a period?** Today. A period scene would need a different green, because houses stood on it until 1937, and different lamps, clothes and trees. It would also pull York toward Dickens.
+**Today or a period?** No fixed year. The green, the trees and the clothes are today's. A strict period scene would need a different green, because houses stood on it until 1937, and different lamps, clothes and trees. It would also pull York toward Dickens.
 
 **What could cross the scene today**
 
@@ -161,7 +163,7 @@ The scene shows the sundial with its round seat, the curved bench and a row of b
 ## With care
 
 - **The Shambles.** J. K. Rowling has said it did not inspire Diagon Alley, and that she had never been there. Four wizard-themed shops have opened there since 2017 ([Wikipedia](https://en.wikipedia.org/wiki/The_Shambles)). Using another street avoids the whole question.
-- **Dickens.** No top hats, bonnets, capes, hansom cabs, urchins or fake snow-globe shopfronts.
+- **Dickens.** No top hats, bonnets, capes, urchins or fake snow-globe shopfronts. The one hansom cab is Robert's choice: see "Who passes through".
 - **The Minster is a working cathedral.** No jokes at its expense. Snowballs should not break or put out the Great East Window.
 - **1190.** About 150 Jewish people died in the massacre at York Castle, where Clifford's Tower now stands ([Wikipedia](https://en.wikipedia.org/wiki/Clifford%27s_Tower)). It is south of here, between the rivers. Keep the tower off the map picture, the sticker and any "castle" joke.
 - **Ghosts.** A walking tour is a true thing. A ghost is not. Do not draw one, and do not use a real person's death as a thrill.
@@ -180,6 +182,7 @@ The scene shows the sundial with its round seat, the curved bench and a row of b
 | Is it always like this? | "Snow" above |
 | Who holds up the sundial seat? | "Buildings", under "On the green" |
 | Look up for the cats | "Who passes through" above |
+| Two wheels, one horse | "Who passes through", under "Hansom cab" |
 
 The taped slips are only for fun: the sundial, the dog, the bicycle, the snowball league, the edge of the lawn, and the roof. None of them jokes about the Minster.
 

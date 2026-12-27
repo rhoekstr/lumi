@@ -33,6 +33,12 @@ export default [
     html: '<p>Perhaps. This green was once full of houses. They were pulled down between 1862 and 1937.</p>'
   },
   {
+    look: 'typed',
+    true: 1,
+    title: 'Two wheels, one horse',
+    html: '<p>The hansom cab is named after Joseph Hansom, an architect from York, who patented the first in 1834. His driver sat in front. Two years later a new design put the driver up behind, over your head.</p>'
+  },
+  {
     look: 'scrap',
     title: 'Found',
     html: '<p>One bicycle. It is under the snow, somewhere on this green. That is all we know.</p>'

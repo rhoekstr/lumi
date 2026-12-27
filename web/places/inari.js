@@ -1,6 +1,6 @@
 // A village in Finnish Lapland. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, ease, groundY, scaleAt } from '../engine/stage.js';
+import { SNOW, groundY, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { drifts, level, mounds, open } from '../kit/ground.js';
@@ -10,7 +10,7 @@ import { lantern } from '../kit/lantern.js';
 import { fox } from '../kit/fox.js';
 import { crossing, live, visit } from '../kit/people.js';
 import { candleBox, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
-import { drawStar, shootingStar } from '../kit/sky.js';
+import { drawStar, northernLights, shootingStar } from '../kit/sky.js';
 import { dice, gable, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { block, cap } from '../kit/solid.js';
@@ -552,7 +552,7 @@ function sleigh() {
   };
   return crossing({ sheet: s, paint, z: -108, k: 0.92, speed: 112, hitW: 200, hitH: 120, lamp: [198, 74] });
 }
-let swell = 0;
+const green = northernLights();
 
 /* ---------- The sticker, in the style of an old luggage label ---------- */
 const sticker = () => {
@@ -643,11 +643,7 @@ export default {
   lights: (add, t, fl) => cabins.forEach(c => c.lights(add, t, fl)),
   mood(m, t, dt) {
     cabins.forEach(c => c.tick(dt));
-    swell = Math.max(0, swell - dt / 14);
-    const b = 0.62 + 0.28 * Math.sin(t * 0.11) + 0.12 * Math.sin(t * 0.37 + 1),
-      a = b + ease(Math.sin(swell * Math.PI)) * 1.5;
-    m.aurora = a;
-    m.aur = [0.004 * a, 0.03 * a, 0.022 * a];
+    const a = green.shine(m, t, dt);
     m.amb = [0.0165, 0.0225, 0.056];
     m.moon = [0.026, 0.036, 0.078];
     m.fog = [0.01, 0.02 + 0.016 * a, 0.048 + 0.01 * a];
@@ -667,13 +663,7 @@ export default {
       odds: 1.6,
       start: () => sift(things)
     },
-    aurora: {
-      odds: 1.6,
-      start: () => {
-        swell = 1;
-        return { step: t => t < 14 };
-      }
-    },
+    aurora: green.swells,
     star: { odds: 1.4, start: shootingStar }
   }
 };

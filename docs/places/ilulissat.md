@@ -52,7 +52,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **No sun** from November 26 to January 13 ([the municipality's visitor guide](https://aeco.no/wp-content/uploads/2024/04/ilulissat-new-profile-1.pdf)).
 - **The last light** sits low in the south to southwest, so in early evening it would glow at the left of our view.
 - **Moon (worked out).** 2025: 39% lit, in the southwest at 9 pm, so in view. 2026: 89%, but in the east, behind you. 2027: none. 2028: 76%, high in the south from 9 pm.
-- **Northern lights: true.** A Christmas trip to Ilulissat goes looking for them on clear evenings, outside town ([Greenland Travel](https://www.greenland-travel.com/trips/a-white-christmas-in-the-land-of-icebergs/)). They are already Inari's sight, so we suggest stars and moonlight here.
+- **Northern lights: true.** A Christmas trip to Ilulissat goes looking for them on clear evenings, outside town ([Greenland Travel](https://www.greenland-travel.com/trips/a-white-christmas-in-the-land-of-icebergs/)). The scene has them since December 27, 2026, faint until they swell.
 
 ## The paper stars
 
@@ -207,11 +207,11 @@ Slip 5 says "used to", because the custom is dying out.
 
 - A still, starry night on the meadow, looking west-southwest over the bay. A yellow house, a blue house at the foot of the rock, a white and a green one on top of it, a long wooden stair, a low red building near the shore, and icebergs doubled in dark water. A little blue light is left low in the southwest.
 - **Changed on purpose.** Shin-deep snow, which was normal in the 1960s and 1970s and is not certain now. No church, flagpole, cars, wires or drying racks. The yellow house has its own details and no number. The blue house stands lower than the real one, and the green one is ours. The map, the notice board and the parked sled are ours too. The icebergs are drawn larger than they would look on most days.
-- **Light.** Orange paper stars in the windows, a round white lamp at the foot of the stair, and the lamp on the map board. A tap puts out a star, the lamp, or the windows on the rock and in the red building.
+- **Light.** Northern lights, which the water mirrors. Orange paper stars in the windows, a round white lamp at the foot of the stair, and the lamp on the map board. A tap puts out a star, the lamp, or the windows on the rock and in the red building.
 - **The sled** is empty and put away for the night. A tap rocks it and drops its snow. No dogs are shown.
 - **Who passes.** A neighbor with a flashlight, a raven that lands on the yellow house, an arctic fox far off along the shore, a small boat with one light, a shooting star, wind that blows snow off the roofs, and snow sliding off a roof. No source shows the raven or the fox there on a winter night. The fox is white by our choice.
 - **Never.** An iceberg that breaks or rolls over, or anyone at the water's edge. The boat cannot be hit.
-- **Not shown.** Northern lights, the moon, a moving dog team, children singing, and candles in windows.
+- **Not shown.** The moon, a moving dog team, children singing, and candles in windows.
 
 ## About text
 
@@ -246,5 +246,4 @@ A seven-pointed orange star in a white window frame on a yellow wall, with an ic
 1. **The dog sled.** The map used to promise one passing through. It now stands empty and parked, and the raven and the boat pass instead. *Keep it so?*
 2. **Snow.** We drew about 35 cm, but in January 2026 there was none. *Should a plain slip say so, once someone from Greenland has read it?*
 3. **The church** is the town's most photographed building and stands just outside the view. *Leave it out?*
-4. **Northern lights** are true here too, but they belong to Inari. *Stars only?*
-5. **The words** *iluliaq*, *ulloriaq* and *aput* come from Wiktionary. *Who from Greenland could read the page before launch?* Nobody has been contacted.
+4. **The words** *iluliaq*, *ulloriaq* and *aput* come from Wiktionary. *Who from Greenland could read the page before launch?* Nobody has been contacted.

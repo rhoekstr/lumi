@@ -7,13 +7,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 ## Waiting for Robert
 
 - [ ] How old should the scenes feel? Suggested: no fixed year, but lamplight, wood smoke, animals and boats, and no motors.
-- [ ] Turn three live places back to the older ideas? Suggested: yes.
-  - York: the lamplighter and a horse-drawn cab, in place of the cyclist
-  - Wengen: torches and sledges coming down the slope, in place of the snow groomer. Many Swiss resorts have torch runs, but we found no source for one in Wengen
-  - Reine: a rowing boat with a lantern, in place of the motor boat
-- [ ] Ushuaia: look for something older than the snowplow and the port's floodlights? Suggested: yes, but not the little steam train. It ran along this shore from 1910, but it was the prison's train, and prisoners cut and hauled its wood.
 - [ ] Khövsgöl has no open fires, because fire there belongs in the stove and is sacred. Keep it so? Suggested: yes. Fires go where people do cook on them, such as Semonkong.
-- [ ] Northern lights only in Inari, or in Reine and Ilulissat too, where they are just as true? Suggested: all three.
 - [ ] Should the map say "Kashmir" for Srinagar, with no country? Suggested: yes.
 - [ ] Should people be able to save a picture of their snowman, now that the snow covers it? Suggested: yes.
 - [ ] Should Lumi work with no connection, once it has been opened? Suggested: yes.
@@ -26,6 +20,13 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 - Launch with the eleven places that are done, and add the rest as they come.
 - It runs well on Robert's phone. He has no numbers.
 - The direction in the PRD, under "What Lumi is for". With it, the older questions about single places are closed: go with the suggestion in `docs/places/`, unless the older and warmer choice is a different one. Nobody local has to be asked first, and a note that says to wait no longer holds.
+- Older and warmer in four live places, and northern lights in three. All done:
+  - York has a lamplighter and a hansom cab, in place of the cyclist.
+  - Wengen has sledges with torches, in place of the snow groomer.
+  - Reine has someone rowing home with a lantern, in place of the motor boat. The moored fishing boat stays.
+  - Ushuaia has an old house moved on sledges, in place of the snowplow. The port keeps its floodlights, because ships steer by them. The little steam train stays out: it was the prison's train, and prisoners cut and hauled its wood.
+  - Reine and Ilulissat have northern lights too, fainter than Inari's until they swell.
+- People can send someone to one place. The mailbox has a Copy link button, and the link forgives capitals and accents.
 - All nine places that are left get drawn, Suzdal, Srinagar, Semonkong and Namche Bazaar too. This is how we read his direction, so he can say if one should go.
 
 ## What could sink it
@@ -104,19 +105,19 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Inari, before the shared kit | 57 KB | 14 KB | 3 KB |
 | Inari now | 20 KB | 14 KB | 3 KB |
 | Xuexiang | 25 KB | 17 KB | 3 KB |
-| York | 30 KB | 10 KB | 3 KB |
+| York | 32 KB | 10 KB | 3 KB |
 | Woodstock | 25 KB | 12 KB | 3 KB |
 | Khövsgöl | 29 KB | 15 KB | 3 KB |
-| Reine | 21 KB | 13 KB | 3 KB |
-| Wengen | 25 KB | 14 KB | 2 KB |
+| Reine | 22 KB | 13 KB | 3 KB |
+| Wengen | 24 KB | 14 KB | 2 KB |
 | Québec City | 36 KB | 8 KB | 3 KB |
-| Zakopane | 26 KB | 8 KB | 3 KB |
-| Ilulissat | 27 KB | 7 KB | 3 KB |
-| Ushuaia | 27 KB | 7 KB | 3 KB |
+| Zakopane | 21 KB | 8 KB | 3 KB |
+| Ilulissat | 25 KB | 7 KB | 3 KB |
+| Ushuaia | 29 KB | 7 KB | 3 KB |
 
-- The kit is 86 KB, and every place uses most of it.
+- The kit is 98 KB, and every place uses most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the groomer. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat. For Ushuaia it was the mountains, the town on its hill, the port, the two houses with the tower, the lamp, the bench, the mailbox, the plow and the heron.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the lamplighter, the cab and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the sledges with torches. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat. For Ushuaia it was the mountains, the town on its hill, the port, the two houses with the tower, the lamp, the bench, the mailbox, the house on sledges and the heron.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So the plan for the rest holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
@@ -140,7 +141,7 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [x] Zakopane: research, scene, notice board, sticker, both layouts
 - [x] Ilulissat: research, scene, notice board, sticker, both layouts
 - [x] Ushuaia: research, scene, notice board, sticker, both layouts
-- [ ] Say so when a part of the game arrives but does not fit the rest, as can happen for ten minutes after a push. A part that is missing already gets a message. Needed before a push that renames what one file takes from another
+- [ ] Start over, or say so, when an engine or page file arrives but does not fit the rest, as can happen for ten minutes after a push. Places and the kit do this already, and a missing file gets a message. Needed before a push that renames what one engine or page file takes from another.
 - [ ] The other 9, three to five at a time
 
 ## Step 5. Music and sound

@@ -13,8 +13,8 @@ export default [
   {
     look: 'poster',
     true: 1,
-    title: 'Plows out tonight',
-    html: '<p>After one big storm they worked from ten in the evening until five in the morning. Wave.</p>'
+    title: 'Two words for tonight',
+    html: '<p><em>Nevisca</em> is a light snowfall. <em>Nevada</em> is a proper one.</p>'
   },
   {
     look: 'letter',
@@ -31,7 +31,7 @@ export default [
     look: 'typed',
     true: 1,
     title: 'Moving house?',
-    html: '<p>Here some people take the house. Old wooden ones have crossed the town by trailer, and some slid along on logs.</p>'
+    html: '<p>Here some people take the house. Old wooden ones have crossed the town by trailer or on sledges, and some slid along on logs.</p>'
   },
   {
     look: 'letter',

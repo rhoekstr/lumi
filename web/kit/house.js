@@ -170,6 +170,10 @@ function lattice(s, x, y, w, h, color, z) {
   for (let i = 1; i < down; i++) s.fill(box(x, y + (h * i) / down - 1, w, 2), color, z);
 }
 
+// Smoke that rises from (x, y) on the stage. `seed` makes one chimney's smoke unlike the next one's
+export const smoke = (x, y, k, seed) =>
+  quad('smoke', x - 70 * k, y - 270 * k, 140 * k, 274 * k, q => gl.uniform4f(q.uC, seed, 0, 0, 0));
+
 /* ---------- The house ---------- */
 // x is where its left wall meets the ground. The side runs off to the right, or to the left when it is flipped.
 //   w, side, hh, gable   how wide, how deep, how high the walls are, and the roof above them
@@ -179,7 +183,8 @@ function lattice(s, x, y, w, h, color, z) {
 //   win, sideWin         windows on the front [along, up, wide, high], and on the side with along as a share of it.
 //                        A 0 at the end of a front one keeps its light off the snow
 //   walls                what draws them. Logs, if left out
-//   lattice, arch        square bars in the windows instead of curtains, or a Finnish Christmas arch of candles between them
+//   lattice, arch        square bars in the windows instead of curtains, or a Finnish Christmas arch of candles
+//                        between them
 //   adorn(sheet, at, z)  draws what hangs on or leans against the front
 //   glass                the light in the windows, from the top down
 //   flue                 how far the chimney stands above the ridge. `chimney() {}` leaves it out
@@ -462,11 +467,8 @@ export class House extends Thing {
       });
     }
     if (!this.ch0) return; // not every house has a chimney
-    const [u, v] = this.ch0,
-      k = this.k;
-    quad('smoke', this.wx(u) - 70 * k, this.y - v * k - 270 * k, 140 * k, 274 * k, q =>
-      gl.uniform4f(q.uC, this.x, 0, this.z, 0)
-    );
+    const [u, v] = this.ch0;
+    smoke(this.wx(u), this.y - v * this.k, this.k, this.x);
   }
   lights(add, t, fl) {
     for (const q of this.win) {

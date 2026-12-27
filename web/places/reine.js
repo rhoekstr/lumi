@@ -1,25 +1,26 @@
-// The low shore of the inlet at Reine, in Lofoten, looking across the water to the village. Everything special to this place lives here.
+// The low shore of the inlet at Reine, in Lofoten, looking across the water to the village. Everything special to
+// this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, groundY, rnd, scaleAt } from '../engine/stage.js';
+import { SNOW, any, clamp, groundY, rnd, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
-import { ring } from '../engine/water.js';
-import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
-import { afloat, ruffle } from '../kit/afloat.js';
+import { afloat, ruffle, sail } from '../kit/afloat.js';
 import { putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
 import { House, boarded, endWall, slideOff } from '../kit/house.js';
-import { Actor, live, passer, visit } from '../kit/people.js';
+import { lantern } from '../kit/lantern.js';
+import { live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
-import { drawStar, shootingStar } from '../kit/sky.js';
+import { drawStar, northernLights, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
 import { cap } from '../kit/solid.js';
 import { snowman } from '../kit/snowman.js';
 import notices from './reine-notices.js';
 
+const green = northernLights(0.55); // fainter than the moon, until they swell
 let far, feet, cabin, sign, signLamp;
 let moonlight = 0, // from 0 to 1, when the clouds part
   houses = [],
@@ -40,7 +41,8 @@ const PATHS = [
 const ground = (x, z) => open(PATHS, x, z) * 0.7 + drifts(houses, x, z) * 0.8 + mounds(feet, x, z) * 0.8;
 
 /* ---------- Far away ---------- */
-// Olstinden, a steep gray horn that stands almost in the sea, and the jagged tops to its left. The moon is on their left
+// Olstinden, a steep gray horn that stands almost in the sea, and the jagged tops to its left. The moon is on their
+// left
 function mountains() {
   const R = dice(11);
   far = new Sheet(2080, 430, { ss: 1.1 });
@@ -48,7 +50,8 @@ function mountains() {
   crag(far, [[1130, 392], [1330, 300], [1460, 262], [1560, 288], [1700, 226], [1820, 262], [1960, 190], [2100, 240]], '#4f5c80', '166,184,224', R); // prettier-ignore
   crag(far, [[400, 428], [480, 380], [560, 323], [620, 275], [672, 224], [716, 170], [752, 132], [784, 117], [812, 134], [846, 186], [902, 243], [962, 301], [1050, 344], [1150, 382], [1290, 425]], '#5d6b92', '206,220,250', R); // prettier-ignore
 }
-// The village on its low hill across the inlet: houses in many colors, street lamps, and red cabins on poles in the water
+// The village on its low hill across the inlet: houses in many colors, street lamps, and red cabins on poles in the
+// water
 function buildVillage() {
   const R = dice(29),
     s = (parts.village = new Sheet(1500, 170, { ss: 1.8 })),
@@ -130,9 +133,8 @@ function boards(house, s, R) {
   for (let t = 0.06; t < 1; t += 0.075) s.ink(poly(P(w + side * t, side * 0.2 * t - 8), P(w + side * t, hh + side * 0.1 * t + (0.5 - Math.abs(t - 0.5)) * 2 * gable * 0.9)), 1, 'rgba(30,6,8,.45)'); // prettier-ignore
   for (const u of [0, w - 8]) s.fill(box(...P(u, hh + 6), 8, hh + 14), col.trim, z + 5, 0, 0.1);
 }
-// A small fishing boat: white hull, wheelhouse forward, a mast, orange floats. `side` is the color of the light on the side
-// we see: green on its right, red on its left. It has no name or number
-function fishingBoat(s, side) {
+// A small fishing boat: white hull, wheelhouse forward, a mast, orange floats. It has no name or number
+function fishingBoat(s) {
   s.fill(path('M8 62Q11 72 16 78H182Q194 70 206 48L196 50Q176 60 150 60H60Q30 60 12 54Z'), '#dfe3e8', 0, 0, 0.1);
   s.line(path('M10 57Q32 62 60 62H150Q178 62 204 49'), 3.4, '#27508a', 2, 0, 0.4);
   s.ink(path('M12 73.500H190'), 3, 'rgba(20,26,40,.6)'); // the rest of the hull is under water
@@ -141,14 +143,14 @@ function fishingBoat(s, side) {
   for (const x of [117, 130, 143]) s.fill(box(x, 32, 9, 11, 1), '#ffd9a0', 1, 0, 0, '#ffb65c');
   s.line(path('M100 60V4M100 10L64 54M100 8L190 48'), 2, '#a9aeb8', 1, 0, 0.2);
   s.fill(oval(100, 5, 3), '#ffffff', 3, 0, 0, '#fff0d0');
-  s.fill(oval(158, 37, 2.8), side, 3, 0, 0, side);
+  s.fill(oval(158, 37, 2.8), '#1c5a3a', 3, 0, 0, '#1c5a3a'); // green, as on the right side of every boat
   for (const x of [40, 72, 170]) s.fill(oval(x, 66, 6, 7), '#e8722a', 4, 0, 0.2);
   s.line(path('M18 54V42H92V58'), 1.8, '#a9aeb8', 1, 0, 0.3);
 }
 function buildParts() {
   const R = dice(41);
   parts.moored = new Sheet(214, 75, { ss: 2 });
-  fishingBoat(parts.moored, '#1c5a3a');
+  fishingBoat(parts.moored);
   parts.shade = shade('#3b4a52');
   {
     // stones at the water's edge, black and wet, with snow on their backs. They lie in heaps, with bare snow between
@@ -343,34 +345,30 @@ const LOOKS = [
 function band(x, y, s) {
   s.line(path(`M${x - 25} ${y - 26}h9`), 5, '#dfe9f2', 12, 0, 0.3, '#8ea4b4');
 }
-// A small fishing boat comes home. Its wake breaks up every light in the water, and slowly they come back together.
-// No snowball reaches it
+// Someone rows home in an open wooden boat, high at both ends, with a lantern in the bow. Rowers face backward
 function boat() {
-  const dir = Math.random() < 0.5 ? 1 : -1,
-    v = world.view,
-    y = 478,
-    me = new Actor({ sheet: live('sjark', 214, 75), z: -611.8, k: 0.86, x: dir > 0 ? v.x - 110 : v.x + v.w + 110, flip: dir < 0 ? 1 : 0, tone: 0.9 }); // prettier-ignore
-  afloat(me, y);
-  me.solidAt = me.snowAt = () => false;
-  me.paint = () => {
-    me.sheet.clear();
-    fishingBoat(me.sheet, dir > 0 ? '#2fe08a' : '#ff3a2a');
-  };
-  let last = 0;
-  return {
-    step(t, dt) {
-      me.x += dir * 46 * dt;
-      me.up = groundY(me.z) - y + Math.sin(t * 1.9) * 1.2;
-      me.rot = Math.sin(t * 1.4) * 0.012;
-      if (t - last > 0.85) {
-        last = t;
-        ring(me.x - dir * 74, y + 5, 0.75);
-      }
-      const now = world.view;
-      return dir > 0 ? me.x < now.x + now.w + 130 : me.x > now.x - 130;
-    },
-    things: () => [me]
-  };
+  const s = live('faering', 190, 72),
+    look = any(LOOKS),
+    paint = t => {
+      const pull = Math.sin(t * 2.1), // from -1, reaching for the stroke, to 1, leaning back
+        dip = Math.cos(t * 2.1) > 0 ? 6 : -3, // the oar is in the water only on the way back
+        lean = pull * 7,
+        hand = [66 + pull * 9, 44];
+      s.line(path(`M${hand}L${92 - pull * 26} ${70 + dip}`), 2.6, '#a98457', -1, 0, 0.3); // the far oar
+      s.fill(path(`M74 60Q${72 + lean} 40 ${80 + lean} 32Q${92 + lean} 30 ${96 + lean} 40Q100 52 98 62Z`), look.coat, 0, 0, 0.2); // prettier-ignore
+      s.fill(path(`M${75 + lean} 30Q${84 + lean} 36 ${93 + lean} 30V36Q${84 + lean} 41 ${75 + lean} 36Z`), look.scarf, 2, 0, 0.2); // prettier-ignore
+      s.fill(oval(83 + lean, 22, 8.4, 9), '#d9a17c', 1, -0.2, 0, '#2a180e');
+      s.fill(path(`M${74 + lean} 21C${73 + lean} 7 ${94 + lean} 7 ${93 + lean} 22Q${84 + lean} 17 ${74 + lean} 21Z`), look.hat, 3, 0, 0.4); // prettier-ignore
+      s.line(path(`M${86 + lean} 38L${hand}`), 7, look.coatD, 3, 0, 0.2);
+      // the hull: three wide planks, each over the next, and a stem that sweeps up at each end
+      s.fill(path('M4 30Q12 56 30 70H152Q172 56 184 26Q168 48 144 52H42Q18 48 4 30Z'), '#7d5a3a', 4, 0, 0.1);
+      for (const d of [0, 7]) s.ink(path(`M${14 + d} ${49 + d}Q34 ${59 + d} 56 ${58 + d}H132Q156 ${58 + d} ${174 - d} ${47 + d}`), 1.6, 'rgba(40,22,10,.6)'); // prettier-ignore
+      s.line(path('M4 30Q18 48 42 52H144Q168 48 184 26'), 3.2, '#b08a5c', 5, 0, 0.5);
+      s.line(path(`M${hand}L${100 - pull * 30} ${76 + dip}`), 3, '#c9a06c', 6, 0, 0.4); // the near oar
+      s.line(path('M156 48V14'), 2.4, '#6d4a2c', 5, 0, 0.2);
+      lantern(s, 156, 30, 0.42, 7);
+    };
+  return sail({ sheet: s, paint, y: 478, k: 0.64, speed: 30, wake: [1.5, 48, 0.55] });
 }
 // An otter along the shore, in long low bounds
 function drawOtter(s, still, stride) {
@@ -491,8 +489,7 @@ export default {
   mood(m, t, dt) {
     for (const h of houses) h.tick(dt);
     relight(dt, [[things.find(t => t.sheet === parts.village), 2.4]]);
-    m.aurora = 0;
-    m.aur = [0, 0, 0];
+    green.shine(m, t, dt);
     m.amb = [0.028, 0.036, 0.074];
     m.moon = [0.09, 0.105, 0.16].map(c => c * (1 + moonlight * 1.3));
     m.fog = [0.022, 0.03, 0.062];
@@ -506,6 +503,7 @@ export default {
     otter: { odds: 2.5, start: otter },
     wind: { odds: 1.6, start: gust },
     moon: { odds: 1.8, start: moon },
+    aurora: green.swells,
     shed: { odds: 1.6, start: () => slideOff(houses) },
     star: { odds: 1.6, start: shootingStar }
   }

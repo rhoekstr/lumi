@@ -1,4 +1,5 @@
-// The meadow in the middle of Wengen, in the Bernese Oberland, looking up to the Jungfrau. Everything special to this place lives here.
+// The meadow in the middle of Wengen, in the Bernese Oberland, looking up to the Jungfrau. Everything special to
+// this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, clamp, groundY, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
@@ -10,9 +11,9 @@ import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
 import { House, boarded, shutters, slideOff } from '../kit/house.js';
-import { Actor, crossing, live, visit } from '../kit/people.js';
+import { Actor, live, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
-import { byHeadTorch, sledge } from '../kit/sledge.js';
+import { byHeadTorch, sledge, torchRun } from '../kit/sledge.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip, ragged } from '../kit/snow.js';
 import { cap } from '../kit/solid.js';
@@ -412,35 +413,23 @@ const LOOKS = [
   { coat: '#27406a', coatD: '#1c2f50', mitten: '#5a2a22', scarf: '#c23b30', hat: '#d8d2c0', trouser: '#2a2c36' },
   { coat: '#3a3d44', coatD: '#2a2c33', mitten: '#7a2f28', scarf: '#4f7a5c', hat: '#a8392f', trouser: '#23252b' }
 ];
-// The machine that combs the snow flat. Its white light sweeps over the barn and the trees, and it leaves the snow ribbed
-function groomer() {
-  const s = live('groomer', 300, 130),
-    paint = t => {
-      const j = Math.sin(t * 17) * 0.7;
-      s.fill(path('M6 96L34 90V118L8 122Z'), '#3a3f49', -2, 0, 0.3); // the comb behind it
-      s.line(path('M30 100L62 84'), 7, '#4a505c', 0, 0, 0.2);
-      s.fill(box(56, 92, 168, 32, 15), '#20242d', 0, 0, 0.1);
-      for (let x = 62; x < 216; x += 10) s.ink(path(`M${x + ((t * 60) % 10)} 93v5M${x + 10 - ((t * 60) % 10)} 119v5`), 3, '#5b616e'); // prettier-ignore
-      for (const x of [76, 108, 140, 172, 204]) s.fill(oval(x, 108, 9), '#4b515e', 2, 0, 0.1);
-      s.fill(path(`M58 ${92 + j}V${70 + j}H128L136 ${66 + j}H222V${92 + j}Z`), '#a8322a', 4, 0, 0.2);
-      s.fill(path(`M138 ${68 + j}L148 ${26 + j}H196L216 ${68 + j}Z`), '#2b303b', 5, 0, 0.2);
-      s.fill(path(`M152 ${62 + j}L158 ${33 + j}H190L206 ${62 + j}Z`), '#53617a', 6, 0, 0, '#38465e');
-      s.fill(box(146, 20 + j, 54, 7, 2), '#8f2a24', 6, 0, 0.5);
-      for (const x of [166, 184, 198]) s.fill(oval(x, 18 + j, 4.4), '#ffffff', 8, 0, 0, '#f2f8ff');
-      s.fill(oval(218, 80 + j, 5), '#ffffff', 8, 0, 0, '#f2f8ff');
-      s.fill(
-        oval(150, 15 + j, 3.4),
-        '#ffb03a',
-        8,
-        0,
-        0,
-        `rgb(${[255, 154, 32].map(c => (c * (0.6 + 0.4 * Math.sin(t * 4))) | 0)})`
-      );
-      s.line(path('M222 84L262 78'), 6, '#4a505c', 3, 0, 0.2);
-      s.fill(path('M258 64L274 68Q268 98 280 120L262 118Q250 92 258 64Z'), '#6d7482', 6, 0.4, 0.2); // the blade
-    };
-  return crossing({ sheet: s, paint, z: -545, k: 0.62, speed: 60, hitW: 120, hitH: 100, lamp: [292, 78], glow: [0.62, 0.74, 0.95], reach: 460, tracks: [22, 13, 4, -5, -14], every: 5, tone: 0.75 }); // prettier-ignore
-}
+// Sledges with torches come down the open slope in wide turns, go behind the big chalet, and cross the meadow
+const torches = () =>
+  torchRun(
+    [
+      [0, 1262, -645, 0.13, 436],
+      [2.6, 1420, -645, 0.16, 462],
+      [5.2, 1300, -645, 0.19, 490],
+      [7.8, 1440, -645, 0.22, 520],
+      [10.4, 1310, -645, 0.25, 548],
+      [11.4, 1200, -560, 0.5],
+      [17.5, 470, -545, 0.6],
+      [20.5, 300, -330, 0.72],
+      [22.5, 420, -120, 0.86],
+      [40, 2060, -110, 0.88]
+    ],
+    LOOKS
+  );
 // The cog train climbs between the chalets, a row of warm windows
 function train() {
   const s = live('train', 230, 40),
@@ -580,7 +569,7 @@ export default {
       odds: 5,
       start: from => visit(houses, LOOKS, from, byHeadTorch)
     },
-    groomer: { odds: 2.6, start: groomer },
+    torches: { odds: 3, start: torches },
     train: { odds: 3, start: train },
     sledge: { odds: 2.6, start: () => sledge(LOOKS[0], LOOKS[1]) },
     fox: { odds: 1.8, start: () => fox(-370, [0.2, 0.42]) },

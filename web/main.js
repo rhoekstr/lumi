@@ -1,5 +1,6 @@
 // The page around the scene: buttons, panels and hints.
-//   ?place=inari  opens one place. Without it, somewhere other than last time
+//   ?place=inari  opens one place, and Copy link in the mailbox gives you such a link. Without it, somewhere other than
+//                 last time
 //   &still        holds the clock and the dice, so every picture comes out the same. Nothing is loaded or saved
 //   &speed        shows how fast it runs
 import { api, start } from './engine/engine.js';
@@ -38,7 +39,9 @@ function anywhere() {
   const others = BUILT.filter(id => id !== last);
   return others[Math.floor(Math.random() * others.length)];
 }
-const id = BUILT.find(id => id === asked.get('place')) || anywhere();
+// People type these by hand, so Québec will do for quebec, and so will Québec City
+const plain = (asked.get('place') || '').normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase(),
+  id = BUILT.find(id => plain.startsWith(id)) || anywhere();
 if (!still) {
   try {
     localStorage.setItem(LAST, id);
@@ -130,6 +133,16 @@ $('keep').onclick = async () => {
     $('sm').textContent = 'The sticker wasn’t saved. Press Save sticker to try again.';
   }
 };
+// The button is not there on a page from before it was added, which a browser may still hold
+$('link')?.addEventListener('click', async () => {
+  const here = new URL(`?place=${id}`, location).href;
+  try {
+    await navigator.clipboard.writeText(here);
+    $('sm').textContent = 'Link copied. Send it to someone, and they will arrive right here.';
+  } catch {
+    $('sm').textContent = `Copy this link: ${here}`;
+  }
+});
 
 /* ---------- The notice board ---------- */
 api.onnotices = $('noticeb').onclick = () => {
@@ -162,12 +175,29 @@ function fail(e, why) {
   $('fail').hidden = false;
   $('fail').textContent = why;
 }
+// Just after an update a browser can hold old files next to new ones, which then ask each other for things that are not
+// there. Fetching them all again and starting over puts that right. Once only, or a real mistake would never stop
+async function startAfresh(e) {
+  if (!(e instanceof SyntaxError) || performance.getEntriesByType('navigation')[0]?.type === 'reload') return;
+  const files = performance.getEntriesByType('resource').filter(f => f.name.endsWith('.js'));
+  try {
+    await Promise.all(files.map(f => fetch(f.name, { cache: 'reload' })));
+  } catch {
+    return; // no connection
+  }
+  const here = new URL(location);
+  here.searchParams.set('place', id); // or a visit with no place in its link would start over somewhere else
+  history.replaceState(null, '', here);
+  location.reload();
+  await new Promise(() => {}); // nothing more to do on this page
+}
 let place;
 const needPlace = [$('mailb'), $('noticeb'), $('clear')];
 for (const button of needPlace) button.disabled = true; // until it is there
 try {
   place = (await import(`./places/${id}.js`)).default;
 } catch (e) {
+  await startAfresh(e);
   $('mailb').hidden = $('noticeb').hidden = true; // both belong to the place. The map still leads elsewhere
   fail(e, 'This place didn’t load. Check your connection, then reload the page.');
 }

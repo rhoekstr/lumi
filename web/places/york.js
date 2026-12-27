@@ -1,11 +1,12 @@
 // College Green in York, looking west to the Minster. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, any, clamp, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, any, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
+import { drawn, horse, sitter } from '../kit/horse.js';
 import { House, brick, endWall, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
@@ -696,77 +697,86 @@ function bag(x, y, s) {
   s.fill(poly([x - 10, y], [x + 10, y], [x + 9, y + 24], [x - 9, y + 24]), '#b79a63', 7, 0, 0.1);
 }
 
-// A bicycle with a white light in front and a red one behind
-function bicycle() {
-  const s = live('cyclist', 220, 176),
-    look = any(LOOKS),
-    INK = '#23262e',
-    y = 172;
+// The lamplighter, with a small flame on a long pole. They stop at the lamp on the green, turn it down, and light it
+// again
+function lamplighter() {
+  const s = live('lamplighter', 250, 330),
+    look = LOOKS[1],
+    lamp = flames[0];
+  let up = 0, // from 0 to 1, how far the pole is raised
+    here = false;
   const paint = t => {
-    const turn = t * 5.2;
-    for (const x of [62, 158]) {
-      s.ink(oval(x, y - 27, 25.5), 3.4, INK);
-      for (let i = 0; i < 6; i++) {
-        const a = turn + (i * Math.PI) / 3;
-        s.ink(path(`M${x} ${y - 27}l${Math.cos(a) * 25} ${Math.sin(a) * 25}`), 0.8, 'rgba(190,196,210,.5)');
-      }
-    }
-    const hip = [94, y - 82],
-      crank = [106, y - 27];
-    const leg = (at, color, z) => {
-      const foot = [crank[0] + Math.cos(at) * 11, crank[1] + Math.sin(at) * 11],
-        knee = [(hip[0] + foot[0]) / 2 + 17, (hip[1] + foot[1]) / 2 - 7];
-      s.line(path(`M${hip}L${knee}L${foot}`), 11, color, z, 0.1, 0.05);
-      s.line(path(`M${foot[0] - 5} ${foot[1] + 4}h14`), 6, '#1a1a1f', z, 0, 0.3);
+    // it stands nearly upright in their hand, and slides up through it
+    const pole = (x, low) => {
+      const y = low - 26, // the hand itself, not what hangs from it
+        [tx, ty] = [mix(x + 20, 110, up), mix(y - 190, -162, up)],
+        far = 250 / Math.hypot(tx - x, ty - y);
+      s.line(path(`M${tx + (x - tx) * far} ${ty + (y - ty) * far}L${tx} ${ty}`), 4, '#8a6a48', 9, 0, 0.4);
+      s.line(path(`M${tx} ${ty}l4 -9`), 4.6, '#c79a4a', 9, 0, 0.4); // its brass end
+      s.fill(oval(tx + 5, ty - 13, 3.4, 5), '#fff3cf', 10, 0, 0, '#ffd48a');
+      s.fill(oval(x, y, 5.5), look.mitten, 10, 0.2);
     };
-    leg(turn + Math.PI, '#16181f', 1);
-    s.line(
-      path(
-        `M62 ${y - 27}L88 ${y - 68}L142 ${y - 68}L158 ${y - 27}M62 ${y - 27}H106L142 ${y - 68}M106 ${y - 27}L86 ${y - 76}M142 ${y - 68}L139 ${y - 84}H150`
-      ),
-      4,
-      '#3f6a5a',
-      3,
-      0,
-      0.3
-    );
-    s.line(path(`M76 ${y - 78}H98`), 5, INK, 4, 0, 0.5);
-    leg(turn, look.trouser, 5);
-    s.fill(
-      path(`M80 ${y - 74}Q82 ${y - 108} 104 ${y - 126}Q122 ${y - 124} 122 ${y - 110}Q116 ${y - 92} 108 ${y - 74}Z`),
-      look.coat,
-      6,
-      0.2,
-      0.15
-    );
-    s.line(path(`M112 ${y - 116}Q124 ${y - 96} 146 ${y - 88}`), 9, look.coatD, 8, 0.2, 0.2);
-    s.fill(oval(147, y - 87, 5), look.mitten, 9);
-    s.line(path(`M106 ${y - 124}Q114 ${y - 120} 121 ${y - 124}`), 8, look.scarf, 8, 0, 0.3);
-    s.fill(oval(116, y - 137, 11, 12), '#d9a78a', 7, 0.3, 0, '#2a1a12');
-    s.fill(
-      path(
-        `M102 ${y - 138}Q102 ${y - 155} 117 ${y - 154}Q130 ${y - 153} 129 ${y - 141}Q116 ${y - 146} 102 ${y - 138}Z`
-      ),
-      look.hat,
-      9,
-      0,
-      0.4
-    );
-    s.fill(oval(155, y - 74, 4.5), '#fff', 9, 0, 0, '#f4f8ff');
-    s.fill(oval(78, y - 70, 3.4), '#b3201c', 9, 0, 0, '#ff3a24');
+    s.through([1, 0, 0, 1, 40, 186], () => person(s, here ? 0 : t, look, pole));
   };
   return crossing({
     sheet: s,
     paint,
-    z: -120,
-    k: 0.84,
-    speed: 104,
-    hitW: 80,
+    z: 34,
+    k: 0.9,
+    speed: 54,
+    hitW: 45,
     hitH: 130,
-    lamp: [186, 76],
-    glow: [0.5, 0.53, 0.6],
-    tracks: [1]
+    tracks: [],
+    steps: [[-19, 4]],
+    lamp: [150, 230],
+    glow: [0.5, 0.34, 0.16],
+    reach: 170,
+    tone: 0.4,
+    stop: {
+      at: dir => lamp.x - dir * 30,
+      busy(secs) {
+        here = secs < 4.6;
+        up = ease(clamp(Math.min(secs, 4.6 - secs) / 1.1, 0, 1));
+        if (secs > 1.2 && secs < 2.6) lamp.out = 0.1;
+        return here;
+      }
+    }
   });
+}
+// A hansom cab: one horse, two wheels, and the driver high up behind. A tap makes the driver wave
+function cab() {
+  const s = live('cab', 420, 240),
+    DARK = '#1f2430',
+    Y = 232,
+    driver = { coat: '#4a4038', coatD: '#372f29', hat: '#23252e', scarf: '#a8462f', mitten: '#2a1c14' };
+  const paint = (t, up) => {
+    const hand = [mix(32, 26, up), mix(18, -40, up)];
+    // the driver, on a seat behind the roof
+    s.fill(path('M30 106H64V150L54 156Z'), '#2a3348', 1, 0, 0.3);
+    s.line(path('M26 106H66'), 5, DARK, 9, 0, 0.5);
+    sitter(s, 48, 64, driver, t, hand);
+    // the cab: a rounded back, a roof, and an open front with a low door
+    s.fill(path('M62 82H146Q152 84 150 92L140 118L150 158Q146 178 118 180H92Q62 172 58 128Z'), '#2f3a52', 3, 0, 0.15);
+    s.fill(path('M120 96H144L134 120L136 146H120Z'), '#6b4a36', 4, 0, 0.1, '#3a2010'); // the seat inside, by its own lamp
+    s.fill(box(74, 98, 34, 30, 4), '#ffd9a0', 5, 0, 0, '#c98a44');
+    s.ink(box(74, 98, 34, 30, 4), 2.6, '#c79a4a');
+    s.line(path('M62 138Q90 150 140 146'), 2.4, '#c79a4a', 5, 0, 0.4);
+    s.fill(path('M56 84Q60 72 74 72H142Q156 74 154 84Q104 78 56 84Z'), SNOW, 6, 0, 0.8);
+    // the shafts, the step, and the wheel in front of it all
+    s.line(path('M110 176Q160 184 200 162L328 154'), 5, '#6d4a2c', 8, 0, 0.4);
+    s.line(path('M148 176v14h16'), 4, DARK, 6, 0, 0.4);
+    const [x, y, r] = [100, Y - 42, 40];
+    s.ink(oval(x, y, r), 5.5, '#8c3b34');
+    for (let i = 0; i < 12; i++) {
+      const a = t * 1.35 + (i * Math.PI) / 6;
+      s.ink(path(`M${x} ${y}l${Math.cos(a) * r} ${Math.sin(a) * r}`), 2.4, '#8c3b34');
+    }
+    s.fill(oval(x, y, 6), '#c79a4a', 9, 0, 0.3);
+    s.fill(box(112, 126, 11, 16, 2), '#fff0c8', 10, 0, 0, '#ffcf80'); // its lamp
+    s.ink(box(112, 126, 11, 16, 2), 2, DARK);
+    horse(s, 206, Y, t, { hands: [48 + hand[0], 64 + hand[1]] });
+  };
+  return drawn({ sheet: s, paint, breath: [178, 120], z: -120, k: 0.84, speed: 54, hitW: 190, hitH: 190, lamp: [122, 104], reach: 300, tracks: [6, -6], tone: 1 }); // prettier-ignore
 }
 // Someone out with a dog, which has to smell everything
 function walker() {
@@ -918,7 +928,8 @@ export default {
   sky: () => 'star',
   events: {
     walk: { odds: 5, start: from => visit(houses, LOOKS, from, { carry: bag, glow: 0 }) },
-    cyclist: { odds: 3, start: bicycle },
+    lamplighter: { odds: 3, start: lamplighter },
+    cab: { odds: 3, start: cab },
     dog: { odds: 3, start: walker },
     shed: { odds: 2, start: () => slideOff(houses) },
     tree: { odds: 1.6, start: () => sift(things) },

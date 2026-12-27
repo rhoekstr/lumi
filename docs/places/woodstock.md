@@ -126,7 +126,7 @@ The figures are worked out from the [Woodstock weather station's daily records](
 - Large bare broadleaf trees stand on the Green and by the houses. Tall dark conifers stand to the right of the bridge ([photo, 2022](https://www.woodstockinn.com/sites/default/files/styles/scale_1440/public/2022-11/Town_NightLights_2022_LN3A4906WEB.jpg?itok=SlMhzHDQ)). Species are unconfirmed.
 - Mount Tom is a low wooded hill of 1,340 feet (408 m) ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Mount_Tom,_Vermont)). It has bare trees, dark conifers and an open rocky face that holds snow ([photo](https://commons.wikimedia.org/wiki/File:Mount_Tom_in_the_Winter.jpg)).
 - In late December the sun rises at about 7:22 am and sets at about 4:19 pm. It is fully dark soon after 6 pm ([Old Farmer's Almanac](https://www.almanac.com/astronomy/sun-rise-and-set/VT/Woodstock)).
-- Stars, moon and falling snow are all fair. Northern lights are not a feature here. Leave them to Inari.
+- Stars, moon and falling snow are all fair. Northern lights are not a feature here.
 - **Unconfirmed:** whether the river is frozen in late December. Keep it dark, with snowy banks.
 
 **The scene shows** bare trees, large and small, and tall spruces, most of them to the right of the bridge, with a strip of dark river. Which trees they are is our guess.

@@ -3,20 +3,21 @@ import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, groundY, mix, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
 import { deer } from '../kit/deer.js';
 import { putOut, relight } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
+import { drawn, horse, sitter } from '../kit/horse.js';
 import { House, slideOff } from '../kit/house.js';
-import { crossing, live, passer, visit } from '../kit/people.js';
+import { live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { byHeadTorch, sledge } from '../kit/sledge.js';
 import { dice, lip, ragged } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { block, cap } from '../kit/solid.js';
+import { torch } from '../kit/torch.js';
 import { sift, spruce } from '../kit/trees.js';
 import notices from './zakopane-notices.js';
 
@@ -338,75 +339,14 @@ const LOOKS = [
   { coat: '#4d5a45', coatD: '#384233', trouser: '#2a2622', hat: '#b98a3c', scarf: '#d5d2cb', mitten: '#4a2c20' },
   { coat: '#59406a', coatD: '#412e4e', trouser: '#252a3a', hat: '#c9ccd8', scarf: '#c78a3a', mitten: '#2c2438' }
 ];
-// A heavy horse at a walk, seen from the side. `far` is the one on the other side of the pole
-function horse(s, x0, t, far) {
-  const Y = 214,
-    [coat, shag, mane] = far ? ['#4a372d', '#3a2b24', '#1d1614'] : ['#6d4a34', '#573a2a', '#241a16'],
-    face = far ? coat : '#86604a', // lighter, to stand out from the other head
-    z = far ? -14 : 6,
-    p = t * 4.6 + (far ? 1.3 : 0),
-    y = Y - 82 - Math.abs(Math.sin(p)) * 1.6,
-    X = u => x0 + u;
-  const leg = (u, phase, near) => {
-    const a = Math.sin(p + phase),
-      lift = Math.max(0, Math.cos(p + phase)) * 8,
-      foot = X(u) + a * 14;
-    s.line(path(`M${X(u)} ${y + 18}L${X(u) + a * 7} ${y + 48}L${foot} ${Y - 5 - lift}`), 8.5, near ? shag : mane, z + (near ? 3 : -3), 0, 0.1); // prettier-ignore
-    s.line(path(`M${foot} ${Y - 14 - lift}v8`), 11, near ? '#54433a' : '#2b221e', z + (near ? 4 : -3), 0, 0.2); // the long hair at the hoof
-  };
-  leg(28, 0, 0);
-  leg(112, Math.PI, 0);
-  leg(20, Math.PI, 1);
-  leg(104, 0, 1);
-  s.fill(path(`M${X(8)} ${y - 16}Q${X(-6)} ${y + 8} ${X(-2 + Math.sin(p) * 3)} ${y + 46}Q${X(10)} ${y + 34} ${X(14)} ${y - 4}Z`), mane, z - 1, -0.2, 0.2); // prettier-ignore
-  s.fill(path(`M${X(4)} ${y - 14}Q${X(28)} ${y - 34} ${X(64)} ${y - 24}Q${X(98)} ${y - 32} ${X(124)} ${y - 16}Q${X(130)} ${y + 16} ${X(104)} ${y + 26}Q${X(62)} ${y + 38} ${X(22)} ${y + 25}Q${X(-2)} ${y + 8} ${X(4)} ${y - 14}Z`), coat, z, 0, 0.35); // prettier-ignore
-  const nod = Math.sin(p * 2) * 2.4;
-  s.fill(path(`M${X(98)} ${y - 18}Q${X(116)} ${y - 52} ${X(140)} ${y - 66 + nod}L${X(158)} ${y - 48 + nod}Q${X(142)} ${y - 20} ${X(122)} ${y + 12}Z`), face, z + 1, 0.2, 0.3); // prettier-ignore
-  s.fill(path(`M${X(136)} ${y - 70 + nod}Q${X(154)} ${y - 76 + nod} ${X(166)} ${y - 56 + nod}L${X(184)} ${y - 34 + nod}Q${X(183)} ${y - 22 + nod} ${X(170)} ${y - 24 + nod}Q${X(152)} ${y - 32 + nod} ${X(142)} ${y - 48 + nod}Z`), face, z + 2, 0.3, 0.2); // prettier-ignore
-  s.fill(poly([X(140), y - 68 + nod], [X(141), y - 84 + nod], [X(149), y - 70 + nod]), shag, z + 3, 0, 0.3);
-  s.fill(path(`M${X(96)} ${y - 22}Q${X(112)} ${y - 58} ${X(140)} ${y - 76 + nod}L${X(149)} ${y - 62 + nod}Q${X(126)} ${y - 50} ${X(117)} ${y - 18}Q${X(106)} ${y - 8} ${X(96)} ${y - 22}Z`), mane, z + 3, 0, 0.3); // prettier-ignore
-  s.wash(oval(X(158), y - 56 + nod, 2.2), '#0c0908');
-  // harness: a leather collar, straps, reins back to the driver's hands, and a row of round bells round the neck
-  s.line(path(`M${X(108)} ${y - 38}Q${X(130)} ${y - 14} ${X(118)} ${y + 20}`), 7, '#7a4526', z + 5, 0.2, 0.3);
-  s.ink(path(`M${X(116)} ${y - 2}L${X(4)} ${y + 2}M${X(66)} ${y - 24}V${y + 30}`), 3, '#4a2b1a');
-  for (let i = 0; i < 6; i++) {
-    const q = i / 5,
-      shake = Math.sin(p * 2 + i) * 0.9;
-    s.fill(oval(X(114 + 15 * Math.sin(q * 3.1)), y - 34 + q * 44 + shake, 3.4), '#e0b04a', z + 7, 0.2, 0.6, '#5a3c10');
-  }
-  s.ink(path(`M${X(170)} ${y - 42 + nod}L${X(146)} ${y - 60 + nod}M${X(166)} ${y - 28 + nod}Q${X(60)} ${y - 44} 239 134`), 2, '#5a3420'); // prettier-ignore
-}
-// A torch, held out to the side: a stick with a small flame
-function torch(s, x, y, t, seed) {
-  const f = Math.sin(t * 11 + seed) * 2 + Math.sin(t * 23 + seed * 2) * 1.2;
-  s.line(path(`M${x} ${y}L${x + 5} ${y - 40}`), 3.4, '#8a6a48', 14, 0, 0.2);
-  s.wash(oval(x + 6, y - 52, 20), 'rgba(255,160,70,.16)');
-  s.fill(path(`M${x} ${y - 40}Q${x - 3} ${y - 50} ${x + 5 - f} ${y - 66 - f}Q${x + 14} ${y - 50} ${x + 10} ${y - 40}Z`), '#ff9a3c', 15, 0, 0, '#ff8a2c'); // prettier-ignore
-  s.fill(path(`M${x + 3} ${y - 40}Q${x + 1} ${y - 47} ${x + 5 - f * 0.6} ${y - 55 - f}Q${x + 10} ${y - 47} ${x + 8} ${y - 40}Z`), '#ffe7ae', 16, 0, 0, '#ffe2a0'); // prettier-ignore
-}
-// Someone who sits in the sleigh, seen from the side down to the knees
-function sitter(s, x, y, look, t, arm) {
-  s.through([1, 0, 0, 1, x, y + Math.sin(t * 4.6 + x) * 0.8], () => {
-    s.fill(path('M-17 40Q-20 0 -4 -6H6Q20 2 18 40Z'), look.coat, 2, 0, 0.1);
-    s.fill(path('M-9 -14Q2 -7 13 -14V-7Q2 1 -9 -7Z'), look.scarf, 5, 0, 0.2);
-    s.fill(oval(3, -20, 11, 12), '#d9a17c', 3, 0.2, 0, '#2a180e');
-    s.fill(path('M13 -21q4 2.500 0 5z'), '#d9a17c', 3, 0.4, 0, '#2a180e');
-    s.wash(oval(9, -21, 1.5), '#20150f');
-    s.fill(path('M-10 -21C-11 -40 16 -40 15 -23Q2 -28 -10 -21Z'), look.hat, 5, 0, 0.4);
-    s.fill(oval(1, -38, 4.6), look.scarf, 6, 0, 0.5);
-    s.line(path(`M2 4Q${arm[0] * 0.5} ${arm[1] * 0.5 + 12} ${arm[0]} ${arm[1]}`), 9, look.coatD, 8, 0.2, 0.2);
-    s.fill(oval(arm[0], arm[1], 5), look.mitten, 15, 0, 0.2);
-  });
-}
 // Two horses at a walk, a wooden sleigh, and three people going home by torchlight.
-// Nothing here can be hit or hurried: a tap makes the riders lift their torches, and a snowball flies past
+// A tap makes them lift the torches
 function sleigh() {
   const s = live('sleigh', 520, 224);
-  let wave = 0, // how much longer the torches are held up, in seconds
-    held = 0; // from 0 to 1, how far up they are
-  const paint = t => {
-    const up = held * 16;
-    horse(s, 336, t, 1);
+  const paint = (t, lifted) => {
+    const up = lifted * 16,
+      hands = [239, 134];
+    horse(s, 336, 214, t, { far: 1, hands, bells: 1 });
     s.line(path('M214 168Q300 158 462 138'), 5, '#8a6a48', -4, 0, 0.2); // the pole between them
     // two runners, and the frame on them
     s.line(path('M24 214H232Q262 212 262 184'), 6, '#7a5a3c', 4, 0, 0.4);
@@ -433,25 +373,12 @@ function sleigh() {
     for (const [x, y] of [[12, 112], [15, 124], [18, 137], [23, 150], [33, 160], [46, 164], [58, 160], [67, 151]]) s.fill(oval(x, y, 6.5, 6), '#e4dccb', 13, 0, 0.4); // prettier-ignore
     s.wash(path('M22 114Q34 132 52 150M32 112Q42 128 58 142'), 'rgba(120,104,84,.25)');
     s.fill(oval(32, 180, 3.6), '#ff5a44', 13, 0, 0, '#e8281c'); // one small red lamp behind
-    horse(s, 300, t, 0);
+    horse(s, 300, 214, t, { hands, bells: 1 });
   };
-  const trip = crossing({ sheet: s, paint, z: TRACK, k: 0.92, speed: 50, hitW: 250, hitH: 170, tracks: [15, -15], steps: [], tone: 1 }), // prettier-ignore
-    [me] = trip.things(),
-    side = d => me.x + (me.flip ? -1 : 1) * d * me.k;
-  me.touch = () => (wave = 2.4);
-  me.missed = 1; // a snowball flies past the horses and lands beyond them
-  let puffs = 0;
+  const trip = drawn({ sheet: s, paint, breath: [232, 118], z: TRACK, k: 0.92, speed: 50, hitW: 250, hitH: 170, tracks: [15, -15], tone: 1 }), // prettier-ignore
+    { me, side } = trip;
   return {
     ...trip,
-    step(t, dt) {
-      wave = Math.max(0, wave - dt);
-      held += ((wave > 0 ? 1 : 0) - held) * Math.min(1, dt * 6);
-      if ((puffs += dt) > 0.9) {
-        puffs = 0;
-        puff(side(232), 118 * me.k, me.z + 8, 3, 16, 7); // the horses' breath
-      }
-      return trip.step(t, dt);
-    },
     lights: add => {
       const flick = 1 + 0.08 * Math.sin(me.x * 0.7) + 0.05 * Math.sin(me.x * 1.9);
       add(side(-150), 176 * me.k, me.z + 26, 520, [0.95, 0.47, 0.17].map(c => c * trip.near() * flick), 0, 1); // prettier-ignore

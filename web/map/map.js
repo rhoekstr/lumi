@@ -22,8 +22,8 @@ export const P = [
     67.9,
     556,
     14,
-    'Warm windows doubled in the water, and a paper star',
-    'A small fishing boat, and an otter'
+    'Warm windows doubled in the water, and the northern lights',
+    'Someone rowing home with a lantern, and an otter'
   ],
   [
     'york',
@@ -34,7 +34,7 @@ export const P = [
     474,
     76,
     'Old gas lanterns by the Minster',
-    'A cyclist, and someone walking a dog'
+    'A lamplighter, a horse-drawn cab, and a dog out for a walk'
   ],
   [
     'rothenburg',
@@ -56,7 +56,7 @@ export const P = [
     438,
     214,
     'Chalet windows up the mountainside, and a fir full of lights',
-    'The cog train, a snow groomer and a sledge'
+    'Sledges with torches, and the cog train'
   ],
   [
     'zakopane',
@@ -157,7 +157,7 @@ export const P = [
     69.2,
     430,
     -4,
-    'Orange paper stars in the windows of bright houses',
+    'Orange paper stars in the windows, and the northern lights',
     'A raven, and a small boat between the icebergs'
   ],
   [
@@ -191,7 +191,7 @@ export const P = [
     432,
     540,
     'A whole town of lights, doubled in the bay',
-    'A snowplow, and a night heron'
+    'A whole house on sledges, and a night heron'
   ]
 ];
 const X = l => ((l + 170) / 360) * 1200,

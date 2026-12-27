@@ -129,7 +129,7 @@ Apart from the interview, these come from travel guides. They agree on what to d
 - The hills near Khatgal are low, long and rounded, dark with trees and white between. By eye, from [ikon.mn](https://ikon.mn/n/3seq). The highest peak, Mönkh Saridag at 3,492 m, is at the far north end ([Wikipedia](https://en.wikipedia.org/wiki/Lake_Kh%C3%B6vsg%C3%B6l)). Do not put sharp peaks close behind the village.
 - **Dark.** On December 26 the sun rises at about 9:19 am and sets at about 5:19 pm. It is fully dark by 7:20 pm. Worked out for Khatgal. The same sum matched [timeanddate.com](https://www.timeanddate.com/sun/@2030065?month=12) to within a minute for another Mongolian town.
 - **Stars.** Winter here is dry and sunny ([Wikipedia](https://en.wikipedia.org/wiki/Khatgal)), so a clear sky full of stars is right. Worked out: looking north in the evening, the Big Dipper sits low over the lake.
-- **No northern lights.** Nothing found supports them here, and they belong to Inari.
+- **No northern lights.** Nothing found supports them here.
 
 **The scene shows** bare larches, low hills with bare woods, and the Big Dipper where it stands at about a quarter to ten in the evening.
 

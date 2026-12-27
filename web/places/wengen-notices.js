@@ -45,8 +45,8 @@ export default [
   },
   {
     look: 'scrap',
-    title: 'To the snow groomer',
-    html: '<p>Please drive around the snowman. He was here first.</p>'
+    title: 'To whoever goes first',
+    html: '<p>With the torch. Please steer around the snowman. He was here first.</p>'
   },
   {
     look: 'typed',

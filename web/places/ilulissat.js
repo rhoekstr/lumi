@@ -1,27 +1,26 @@
 // A meadow above Disko Bay in Ilulissat, looking out at the icebergs. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, groundY, rnd, scaleAt } from '../engine/stage.js';
+import { SNOW, clamp, rnd, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
-import { ring } from '../engine/water.js';
-import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
-import { afloat, ruffle } from '../kit/afloat.js';
+import { afloat, ruffle, sail } from '../kit/afloat.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { House, boarded, slideOff } from '../kit/house.js';
 import { lands } from '../kit/owl.js';
-import { Actor, live, visit } from '../kit/people.js';
+import { live, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
-import { drawStar, shootingStar } from '../kit/sky.js';
+import { drawStar, northernLights, shootingStar } from '../kit/sky.js';
 import { meltAway, stones } from '../kit/shore.js';
 import { dice, lip } from '../kit/snow.js';
 import { cap } from '../kit/solid.js';
 import { snowman } from '../kit/snowman.js';
 import notices from './ilulissat-notices.js';
 
+const green = northernLights(0.55); // the stars still show, until they swell
 let far, feet, yellow, blue, sign, signLamp, globe, sled, upper, shed;
 let houses = [],
   things = [],
@@ -46,7 +45,8 @@ const PATHS = [
 const ground = (x, z) => open(PATHS, x, z) * 0.7 + drifts(houses, x, z) * 0.7 + mounds(feet, x, z) * 0.8;
 
 /* ---------- Far away ---------- */
-// An iceberg, from the points of its top edge. Faces that lean left take the last light of the sky, and the others are blue.
+// An iceberg, from the points of its top edge. Faces that lean left take the last light of the sky, and the others
+// are blue.
 // No iceberg here ever breaks or rolls
 function berg(s, top, base, R) {
   const all = poly([top[0][0], base], ...top, [top.at(-1)[0], base]),
@@ -273,7 +273,8 @@ function buildParts() {
     cap(s, 11, 9, 32, 5, 5, 2, R);
   }
   {
-    // a dog sled, put away for the night: a low platform on two long runners, and two tall uprights behind with cord between
+    // a dog sled, put away for the night: a low platform on two long runners, and two tall uprights behind with cord
+    // between
     const s = (parts.sled = new Sheet(300, 170, { ss: 2, snow: 1 })),
       runner = (dx, dy, color, z) => {
         s.line(path(`M${30 + dx} ${152 + dy}H${226 + dx}Q${262 + dx} ${150 + dy} ${280 + dx} ${116 + dy}`), 9, color, z, 0, 0.3); // prettier-ignore
@@ -467,7 +468,8 @@ function build() {
   ];
 }
 // The ice and the boat are far out, past the light of the windows they are drawn beside
-const adrift = (thing, y) => Object.assign(afloat(thing, y, 0.1), { far: -1000 });
+const ADRIFT = { fog: 0.1, far: -1000 },
+  adrift = (thing, y) => Object.assign(afloat(thing, y), ADRIFT);
 
 /* ---------- Visitors ---------- */
 const LOOKS = [
@@ -513,39 +515,19 @@ function flying(s, t) {
 const raven = () => lands(yellow, [yellow.wx(yellow.w / 2 + 40), (yellow.hh + yellow.gable + 6) * yellow.k], 'raven', perched, flying); // prettier-ignore
 // An arctic fox in its winter white, far off along the shore
 const WHITE = { coat: '#dfe6f2', legs: ['#a9b4ca', '#bcc6da'], tip: '#f4f7ff', tone: 1 };
-// A small open boat with one light picks its way between the ice. It has no hit box, so a snowball flies past it
+// A small open boat with one light picks its way between the ice
 function boat() {
-  const dir = Math.random() < 0.5 ? 1 : -1,
-    v = world.view,
-    y = 462,
-    s = live('jolle', 130, 60),
-    me = new Actor({ sheet: s, z: -611.8, k: 0.72, x: dir > 0 ? v.x - 70 : v.x + v.w + 70, flip: dir < 0 ? 1 : 0, tone: 0.9 }); // prettier-ignore
-  adrift(me, y);
-  me.paint = () => {
-    s.clear();
-    s.fill(path('M10 40H98Q112 38 122 32Q116 54 104 60H16Q10 52 10 40Z'), '#d9dee4', 0, 0, 0.2);
-    s.line(path('M10 40H98Q112 38 122 32'), 3, '#8d2f28', 2, 0, 0.5);
-    s.fill(box(3, 30, 10, 20, 2), '#2a2f3a', 1); // its motor
-    s.fill(path('M30 42Q28 24 38 22Q48 24 47 42Z'), '#1f2c44', -1, 0, 0.3); // someone in a warm coat, steering
-    s.fill(oval(38, 17, 6.5), '#8f2a26', -1, 0, 0.4);
-    s.line(path('M84 40V12'), 2.4, '#8a93a2', 1);
-    s.fill(oval(84, 10, 4), '#ffffff', 3, 0, 0, '#fff2d8');
-  };
-  let last = 0;
-  return {
-    step(t, dt) {
-      me.x += dir * 38 * dt;
-      me.up = groundY(me.z) - y + Math.sin(t * 2.1) * 1.2;
-      me.rot = Math.sin(t * 1.5) * 0.014;
-      if (t - last > 0.9) {
-        last = t;
-        ring(me.x - dir * 46, y + 4, 0.55);
-      }
-      const now = world.view;
-      return dir > 0 ? me.x < now.x + now.w + 90 : me.x > now.x - 90;
-    },
-    things: () => [me]
-  };
+  const s = live('jolle', 130, 60),
+    paint = () => {
+      s.fill(path('M10 40H98Q112 38 122 32Q116 54 104 60H16Q10 52 10 40Z'), '#d9dee4', 0, 0, 0.2);
+      s.line(path('M10 40H98Q112 38 122 32'), 3, '#8d2f28', 2, 0, 0.5);
+      s.fill(box(3, 30, 10, 20, 2), '#2a2f3a', 1); // its motor
+      s.fill(path('M30 42Q28 24 38 22Q48 24 47 42Z'), '#1f2c44', -1, 0, 0.3); // someone in a warm coat, steering
+      s.fill(oval(38, 17, 6.5), '#8f2a26', -1, 0, 0.4);
+      s.line(path('M84 40V12'), 2.4, '#8a93a2', 1);
+      s.fill(oval(84, 10, 4), '#ffffff', 3, 0, 0, '#fff2d8');
+    };
+  return sail({ sheet: s, paint, y: 462, k: 0.72, speed: 38, wake: [0.9, 46, 0.55], ...ADRIFT });
 }
 // A gust ruffles the bay and blows dry snow off the roofs
 const gust = () =>
@@ -642,8 +624,7 @@ export default {
     // the sled rocks for a moment after a knock
     sled.jolt = Math.max(0, (sled.jolt || 0) - dt * 1.4);
     sled.rot = Math.sin(t * 26) * 0.022 * sled.jolt ** 2;
-    m.aurora = 0;
-    m.aur = [0, 0, 0];
+    green.shine(m, t, dt);
     m.amb = [0.028, 0.038, 0.078];
     m.moon = [0.075, 0.1, 0.165];
     m.fog = [0.022, 0.032, 0.066];
@@ -657,6 +638,7 @@ export default {
     boat: { odds: 3, start: boat },
     fox: { odds: 2, start: () => fox(-520, [0.62, 0.72], WHITE, 0.5) },
     wind: { odds: 1.6, start: gust },
+    aurora: green.swells,
     shed: { odds: 1.6, start: () => slideOff(houses) },
     star: { odds: 1.6, start: shootingStar }
   }

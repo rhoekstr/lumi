@@ -193,6 +193,19 @@ export function visit(houses, looks, from, { carry, glow = [1.2, 0.6, 0.21], hig
   };
 }
 
+// Hands that go up after a tap, and come down again. `up` goes from 0 to 1
+export function handsUp() {
+  let left = 0; // seconds
+  return {
+    up: 0,
+    raise: () => (left = 2.4),
+    tick(dt) {
+      left = Math.max(0, left - dt);
+      this.up += ((left > 0 ? 1 : 0) - this.up) * Math.min(1, dt * 6);
+    }
+  };
+}
+
 // Someone crosses from one side to the other, and hurries on if they are touched.
 //   paint(time)   draws them on the sheet, facing right with the ground at its foot
 //   lamp          where their light is, if they have one: how far along the sheet, and how high
@@ -201,6 +214,7 @@ export function visit(houses, looks, from, { carry, glow = [1.2, 0.6, 0.21], hig
 //   from          { x, dir } to set out from somewhere in the view, and which way. From either edge if left out
 //   steps         whoever walks leaves footprints. Each is [how far ahead of the middle, size]
 //   tone          how light it is, if not as dark as the other figures. 1 is as painted
+//   stop          { at, busy }: they stop once at `at(dir)`, across the stage, until `busy(seconds there)` is false
 export function crossing({
   from,
   sheet,
@@ -216,7 +230,8 @@ export function crossing({
   tracks = [12, -16],
   every = 14,
   steps = [],
-  tone
+  tone,
+  stop
 }) {
   const dir = from ? from.dir : Math.random() < 0.5 ? 1 : -1,
     v = world.view,
@@ -234,7 +249,8 @@ export function crossing({
     });
   let last = 0,
     foot = 1,
-    hurry = 0;
+    hurry = 0,
+    there = 0; // how long they have stood at their stop, in seconds
   me.paint = t => {
     sheet.clear();
     paint(t);
@@ -249,6 +265,10 @@ export function crossing({
   };
   return {
     step(t, dt) {
+      if (stop && (there || (me.x - stop.at(dir)) * dir >= 0)) {
+        if (stop.busy((there += dt))) return true;
+        stop = 0;
+      }
       hurry = Math.max(0, hurry - dt * 0.35);
       me.x += dir * speed * (1 + 1.16 * hurry) * dt;
       me.up = surf(me.x, z) * 0.6 + 3;

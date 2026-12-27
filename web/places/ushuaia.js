@@ -1,4 +1,5 @@
-// The shore of an enclosed bay in Ushuaia, on a night in July, looking over the water to the town. Everything special to this place lives here.
+// The shore of an enclosed bay in Ushuaia, on a night in July, looking over the water to the town. Everything
+// special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, groundY, rnd, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
@@ -9,9 +10,9 @@ import { ruffle } from '../kit/afloat.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
-import { House, boarded, slideOff } from '../kit/house.js';
+import { House, boarded, slideOff, smoke } from '../kit/house.js';
 import { lands } from '../kit/owl.js';
-import { crossing, live, visit } from '../kit/people.js';
+import { crossing, live, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { stones } from '../kit/shore.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
@@ -98,7 +99,8 @@ function fadeIn(s, wide) {
     c.restore();
   }
 }
-// The town on its hill, in four parts. A tap puts a part of it to sleep for a while, so its lights are painted dark and only glow
+// The town on its hill, in four parts. A tap puts a part of it to sleep for a while, so its lights are painted dark
+// and only glow
 const TOWN = [[-10, 330], [330, 640], [640, 930], [930, 1250]]; // prettier-ignore
 const FOOT = 424;
 function townOnTheHill() {
@@ -162,7 +164,8 @@ function townOnTheHill() {
     return s;
   });
 }
-// The low causeway across the mouth of the bay, and the port behind it. Ships steer by those lights, so no tap puts them out
+// The low causeway across the mouth of the bay, and the port behind it. Ships steer by those lights, so no tap puts
+// them out
 function port() {
   const R = dice(43),
     s = (parts.port = new Sheet(1000, 124, { ss: 1.6 })),
@@ -201,7 +204,8 @@ function port() {
   s.fill(oval(722, y0 - 30, 2.6), '#ff8070', 9, 0, 0, '#ff3a2a'); // the red harbor light
   s.line(path(`M722 ${y0 - 8}v-20`), 1.6, '#7f8cb8', 8, 0, 0.2, '#28324e');
 }
-// Scorpius as it stands there at nine in the evening in early July, over the mountains to the northeast. The red star is Antares
+// Scorpius as it stands there at nine in the evening in early July, over the mountains to the northeast. The red
+// star is Antares
 function scorpius() {
   scorpion = new Sheet(298, 156, { ss: 1.6 });
   // prettier-ignore
@@ -487,28 +491,49 @@ function flying(s, t) {
   wing(94 - beat, 3, '#93a0bc');
 }
 const heron = () => lands(yellow, [yellow.wx(yellow.w / 2 + 36), (yellow.hh + yellow.gable - 2) * yellow.k], 'heron', perched, flying); // prettier-ignore
-// The snowplow, out on the shore road from ten at night
-function plow() {
-  const s = live('plow', 300, 128),
-    paint = t => {
-      const j = Math.sin(t * 15) * 0.6;
-      s.fill(box(20, 100 + j, 196, 12), '#1d212b', 0, 0, 0.1);
-      s.fill(poly([18, 58 + j], [128, 54 + j], [128, 102 + j], [30, 102 + j]), '#c9761e', 3, 0, 0.2); // its load of sand
-      for (const x of [48, 76, 104]) s.ink(path(`M${x} ${57 + j}V${101 + j}`), 2.4, 'rgba(60,24,4,.5)');
-      s.fill(path(`M24 ${58 + j}Q70 ${36 + j} 124 ${54 + j}Z`), '#8a7a66', 2, 0, 0.6);
-      s.fill(path(`M136 ${102 + j}V${34 + j}Q138 ${28 + j} 146 ${28 + j}H190Q198 ${28 + j} 202 ${38 + j}L212 ${66 + j}L228 ${72 + j}V${102 + j}Z`), '#d98a28', 4, 0, 0.2); // prettier-ignore
-      s.fill(path(`M160 ${64 + j}V${37 + j}H188L200 ${64 + j}Z`), '#2b3344', 6, 0, 0, '#3a4664');
-      for (const x of [56, 92, 190]) {
-        s.fill(oval(x, 112, 15), '#14171e', 6, 0, 0.1);
-        s.fill(oval(x, 112, 6), '#565e6e', 7, 0, 0.1);
-      }
-      s.fill(oval(224, 84 + j, 5), '#ffffff', 8, 0, 0, '#fff3d8');
-      s.fill(box(158, 18 + j, 18, 10, 3), '#ffb03a', 8, 0, 0, `rgb(${[255, 140, 26].map(c => (c * (0.45 + 0.55 * Math.max(0, Math.sin(t * 5)))) | 0)})`); // prettier-ignore
-      s.line(path('M226 98L254 104'), 6, '#3a404e', 3, 0, 0.2);
-      s.fill(path('M250 78Q268 80 272 88Q260 104 274 126H256Q244 104 250 78Z'), '#e0a040', 7, 0.4, 0.2); // the blade
-      for (let i = 0; i < 6; i++) s.fill(oval(276 + ((t * 40 + i * 9) % 22), 118 - ((t * 70 + i * 13) % 26), 5 + (i % 3) * 2), SNOW, 6, 0, 0.6); // prettier-ignore
-    };
-  return crossing({ sheet: s, paint, z: -548, k: 0.6, speed: 84, hitW: 110, hitH: 90, lamp: [262, 96], glow: [1.25, 0.72, 0.24], reach: 420, tracks: [20, 10, 0, -10], every: 5, tone: 0.8 }); // prettier-ignore
+// People here have moved whole houses across town, one of them on sledges. This small one has its lamp lit and
+// the cat in the window
+function movingHouse() {
+  const s = live('moving', 470, 200),
+    FLOOR = 182;
+  const paint = t => {
+    const j = Math.sin(t * 5) * 0.6,
+      y = v => FLOOR - v + j;
+    // two long runners under it, and the beams between
+    s.line(path('M14 196H222Q240 195 246 184'), 7, '#8a6a48', 3, 0, 0.4);
+    s.line(path('M26 188H226'), 5, '#4a3626', 0, 0, 0.2);
+    for (const x of [40, 88, 136, 184]) s.fill(box(x, FLOOR - 1, 13, 13, 2), '#5b432f', 2, 0, 0.2);
+    // boards, a door, and a window with its curtains drawn back
+    s.fill(box(28, y(84), 184, 84), '#4f7f86', 3, 0, 0.05);
+    for (let v = 10; v < 84; v += 9) s.ink(path(`M28 ${y(v)}H212`), 1.1, 'rgba(12,34,40,.45)');
+    for (const x of [28, 206]) s.fill(box(x, y(84), 6, 84), '#e6e4dc', 4, 0, 0.1);
+    s.fill(box(52, y(62), 32, 62), '#e6e4dc', 4);
+    s.fill(box(56, y(58), 24, 58), '#8a3a2c', 5, 0, 0.05);
+    s.fill(oval(75, y(28), 2), '#d9b45a', 6);
+    s.fill(box(112, y(66), 72, 46, 2), '#e6e4dc', 4);
+    s.fill(box(117, y(61), 62, 36), '#ffd58f', 5, 0, 0, '#ffb65c');
+    s.fill(path(`M117 ${y(61)}H134Q130 ${y(44)} 117 ${y(36)}ZM179 ${y(61)}H162Q166 ${y(44)} 179 ${y(36)}Z`), '#f1e3c4', 6, 0, 0, '#c98a44'); // prettier-ignore
+    s.ink(path(`M148 ${y(61)}V${y(25)}`), 2.6, '#e6e4dc');
+    // the cat, which has not been asked about any of this
+    s.wash(path(`M154 ${y(25)}Q152 ${y(38)} 158 ${y(41)}L157 ${y(48)}L161 ${y(45)}H165L169 ${y(48)}L168 ${y(41)}Q175 ${y(36)} 173 ${y(25)}Z`), '#1d1a20'); // prettier-ignore
+    // a steep tin roof with the snow still on it, and a chimney that has not gone out
+    s.fill(box(166, y(142), 15, 32), '#7a4a3a', 2, 0, 0.1);
+    s.fill(box(163, y(146), 21, 7, 2), SNOW, 3, 0, 0.8);
+    s.fill(poly([12, y(80)], [48, y(130)], [192, y(130)], [228, y(80)]), '#a3293a', 7, 0, 0.4);
+    for (let q = 1; q < 14; q++) s.ink(path(`M${12 + q * 15.4} ${y(80)}L${48 + q * 10.3} ${y(130)}`), 1.2, 'rgba(60,8,20,.5)'); // prettier-ignore
+    s.fill(path(`M44 ${y(126)}Q52 ${y(139)} 84 ${y(135)}T150 ${y(136)}Q190 ${y(140)} 197 ${y(126)}L207 ${y(112)}Q186 ${y(100)} 170 ${y(110)}T128 ${y(104)}T86 ${y(110)}Q58 ${y(98)} 34 ${y(112)}Z`), SNOW, 9, 0, 0.7); // prettier-ignore
+    // the rope, and the neighbors who lean into it. The one in front lights the way
+    s.line(path('M242 188Q300 172 424 146'), 3, '#c9b48a', 5, 0, 0.3);
+    LOOKS.forEach((look, i) =>
+      s.through([0.86, 0, -0.2, 0.86, 262 + i * 62, 79], () =>
+        person(s, t * 0.72 + i * 0.6, look, i === 2 ? undefined : () => {})
+      )
+    );
+  };
+  const trip = crossing({ sheet: s, paint, z: -548, k: 0.64, speed: 34, hitW: 200, hitH: 130, lamp: [440, 60], glow: [1.25, 0.72, 0.3], reach: 380, tracks: [18, 10, 2, -6, -14], every: 5, tone: 0.8 }); // prettier-ignore
+  const [me] = trip.things();
+  me.extra = () => smoke(me.x + (me.flip ? 62 : -62) * me.k, me.y - 164 * me.k, me.k, 1);
+  return trip;
 }
 // A gust breaks the mirror in the bay, and it mends itself
 const gust = () => ruffle(0.6, () => houses.forEach(h => puff(h.wx(rnd(20, h.w)), (h.hh + h.gable * 0.6) * h.k, h.z, 4, 70, 7, 120))); // prettier-ignore
@@ -607,7 +632,7 @@ export default {
   sky: () => 'star',
   events: {
     walk: { odds: 5, start: from => visit(houses, LOOKS, from, { carry: skates, glow: 0 }) },
-    plow: { odds: 3, start: plow },
+    house: { odds: 3, start: movingHouse },
     heron: { odds: 2.6, start: heron },
     wind: { odds: 1.6, start: gust },
     shed: { odds: 2, start: () => slideOff(houses) },

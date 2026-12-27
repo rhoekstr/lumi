@@ -658,18 +658,22 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('in York a tap puts a gas lantern out, and a cyclist and a dog cross', async () => {
+  test('in York a tap puts a gas lantern out, a lamplighter lights one again, and a cab and a dog cross', async () => {
     const { page, faults, close } = await open(null, null, '?place=york');
     await page.evaluate(fingers);
     const did = await page.evaluate(() => {
       const lit = Lumi.things().filter(t => 'out' in t), [post] = lit, out = { lanterns: lit.length, candles: Lumi.candles().length };
-      out.cyclist = Lumi.fire('cyclist'); out.dog = Lumi.fire('dog');
       tap(...onSheet(post, post.sheet.w / 2, post.sheet.h * 0.6)); wait(20); out.dark = post.lit < 0.2;
       wait(700); out.back = post.lit > 0.9;
+      Lumi.fire('lamplighter');
+      let least = 1;
+      for (let i = 0; i < 900; i++) { wait(1); least = Math.min(least, post.lit); if (least < 0.2 && post.lit > 0.9) break; }
+      out.again = least < 0.2 && post.lit > 0.9;
+      out.cab = Lumi.fire('cab'); out.dog = Lumi.fire('dog');
       wait(700);
       return out;
     });
-    assert.deepEqual(did, { lanterns: 4, candles: 0, dark: true, back: true, cyclist: true, dog: true });
+    assert.deepEqual(did, { lanterns: 4, candles: 0, dark: true, back: true, again: true, cab: true, dog: true });
     assert.deepEqual(faults, []);
     await close();
   });
@@ -717,6 +721,88 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('in Wengen five sledges come down by torchlight, all leave, and a tap lifts the torches', async () => {
+    const { page, faults, close } = await open(null, null, '?place=wengen', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, before = Lumi.balls().length;
+      Lumi.fire('torches');
+      const run = visitors.acts.at(-1), light = () => { let most = 0; run.lights((x, y, z, r, c) => (most = Math.max(most, c[0]))); return most; };
+      wait(300); out.many = run.things().length;
+      for (let i = 0; i < 900 && !(run.things().length === 5 && run.things().every(t => t.z > -130)); i++) wait(1);
+      const low = light(), [me] = run.things();
+      tap(me.x, me.y - 40 * me.k); wait(20);
+      out.high = light() > low * 1.2; out.dropped = Lumi.balls().length - before;
+      wait(1500); out.gone = !visitors.acts.includes(run);
+      return out;
+    });
+    assert.deepEqual(did, { many: 5, high: true, dropped: 0, gone: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  for (const place of ['reine', 'ilulissat'])
+    test(`in ${place} a boat crosses that nothing hits, and the northern lights swell and fade`, async () => {
+      const { page, faults, close } = await open(null, null, `?place=${place}`, false, { width: 1440, height: 900 });
+      await page.evaluate(fingers);
+      const did = await page.evaluate(async () => {
+        const visitors = await import('./engine/surprises.js'), { mood } = await import('./engine/draw.js'), out = {};
+        wait(5); const faint = mood.aurora;
+        out.there = faint > 0.1 && faint < 0.7;
+        Lumi.fire('aurora'); wait(210); out.swells = mood.aurora > faint * 2;
+        wait(300); out.fades = mood.aurora < 0.7;
+        Lumi.fire('boat');
+        const act = visitors.acts.at(-1), [me] = act.things(), from = me.x;
+        wait(120); out.moves = Math.abs(me.x - from) > 60; out.solid = me.solidAt(me.x, me.y - 10);
+        wait(2600); out.gone = !visitors.acts.includes(act);
+        return out;
+      });
+      assert.deepEqual(did, { there: true, swells: true, fades: true, moves: true, solid: false, gone: true });
+      assert.deepEqual(faults, []);
+      await close();
+    });
+
+  test('it starts over once, and only once, if it holds an old file next to new ones', async () => {
+    for (const mended of [true, false]) {
+      const context = await browser.newContext({ viewport: { width: 390, height: 700 } }), page = await context.newPage();
+      let asked = 0, loads = 0;
+      page.on('domcontentloaded', () => loads++);
+      await page.route('**/kit/sky.js', r => (asked++ && mended ? r.continue() : r.fulfill({ contentType: 'text/javascript', body: 'export const old = 1;' })));
+      await page.addInitScript(() => { Math.random = () => (location.search ? 0 : 0.5); }); // the dice say Reine, and would say Inari next time
+      await page.goto(site.url, { waitUntil: 'commit' });
+      await page.waitForFunction(() => performance.getEntriesByType('navigation')[0].type === 'reload' && window.Lumi, null, { polling: 20 });
+      assert.equal(await page.locator('#fail').isHidden(), mended);
+      assert.match(page.url(), /[?]place=reine$/);
+      await page.waitForTimeout(300);
+      assert.equal(loads, 2);
+      await context.close();
+    }
+  });
+
+  test('a link to a place forgives capitals and accents, and the mailbox copies one', async () => {
+    for (const [asked, name] of [['York, England', 'York, England'], ['KHÖVSGÖL', 'Khövsgöl, Mongolia']]) {
+      const { page, close } = await open(null, null, `?place=${encodeURIComponent(asked)}`);
+      assert.equal(await page.locator('#where').textContent(), name);
+      await close();
+    }
+    const { page, faults, close } = await open(null, null, '?place=Qu%C3%A9bec/&speed');
+    assert.equal(await page.locator('#where').textContent(), 'Québec City, Canada');
+    await page.evaluate(() => {
+      window.__copied = null;
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => { window.__copied = t; } } });
+    });
+    await page.locator('#mailb').click();
+    await page.locator('#link').click();
+    const wanted = (await page.evaluate(() => location.origin + location.pathname)) + '?place=quebec';
+    assert.equal(await page.evaluate(() => window.__copied), wanted);
+    assert.match(await page.locator('#sm').textContent(), /^Link copied/);
+    await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no')); });
+    await page.locator('#link').click();
+    assert.ok((await page.locator('#sm').textContent()).includes(wanted), 'if it cannot copy, it shows the link');
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('in Ilulissat a tap puts out the stars on the rock and rocks the sled, the raven lands, and nothing hits the boat', async () => {
     const { page, faults, close } = await open(null, null, '?place=ilulissat', false, { width: 1440, height: 900 });
     await page.evaluate(fingers);
@@ -748,7 +834,7 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('in Ushuaia a tap puts out a part of the town and the lamp but never the port, the heron lands and the plow goes by', async () => {
+  test('in Ushuaia a tap puts out a part of the town and the lamp but never the port, the heron lands and a house goes by', async () => {
     const { page, faults, close } = await open(null, null, '?place=ushuaia', false, { width: 1440, height: 900 });
     await page.evaluate(fingers);
     const did = await page.evaluate(async () => {
@@ -763,9 +849,9 @@ describe('the page', { concurrency: 4 }, () => {
       const [bird] = visitors.acts.at(-1).things(), was = [];
       for (let i = 0; i < 240; i++) { wait(1); was.push(bird.x); }
       out.sits = was.filter((x, i) => i && x === was[i - 1]).length > 60;
-      Lumi.fire('plow');
-      const [plow] = visitors.acts.at(-1).things(), from = plow.x;
-      wait(120); out.drives = Math.abs(plow.x - from) > 100;
+      Lumi.fire('house');
+      const [house] = visitors.acts.at(-1).things(), from = house.x;
+      wait(120); out.drives = Math.abs(house.x - from) > 60;
       return out;
     });
     assert.deepEqual(did, { port: Array(4).fill([true, false]), dark: [true, false, true], dropped: 0, sits: true, drives: true });
@@ -1027,7 +1113,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(async () => {
       const { world } = await import('./engine/world.js'), lucky = Math.random;
       Math.random = () => 0.2; // so they go to the right
-      const { start } = Lumi.scene().events.cyclist;
+      const { start } = Lumi.scene().events.dog;
       window.rider = start();
       Math.random = lucky;
       const [me] = rider.things();

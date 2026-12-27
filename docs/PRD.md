@@ -14,7 +14,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 - **20 real places,** each a still picture. You do not move around inside it.
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
-- **Every visit starts somewhere random,** unless you follow a link to one place.
+- **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
 - **It launched with eleven places** on December 27, 2026. The other nine follow as they are done.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
@@ -191,12 +191,12 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | --- | --- | --- |
 | **Inari, Finnish Lapland** | Snow lanterns, windows, northern lights | Reindeer sleigh, fox, neighbors |
 | **Xuexiang, China** | Strings of red lanterns | A candied hawthorn seller |
-| **York, England** | Old gas lanterns by the Minster | A cyclist, someone walking a dog |
+| **York, England** | Old gas lanterns by the Minster | A lamplighter, a horse-drawn cab, someone walking a dog |
 | **Woodstock, Vermont** | A covered bridge, village lamps and a star on the hill | A neighbor crossing the bridge, a deer |
 | **Khövsgöl, Mongolia** | Lamps in felt gers, a shop's bulb and the stars | A rider, a big dog, a neighbor with firewood |
-| Reine, Norway | Warm windows doubled in the water, and a paper star | A small fishing boat, an otter, a neighbor |
+| Reine, Norway | Warm windows doubled in the water, a paper star, northern lights | Someone rowing home with a lantern, an otter, a neighbor |
 | Rothenburg, Germany | Candlelit windows | The night watchman |
-| Wengen, Switzerland | Chalet windows up the mountainside, a fir full of lights | The cog train, a snow groomer, a sledge |
+| Wengen, Switzerland | Chalet windows up the mountainside, a fir full of lights | Sledges with torches, the cog train, a child pulled home on a sledge |
 | Zakopane, Poland | Warm windows, and the lights of a town far below | A sleigh with bells and torches, a sledge, a deer |
 | Suzdal, Russia | Lamps behind carved windows | A troika |
 | Göreme, Turkey | Oil lamps in cave houses | A donkey with firewood |
@@ -206,9 +206,9 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Ginzan Onsen, Japan | Gas lamps along the river | Bathers with paper umbrellas |
 | Srinagar, Kashmir | Lamps on houseboats | A shikara |
 | Namche Bazaar, Nepal | Butter lamps | A yak train |
-| Ilulissat, Greenland | Orange paper stars in windows | A raven, a small boat between the icebergs, an arctic fox |
+| Ilulissat, Greenland | Orange paper stars in windows, northern lights | A raven, a small boat between the icebergs, an arctic fox |
 | Québec City, Canada | Golden hoops of lights over a toboggan slide, and globe lamps | A toboggan, people with hot drinks, an owl |
-| Ushuaia, Argentina | A whole town of lights, doubled in a bay | A snowplow, a neighbor with ice skates, a night heron |
+| Ushuaia, Argentina | A whole town of lights, doubled in a bay | A house moved on sledges, a neighbor with ice skates, a night heron |
 
 ## Order of work
 

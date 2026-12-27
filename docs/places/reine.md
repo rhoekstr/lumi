@@ -6,10 +6,10 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 
 - **Oil lamps: no.** Nothing found supports them today. The night photos opened all show electric light: warm windows, street lamps, quay lights and a red harbor light.
 - **Red cabins doubled in the water: yes, on a rare still night.** Wind averages about 20 mph in December.
-- **A rowing boat coming in late: not honest as an everyday sight.** A small motor fishing boat is. The rowing boat can lie upside down on the shore, under snow.
+- **A rowing boat coming in late: true of the past, not an everyday sight now.** A small motor fishing boat is. Robert chose the rowing boat on December 27, 2026: the pictures should follow a place's history more than its present.
 - **Many of the red cabins are now visitor lodgings,** not fishermen's homes.
 - **The sun does not rise here in late December.** Snow is unreliable, and the sea is normally open.
-- **For Robert to decide:** the boat, how much snow to promise, northern lights or not, and whether to name the Sámi past.
+- **For Robert to decide:** how much snow to promise, and whether to name the Sámi past.
 
 ## Which spot
 
@@ -64,7 +64,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 | Passer-by | How well supported |
 | --- | --- |
 | **A *sjark*, a small coastal fishing boat** | Good. About 20 to 35 feet, with one to three people on board, and most used in Northern Norway ([Great Norwegian Encyclopedia](https://snl.no/sjark)). Two are moored in the [2015 photo](https://commons.wikimedia.org/wiki/File:P1170772_(17732540944).jpg): white hull, small wheelhouse, masts, orange floats. The cod set out for Lofoten around Christmas, and the boats follow them ([Visit Lofoten](https://visitlofoten.com/en/topic/lofoten-food/skrei-and-stockfish/)). One coming home late in Christmas week is fair, but not confirmed |
-| A rowing boat | **Not at night in December.** Open boats were the old way. Some open *nordlandsbåter* still fished here in 1928 ([Encyclopedia](https://snl.no/lofotfisket)). Such boats are now mostly for festivals and races ([UNESCO](https://ich.unesco.org/en/RL/nordic-clinker-boat-traditions-01686)) |
+| A rowing boat | **Not at night in December.** Open boats were the old way. Some open *nordlandsbåter* still fished here in 1928 ([Encyclopedia](https://snl.no/lofotfisket)). Such boats are now mostly for festivals and races ([UNESCO](https://ich.unesco.org/en/RL/nordic-clinker-boat-traditions-01686)). The scene has one all the same. The December night is ours |
 | The local boat up the Reinefjord | Real, to Vindstad and Kirkefjord. The departures shown are 10:00 and 14:15, and winter trips must be booked ([timetable](https://www.fergeruter.info/boatroute/186/reine-vindstad)). A daytime boat, so no |
 | Someone walking home in a reflective vest or band | Good. The village asks winter visitors to wear something shiny because "we cannot see you in the dark" ([community guidelines](https://aeco.no/guideline/community-and-research-station/reine-community-guidelines)) |
 | An otter on the shore | Good. They fish along the shore throughout Lofoten ([Visit Lofoten](https://visitlofoten.com/en/topic/wildlife-in-lofoten/)). In this harbor at night is unconfirmed |
@@ -87,7 +87,7 @@ A boat should show a red light on its left side, a green one on its right and wh
 - **Polar night.** The last sunrise is on December 9 and the next on January 3 ([Norwegian Wikipedia](https://no.wikipedia.org/wiki/Reine)). Worked out for December 27: the sun stays just over 1 degree below the horizon at noon. There is useful twilight from about 9:30 am to 2:50 pm, and it is fully dark by 5:30 pm.
 - It is not black all day. Clear days have a few hours of pink and blue light ([68 North](https://www.68north.com/?p=7562)).
 - **Moon.** Worked out: near midwinter a full moon rides high and barely sets this far north. In 2026 it is full on December 24 and stays up around the clock from about December 22 to 25.
-- **Northern lights** over this same mountain are in a [photo of March 11, 2019](https://commons.wikimedia.org/wiki/File:Aurora_Borealis_(Northern_Light)_over_Reine,_Lofoten,_Norway.jpg): a low green band. True here, usually later in the evening, and hidden when cloudy. Inari already has them.
+- **Northern lights** over this same mountain are in a [photo of March 11, 2019](https://commons.wikimedia.org/wiki/File:Aurora_Borealis_(Northern_Light)_over_Reine,_Lofoten,_Norway.jpg): a low green band. True here, usually later in the evening, and hidden when cloudy. The scene has them, faint until they swell.
 
 ## Mountains and trees
 
@@ -141,10 +141,10 @@ Spare: in 1896 about 32,000 people came to fish in Lofoten. Since the 1990s it h
 ## What the scene shows
 
 - The low shore of the inlet on a still night, looking northeast. The village, its white church and red cabins on poles stand across the water, under Olstinden. The snow is a little deeper and the water calmer than on most nights.
-- **Light.** Windows, street lamps, one red harbor light, a lamp by each near door and a paper star in the cabin's window. All electric. A tap puts out a lamp, or the whole village, and the water goes dark with it. A tap on the water, or a snowball that falls in, sends out a ring. The harbor light keeps boats safe, so nothing puts it out.
-- **On the shore.** One red cabin, a boathouse, bare fish racks, an old rowing boat turned over for the winter, a red post box with no mark on it, and a map board. A second fishing boat lies moored on the water, with its cabin lit.
-- **Who passes.** A small fishing boat with its lights on, whose wake breaks up the reflections. It shows green when we see its right side and red when we see its left. It has no name or number, and no snowball reaches it. An otter. A neighbor with a band that shines back. A gust of wind, and the moon between clouds. A shooting star, and snow sliding off a roof.
-- **Not shown.** Fish on the racks, storms, wrecks, fire, northern lights, tents or Sámi dress, Viking things, and signs with names.
+- **Light.** Windows, street lamps, one red harbor light, a lamp by each near door and a paper star in the cabin's window, all electric. Northern lights, which the water mirrors, and the lantern in the rowing boat. A tap puts out a lamp, or the whole village, and the water goes dark with it. A tap on the water, or a snowball that falls in, sends out a ring. The harbor light keeps boats safe, so nothing puts it out.
+- **On the shore.** One red cabin, a boathouse, bare fish racks, an old rowing boat turned over for the winter, a red post box with no mark on it, and a map board. A fishing boat lies moored on the water, with its cabin lit.
+- **Who passes.** Someone rowing home in an open wooden boat, high at both ends, with a lantern in the bow. Its wake breaks up the reflections, and no snowball reaches it. The shape follows the old boats of the north by eye, and the lantern is ours. An otter. A neighbor with a band that shines back. A gust of wind, and the moon between clouds. A shooting star, and snow sliding off a roof.
+- **Not shown.** Fish on the racks, storms, wrecks, fire, tents or Sámi dress, Viking things, and signs with names.
 
 ## Notices
 
@@ -169,8 +169,6 @@ The end of a cabin on poles. Inside, a red cabin with a star in its window stand
 
 ## Questions for Robert
 
-1. **Is a motor fishing boat all right in place of the rowing boat?** The rowing boat stays, asleep under the snow.
-2. **Northern lights: yes or no?** They are true here, but they are Inari's signature. My advice is moonlight here.
-3. **Say that snow is not certain?** A slip could read "Some Decembers it rains."
-4. **Mention the Sámi past in a slip?** It is true and little known. A Sámi reader should check the words first.
-5. **Who could check this?** One email to the tourist office in Reine could settle the post box, the stars in the windows, the color of the street lamps, the map board and whose lawn it is.
+1. **Say that snow is not certain?** A slip could read "Some Decembers it rains."
+2. **Mention the Sámi past in a slip?** It is true and little known. A Sámi reader should check the words first.
+3. **Who could check this?** One email to the tourist office in Reine could settle the post box, the stars in the windows, the color of the street lamps, the map board and whose lawn it is.

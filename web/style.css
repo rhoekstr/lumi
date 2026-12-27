@@ -295,6 +295,7 @@ dialog[open] {
   justify-content: space-between;
   padding: 10px 24px 16px;
   min-height: 108px;
+  flex: none; /* the map gives way, never the button */
 }
 .card h2 {
   margin: 0;
@@ -351,7 +352,7 @@ dialog[open] {
 }
 #pic svg {
   display: block;
-  width: min(100%, 46dvh);
+  width: min(100%, 42dvh);
   height: auto;
   margin: 10px auto 6px;
   transform: rotate(-4deg);
@@ -366,6 +367,9 @@ dialog[open] {
 .two button:not(.main) {
   border: 1px solid rgba(74, 50, 26, 0.5);
   background: none;
+}
+#s .two button {
+  padding: 0 18px; /* all three fit beside each other on a sideways phone */
 }
 #about .post {
   background: #101d3a;

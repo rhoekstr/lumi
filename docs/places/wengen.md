@@ -7,11 +7,11 @@ The best source is a [panorama camera run by Wengen's tourist office](https://we
 ## In short
 
 - **Chalets lit up the mountainside: true.** They climb the slope north of the village, and at night they are dozens of small warm windows.
-- **Skiers winding down by torchlight: not shown to be true here.** Many Swiss resorts do it. No source was found for Wengen. What is real: torches stuck in the snow at a February ski show, and small open flames on the snow around midnight on New Year's Eve. A midnight torch run on that night cannot be ruled out.
+- **Torches: true here. On sledges in winter: ours.** A procession with torches and lanterns on August 1, the national day, is a tradition in Wengen. No source was found for torches on skis or sledges here, though many Swiss resorts ski down with them. Also real: torches stuck in the snow at a February ski show, and small open flames on the snow around midnight on New Year's Eve.
 - **The peak is the Jungfrau,** seen to the south-southeast. The Eiger is not in the pictures from here.
 - **Snow is not certain.** On December 26, 2026, the meadows were green. In 2024 the same week was deep and white.
 - **No cars, but not silent.** Cog trains, small electric vehicles and a snow groomer with very bright lights.
-- **For Robert to decide:** whether the choices below are right: no torch skiers, the view to the south, and a meadow with an avalanche history.
+- **For Robert to decide:** whether the choices below are right: torches on sledges, the view to the south, and a meadow with an avalanche history.
 
 ## Which spot
 
@@ -56,8 +56,11 @@ From the camera on [December 31, 2025, 7 pm](https://archive2.roundshot.com/6604
 
 **No candle lanterns or oil lamps were found.** Apart from the flames below, the light is electric.
 
-## Torchlit skiing
+## Torches
 
+**The scene shows** five sledges with torches coming down the slope and over the meadow. Robert chose them over a snow groomer on December 27, 2026. The torches belong to Wengen and so do the sledges. Bringing the two together on a winter night is our addition.
+
+- **The August procession.** On August 1, 2007 a torch and lantern procession went from the Acher to the Eigerhubel behind the village band. The local paper calls it traditional ([Plattform J, August 2, 2007](https://www.plattformj.ch/artikel/78072/)). It is in summer, and people walk.
 - **The ski school's show.** The Swiss ski school lists a "Snow Show" on Mondays from February 1 to 22, 2027, at 8:30 pm, on the Figeler slope at the edge of this meadow. Instructors do tricks to music and colored lights. It is open to everyone. The page does not mention torches ([Guidle](https://www.guidle.com/de/veranstaltungen/sport/wengen/snow-show-schweizer-ski-und-snowboardschule-wengen_AyFWpRx)).
 - **Torches in the snow.** On Monday, February 9, 2026, at 8:40 pm, the camera shows five or more burning torches standing in the snow along the path to the slope, orange with a small pool of light each. A crowd stands below a floodlit slope ([picture](https://archive2.roundshot.com/66040387038fc9.27555837/2026-02-09/20-40-00/2026-02-09-20-40-00_half.jpg)). Nobody is seen skiing with one.
 - **In December:** no torch event is on the [holiday calendar of the British ski club here](https://downhillonly.com/comprehensive-events-calendar/) for December 19 to January 2, or on a [hotel's list of village events](https://www.faernresorts.com/wengen/events-and-packages-wengen/christmas-new-year-celebrations).
@@ -78,7 +81,7 @@ From the camera on [December 31, 2025, 7 pm](https://archive2.roundshot.com/6604
 | Passer-by | How well supported |
 | --- | --- |
 | People walking home, skis on the shoulder | Good. In many photos ([street](https://commons.wikimedia.org/wiki/File:Wengen2006_picture_116.jpg)) |
-| A snow groomer | Strong. On the camera, by eye, on two nights in December 2025 |
+| A snow groomer | Strong. On the camera, by eye, on two nights in December 2025. Left out: see "Torches" |
 | A cog train | Strong that it runs. That its windows show from the meadow is worked out from the map, not seen |
 | A small electric hotel cart | Good that they exist. Its shape is **unconfirmed** |
 | A child or parent pulling a wooden sledge | Good. Sledges are hired in the village |
@@ -154,10 +157,10 @@ Spare: in the Second World War, British and American airmen and Polish soldiers 
 
 - The meadow in the middle of the village on a still, clear night in a good snow year, looking south-southeast. The Jungfrau stands behind the end of a long wooded ridge.
 - **Changed on purpose.** The ice rink, the practice slope and its lifts, the floodlights and the big hotels are left out. More chalets climb the slope than really do in this direction, as they do on the north side of the village.
-- **Light.** Chalet windows, a tall fir wound with warm white lights, a lamp by each near door, cool white lamps on posts around the meadow and the lamp on the map board. All electric. A tap puts out a lamp, the fir, or a third of the village, and a tap on the Jungfrau brings the cloud. The bulb over the barn door is an addition.
+- **Light.** Torches on the sledges, chalet windows, a tall fir wound with warm white lights, a lamp by each near door, cool white lamps on posts around the meadow and the lamp on the map board. All but the torches are electric. A tap puts out a lamp, the fir, or a third of the village, and a tap on the Jungfrau brings the cloud. The bulb over the barn door is an addition.
 - **On the meadow.** A chalet with a long balcony and red shutters, a dark barn with the notice board, stacked logs, spruces, a fence, a plain yellow mailbox on a stone post and a map board.
-- **Who passes.** A snow groomer, whose white light sweeps the meadow and which leaves the snow ribbed. The cog train among the chalets. Someone pulling a child home on a wooden sledge. A neighbor with a head torch. A fox. Cloud from the valley that hides the Jungfrau and clears again. A shooting star, and snow sliding off a roof or down from a tree.
-- **Not shown.** Skiers with torches, flames, snow moving on the mountain, the Eiger, horse sleighs, the ski race, names of hotels or railways, and anyone in costume.
+- **Who passes.** Five sledges with torches, which leave their tracks across the meadow. A tap makes the riders hold their torches high. The cog train among the chalets. Someone pulling a child home on a wooden sledge. A neighbor with a head torch. A fox. Cloud from the valley that hides the Jungfrau and clears again. A shooting star, and snow sliding off a roof or down from a tree.
+- **Not shown.** The snow groomer, skiers with torches, snow moving on the mountain, the Eiger, horse sleighs, the ski race, names of hotels or railways, and anyone in costume.
 
 ## About text
 
@@ -177,7 +180,7 @@ The slips pinned with a round pin are true:
 | The fences up there | "True notices", number 8 |
 | An old name | "Name, language and place" |
 
-The taped slips are only for fun: the ski, the barn, the groomer, the sledge and the moon. None of them jokes about avalanches or the mountains' dead.
+The taped slips are only for fun: the ski, the barn, the snowman, the sledge and the moon. None of them jokes about avalanches or the mountains' dead.
 
 ## Sticker
 
@@ -185,9 +188,7 @@ A chalet's wide roof, with snow on it. Under it, a dark chalet with red shutters
 
 ## Open questions for Robert
 
-1. **Are you happy to give up the torch skiers?** Not before asking the ski school about New Year's Eve. If the answer is no and you want them most, the honest move is another Swiss village.
-2. **A flame on the snow: yes or no?** Standing torches are true in February. One small fire is true on New Year's Eve.
-3. **Is south right?** The scene looks to the Jungfrau, with more chalets on the slope than are really there. The fullest slope is to the north.
-4. **Too much tidied away?** The rink, the floodlight masts, the covered ski lift for children and the big hotels are left out.
-5. **Is a meadow in an avalanche zone all right for a cozy scene?** People live, ski and skate there every day. Our view is yes, with one plain notice and no slides.
-6. **Who could check this?** One email to the tourist office or the ski school could settle torch skiing, night skiing and the map board. A local should check any dialect.
+1. **Is south right?** The scene looks to the Jungfrau, with more chalets on the slope than are really there. The fullest slope is to the north.
+2. **Too much tidied away?** The rink, the floodlight masts, the covered ski lift for children and the big hotels are left out.
+3. **Is a meadow in an avalanche zone all right for a cozy scene?** People live, ski and skate there every day. Our view is yes, with one plain notice and no slides.
+4. **Who could check this?** One email to the tourist office or the ski school could settle torches in winter, night skiing and the map board. A local should check any dialect.

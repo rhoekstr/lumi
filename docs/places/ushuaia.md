@@ -6,14 +6,14 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 - **Sad or disputed news first.** Nothing we found forces this place to wait. Two things need steady care: the Malvinas/Falklands question, which is louder in 2026 than usual, and the Yagán people, whose home this is.
 - **The steam train: leave it out.** It is real and runs in winter, but 7 km west of here, by day only. It was built for a prison and worked by prisoners. It should not be a cozy toy.
-- **What passes instead: a snowplow with an orange light.** The town's plows worked these very streets from 10 pm to 5 am after the storm of June 2025.
+- **What passes instead: an old house on sledges.** People here have moved whole wooden houses across town, one of them on sledges. Robert chose this over a snowplow on December 27, 2026: the pictures should follow a place's history more than its present.
 - **Harbor lights: true, and better than that.** A whole town of street lamps climbs a hillside and lies doubled in a small bay, with the port's floodlights beyond.
-- **No torches and no lanterns.** Torches here belong to the ski slopes, to the longest night in June, and to the war vigil in April.
+- **No torches.** Torches here belong to the ski slopes, to the longest night in June, and to the war vigil in April.
 - **Best spot:** the corner of old wooden houses beside Bahía Encerrada, the enclosed inner bay, looking northeast to east.
 - **Snow is not certain.** Where the airport reported a depth in early July, the middle value was **5 cm** and the most was 35 cm. Winter 2026 had the least snowfall since 1985.
 - **July needs one plain line on the page.** We suggest: "It is July here, the middle of winter."
 
-**What makes it different from Reine and Ilulissat.** Those two are a few houses in front of a wide, dark sea. This is a town: hundreds of lights in steps up a hill, under a row of sharp peaks, around a bay about as big as a large pond. The houses have painted tin roofs, cut wooden trim and a little tower. The sky is the southern one. And something with an engine and a turning orange light comes by.
+**What makes it different from Reine and Ilulissat.** Those two are a few houses in front of a wide, dark sea. This is a town: hundreds of lights in steps up a hill, under a row of sharp peaks, around a bay about as big as a large pond. The houses have painted tin roofs, cut wooden trim and a little tower. The sky is the southern one. And now and then a house comes by.
 
 ## What has happened lately
 
@@ -95,7 +95,8 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 | Who or what | True here? | Our view |
 | --- | --- | --- |
-| **Snowplow** | **Strong.** After the June 2025 storm, crews worked 10 pm to 5 am on Maipú, San Martín and Garramuño, the streets by this spot ([JCA Noticias](https://jcanoticias.com.ar/ushuaia-operativo-invierno-mas-de-150-trabajadores-municipales-abocados-a-tareas-de-despeje-de-nieve/)) | **Crosses the whole scene, in place of the train.** Orange light sweeping the snow. The light's color is general knowledge |
+| **An old house on sledges** | **Good, as history.** See "Houses here move" below. By night is ours | **Crosses the whole scene, in place of the train** |
+| Snowplow | **Strong.** After the June 2025 storm, crews worked 10 pm to 5 am on Maipú, San Martín and Garramuño, the streets by this spot ([JCA Noticias](https://jcanoticias.com.ar/ushuaia-operativo-invierno-mas-de-150-trabajadores-municipales-abocados-a-tareas-de-despeje-de-nieve/)) | It crossed the scene until December 27, 2026. Now left out |
 | **A child with skates, and a grown-up** | **Good.** The town's open-air rink is about 140 m away, open until 9 pm ([visitor leaflet, May 2026](https://turismoushuaia.com/wp-content/uploads/2026/05/1-QUE-HACER-HOY-21.05.26.pdf)) | **From door to door**, skates over a shoulder |
 | **Black-crowned night heron** | **Strong.** Hunts [mainly at night](https://en.wikipedia.org/wiki/Black-crowned_night_heron). Seen about 600 m away at 10:12 pm on [August 18, 2026](https://www.inaturalist.org/observations/419183461), and at this bay in July 2025 ([record](https://www.inaturalist.org/observations/302149028)) | **Our animal.** Stands hunched and still at the water, then flies off, a little offended |
 | A small ship | Fair. Ships move behind the causeway ([2015](https://commons.wikimedia.org/wiki/File:Argentina_2015-11-10_%2823542489821%29.jpg)). On a July night: unconfirmed | Lights sliding past, far off. No navy ship, no cruise ship |
@@ -107,14 +108,13 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 **The heron, by eye:** stocky, short neck, no taller than a knee. Young birds are brown with pale streaks. Grown ones are gray with a black cap and a long white plume.
 
-**The plow** should be the town's, plain yellow or orange, with no crest or name. It may push a ridge of snow that you can then scoop.
-
 ## Buildings
 
 - **Casa Beban.** Made in Sweden and shipped in pieces. It was moved to this corner in the 1990s and has been a cultural center since 1994 ([town tourist office](https://turismoushuaia.com/activity/casa-beban/?lang=en_US)). The sources disagree on its date: that page says 1911 to 1913, and the [province](https://findelmundo.tur.ar/en/actividades/16) says the pieces came in 1902. **No slip should give a year.**
 - **By eye:** cream walls with dark boards, two front gables with cut trim, a small tower with a pointed cap and a balcony, a raspberry-red roof of wavy metal, tall windows, a dark door in the middle ([photo](https://commons.wikimedia.org/wiki/File:Casa_Beban_y_Museo_de_la_Ciudad,_Ushuaia.jpg)). Flags and carved figures stood in front. **Leave those out.**
 - **Casa Pena,** the city museum. By eye: one floor, ochre walls, white trim, white sash windows, a green metal roof with a round ornament in its gable. **Its door is not visible in the photos.** We must place one ourselves.
 - **Houses here move.** Six old ones were moved between 1993 and 2020, by trailer or slid on long logs. They are light: wood and metal sheet, steep roofs to shed snow, old newspaper under the paint ([La Nación](https://www.lanacion.com.ar/revista-lugares/ushuaia-la-ciudad-donde-mudan-casas-historicas-para-no-demolerlas-nid25092021/)).
+- **One went on sledges.** A local history blog has a photo of an old house being moved that way, from Deloqui and Fadul to the grounds of the former prison ([Ushuaia Retro](https://ushuaiaretro.wordpress.com/2008/08/31/mudanza-de-casa-antigua-sobre-trineos/)). It does not say when, or what pulled it. The neighbors with a rope, the lit window and the cat are ours, and our house is not that one.
 - **Snow on the roofs (worked out, no winter photo found).** Smooth painted metal holds snow badly. Draw a thin, uneven cover with the red and green showing at the ridge, and heaps under the eaves. **A tap should send a whole sheet sliding off.**
 - **Trees, by eye:** a few dark conifers near the houses, and bare beech woods on the slopes.
 
@@ -153,7 +153,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 - **Mailbox.** Argentina's old street boxes are round iron pillars, first painted bright red. The country ordered 715 of them in 1895 ([La Capital](https://www.lacapitalmdp.com/los-buzones-volvieron-a-vivir/)). By eye, in [Buenos Aires in 2008](https://commons.wikimedia.org/wiki/File:Red_mail_drop_box_Buenos_Aires.jpg): a wide round cap, a slot under it, a black foot. **None confirmed in Ushuaia.** The shape is new for the game and looks fine with a hat of snow. Leave off the post office's name.
 - **Map.** Ours: a sheet on a plain wooden stand by the path. **No outline of the province or the South Atlantic on it.** Any such map must show the islands one way or the other.
-- **The game's world map** does not draw the islands at all (checked in `web/map/land.js`). Its line for this place used to promise "A little steam train". It now names the snowplow and the heron.
+- **The game's world map** does not draw the islands at all (checked in `web/map/land.js`). Its line for this place used to promise "A little steam train". It now names the house on sledges and the heron.
 - **Notice board.** Ours: a plain board near the yellow house.
 
 ## Clothes
@@ -187,16 +187,16 @@ Sources are in the sections above unless given.
 1. It is July. This is the middle of winter. Nobody here finds that odd.
 2. Sunrise is just before ten. Take your time.
 3. The red-roofed house came from Sweden in pieces. Then it moved across town. It says it is staying now.
-4. Moving house? Here some people take the house. It goes by trailer, or on logs.
+4. Moving house? Here some people take the house. It goes by trailer, on sledges, or on logs.
 5. *Culipatín:* sitting on a small piece of plastic and going downhill. No further training is needed.
 6. The snow sculpture contest of 2014 had no snow. They carved wood.
 7. Neighbors used to skate on this bay. Today it belongs to the birds. The rink is around the corner.
 8. The night heron starts work when you go home. Please do not ask it about fish.
-9. After one big storm the plows were out from ten at night until five in the morning. Wave.
+9. *Nevisca* is a light snowfall, *nevada* a proper one.
 10. Snow that fell in the winter of 1995: 3.70 meters. In 2026: the least since 1985.
 11. The red and white lighthouse is out in the channel. People often take it for the one in the Jules Verne book. It is not ([Wikipedia](https://en.wikipedia.org/wiki/Les_Eclaireurs_Lighthouse)).
 
-**Spares.** Ushuaia is a Yagán word. The Yagán people were here first, and they are here now. / *Nevisca* is a light snowfall, *nevada* a proper one. / Sober, if Robert wants it: "Prisoners built much of this town, and the railway that fed its stoves. The prison closed in 1947."
+**Spares.** Ushuaia is a Yagán word. The Yagán people were here first, and they are here now. / After one big storm the plows were out from ten at night until five in the morning. / Sober, if Robert wants it: "Prisoners built much of this town, and the railway that fed its stoves. The prison closed in 1947."
 
 ## With care
 
@@ -227,9 +227,9 @@ Sources are in the sections above unless given.
 ## What the scene shows
 
 - **View.** A still July night after snow, looking northeast to east over the enclosed bay. A long cream house with a red roof and a small tower, a small ochre house with a green roof, orange lamps and lit windows up the hill, sharp snowy peaks, all doubled in the water. White floodlights, sheds, containers, cranes and a cargo ship to the right.
-- **Changed on purpose.** The snow is deeper than most years. The shore road is only the track the plow takes. The two houses are lived in, their details are changed, and they have no names on them. The tower stands on the left of the roof, and the ochre house has a door we placed ourselves. The mountains stand higher and nearer than they are. No museum, memorial, flags, statues, cars or wreck: see "Which spot" and "With care". The mailbox, the map, the notice board, the bench, and where the lamp by the path stands are ours. The mailbox is an Argentine type that we could not confirm in Ushuaia.
+- **Changed on purpose.** The snow is deeper than most years. The shore road is only the way the house takes. The two houses are lived in, their details are changed, and they have no names on them. The tower stands on the left of the roof, and the ochre house has a door we placed ourselves. The mountains stand higher and nearer than they are. No museum, memorial, flags, statues, cars or wreck: see "Which spot" and "With care". The mailbox, the map, the notice board, the bench, and where the lamp by the path stands are ours. The mailbox is an Argentine type that we could not confirm in Ushuaia.
 - **Light.** Orange in the town, white at the port. A tap puts out the lamp by the path, the windows of the two houses, or a quarter of the town, and they come back. **Nothing puts out the lights of the port or the causeway,** because ships steer by them.
-- **Who passes.** A snowplow with an orange light, a neighbor with ice skates who goes from door to door, a night heron that lands on the ochre house, a shooting star, a gust that breaks the mirror in the bay, and snow sliding off a roof. No source shows the heron on a roof. No ship sails past.
+- **Who passes.** A small wooden house on sledges, its window lit and its chimney smoking, pulled by three neighbors, the first with a lantern. A neighbor with ice skates who goes from door to door, a night heron that lands on the ochre house, a shooting star, a gust that breaks the mirror in the bay, and snow sliding off a roof. No source shows the heron on a roof. No ship sails past.
 - **Sky.** Stars, with Scorpius over the mountains as it stands there at nine in the evening in early July, a little smaller than it would look. No moon, and no southern lights.
 - **On arrival** the page says: "It is July here, the middle of winter."
 
@@ -244,9 +244,9 @@ The slips pinned with a round pin are true:
 | Slip | Where it comes from |
 | --- | --- |
 | It is July | "Sky", and "Names and language", under "The July question" |
-| Plows out tonight | "What could cross at night", under "Snowplow" |
+| Two words for tonight | "Names and language" |
 | Culipatín | "Names and language" |
-| Moving house? | "Buildings", under "Houses here move" |
+| Moving house? | "Buildings", under "Houses here move" and "One went on sledges" |
 | From Sweden, in pieces | "Buildings", under "Casa Beban" |
 | Snow sculpture contest | "Names and language", under "Snow play" |
 | How much snow? | "Snow, cold and wind", under "How much falls" and "Lately, less" |
@@ -264,7 +264,7 @@ The little tower with snow on its red cap. In its window, the lights of the town
 
 ## Open questions for Robert
 
-1. **The train.** The PRD promised it. *We suggest dropping it for the snowplow, with no train in the picture or the sounds.*
+1. **The train.** The PRD promised it. *We suggest leaving it out, of the picture and of the sounds.*
 2. **The prison.** Say one sober line, or nothing? *We suggest nothing on the board, and one plain sentence in the About text once someone local has read it.*
 3. **July.** One place out of step with the rest. *We suggest the single line above, shown on arrival, and no date.*
 4. **Snow.** Deeper than most years, and hardly any in 2026. *We suggest 15 to 20 cm, and slip 10 to say so.*
