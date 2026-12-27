@@ -336,8 +336,8 @@ describe('the page', { concurrency: 4 }, () => {
 
   test('a finger on the mailbox opens the sticker, and it stays open', async () => {
     const { page, faults, close } = await open(null, null, '', false, { width: 390, height: 844 });
-    const spots = await page.evaluate(async () => {
-      const { api } = await import('./engine/engine.js'), v = Lumi.view(), mail = Lumi.things().find(t => t.touch === api.onmail || String(t.touch).includes('onmail')), found = [];
+    const spots = await page.evaluate(() => {
+      const v = Lumi.view(), mail = Lumi.things().find(t => t.sheet === Lumi.scene().parts.mail), found = [];
       for (let x = 0; x < 390; x += 6) for (let y = 300; y < 844; y += 12) if (mail.solidAt(v.x + (x / 390) * v.w, v.y + (y / 844) * v.h)) found.push([x, y]);
       return found;
     });

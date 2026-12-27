@@ -92,17 +92,18 @@ export function drop(b) {
     drop(k);
   }
 }
+export const lanternRoom = z => 68 * scaleAt(z); // from a candle to the edge of the lantern around it
 // After a turn, or on a smaller screen than last time, whatever would be out of sight comes back in,
 // to the clear spot nearest its edge. What is in view already keeps its place.
 export function gather() {
   const v = world.view,
     front = zMax(),
     // [how far it reaches, how much of that has to be in view]. Balls may rest half over the edge.
-    size = o => (o.r ? [Rad(o), 0.5] : [68 * scaleAt(o.z), 1]),
+    size = o => (o.r ? [Rad(o), 0.5] : [lanternRoom(o.z), 1]),
     all = [...world.candles, ...world.balls.filter(b => !b.on && !b.lan && b !== world.held)],
     inView = o => {
       const [r, part] = size(o);
-      return o.x >= v.x + r * part && o.x <= v.x + v.w - r * part && o.z <= front;
+      return o.x > v.x + r * part - 1 && o.x < v.x + v.w - r * part + 1 && o.z <= front; // saved places are whole numbers
     },
     placed = all.filter(inView).map(o => ({ x: o.x, z: o.z, r: size(o)[0] })),
     spot = o => {

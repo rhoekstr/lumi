@@ -912,7 +912,7 @@ function buildParts() {
     s.fill(path('M38 66Q38 40 56 38Q74 40 73 66Q64 60 56 65Q46 60 38 66Z'), SNOW, 4, 0, 0.8);
     s.fill(path('M66 94q22 -9 42 0q2 4 -4 4h-36q-6 0 -2 -4z'), SNOW, 6, 0, 0.8);
   }
-  // The notice board, nailed to the lamp post
+  // The notice board
   const slips = (parts.board = new Sheet(176, 130, { ss: 2.4, snow: 1 }));
   {
     const s = slips,

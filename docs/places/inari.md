@@ -173,7 +173,7 @@ These are shops, not institutions, so treat this as good but not strong evidence
 
 ## Notice board
 
-**The scene shows** a plank board with a snowy ledge, nailed to the lamp post. Tapping it opens the slips of paper pinned to it.
+**The scene shows** a plank board with a snowy ledge, nailed to the lamp post, or to the big pine where the picture is narrow. Tapping it opens the slips of paper pinned to it.
 
 The board itself is made up, like the lamp post. The slips held by a round pin are true, and the panel says so. Each rests on this:
 

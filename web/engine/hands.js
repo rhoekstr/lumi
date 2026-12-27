@@ -1,7 +1,7 @@
 // One finger, two gestures. A tap makes a thing do its trick. Pressing and dragging moves snow.
 import { world } from './world.js';
 import { acts, fire } from './surprises.js';
-import { Rad, above, drop, freeSlot, letGo, mk, ptr, sy, toLantern, zMax } from './balls.js';
+import { Rad, above, drop, freeSlot, lanternRoom, letGo, mk, ptr, sy, toLantern, zMax } from './balls.js';
 import { Z0, clamp, cv, groundY, mix, rnd, scaleAt, zAt } from './stage.js';
 import { dent, puff, surf } from './snowfield.js';
 import { api } from './engine.js';
@@ -167,7 +167,7 @@ function move(x, y, slack, pull) {
   const b = world.held;
   if (world.tray) {
     const z = clamp(zAt(y + 20), -560, zMax()),
-      edge = 68 * scaleAt(z), // room for the lantern that may grow around it
+      edge = lanternRoom(z), // one may grow around it
       X = clamp(x, world.view.x + edge, world.view.x + world.view.w - edge);
     Object.assign(world.tray, { x: X, z, y: surf(X, z) + 16 });
   } else if (b && b.src && b.src.snowAt(x, y)) {

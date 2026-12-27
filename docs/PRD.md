@@ -205,7 +205,7 @@ Stop at the end of each step and show Robert. The tasks for each step are in `do
 **Step 1. Get Lapland right.** The still view, the lighter paint, the roofs, the cleaner interaction and a proper phone layout.
 *Done when* Robert says this is the look. It becomes the standard for every other place.
 
-**Step 2. Xuexiang.** A very different place, with lanterns that swing. It proves that a place is only a file, and that the map and random start work.
+**Step 2. Xuexiang.** A very different place, with lanterns that swing. It proves that a place needs nothing but its own files, and that the map and random start work.
 *Done when* adding it changed nothing in the engine that names a place.
 
 **Step 3. York, then launch.** Finish keyboard play and the sharing picture.
