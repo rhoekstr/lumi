@@ -46,7 +46,14 @@ describe('the page', { concurrency: 4 }, () => {
     if (before) await page.addInitScript(before);
     await page.goto(site.url + link);
     await ready(page);
-    await page.evaluate(async () => { await document.fonts.ready; step(3); });
+    await page.evaluate(async () => {
+      // Nobody comes by unless a test asks, since a dog that trots through takes the touch.
+      // A hidden event can still be fired by name
+      const { events } = Lumi.scene();
+      for (const name in events) Object.defineProperty(events, name, { enumerable: false });
+      await document.fonts.ready;
+      step(3);
+    });
     return { page, faults, close: () => context.close() };
   }
   // The place loads after the page does
@@ -413,7 +420,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(fingers);
     const did = await page.evaluate(() => {
       const lit = Lumi.things().filter(t => 'out' in t), [post] = lit, out = { lanterns: lit.length, candles: Lumi.candles().length };
-      out.cyclist = Lumi.fire('cyclist'); out.dog = Lumi.fire('dog'); // before either could turn up unasked
+      out.cyclist = Lumi.fire('cyclist'); out.dog = Lumi.fire('dog');
       tap(...onSheet(post, post.sheet.w / 2, post.sheet.h * 0.6)); wait(20); out.dark = post.lit < 0.2;
       wait(700); out.back = post.lit > 0.9;
       wait(700);
@@ -429,7 +436,6 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(fingers);
     const did = await page.evaluate(() => {
       const all = Lumi.things(), bridge = all.filter(t => t.shed)[1], [star, post] = all.filter(t => 'out' in t), out = {};
-      delete Lumi.scene().events.shed; // or that roof could slide by itself just before the owl comes
       tap(...middle(bridge, bridge.spots[0].box)); // before a visitor can stand in front of anything
       out.whole = star.solidAt(...onSheet(star, star.sheet.w / 2, star.sheet.h / 2)); // between its bulbs too
       for (const lamp of [star, post]) tap(...onSheet(lamp, lamp.sheet.w / 2, lamp.sheet.h * 0.55));
@@ -659,6 +665,19 @@ describe('the page', { concurrency: 4 }, () => {
     assert.ok(seen.onBlades > 20, 'the finger starts on the blades');
     assert.equal(seen.rolled, seen.tries, 'a drag that starts on grass makes a snowball');
     assert.equal(seen.marks, 0, 'no mark hangs on the blades');
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('somebody comes by without being asked', async () => {
+    const { page, faults, close } = await open();
+    const came = await page.evaluate(async () => {
+      const surprises = await import('./engine/surprises.js'), { events } = Lumi.scene(), seen = new Set();
+      for (const name of Object.getOwnPropertyNames(events)) Object.defineProperty(events, name, { enumerable: true });
+      for (let i = 0; i < 2400; i++) { step(1); for (const a of surprises.acts) seen.add(a.n); }
+      return seen.size;
+    });
+    assert.ok(came > 1, `kinds of visitor in 80 seconds: ${came}`);
     assert.deepEqual(faults, []);
     await close();
   });
