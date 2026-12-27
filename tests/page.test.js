@@ -161,9 +161,9 @@ describe('the page', { concurrency: 4 }, () => {
       for (let round = 0; round < 60; round++) {
         const at = () => ({ x: x - 400 + Math.random() * (w + 800), z: 120 + Math.random() * 250 });
         world.candles = [1, 2, 3].map(() => ({ ...at(), y: 0, glow: 1 })); world.balls = [];
-        const seen = o => o.x > x + 80 && o.x < x + w - 80;
-        const before = world.candles.map(seen); gather();
-        world.candles.forEach((a, i) => world.candles.forEach((b, j) => { if (j < i && !(before[i] && before[j])) out.push(Math.hypot(a.x - b.x, a.z - b.z)); }));
+        const before = world.candles.map(c => c.x); gather();
+        const moved = world.candles.map((c, i) => c.x !== before[i]); // two that were in view already may stand as close as they like
+        world.candles.forEach((a, i) => world.candles.forEach((b, j) => { if (j < i && (moved[i] || moved[j])) out.push(Math.hypot(a.x - b.x, a.z - b.z)); }));
       }
       return Math.min(...out);
     });
@@ -368,6 +368,7 @@ describe('the page', { concurrency: 4 }, () => {
       return bad;
     });
     assert.equal(hidden, 0);
+    // the others go beside the one at the edge, where a push inward would have to move it far
     await page.evaluate(() => { const v = Lumi.view(), last = Lumi.candles().at(-1); Lumi.candles().forEach((c, i) => Object.assign(c, c === last ? {} : { x: last.x + 120 * (i + 1), z: last.z })); });
     const where = () => page.evaluate(() => Lumi.candles().map(c => [c.x | 0, c.z | 0])), before = await where();
     await page.reload();
