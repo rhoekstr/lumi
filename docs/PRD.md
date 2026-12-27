@@ -15,7 +15,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
-- **It launched with eleven places** on December 27, 2026. Rothenburg and Ginzan Onsen came the same day, and the other seven follow as they are done.
+- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen and Göreme came the same day, and the other six follow as they are done.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
@@ -199,7 +199,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Wengen, Switzerland | Chalet windows up the mountainside, a fir full of lights | Sledges with torches, the cog train, a child pulled home on a sledge |
 | Zakopane, Poland | Warm windows, and the lights of a town far below | A sleigh with bells and torches, a sledge, a deer |
 | Suzdal, Russia | Lamps behind carved windows | A troika |
-| Göreme, Turkey | Oil lamps in cave houses | A donkey with firewood |
+| Göreme, Turkey | Oil lamps in rooms cut from rock | A donkey with firewood, neighbors with firewood, a cat, a fox, a little owl |
 | Imlil, Morocco | Pierced brass lanterns | A mule and driver |
 | Semonkong, Lesotho | Paraffin lamps, cooking fires | Riders in blankets |
 | Bukchon, Seoul | Red and blue silk lanterns | Children with a sled |

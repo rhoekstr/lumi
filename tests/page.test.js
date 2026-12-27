@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -938,6 +938,36 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('in Göreme the oil lamp goes out, a pigeon looks out of the rock, the donkey stops when it is touched, and a flat roof sheds its snow', async () => {
+    const { page, faults, close } = await open(null, null, '?place=goreme', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s);
+      const pillar = find(parts.pillar), lamp = find(parts.lamp), before = Lumi.balls().length;
+      tap(pillar.x + 30 * pillar.k, pillar.y - 60 * pillar.k);
+      out.lamp = lamp.out > 0;
+      const rock = Lumi.things().find(t => t.holes), [u, v] = rock.holes[0];
+      tap(rock.wx(u), rock.y - v * rock.k);
+      out.pigeon = rock.bird > 0;
+      wait(100); out.gone = rock.bird === 0;
+      const roof = Lumi.things().find(t => t.upper);
+      tap(roof.wx(150), roof.y - (roof.hh + 6) * roof.k);
+      out.slides = roof.slide > 0;
+      Lumi.fire('donkey');
+      const [me] = visitors.acts.at(-1).things();
+      wait(300);
+      const walks = me.x; wait(10); out.walks = me.x !== walks;
+      me.touch(); wait(30);
+      const stands = me.x; wait(20); out.stands = me.x === stands;
+      wait(240); out.goes = me.x !== stands;
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { lamp: true, pigeon: true, gone: true, slides: true, walks: true, stands: true, goes: true, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('a place can say one thing first, and then how to play, unless something newer has been said', async () => {
     // Long waits are kept until the test calls later()
     const held = () => { const real = window.setTimeout, due = []; window.setTimeout = (f, ms, ...rest) => ms > 1000 ? -due.push(f) : real(f, ms, ...rest); window.later = () => due.splice(0).forEach(f => f()); };
@@ -957,12 +987,12 @@ describe('the page', { concurrency: 4 }, () => {
   for (const place of PLACES) test(`nobody walks through a house, a fence or a woodpile in ${place}`, async () => {
     const { page, faults, close } = await open(null, null, `?place=${place}`);
     const seen = await page.evaluate(() => {
-      const homes = Lumi.things().filter(t => t.shed), { parts } = Lumi.scene(), through = [];
+      const homes = Lumi.things().filter(t => t.shed), doors = homes.filter(h => h.door > 0), { parts } = Lumi.scene(), through = [];
       const solid = ['picket', 'fence', 'wall', 'rails', 'boards', 'wood'].map(name => parts[name]);
       const fences = Lumi.things().filter(t => t.sheet && solid.includes(t.sheet)).map(t => ({ z: t.z, ends: [-1, 1].map(d => t.x + d * t.sheet.w * t.k * 0.48) }));
       let walks = 0;
-      for (let i = 0; i < homes.length * 3; i++) {
-        const walk = Lumi.scene().events.walk.start(homes[i % homes.length]);
+      for (let i = 0; i < doors.length * 3; i++) {
+        const walk = Lumi.scene().events.walk.start(doors[i % doors.length]);
         if (!walk) continue;
         walks++;
         let was = null;
@@ -974,7 +1004,7 @@ describe('the page', { concurrency: 4 }, () => {
         }
         for (const h of homes) h.ajar = h.open = 0;
       }
-      return { walks: walks > homes.length, through };
+      return { walks: walks > doors.length, through };
     });
     assert.deepEqual(seen, { walks: true, through: [] });
     assert.deepEqual(faults, []);

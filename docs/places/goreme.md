@@ -4,7 +4,8 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## In short
 
-- **First, a recent tragedy.** On October 29, 2026 a fairy chimney fell at the entrance to the Göreme Open Air Museum, about 1.5 km from the town center. Three people died and five were hurt. That is two months ago. **Robert should decide on timing before anything is drawn.**
+- **First, a recent tragedy.** On October 29, 2026 a fairy chimney fell at the entrance to the Göreme Open Air Museum, about 1.5 km from the town center. Three people died and five were hurt. Nothing in the scene is from the museum, and no rock falls in it.
+- **Settled:** the timing, and setting the scene a few generations ago. See the end.
 - **Oil lamps: true, but old.** A Göreme grandmother told a researcher in the 1990s how she once cooked and sewed by one in her cave house. Old houses in the area have a small stone shelf made for a lamp. Today the light is electric.
 - **A donkey with firewood: old, and not at night.** Donkeys still carried crops here in the late 1990s. We found no dated sign of a working donkey since, and no source for one with firewood after dark.
 - **Best spot:** a lane in the **old quarter on the slope above the town center.** Pale stone houses with flat roofs, at least five doors, and fairy chimneys standing right behind them.
@@ -59,7 +60,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 | Oil lamp in a cave house | **Old.** See below |
 | Windows and lit openings in the rock | Yes, by eye, in warm white and yellow ([October 4, 2014](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_at_Night_-_2014.10_-_panoramio.jpg)) |
 | Street lamps on tall poles | Yes, by eye, amber in the center in 2011. The lane has one too |
-| A small lantern on a house wall | Yes, by eye, one black four-sided lantern by a door in the [square](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_6490.jpg). Electric, as far as we can tell. **This is our lamp to touch** |
+| A small lantern on a house wall | Yes, by eye, one black four-sided lantern by a door in the [square](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_6490.jpg). Electric, as far as we can tell. |
 | Floodlights on the rocks | At the museum and three other sites. 692 lights in all ([Hürriyet Daily News, July 2026](https://www.hurriyetdailynews.com/cappadocia-opens-heritage-sites-after-dark-224113)). Not here |
 
 **The oil lamp**
@@ -86,7 +87,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - In the late 1990s families still used donkeys to carry things, and the town was already trying to keep donkeys and carts off the main road (Tucker, pages 107 and 208). One man already missed the times "when people rode donkeys to the garden" (page 213).
 - A photographer noted in 2005 that horse carts were [getting rare](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_6510.jpg). A later travel story speaks of donkey wagons as a [thing of the past](https://geoex.com/blog/goreme-turkey).
 - [Frommer's](https://www.frommers.com/destinations/goreme/) says donkey deliveries are "still common". The page has no date and mentions internet cafes, so we do not trust it for today.
-- **Our advice:** no donkey. The neighbor brings in the firewood. A slip can tell about the donkeys.
+- **At first we advised no donkey.** The scene is set a few generations ago, so it has one. See the end.
 
 **Dogs.** A big pale dog with a dark face was loose in town in [2011](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_Dog.jpg). Since 2024 the law says strays must be collected and kept in shelters. The province's center grew from 250 to 2,500 places in 2026 ([Hürriyet Daily News](https://www.hurriyetdailynews.com/nevsehir-animal-town-rehomes-150-dogs-this-year-222735)). A dog with a collar, walking beside its person, avoids all of this.
 
@@ -113,9 +114,9 @@ A dash means that no snow was reported. That is not proof of bare ground.
 ## Mailbox, map and notice board
 
 - **Mailbox.** By eye, bright yellow metal, eight-sided, with a pointed roof of overlapping scales, a slot marked MEKTUP ("letter") and a pointed arch pressed into each panel. It stands on the ground ([2015](https://commons.wikimedia.org/wiki/File:PttPostBox.jpg)) or on a post ([2014](https://commons.wikimedia.org/wiki/File:PTT1.JPG)). Nothing shows that these are from Göreme, and we found none there. Leave off the post's badge. The town has a post office (Tucker, page 21).
-- **Map.** A board on the low stone wall, ours.
-- **Notice board.** A plain board on the wall by the turquoise door, ours. No photo found.
-- **The fountain** could come from the square next door: a white stone slab with a pointed top, one brass tap and a trough. It carries writing we could not read, so ours would be blank.
+- **Map.** A board of its own on two posts, ours.
+- **Notice board.** A plain board on two posts, ours. No photo found.
+- **The fountain** could come from the square next door: a white stone slab with a pointed top, one brass tap and a trough. It carries writing we could not read. We left it out.
 
 ## Clothes
 
@@ -149,6 +150,9 @@ Sources are in the sections above unless given.
 9. A small owl lives among these rocks. People have seen it out by day in the last week of December.
 10. *Kardan adam* is a snowman. It means "man of snow".
 
+11. The jars come from Avanos, a town nearby on the Kızılırmak river. Potters there work with the river's red clay, and have for centuries ([Wikipedia](https://en.wikipedia.org/wiki/Avanos), [All About Turkey](https://www.allaboutturkey.com/avanos.html)).
+12. A heavy round stone, the *loğ* or *yuvak*, was rolled over flat earth roofs to press the soil, so that rain did not come through ([Turkish Wikipedia](https://tr.wikipedia.org/wiki/Lo%C4%9F_ta%C5%9F%C4%B1), [Turkish Wiktionary](https://tr.wiktionary.org/wiki/lo%C4%9F)). Solmaz, page 82, describes it in the towns nearby, where roofs were pressed again each autumn.
+
 Slip 4 is one person's memory, so keep it nameless. Slip 5 speaks of the region, so it says "often".
 
 ## With care
@@ -164,21 +168,51 @@ Slip 4 is one person's memory, so keep it nameless. Slip 5 speaks of the region,
 - **Balloons:** leave them out. They are the postcard, and they would pull the scene to dawn.
 - **Politics:** no flags, portraits or party matters.
 
-## What the scene could show
+## What the scene shows
 
-- A still, clear night after new snow, in a lane above the town. Pale stone houses with flat white roofs, a turquoise door, twin fairy chimneys behind with one or two openings glowing, and a few town lights beyond.
-- **Light.** The lantern by the door, warm windows, the openings in the rock, one street lamp at the end of the lane and stars. If Robert agrees, one oil flame on a stone shelf, seen through an opening.
-- **To touch.** The lantern, windows, doors, the vine, which drops its snow, the woodpile, and the fountain if we use it.
-- **Who passes.** A neighbor who fetches firewood from the pile and goes to another door. A cat along the roof edges. A fox across the lane. A little owl that lands on a chimney and turns its head. A person with a dog on a lead.
-- **Changed on purpose.** No wires, dishes, meters, cars or hotel signs. More snow than in most years. Lived-in houses, where most are now hotels.
-- **Sticker idea:** two fairy chimneys with a lit window, the turquoise door and a cat.
+- **A lane in the old quarter, a few generations ago,** before electric light and before most of the old homes became hotels. The page says so. Two tall cones of rock with rooms cut into them, three stone houses, and the town climbing the slope behind.
+- **Light.** An oil lamp on the shelf of every lit opening in the rock, lanterns by two doors, the windows, the lamp on the map board, and an oil lamp in a niche of a stone pillar near us. A tap puts out any of them.
+- **The chimneys** keep only a dusting on their ledges, and a bank at the foot. The near one is a home with a turquoise door. The far one has a dovecote with white painted around its holes, and a knock on it makes a pigeon look out.
+- **The stone houses** have flat roofs with an even layer of snow. A tap brings it down over the front, and leaves bare earth. Brushwood lies on one roof and a roof roller on another.
+- **Things in the lane.** A low wall of rough stones, the yellow mailbox, a stack of split logs, two clay jars, an old vine on the front of a house.
+- **Who passes.** A neighbor who leads a donkey loaded with firewood. A tap, and the donkey stops with its ears back until it is ready. Neighbors who carry an armful of firewood from door to door. Their plain wool, shawls and hats are our choice. A cat, a red fox, and a little owl that lands on the pillar.
+- **Made up.** The pillar with its niche outdoors, since the shelves we know of are inside the houses. The notice board, the map board, and how the houses stand to each other. The mailbox is real, but we do not know that one stood here, or in those years.
+- **More snow than in most years.** Ankle deep has happened here, and shin deep would be rare.
+- **Not shown.** Churches and frescoes, the mosque, balloons, hotels, costume, blue eye beads, and anything that falls from the rock.
 
-## Open questions for Robert
+## About text
 
-1. **When?** Is it right to build Göreme this winter, so soon after the deaths? We suggest a later batch, and nothing from the museum at any time.
-2. **Now or then?** Tonight means a wall lantern and windows. Oil lamps as the main light means setting the scene in the past, before the town had electricity, and saying so. We do not know which year that was. We suggest tonight, with one oil flame at most.
-3. **The table needs new words.** Suggestion: "Windows in the rock, a lantern by the door" and "A cat, a fox, a neighbor with firewood". Is he content to lose the donkey?
-4. **Snow.** Is ankle deep enough to play with, and all right to show, when 11 of the 12 years had 3 cm or less, or none reported?
-5. **Letters.** Should the fonts get ğ, ş and İ? Then the scene could use *çeşme*, *ışık* and *Nevşehir*.
-6. **Hotels.** Should a slip say plainly that many cave homes are hotels now? It is true, and it explains the empty lane.
-7. **Who could check this?** Someone from Göreme, for the lane, the roofs in snow and the slips.
+The link goes to photos of the town on Wikimedia Commons. The text says that the lane is shown as it might have looked a few generations ago.
+
+## Notices
+
+The slips pinned with a round pin are true. The numbers are those under "True notices", with their sources:
+
+| Slip | Where it comes from |
+| --- | --- |
+| A house in the rock | Number 2 |
+| By lamplight | Number 4 |
+| Doors for pigeons | Number 8 |
+| Bread for the whole winter | Number 7 |
+| Where the lamp goes | Number 3 |
+| Please roll your roof | Number 12 |
+| Clay jars | Number 11 |
+| Winter fruit | Number 6 |
+| How to say snowman | Number 10 |
+
+The taped slips are only for fun: the hat, the donkey at the door, and the firewood race.
+
+## Sticker
+
+Two snowy cones of rock with lit windows, a dovecote, a turquoise door, a stone house and a cat. It says Göreme and Cappadocia, in the open font Josefin Sans.
+
+## Questions, and how they were settled
+
+Robert said on December 27, 2026 that sad events nearby should not stop the game from celebrating a culture, that "generally supported" is enough, that no local readers are needed, and that the pictures should show the culture's history more than today's building. So:
+
+1. **When to add it?** Now, with nothing from the museum and nothing that falls.
+2. **Now or then?** A few generations ago. That makes the oil lamps and the donkey with firewood true again.
+3. **The table's words:** kept, with "rooms cut from rock" for "cave houses".
+4. **Snow:** ankle deep, and more than in most years.
+5. **Letters:** no new ones. The slips use only words the fonts can write.
+6. **Hotels:** not in the scene, because it is set before them. No slip about them.

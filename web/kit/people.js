@@ -84,15 +84,16 @@ export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
 // Someone steps out of one house, crosses the snow and goes in at another.
 //   from   the house to start at, or its number. Any house if left out
 //   glow, high   the color of the light they carry, or 0 for none, and how high it is
-export function visit(houses, looks, from, { carry, glow = [1.2, 0.6, 0.21], high = 36 } = {}) {
+//   around       what else stands in the way, such as a rock nobody lives in
+export function visit(houses, looks, from, { carry, glow = [1.2, 0.6, 0.21], high = 36, around = [] } = {}) {
   const A = houses[from] || from || any(houses),
     B = any(houses.filter(h => h !== A));
   if (A.open || B.open) return;
   const look = any(looks);
-  // The way there goes around whatever house stands in it, not through it.
+  // The way there goes around whatever house stands in it, or anything in `around`, not through it.
   // It gives up after a few turns, so it cannot go round forever
   const way = (p, q, tries = 3) => {
-    const inTheWay = houses.find(h => {
+    const inTheWay = [...houses, ...around].find(h => {
       const t = (h.z - p.z) / (q.z - p.z),
         x = mix(p.x, q.x, t);
       return t > 0 && t < 1 && x > h.ends[0] - 30 && x < h.ends[1] + 30;

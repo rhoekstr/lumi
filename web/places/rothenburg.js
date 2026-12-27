@@ -4,11 +4,12 @@ import { SNOW, clamp, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { cat } from '../kit/cat.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
-import { crossing, handsUp, live, passer, person, visit } from '../kit/people.js';
+import { crossing, handsUp, live, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
@@ -685,25 +686,6 @@ function sledge() {
     };
   return crossing({ sheet: s, paint, z: 60, k: 0.95, speed: 50, hitW: 100, hitH: 110, tracks: [6, -6], steps: [[52, 2.6]], tone: 0.4 }); // prettier-ignore
 }
-// A cat along the foot of the houses. It stops to look at you, and is gone if you touch it
-function cat() {
-  const FUR = '#8a7a6c',
-    paint = (s, still, ph) => {
-      const y = 58,
-        leg = (x, p, z) => s.line(path(`M${x} ${y - 16}L${x + (still ? 0 : Math.sin(ph * 0.8 + p) * 7)} ${y - 1}`), 4, z ? FUR : '#5e5249', z, 0, 0.1); // prettier-ignore
-      leg(38, 0, 0);
-      leg(64, 3.1, 0);
-      s.line(path(`M32 ${y - 21}Q16 ${y - 24} ${14 + Math.sin(ph * 0.3) * 3} ${y - 46}`), 4.6, FUR, 0, -0.2, 0.2);
-      s.fill(path(`M30 ${y - 22}Q34 ${y - 31} 52 ${y - 28}Q68 ${y - 32} 74 ${y - 22}Q72 ${y - 12} 60 ${y - 13}Q44 ${y - 9} 33 ${y - 13}Z`), FUR, 1, 0, 0.4); // prettier-ignore
-      for (const x of [42, 50, 58]) s.ink(path(`M${x} ${y - 28}q2 6 0 10`), 2.4, 'rgba(50,38,34,.5)');
-      const hy = y - (still ? 36 : 31);
-      s.fill(path(`M69 ${hy - 4}L70 ${hy - 15}L77 ${hy - 9}L84 ${hy - 15}L86 ${hy - 3}Q87 ${hy + 7} 77 ${hy + 8}Q68 ${hy + 6} 69 ${hy - 4}Z`), FUR, 3, 0.2, 0.3); // prettier-ignore
-      for (const x of still ? [74, 81] : [82]) s.fill(oval(x, hy, 1.7, 2), '#f2d06a', 4, 0, 0, '#f2d06a');
-      leg(43, 3.1, 3);
-      leg(69, 0, 3);
-    };
-  return passer({ sheet: live('cat', 100, 64), paint, z: -170, k: 0.66, hitW: 44, hitH: 48, speed: 46, tone: 0.6, stops: [0.42, 0.66] }); // prettier-ignore
-}
 
 /* ---------- The sticker, a luggage label in the shape of the old kitchen ---------- */
 // The outlines of its lettering
@@ -812,7 +794,7 @@ export default {
     walk: { odds: 5, start: from => visit(houses, LOOKS, from, { carry: basket, glow: 0 }) },
     watchman: { odds: 4, start: watchman },
     sledge: { odds: 2.4, start: sledge },
-    cat: { odds: 2.4, start: cat },
+    cat: { odds: 2.4, start: () => cat(-170, [0.42, 0.66]) },
     shed: { odds: 2, start: () => slideOff(houses) },
     tree: { odds: 1.6, start: () => sift(things) },
     star: { odds: 1.2, start: shootingStar }

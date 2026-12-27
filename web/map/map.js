@@ -88,7 +88,7 @@ export const P = [
     38.6,
     716,
     240,
-    'Oil lamps in cave houses',
+    'Oil lamps in rooms cut from rock',
     'A donkey loaded with firewood'
   ],
   ['imlil', 'Imlil', 'High Atlas, Morocco', -7.9, 31.1, 470, 294, 'Pierced brass lanterns', 'A mule and its driver'],
@@ -264,19 +264,19 @@ const PIC = {
     ),
   goreme:
     [
-      [-26, 16, 34],
-      [-10, 18, 42],
-      [9, 17, 32]
+      [-12, 19, 33],
+      [5, 24, 44]
     ]
       .map(
         ([x, w, h]) =>
-          `<path d="M${x} 14Q${x + w * 0.3} ${14 - h * 0.5} ${x + w * 0.5} ${14 - h}Q${x + w * 0.7} ${14 - h * 0.5} ${x + w} 14z" fill="#b39478"/><path d="M${x + w * 0.32} ${14 - h * 0.62}L${x + w * 0.5} ${14 - h - 2}L${x + w * 0.68} ${14 - h * 0.62}z" fill="${S}"/>`
+          `<path d="M${x} 14Q${x + w * 0.3} ${14 - h * 0.4} ${x + w * 0.38} ${17 - h}q${w * 0.12} -5 ${w * 0.24} 0Q${x + w * 0.7} ${14 - h * 0.4} ${x + w} 14z" fill="#c4a27e"/><path d="M${x + w * 0.36} ${20 - h}q${w * 0.14} -9 ${w * 0.28} 0q-${w * 0.14} 4 -${w * 0.28} 0z" fill="${S}"/>`
       )
       .join('') +
-    win(-19, 1) +
-    win(-3, -6) +
-    win(-3, 4) +
-    win(16, 2),
+    `<path d="M-6 14v-6a3.500 3.500 0 0 1 7 0v6z" fill="#2fa3b8"/><path d="M13 -13h2M17 -13h2M13 -10h2M17 -10h2" stroke="#3a2c30" stroke-width="1.600"/><path d="M-30 14v-13h16v13z" fill="#d9c7a4"/><path d="M-31 1h18" stroke="${S}" stroke-width="3"/>` +
+    win(-25, 5) +
+    win(-5, -5) +
+    win(15, -4) +
+    win(18, 5),
   imlil:
     mt('M-30 4L-14 -22L0 -4L14 -24L30 2V12H-30z') +
     `<path d="M-26 14v-12h14v-7h14v5h14v14z" fill="#a8693f"/><path d="M-26 2h14M-12 -5h14M2 0h14" stroke="${S}" stroke-width="2.400"/>` +

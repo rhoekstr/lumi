@@ -23,7 +23,8 @@ const BUILT = [
   'ilulissat',
   'ushuaia',
   'rothenburg',
-  'ginzan'
+  'ginzan',
+  'goreme'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
