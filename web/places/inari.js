@@ -1598,7 +1598,9 @@ export default {
     mail.k = 0.98 * scaleAt(mail.z);
     bigL.x = v.x + (n ? 14 : 6);
     bigR.x = v.x + v.w - (n ? 10 : 2);
-    const away = n || v.w > v.h * 1.9 ? 3000 : 40; // no overhead boughs where the tree they grow on is out of view
+    // No overhead boughs where they would hang apart from their tree: above its top in a tall view,
+    // beside its bare trunk in a very wide one
+    const away = n || v.w > v.h * 1.9 ? 3000 : 40;
     bouL.x = v.x - away;
     bouR.x = v.x + v.w + away;
     bouL.up = groundY(420) + 6 - v.y + 26;
