@@ -1,6 +1,6 @@
 // The page around the scene: buttons, panels and hints.
 //   ?place=inari  opens one place
-//   &still        holds the clock and the dice, so every picture comes out the same
+//   &still        holds the clock and the dice, so every picture comes out the same. Nothing is loaded or saved
 //   &speed        shows how fast it runs
 import { api, start } from './engine/engine.js';
 import { P as MAP, svg as mapPicture } from './map/map.js';

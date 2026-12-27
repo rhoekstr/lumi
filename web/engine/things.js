@@ -168,7 +168,10 @@ export class Lamp {
     } else {
       const w = 1500 / this.len;
       this.v +=
-        (-w * Math.sin(this.a) - this.v * 0.55 + (calm || world.still ? 0 : Math.sin(world.time * 0.7 + this.seed) * 0.22)) * dt;
+        (-w * Math.sin(this.a) -
+          this.v * 0.55 +
+          (calm || world.still ? 0 : Math.sin(world.time * 0.7 + this.seed) * 0.22)) *
+        dt;
       this.a += this.v * dt;
     }
     if (this.out > 0) {

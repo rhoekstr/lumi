@@ -8,6 +8,10 @@ export function showSpeed(api) {
   const card = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
   let last = 0,
     times = [];
+  document.addEventListener('visibilitychange', () => {
+    last = 0;
+    times = [];
+  });
   requestAnimationFrame(function count(now) {
     requestAnimationFrame(count);
     if (last) times.push(now - last);

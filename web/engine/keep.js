@@ -5,6 +5,7 @@ import { smooth, surf } from './snowfield.js';
 /* ---------- Keeping your snowman ---------- */
 const KEY = () => 'lumi2:' + world.scene.id;
 export function save() {
+  if (world.still) return; // pictures never touch what someone built
   try {
     localStorage.setItem(
       KEY(),

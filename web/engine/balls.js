@@ -60,12 +60,12 @@ export const Rad = b => b.r * scaleAt(b.z),
     world.balls.push(b);
     return b;
   };
+const foot = b => {
+  while (b.on) b = b.on;
+  return b;
+};
 export const sy = b => groundY(b.z) - b.y,
   above = b => world.balls.find(o => o.on === b),
-  foot = b => {
-    while (b.on) b = b.on;
-    return b;
-  },
   tower = b => {
     const s = [];
     for (let c = foot(b); c; c = above(c)) s.push(c);
@@ -142,17 +142,16 @@ function aim(b) {
   if (o) return { x: o.x, z: o.z + 2, y: o.y + (Rad(o) + b.r * scaleAt(o.z)) * 0.84 + 10, o };
   let z = zAt(ptr.y + b.r * 0.8);
   z = clamp(zAt(ptr.y + b.r * 0.8 * scaleAt(clamp(z, Z0, Z1))), Z0, zMax());
-  const X = q => x;
   for (const t of world.blocks)
     if (z < t.z + 14 && t.solidAt(ptr.x, ptr.y)) {
       const q = t.z + 26 + b.r;
-      return { x: X(q), z: q, y: Math.max(groundY(q) - ptr.y, surf(X(q), q) + b.r * 0.8), wall: t };
+      return { x, z: q, y: Math.max(groundY(q) - ptr.y, surf(x, q) + b.r * 0.8) };
     }
   if (z < -600) {
     const q = -600;
-    return { x: X(q), z: q, y: Math.max(groundY(q) - ptr.y, 0), sky: 1 };
+    return { x, z: q, y: Math.max(groundY(q) - ptr.y, 0) };
   }
-  return { x: X(z), z, ground: 1 };
+  return { x, z, ground: 1 };
 }
 export const zMax = () => Math.min(Z1 - 20, zAt(world.view.y + world.view.h) - 30);
 function burst(b, t) {
@@ -168,10 +167,11 @@ function burst(b, t) {
     t.onhit && t.onhit(b);
   }
 }
+let healRow = 0; // the row of snow that fills in next
 export function step(dt) {
   for (let q = 0; q < 6; q++) {
-    world.healRow = (world.healRow + 1) % NZ;
-    for (let i = 0, k = world.healRow * NX; i < NX; i++, k++) {
+    healRow = (healRow + 1) % NZ;
+    for (let i = 0, k = healRow * NX; i < NX; i++, k++) {
       const d = h0[k] - h[k];
       if (d) {
         h[k] = Math.abs(d) < 0.05 ? h0[k] : h[k] + d * 0.022;

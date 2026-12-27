@@ -33,7 +33,7 @@ A blend of three things: realism, painting and cartoon. Robert turned down a ver
 
 Start from `blend: [.30, .08]` in the engine. The prototype uses `[.46, .15]`. Compare pictures 1 and 2 in `reference/`, then show Robert the result. Lowering the brush strength exposes flat drawing underneath, so put the effort into light and materials as the paint comes off.
 
-**The view stays still.** Remove the shift that follows the mouse. Do not replace it with phone tilt. Depth comes from light, haze, overlap and falling snow.
+**The view stays still.** It never follows the mouse or a tilted phone. Depth comes from light, haze, overlap and falling snow.
 
 ## Playing with snow
 

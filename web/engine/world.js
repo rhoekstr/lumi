@@ -16,13 +16,10 @@ export const world = {
   nCast: 0,
   frame: 0,
   hDirty: true,
-  healRow: 0,
-  healT: 0,
   bits: [],
   splats: [],
   balls: [],
   candles: [],
   held: null,
-  tray: null,
-  nextAct: 4
+  tray: null
 };

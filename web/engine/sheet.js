@@ -6,7 +6,6 @@ export class Sheet {
     this.w = w;
     this.h = h;
     this.ss = o.ss || 1;
-    this.flip = 1;
     this.mip = !o.live;
     this.dirty = true;
     this.t = null;

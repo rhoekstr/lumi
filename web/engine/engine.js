@@ -15,13 +15,14 @@ import { onCancel, onDown, onMove, onUp } from './hands.js';
 let raf = 0,
   tp = 0,
   slow = 0,
-  cnt = 0;
+  cnt = 0,
+  healT = 0;
 function tick(dt) {
   if (!world.still) world.time += dt;
   world.scene.mood(mood, calm ? 0 : world.time, dt);
-  world.still || surprises(dt);
-  if ((world.healT += dt) > 0.5) {
-    world.healT = 0;
+  surprises(dt);
+  if ((healT += dt) > 0.5) {
+    healT = 0;
     world.things.forEach(t => t.heal());
   }
   const n = Math.ceil(dt / 0.012);
@@ -32,7 +33,7 @@ function loop(t) {
   const dt = Math.min(0.05, (t - tp) / 1000 || 0.016);
   if (tp) {
     slow = mix(slow, t - tp, 0.05);
-    if (++cnt > 80 && slow > 36 && world.res > 0.5) {
+    if (++cnt > 80 && slow > 36 && !world.still && world.res > 0.5) {
       world.res *= 0.82;
       world.needView = true;
       cnt = 0;
@@ -66,7 +67,7 @@ export function start(canvas, place, { still = false } = {}) {
   world.blocks = world.things.filter(t => t.block);
   view();
   smooth();
-  load() || fresh();
+  (!still && load()) || fresh();
   cv.addEventListener('pointerdown', onDown);
   cv.addEventListener('pointermove', onMove);
   cv.addEventListener('pointerup', onUp);
@@ -86,9 +87,8 @@ export function start(canvas, place, { still = false } = {}) {
   raf = requestAnimationFrame(loop);
 }
 
-// What the page, the picture tool and the tests use
+// What the page, the tests, the picture tools (this one and the studio site's) and speed checks use
 export const api = {
-  stroke: 1,
   blend: [0.46, 0.15],
   fire,
   mk,

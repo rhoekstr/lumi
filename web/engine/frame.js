@@ -123,7 +123,6 @@ function shadows(list) {
       if (
         t.shadow === false ||
         !t.sheet ||
-        (t.lampOf === world.lights[i].owner && t.lampOf) ||
         Math.abs(t.z - lz) < 5 ||
         Math.abs(t.z - lz) > r * 3.4 ||
         Math.abs(t.x - lx) > r * 3.6
@@ -274,7 +273,7 @@ export function render() {
   const S = Math.max(3, 6 * cssK * (world.view.w < 1000 ? 0.8 : 1) * Math.min(1, fw / cssK / 1100 + 0.35));
   full('paint', fb.paint, [fb.tone.t, fb.j1.t], u => {
     gl.uniform2f(u.uD, fw, fh);
-    gl.uniform1f(u.uS, S * api.stroke);
+    gl.uniform1f(u.uS, S);
     gl.uniform2f(u.uMix, ...api.blend);
   });
   full('varnish', null, [fb.paint.t], u => {

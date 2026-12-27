@@ -12,6 +12,13 @@ describe('the page', { concurrency: 4 }, () => {
   });
   after(async () => { await browser?.close(); site?.close(); });
 
+  // Whether two pictures taken eight frames apart match
+  const holdsStill = page => page.evaluate(() => {
+    const look = () => { step(1); const gl = Lumi.gl(), { width: w, height: h } = gl.canvas, p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
+    step(1); const before = look(); step(8); const after = look();
+    return before.every((v, i) => Math.abs(v - after[i]) < 3);
+  });
+
   // Frames only advance when a test asks, so a slow machine gives the same answer as a fast one.
   async function open(saved, before, link = '') {
     const context = await browser.newContext({ viewport: { width: 390, height: 700 } });
@@ -98,26 +105,22 @@ describe('the page', { concurrency: 4 }, () => {
     const { page, faults, close } = await open(null, () => {
       const real = window.matchMedia; window.matchMedia = q => q.includes('reduced-motion') ? { matches: true } : real.call(window, q);
     });
-    const same = await page.evaluate(() => {
+    await page.evaluate(() => {
       const gl = Lumi.gl(), draw = gl.drawArrays; // leave the snow out of the picture
       gl.drawArrays = function (kind, ...rest) { if (kind !== gl.POINTS) draw.call(gl, kind, ...rest); };
-      const look = () => { step(1); const { width: w, height: h } = gl.canvas, p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
-      step(1); const before = look(); step(8); const after = look();
-      return before.every((v, i) => Math.abs(v - after[i]) < 3);
     });
-    assert.equal(same, true);
+    assert.equal(await holdsStill(page), true);
     assert.deepEqual(faults, []);
     await close();
   });
 
-  test('a still link holds the whole picture, snow included', async () => {
-    const { page, faults, close } = await open(null, null, '?place=inari&still');
-    const same = await page.evaluate(() => {
-      const look = () => { step(1); const gl = Lumi.gl(), { width: w, height: h } = gl.canvas, p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
-      step(1); const before = look(); step(8); const after = look();
-      return before.every((v, i) => Math.abs(v - after[i]) < 3);
-    });
-    assert.equal(same, true);
+  test('a still link holds the whole picture, and leaves saved snowmen alone', async () => {
+    const saved = '{"b":[[1,900,200,40,1,0,0,0,0]],"c":[]}';
+    const { page, faults, close } = await open(saved, null, '?place=inari&still');
+    assert.equal(await holdsStill(page), true);
+    assert.equal(await page.evaluate(() => Lumi.balls().some(b => !b.lan)), false);
+    await page.locator('#clear').click();
+    assert.equal(await page.evaluate(() => localStorage.getItem('lumi2:inari')), saved);
     assert.deepEqual(faults, []);
     await close();
   });
