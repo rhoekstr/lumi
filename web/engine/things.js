@@ -189,6 +189,13 @@ export class Thing {
   }
 }
 
+// Stands sheets in a place at the size their distance gives them, and keeps them in its list
+export const standIn = things => (sheet, x, z, o) => {
+  const t = new Thing({ sheet, x, z, k: scaleAt(z), flat: 1, ...o });
+  things.push(t);
+  return t;
+};
+
 export class Lamp {
   // a hanging light: it swings when touched, and some kinds go out for a while
   constructor(o) {

@@ -1,22 +1,22 @@
 // A forest village in northeast China. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.js';
-import { Lamp, Thing } from '../engine/things.js';
+import { Lamp, Thing, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, passer, person, visit } from '../kit/people.js';
-import { mapBoard, noticeBoard } from '../kit/props.js';
+import { boardLamp, mapBoard, noticeBoard } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
-import { dice, heap, lip } from '../kit/snow.js';
+import { dice, heap, lip, pile } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { block, cap } from '../kit/solid.js';
 import { birch, boughs, sift, spruce } from '../kit/trees.js';
 import notices from './xuexiang-notices.js';
 
-let far, feet, home, stall, pole, board, sign, mail, bough;
+let far, feet, home, stall, stallLamp, stumps, pole, board, sign, mail, bough;
 let houses = [],
   things = [],
   lamps = [],
@@ -71,11 +71,18 @@ function globe(s, x, y, k = 1, z = 0) {
     s.fill(box(-15, 80, 30, 7, 2), '#b98a34', z, 0, -0.2);
     for (let i = -5; i <= 5; i++)
       s.ink(path(`M${i * 2.2} 87Q${i * 2.6} 98 ${i * 2.4} 108`), 1.7, i % 2 ? '#d8a63e' : '#a97a24');
-    for (const [r, up] of [
-      [1, 0.4],
-      [0.7, 0.8]
-    ])
-      s.fill(oval(0, 21, 25 * r, 9 * r), SNOW, z, 0, up);
+    pile(
+      s,
+      0,
+      21,
+      25,
+      9,
+      [
+        [1, 0.4],
+        [0.7, 0.8]
+      ],
+      z
+    );
   });
 }
 // A block of ice from a bucket, hollow, with a candle in it
@@ -87,7 +94,7 @@ class Ice extends Thing {
   tick(dt) {
     this.out = Math.max(0, this.out - dt);
     this.lit = clamp(this.lit + (this.out > 0 ? -7 : 0.9) * dt, 0.02, 1);
-    this.em = 1.5 * this.lit;
+    this.em = 0.8 * this.lit;
   }
   lights(add, fl) {
     const f = fl(this.x, 0.08) * this.lit;
@@ -230,6 +237,7 @@ function buildHouses() {
       x: 1010,
       z: -700,
       col: log,
+      lattice: true,
       w: 180,
       side: 130,
       gable: 54,
@@ -244,6 +252,7 @@ function buildHouses() {
       z: -310,
       flip: 1,
       col: log,
+      lattice: true,
       w: 236,
       side: 180,
       gable: 72,
@@ -362,11 +371,18 @@ function buildParts() {
         R(-0.4, 0.4),
         0.05
       );
-      for (const [r, up] of [
-        [1, 0.45],
-        [0.6, 0.8]
-      ])
-        s.fill(oval(x + w / 2, top - 3, 8.5 * r, 7.5 * r), SNOW, 2, 0, up);
+      pile(
+        s,
+        x + w / 2,
+        top - 3,
+        8.5,
+        7.5,
+        [
+          [1, 0.45],
+          [0.6, 0.8]
+        ],
+        2
+      );
     }
   }
   {
@@ -384,13 +400,21 @@ function buildParts() {
     s.fill(path('M42 126L45 66H76L80 126Z'), '#5a4433', 0, 0, 0.05);
     for (let i = 0; i < 9; i++)
       s.ink(path(`M${R(47, 75)} ${R(70, 84)}v${R(20, 40)}`), 1.4, i % 2 ? 'rgba(20,10,5,.5)' : 'rgba(200,150,110,.25)');
-    for (const [r, up] of [
-      [1, 0.25],
-      [0.86, 0.5],
-      [0.62, 0.74],
-      [0.36, 0.9]
-    ])
-      s.fill(oval(60, 48 - (1 - r) * 16, 50 * r, 32 * r), SNOW, 6, 0, up);
+    pile(
+      s,
+      60,
+      48,
+      50,
+      32,
+      [
+        [1, 0.25],
+        [0.86, 0.5],
+        [0.62, 0.74],
+        [0.36, 0.9]
+      ],
+      6,
+      16
+    );
   }
   {
     const s = (parts.wood = new Sheet(230, 130, { ss: 1.7, snow: 1, side: 16 }));
@@ -442,12 +466,20 @@ function buildParts() {
     s.fill(path('M22 58Q60 70 98 58V68Q60 82 22 68Z'), '#387a5d', 9, 0, 0.1);
     for (let i = -6; i <= 6; i++) s.fill(oval(60 + i * 5.9, 73.5 - (i * i) / 9, 1.8), '#d9b256', 11, 0, 0.3);
     s.fill(oval(60, 58, 38, 9), '#3f8768', 6, 0, 0.8);
-    for (const [r, up] of [
-      [1, 0.3],
-      [0.84, 0.6],
-      [0.55, 0.85]
-    ])
-      s.fill(oval(60, 40 - (1 - r) * 12, 41 * r, 23 * r), SNOW, 12, 0, up);
+    pile(
+      s,
+      60,
+      40,
+      41,
+      23,
+      [
+        [1, 0.3],
+        [0.84, 0.6],
+        [0.55, 0.85]
+      ],
+      12,
+      12
+    );
   }
   {
     const s = (parts.ice = new Sheet(84, 92, { ss: 2 })),
@@ -474,11 +506,7 @@ function buildParts() {
     [121, 39, 21, 30, -0.04, '#f0dfb4', 4], [28, 78, 21, 26, -0.08, '#f6f0e2', 3], [56, 66, 24, 39, 0.03, '#f0dfb4', 5],
     [88, 65, 27, 35, -0.03, '#f6f0e2', 4], [121, 76, 19, 27, 0.07, '#e9b9a6', 2]
   ]);
-  parts.bough = boughs(560, 380, 31, [
-    [-10, 60, 235, 235, 12],
-    [-10, 10, 285, 104, 14],
-    [60, -20, 330, 30, 12]
-  ]);
+  parts.bough = boughs();
   {
     const s = (parts.moon = new Sheet(300, 300, { ss: 1 })),
       g = s.a.createRadialGradient(150, 150, 20, 150, 150, 148),
@@ -506,11 +534,7 @@ function build() {
   hills();
   buildHouses();
   buildParts();
-  const O = (sheet, x, z, o) => {
-    const t = new Thing({ sheet, x, z, k: scaleAt(z), flat: 1, ...o });
-    things.push(t);
-    return t;
-  };
+  const O = standIn(things);
   const trees = [spruce(190, 470, 29, 1.1), spruce(170, 400, 12, 1.2), spruce(230, 560, 51, 1.1)],
     bare = birch(380, 380, 9);
   const T = (x, z, i, k = 1) =>
@@ -548,7 +572,7 @@ function build() {
   stall = O(parts.stall, 1190, -150, { k: 0.88, sink: 12 });
   const wood = O(parts.wood, 96, -200, { k: 0.88, sink: 14 });
   pole = O(parts.pole, 800, -58, { k: 0.98, sink: 24, solid: 1, fog: 0, px: 55 / 150 });
-  const stumps = [
+  stumps = [
     O(parts.stump, 180, 60, { k: 1.05, sink: 14 }),
     O(parts.stump, 300, 150, { k: 0.85, sink: 14 }),
     O(parts.stump, 1790, 150, { k: 1.15, sink: 14 })
@@ -589,7 +613,8 @@ function build() {
     [pole, 0],
     [sign, -61],
     [sign, 63],
-    [mail, 0, 0.7],
+    [mail, 0],
+    ...ice.map(i => [i, 0, 0.6]),
     [gate, -68],
     [gate, 44],
     [wood, -70],
@@ -630,7 +655,7 @@ function build() {
     ...[143, 259].map((u, i) =>
       red({ z: -196, k: 0.5, color: null, seed: i * 3, at: () => [home.wx(u), 122 * home.k] })
     ),
-    new Lamp({
+    (stallLamp = new Lamp({
       sheet: parts.shade,
       z: -128,
       k: 0.95,
@@ -640,7 +665,7 @@ function build() {
       range: 260,
       color: [2, 1.05, 0.4],
       at: () => [stall.x + (stall.flip ? 28 : -28) * stall.k, 206 * stall.k]
-    }),
+    })),
     new Lamp({
       sheet: parts.shade,
       cast: 0,
@@ -651,13 +676,13 @@ function build() {
       grab: 32,
       range: 190,
       color: [1.6, 0.85, 0.34],
-      at: () => [sign.x - 118 * sign.k, 169 * sign.k - 28]
+      at: () => boardLamp(sign)
     })
   ];
 }
 
 /* ---------- Visitors ---------- */
-// Long padded coats and knit hats, as people wear there now
+// Padded coats, most of them long, and knit hats, as people wear there now
 const LOOKS = [
   {
     long: 1,
@@ -707,7 +732,7 @@ function sled(name, load, lamp) {
     s.fill(box(26, y - 24, 120, 8, 2), '#9a7a52', 2, 0, 0.5);
     load(s, y - 24, t);
   };
-  return crossing({ sheet: s, paint, z: -100, k: 0.9, speed: 58, hitW: 150, hitH: 120, lamp, steps: 86 });
+  return crossing({ sheet: s, paint, z: -20, k: 0.94, speed: 58, hitW: 150, hitH: 120, lamp, steps: 86 });
 }
 const seller = () =>
   sled(
@@ -853,11 +878,13 @@ export default {
   layout(v) {
     const n = v.w < 1000,
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
-    at(pole, n ? 0.5 : 0.46, -58, 1.02);
+    at(pole, n ? 0.5 : 0.46, -58, v.w > v.h * 2 ? 0.86 : 1.02); // shorter where there is little sky, clear of the buttons
     board.x = pole.x - 2;
     at(stall, n ? 0.72 : 0.7, n ? -300 : -150, n ? 1.05 : 1);
     stall.flip = n ? 1 : 0; // the haws on the side nobody stands in front of
     at(mail, n ? 0.255 : 0.605, n ? 110 : 40, 0.98);
+    Object.assign(stallLamp, { z: stall.z + 22, k: stall.k * 1.08, len: stall.k * 50 });
+    at(stumps[2], 0.985, -30, 1.15);
     at(sign, n ? 0.87 : 0.89, n ? 60 : 90, n ? 0.86 : 1.02);
     at(ice[0], n ? 0.12 : 0.34, n ? 200 : 150, 0.95);
     at(ice[1], n ? 0.27 : 0.4, n ? 262 : 90, 0.75);

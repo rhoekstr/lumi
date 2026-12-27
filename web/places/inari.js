@@ -1,14 +1,14 @@
 // A village in Finnish Lapland. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, ease, groundY, scaleAt } from '../engine/stage.js';
-import { Lamp, Thing } from '../engine/things.js';
+import { Lamp, Thing, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { drifts, level, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { crossing, live, passer, visit } from '../kit/people.js';
-import { candleBox, mapBoard, noticeBoard } from '../kit/props.js';
+import { boardLamp, candleBox, mapBoard, noticeBoard } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, gable, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -17,8 +17,8 @@ import { birch, boughs, farPine, pine, sift, spruce } from '../kit/trees.js';
 import { api } from '../engine/engine.js';
 import notices from './inari-notices.js';
 
-let R = dice(7); // same scenery every time
-let far,
+let R,
+  far,
   feet,
   rails,
   store,
@@ -83,7 +83,7 @@ function ground(x, z) {
 
 /* ---------- Build ---------- */
 function build() {
-  R = dice(7);
+  R = dice(7); // same scenery every time
   far = new Sheet(2080, 340);
   ridge(
     far,
@@ -142,6 +142,7 @@ function build() {
     old = { front: '#7a6450', log: '#6c5746', side: '#594737', end: '#ab8d6b', door: '#8c3426' };
   cabins = [
     new House({
+      arch: true,
       x: 512,
       z: -250,
       col: ochre,
@@ -166,6 +167,7 @@ function build() {
       snow: 21
     }),
     new House({
+      arch: true,
       x: 1424,
       z: -330,
       flip: 1,
@@ -179,6 +181,7 @@ function build() {
       snow: 25
     }),
     new House({
+      arch: true,
       x: 900,
       z: -650,
       col: old,
@@ -190,6 +193,7 @@ function build() {
       snow: 18
     }),
     new House({
+      arch: true,
       x: 1650,
       z: -560,
       flip: 1,
@@ -289,11 +293,7 @@ function build() {
     }
   }
   buildParts();
-  const O = (sheet, x, z, o) => {
-    const t = new Thing({ sheet, x, z, k: scaleAt(z), flat: 1, ...o });
-    things.push(t);
-    return t;
-  };
+  const O = standIn(things);
   O(store, 385, -370, { k: 0.82, sink: 8 });
   rails = [O(fence, 1300, -186, { k: 0.9, sink: 32 }), O(fence, 320, -160, { k: 0.92, sink: 32 })];
   post = O(parts.post, 230, -64, { k: 1.02, sink: 22, solid: 1, fog: 0 });
@@ -371,7 +371,7 @@ function build() {
       grab: 34,
       range: 190,
       color: [2.3, 1.1, 0.36],
-      at: () => [sign.x - 118 * sign.k, 169 * sign.k - 30]
+      at: () => boardLamp(sign)
     })
   ];
 }
@@ -420,11 +420,7 @@ function buildParts() {
   parts.lamp = new Sheet(64, 104, { ss: 2.4 });
   lantern(parts.lamp, 32, 66, 1, 0);
   Object.assign(parts, snowman());
-  parts.bough = boughs(560, 380, 31, [
-    [-10, 60, 235, 235, 12],
-    [-10, 10, 285, 104, 14],
-    [60, -20, 330, 30, 12]
-  ]);
+  parts.bough = boughs();
 }
 
 /* ---------- Visitors ---------- */
@@ -662,6 +658,7 @@ const sticker = () => {
 export default {
   id: 'inari',
   name: 'Inari, Finnish Lapland',
+  picture: 'A snowy village in Finnish Lapland at night, with log cabins and lanterns.',
   about: {
     text: 'Inari village is the center of Sámi culture in Finland. To learn more, start here:',
     links: [

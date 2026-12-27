@@ -51,6 +51,9 @@ export function mapBoard({ post, wood, snow, sag = 0.5 }) {
   return s;
 }
 
+// Where that lantern hangs
+export const boardLamp = sign => [sign.x - 118 * sign.k, 169 * sign.k - 30];
+
 // An open box of candles to take from
 export function candleBox() {
   const s = new Sheet(130, 92, { ss: 1.8, snow: 1 });

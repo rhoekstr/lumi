@@ -11,7 +11,7 @@ import { bank, dice } from './snow.js';
 
 /* ---------- Walls ---------- */
 // Round logs, with the gable toward us
-export function logs(house, s, R) {
+function logs(house, s, R) {
   const { w, side: sd, hh, gable: g, z: fz, col: C } = house,
     P = (u, v) => house.pt(u, v),
     eb = hh + sd * 0.1;
@@ -96,7 +96,7 @@ export function plaster(house, s, R) {
 }
 
 /* ---------- What the glass shows ---------- */
-function curtains(s, x, y, w, h) {
+function curtains(s, x, y, w, h, arch) {
   const cu = (c, d) => {
     for (const q of [s.a, s.e]) {
       q.fillStyle = c;
@@ -105,7 +105,7 @@ function curtains(s, x, y, w, h) {
   };
   cu('#a04a2a', path(`M${x} ${y}h${w * 0.3}q-1 ${h * 0.5} -${w * 0.3} ${h * 0.75}z`));
   cu('#a04a2a', path(`M${x + w} ${y}h-${w * 0.3}q1 ${h * 0.5} ${w * 0.3} ${h * 0.75}z`));
-  if (w > 30) {
+  if (arch && w > 30) {
     cu('#5c2f18', path(`M${x + w * 0.3} ${y + h}v-9h${w * 0.4}v9z`));
     for (let i = -3; i < 4; i++)
       cu('#fff6d8', oval(x + w * (0.5 + i * 0.07), y + h - 18 + Math.abs(i) * 2.4, 1.3, 2.8));
@@ -125,6 +125,8 @@ function lattice(s, x, y, w, h, color, z) {
 //   long                 the long side faces us, and the roof slopes down over the door
 //   door                 how far along the front it is
 //   win, sideWin         windows on the front [along, up, wide, high], and on the side with along as a share of it
+//   walls                what draws them. Logs, if left out
+//   lattice, arch        square bars in the windows instead of curtains, or a Finnish Christmas arch of candles between them
 //   adorn(sheet, at, z)  draws what hangs on or leans against the front
 //   snow, sag            how thick it lies on the roof, and how far it hangs over the eave
 export class House extends Thing {
@@ -210,7 +212,7 @@ export class House extends Thing {
       0.8
     );
     if (this.lattice) return lattice(s, x, y, ww, wh, T, z + 4);
-    curtains(s, x, y, ww, wh);
+    curtains(s, x, y, ww, wh, this.arch);
     s.fill(box(x + ww / 2 - 1.5, y, 3, wh), T, z + 4);
     s.fill(box(x, y + wh * 0.42, ww, 3), T, z + 4);
   }
@@ -324,6 +326,7 @@ export class House extends Thing {
       // the last of it goes with the rest, so no crumbs hang along that slope's edges
       if (this.slide <= 0)
         for (const [p, q, up] of [
+          ...(this.long ? [0, 0.6, 1.2].map(up => [...this.shape.edges[1].slice(1), up]) : []), // the slope behind
           [c, er, 0.4],
           [c, er, -0.8], // the icicles
           [b, br, 0.3],

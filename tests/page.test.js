@@ -401,10 +401,40 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  for (const place of ['inari', 'xuexiang']) test(`nobody walks through a house in ${place}`, async () => {
+    const { page, faults, close } = await open(null, null, `?place=${place}`);
+    const seen = await page.evaluate(() => {
+      const homes = Lumi.things().filter(t => t.shed), through = [];
+      let walks = 0;
+      for (let i = 0; i < homes.length * 3; i++) {
+        const walk = Lumi.scene().events.walk.start(homes[i % homes.length]);
+        if (!walk) continue;
+        walks++;
+        let was = null;
+        for (let t = 0; t < 120; t += 0.05) {
+          const on = walk.step(t, 0.05), [me] = walk.things();
+          if (me && was) for (const h of homes) if ((was.z - h.z) * (me.z - h.z) < 0 && me.x > h.ends[0] && me.x < h.ends[1]) through.push([i, me.x | 0, h.z]);
+          was = me && { z: me.z };
+          if (on === false) break;
+        }
+        for (const h of homes) h.ajar = h.open = 0;
+      }
+      return { walks: walks > homes.length, through };
+    });
+    assert.deepEqual(seen, { walks: true, through: [] });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('without a link you never start where you were last time', async () => {
     const { page, faults, close } = await open(null, null, '');
     const seen = [];
-    for (let i = 0; i < 4; i++) { seen.push(await page.evaluate(() => Lumi.scene().id)); await page.reload(); await ready(page); }
+    for (let i = 0; i < 4; i++) {
+      seen.push(await page.evaluate(() => Lumi.scene().id));
+      const said = await page.getAttribute('#c', 'aria-label');
+      assert.match(said, /^A .+\. Press the snow/, 'the picture is described');
+      await page.reload(); await ready(page);
+    }
     seen.forEach((id, i) => assert.notEqual(id, seen[i - 1]));
     assert.deepEqual(faults, []);
     await close();
@@ -424,6 +454,37 @@ describe('the page', { concurrency: 4 }, () => {
     await ready(page);
     assert.equal(await page.evaluate(() => Lumi.scene().id), 'xuexiang');
     assert.deepEqual(await marks(), ['inari']);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('coming back with the Back button does not lose what was built since', async () => {
+    const { page, faults, close } = await open();
+    const seen = await page.evaluate(() => {
+      const key = 'lumi2:inari', loose = () => Lumi.balls().filter(b => !b.lan).length;
+      const go = (what, persisted) => dispatchEvent(new PageTransitionEvent(what, { persisted }));
+      go('pagehide', true);
+      const later = JSON.parse(localStorage.getItem(key)); // another visit rolls a ball
+      later.b.push([99, 700, 300, 30, 0.5, 0, 0, 0, 0]);
+      localStorage.setItem(key, JSON.stringify(later));
+      const before = loose(); go('pageshow', true); const back = loose(); go('pagehide', true);
+      return { before, back, saved: JSON.parse(localStorage.getItem(key)).b.length === later.b.length };
+    });
+    assert.deepEqual(seen, { before: 0, back: 1, saved: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('the buttons wait for the place', async () => {
+    const { page, faults, close } = await open();
+    let arrive; const held = new Promise(done => { arrive = done; });
+    await page.route('**/places/xuexiang.js', async r => { await held; await r.continue(); });
+    await page.goto(site.url + '?place=xuexiang', { waitUntil: 'commit' });
+    await page.waitForFunction(() => document.querySelector('#clear')?.disabled, null, { polling: 20 });
+    const off = () => page.$$eval('nav button', all => all.filter(b => b.disabled).map(b => b.id));
+    assert.deepEqual(await off(), ['mailb', 'noticeb', 'clear']);
+    arrive(); await ready(page);
+    assert.deepEqual(await off(), []);
     assert.deepEqual(faults, []);
     await close();
   });

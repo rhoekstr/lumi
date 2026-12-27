@@ -30,7 +30,7 @@ The scene is the old, low village: yellow plaster and log houses, no tall hotels
 **Unconfirmed:** the roofing under the snow, and which low houses are original and which were built for visitors.
 
 **So**
-- Draw low, one-floor houses. Mix yellow plaster with one log house. Do not make them all log cabins, and do not use curved temple roofs.
+- Draw low, one-floor houses. Mix yellow plaster with a log house or two. Do not make them all log cabins, and do not use curved temple roofs.
 
 ## Snow
 
@@ -56,7 +56,7 @@ The scene is the old, low village: yellow plaster and log houses, no tall hotels
 
 ## Lanterns
 
-**The scene shows** a pole with a string of five plain red globes, two more under the eaves, and small ones at the other houses and the gate.
+**The scene shows** a pole with a string of five plain red globes, two more under the eaves, and small ones at three of the other houses and the gate.
 
 **What is true**
 - About 4,000 red lanterns are lit in the village ([Xinhua, December 2026](https://www.news.cn/20261216/87ed6d0d62d2476d8167d410aabb306c/c.html)).
@@ -90,7 +90,7 @@ The scene is the old, low village: yellow plaster and log houses, no tall hotels
 
 ## People and clothes
 
-**The scene shows** long dark padded coats and knit hats.
+**The scene shows** padded coats, most of them long, in dark, cream and muted colors, and knit hats.
 
 **What is true**
 - In 2023 people wore long padded coats, mostly black, also white, pink, purple and patterned, with knit hats, fur-trimmed hoods and boots ([street](https://commons.wikimedia.org/wiki/File:Xuexiang_6.jpg), [stalls](https://commons.wikimedia.org/wiki/File:Xuexiang_17.jpg)). Most of them are visitors. In 2010 it was plain dark coats and ski jackets ([photo](https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E4%B9%A1%E9%A3%8E%E5%85%89_-_panoramio_-_%E6%B1%9F%E4%B8%8A%E6%B8%85%E9%A3%8E1961_%2838%29.jpg)).

@@ -3,7 +3,7 @@ import { clamp, ease, mix, scaleAt } from '../engine/stage.js';
 
 const DICE = new Float64Array(65536).fill(-1); // each corner's number, worked out once: the ground asks for them a million times
 // Smooth random bumps, from -0.5 to 0.5
-export const bumps = (x, y) => {
+const bumps = (x, y) => {
   const h = (a, b) => {
       const k = ((b & 255) << 8) | (a & 255);
       if (DICE[k] < 0) {
@@ -21,7 +21,7 @@ export const bumps = (x, y) => {
   return mix(mix(h(i, j), h(i + 1, j), f), mix(h(i, j + 1), h(i + 1, j + 1), f), g) - 0.5;
 };
 // How far a spot is from the nearest of some trodden paths, each a list of corners
-export const toPath = (paths, x, z) => {
+const toPath = (paths, x, z) => {
   let m = 1e9;
   for (const p of paths)
     for (let i = 1; i < p.length; i++) {

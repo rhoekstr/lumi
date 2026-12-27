@@ -19,12 +19,12 @@ const STATES = {
   start: '', snowman,
   'lantern-out': `Lumi.lamps()[0].poke(3)`,
   scooped: `for (const t of Lumi.things()) if (t.block) t.carve(t.x + (t.flip ? -1 : 1) * 200 * t.k, t.y - 165 * t.k, 34 * t.k)`,
-  tree: `const t = Lumi.things().find(t => t.bend && t.z > 0 && t.z < 400); t.shake(t.x, t.y - t.sheet.h * t.k * .5, 1)`,
+  tree: `const t = Lumi.things().filter(t => t.bend && t.z < 400).sort((a, b) => b.z - a.z)[0]; t.shake(t.x, t.y - t.sheet.h * t.k * .5, 1)`,
   walker: `Lumi.fire('walk', 0); __step(110)`,
   map: `document.getElementById('map').click()`, sticker: `document.getElementById('mailb').click()`, notices: `document.getElementById('noticeb').click()`, about: `document.getElementById('logo').click()`
 };
 // Whoever crosses only one of the places, caught halfway
-const VISITORS = { inari: { sleigh: 190, fox: 170 }, xuexiang: { seller: 330, child: 330, deer: 260 } };
+const VISITORS = { inari: { sleigh: 190, fox: 170 }, xuexiang: { seller: 330, child: 330, deer: 480 } };
 for (const [who, steps] of Object.entries(VISITORS[place] || {})) STATES[who] = `Lumi.fire('${who}'); __step(${steps})`;
 const pick = (all, want) => want ? want.split(',').map(k => { if (!all[k]&&all[k]!=='') throw Error(`No such choice: ${k}. Choose from ${Object.keys(all).join(', ')}`); return k; }) : Object.keys(all);
 const site = await serve(dir);

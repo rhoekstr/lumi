@@ -1,4 +1,4 @@
-// Candles, and what a snowman wears. Every place needs them, and a place can swap in its own.
+// What a snowman wears, and the candle for places that build snow lanterns. A place can swap in its own.
 import { SNOW } from '../engine/stage.js';
 import { Sheet, box, oval, path } from '../engine/sheet.js';
 import { dice } from './snow.js';

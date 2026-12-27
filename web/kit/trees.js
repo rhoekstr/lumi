@@ -248,7 +248,16 @@ export function birch(w, h, seed) {
 }
 
 // Boughs reaching into the picture from its edge. Each is [x, y, tip x, tip y, thickness].
-export function boughs(wide, high, seed, branches) {
+export function boughs(
+  wide = 560,
+  high = 380,
+  seed = 31,
+  branches = [
+    [-10, 60, 235, 235, 12],
+    [-10, 10, 285, 104, 14],
+    [60, -20, 330, 30, 12]
+  ]
+) {
   const sheet = new Sheet(wide, high, { ss: 1.2, snow: 1 }),
     roll = dice(seed),
     tufts = [];

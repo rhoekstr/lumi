@@ -10,7 +10,7 @@ const tmp = {};
 // A sheet for something drawn afresh every frame
 export const live = (n, w, h) => (tmp[n] ||= new Sheet(w, h, { ss: 1.6, live: 1 }));
 // A figure that moves through the scene
-export class Actor extends Thing {
+class Actor extends Thing {
   constructor(o) {
     super({ flat: 1, clip: 1, sink: 2, fog: 0.5, hop: 0, tone: 0.14, ...o }); // dark enough to stand out against a lit window
   }
@@ -87,15 +87,31 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
     B = any(houses.filter(h => h !== A));
   if (A.open || B.open) return;
   const look = any(looks);
+  // The way there goes around whatever house stands in it, not through it
+  const way = (p, q, tries = 3) => {
+    const inTheWay = houses.find(h => {
+      const t = (h.z - p.z) / (q.z - p.z),
+        x = mix(p.x, q.x, t);
+      return t > 0 && t < 1 && x > h.ends[0] - 30 && x < h.ends[1] + 30;
+    });
+    if (!inTheWay || !tries) return [p, q];
+    const [left, right] = inTheWay.ends,
+      x =
+        Math.abs(p.x - left) + Math.abs(q.x - left) < Math.abs(p.x - right) + Math.abs(q.x - right)
+          ? left - 45
+          : right + 45,
+      toward = Math.sign(q.z - p.z) * 40;
+    return [...way(p, { x, z: inTheWay.z - toward }, tries - 1), ...way({ x, z: inTheWay.z + toward }, q, tries - 1)];
+  };
   const p = c => ({ x: c.wx(c.door + 23), z: c.z + 6 }),
     s0 = p(A),
     s3 = p(B),
     out = 110,
-    P = [s0, { x: s0.x, z: s0.z + out }, { x: s3.x, z: s3.z + out }, s3],
-    len = i => Math.hypot(P[i + 1].x - P[i].x, (P[i + 1].z - P[i].z) * 0.7),
-    T = [len(0), len(1), len(2)],
+    P = [s0, ...way({ x: s0.x, z: s0.z + out }, { x: s3.x, z: s3.z + out }), s3],
+    T = P.slice(1).map((q, i) => Math.hypot(q.x - P[i].x, (q.z - P[i].z) * 0.7)),
+    end = T.length - 1,
     sp = 62,
-    tot = (T[0] + T[1] + T[2]) / sp;
+    tot = T.reduce((a, b) => a + b) / sp;
   let last = 0,
     al = 0,
     foot = 1,
@@ -134,14 +150,14 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
       B.ajar = w > tot - 2.1 ? (w < tot + 0.3 ? ease((w - tot + 2.1) / 0.8) : ease(1 - (w - tot - 0.3) / 0.8)) : 0;
       let q = d,
         i = 0;
-      while (i < 2 && q > T[i]) q -= T[i++];
+      while (i < end && q > T[i]) q -= T[i++];
       const u = clamp(q / T[i], 0, 1),
         ox = me.x,
         m = P[i],
         n = P[i + 1];
       let nx = mix(m.x, n.x, u),
         nz = mix(m.z, n.z, u);
-      if (i === 1) nz += Math.sin(u * Math.PI) * 50;
+      if (end === 2 && i === 1) nz += Math.sin(u * Math.PI) * 50;
       const e = w < 0.1 ? 1 : Math.min(1, dt * 7);
       me.x = mix(me.x, nx, e);
       me.z = mix(me.z, nz, e);
@@ -154,7 +170,8 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
       if (w > 0 && w < tot && d - last > 15) {
         last = d;
         foot = -foot;
-        footprint(me.x + (i === 1 ? 0 : foot * 4), me.z + (i === 1 ? foot * 7 : 0), 4);
+        const across = i > 0 && i < end;
+        footprint(me.x + (across ? 0 : foot * 4), me.z + (across ? foot * 7 : 0), 4);
       }
       if (w > tot + 1.2) {
         A.ajar = B.ajar = 0;
@@ -226,7 +243,7 @@ export function crossing({ sheet, paint, z, k, speed, hitW, hitH, lamp, steps })
 
 // A shy animal crosses, stops once to look around, and runs if it is touched.
 //   paint(sheet, still, stride)   draws it facing right
-export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74, hoof = 3 }) {
+export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74 }) {
   const dir = Math.random() < 0.5 ? 1 : -1,
     v = world.view;
   let stop = rnd(0.3, 0.7) * v.w + v.x,
@@ -266,7 +283,7 @@ export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74, hoof = 3 })
       if (go) {
         me.x += dir * (speed + run * 130) * dt;
         ph += dt * (13 + run * 10);
-        if (Math.random() < dt * 7) footprint(me.x, z, hoof);
+        if (Math.random() < dt * 7) footprint(me.x, z, 3);
       }
       if (dir > 0 ? me.x > v.x + v.w + 60 : me.x < v.x - 60) return false;
     },

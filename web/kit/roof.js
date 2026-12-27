@@ -31,7 +31,9 @@ export function longShape(at, { width, side, wall, gable, overhang = 24 }) {
     eave = [at(-overhang, low), at(width + overhang, low)],
     ridge = [at(-overhang + side * 0.5, wall + gable), at(width + overhang + side * 0.5, wall + gable)],
     back = at(width + overhang + side, low + side * 0.13);
-  return { long: true, slope: [...ridge, ...eave], edges: [eave, [eave[1], ridge[1], back]] };
+  // the underside of the far slope, where it reaches past the gable
+  const under = [at(width + side * 0.5, wall + gable), ridge[1], back, at(width + side, wall + side * 0.1)];
+  return { long: true, slope: [...ridge, ...eave], edges: [eave, [eave[1], ridge[1], back]], under };
 }
 
 // The shadow the roof casts on the walls below it. Draw it after the walls and before the roof.
@@ -48,19 +50,21 @@ export function roofShade(sheet, { long, edges: [eave, gable] }) {
 }
 
 // `snow` is how thick the blanket lies, and `sag` how far it hangs over the eave
-export function roof(sheet, { long, slope, edges: [eave, front] }, { z, snow, sag = 0.5, trim = '#4a372c' }, roll) {
+export function roof(
+  sheet,
+  { long, slope, edges: [eave, front], under },
+  { z, snow, sag = 0.5, trim = '#4a372c' },
+  roll
+) {
   const [top, backTop, right, backRight] = slope,
     between = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)],
     up = ([x, y], by) => [x, y - by],
     side = long ? 0 : 0.5; // how far the slope faces right
-  // the boards reach a little way up into the snow, so a scoop along the ridge shows wood and not sky
-  sheet.fill(
-    poly(up(top, snow * 0.45), up(backTop, snow * 0.45), up(backRight, 3), up(right, 3)),
-    '#5b4640',
-    z - 30,
-    side,
-    0.3
-  );
+  // the boards reach a little way up into the snow, so a scoop along the ridge shows wood and not sky.
+  // On a long roof the ridge ends at the peak of the gable, and they have to meet it there
+  const tall = long ? 4 : snow * 0.45;
+  if (under) sheet.fill(poly(...under), '#33262a', z - 34, 0.6, -0.4);
+  sheet.fill(poly(up(top, tall), up(backTop, tall), up(backRight, 3), up(right, 3)), '#5b4640', z - 30, side, 0.3);
   for (let i = 1; i < 12; i++)
     sheet.ink(
       poly(between(top, right, i / 12), between(backTop, backRight, i / 12)),

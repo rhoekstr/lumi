@@ -95,9 +95,9 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 
 | | Scene | Sticker | Notices |
 | --- | --- | --- | --- |
-| Inari, before the shared kit | 58 KB | 15 KB | 3 KB |
-| Inari now | 22 KB | 15 KB | 3 KB |
-| Xuexiang | 28 KB | 18 KB | 4 KB |
+| Inari, before the shared kit | 57 KB | 14 KB | 3 KB |
+| Inari now | 22 KB | 14 KB | 3 KB |
+| Xuexiang | 27 KB | 17 KB | 3 KB |
 
 - The kit is 61 KB, and both places use most of it.
 - You download only the place you are in, so 20 places load as fast as one.

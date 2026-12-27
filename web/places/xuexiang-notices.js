@@ -13,13 +13,13 @@ export default [
     look: 'recipe',
     true: 1,
     title: 'How to make an ice lantern',
-    html: `${bucket}<p>Fill a bucket with water. Leave it out until the sides freeze but the middle does not. Ease out the ice, pour away the water, and stand a candle in the hollow.</p><p>Farmers and fishermen along the Songhua River made them. The wind can’t blow them out.</p>`
+    html: `${bucket}<p>Fill a bucket with water. Leave it out until the sides freeze but the middle does not. Ease out the ice, pour away the water, and stand a candle in the hollow.</p><p>Farmers and fishermen along the Songhua River made them. The ice keeps the wind off the flame.</p>`
   },
   {
     look: 'typed',
     true: 1,
     title: 'Snow mushrooms',
-    html: '<p>That is what people here call the fat round caps on stumps and posts. The snow is sticky, the wind is light, and about 2.6 meters falls in a year.</p>'
+    html: '<p>That is the name for the fat round caps on stumps and posts. The snow is sticky, the wind is light, and about 2.6 meters falls in a year.</p>'
   },
   { look: 'scrap', title: 'Found', html: `${mitten}<p>One mitten. Right hand. Nobody here has lost one.</p>` },
   {
@@ -31,7 +31,7 @@ export default [
     look: 'typed',
     true: 1,
     title: 'The main street was a railway station',
-    html: '<p>This was a logging village, and the little railway served the forest farm. Logging of the natural forest ended for good in 2014. The first guesthouses were called “loggers’ homes”.</p>'
+    html: '<p>This was a logging village, and the little railway served the forest farm. Commercial logging of the natural forest stopped in 2014. The first guesthouses were called “loggers’ homes”.</p>'
   },
   {
     look: 'recipe',
@@ -60,7 +60,7 @@ export default [
     look: 'poster',
     true: 1,
     title: 'Candied hawthorn',
-    html: '<p>Sour red fruit on a bamboo stick, in a hard shell of sugar. A winter snack across the north of China, called <i>bingtanghulu</i>.</p>'
+    html: '<p>Red fruit on a bamboo stick, in a hard shell of sugar. A winter snack across the north of China, called <i>bingtanghulu</i>.</p>'
   },
   {
     look: 'typed',

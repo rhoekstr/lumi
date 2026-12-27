@@ -13,6 +13,10 @@ const BUILT = ['inari', 'xuexiang'];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
   still = asked.has('still');
+if (still) {
+  let seed = 7;
+  Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+}
 const LAST = 'lumi2:last';
 function anywhere() {
   let last;
@@ -128,10 +132,6 @@ for (const panel of document.querySelectorAll('dialog'))
     if (e.target === panel) panel.close();
   });
 
-if (still) {
-  let seed = 7;
-  Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-}
 function fail(e, why) {
   console.error(e);
   $('hint').hidden = $('clear').hidden = true;
@@ -139,6 +139,8 @@ function fail(e, why) {
   $('fail').textContent = why;
 }
 let place;
+const needPlace = [$('mailb'), $('noticeb'), $('clear')];
+for (const button of needPlace) button.disabled = true; // until it is there
 try {
   place = (await import(`./places/${id}.js`)).default;
 } catch (e) {
@@ -146,6 +148,7 @@ try {
   fail(e, 'This place didn’t load. Check your connection, then reload the page.');
 }
 if (place) {
+  for (const button of needPlace) button.disabled = false;
   $('where').textContent = place.name;
   $('c').setAttribute('aria-label', `${place.picture} Press the snow and drag to roll a snowball.`);
   $('place').innerHTML =

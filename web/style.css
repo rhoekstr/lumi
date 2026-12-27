@@ -119,6 +119,9 @@ nav button {
   background: rgba(12, 22, 46, 0.55);
   white-space: nowrap;
 }
+nav button:disabled {
+  opacity: 0.5;
+}
 nav button:hover {
   background: rgba(30, 50, 90, 0.85);
 }

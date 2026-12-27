@@ -111,6 +111,8 @@ export function start(canvas, place, { still = false } = {}) {
   cv.addEventListener('pointerleave', onLeave);
   addEventListener('resize', () => (world.needView = true));
   addEventListener('pagehide', putDown); // which saves
+  // The Back button can bring this page back as it was left. Something newer may have been built here since
+  addEventListener('pageshow', e => e.persisted && !still && load() && gather());
   cv.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     cancelAnimationFrame(raf);
