@@ -22,6 +22,7 @@ describe('the page', { concurrency: 4 }, () => {
   // Frames only advance when a test asks, so a slow machine gives the same answer as a fast one.
   async function open(saved, before, link = '') {
     const context = await browser.newContext({ viewport: { width: 390, height: 700 } });
+    context.setDefaultTimeout(90_000); // GitHub's machine has no graphics card, and draws slowly
     const page = await context.newPage(), faults = [];
     page.on('pageerror', e => faults.push(e.message));
     page.on('response', r => { if (r.status() >= 400) faults.push(`${r.status()} ${r.url()}`); });
@@ -43,6 +44,7 @@ describe('the page', { concurrency: 4 }, () => {
   test('it starts, uses its own fonts and asks nobody else for anything', async () => {
     const { page, faults, close } = await open();
     assert.equal(await page.locator('#fail').isHidden(), true);
+    assert.equal(await page.locator('#speed').count(), 0);
     const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('"', '')));
     assert.ok(fonts.includes('IM Fell English') && fonts.includes('Alegreya Sans'), `loaded: ${fonts}`);
     assert.deepEqual(faults, []);
@@ -125,13 +127,16 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('the speed readout shows only when asked for', async () => {
-    const plain = await open(), asked = await open(null, null, '?speed');
-    assert.equal(await plain.page.locator('#speed').count(), 0);
-    await asked.page.evaluate(() => step(62));
-    assert.match(await asked.page.locator('#speed').textContent(), /^\d+ frames a second/);
-    assert.deepEqual([...plain.faults, ...asked.faults], []);
-    await Promise.all([plain.close(), asked.close()]);
+  test('the speed readout shows when asked for', async () => {
+    const { page, faults, close } = await open(null, null, '?speed');
+    await page.evaluate(() => {
+      const gl = Lumi.gl(); // it only has to count these frames, not draw them
+      gl.drawArrays = gl.drawElements = gl.drawArraysInstanced = () => {};
+      step(62);
+    });
+    assert.match(await page.locator('#speed').textContent(), /^\d+ frames a second/);
+    assert.deepEqual(faults, []);
+    await close();
   });
 
   test('the map, the mailbox and the About panel open and close', async () => {

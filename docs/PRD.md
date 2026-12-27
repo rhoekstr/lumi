@@ -31,7 +31,7 @@ A blend of three things: realism, painting and cartoon. Robert turned down a ver
 - **Painting is a surface texture.** You notice it when you look for it. Faces, windows, lanterns and anything small stay crisp.
 - **Cartoon is only in the shapes.** They are simple enough to read at a glance on a phone.
 
-Start from `blend: [.30, .08]` in the engine. The prototype uses `[.46, .15]`. Compare pictures 1 and 2 in `reference/`, then show Robert the result. Lowering the brush strength exposes flat drawing underneath, so put the effort into light and materials as the paint comes off.
+The engine uses `blend: [.30, .08]`, down from `[.46, .15]` in the prototype. Compare pictures 1 and 2 in `reference/`. Robert has not tuned it yet. Lowering the brush strength exposes flat drawing underneath, so put the effort into light and materials as the paint comes off.
 
 **The view stays still.** It never follows the mouse or a tilted phone. Depth comes from light, haze, overlap and falling snow.
 
@@ -76,16 +76,15 @@ Robert asked for the interaction to be cleaner. In practice:
 
 ## Roofs, and snow on things
 
-Robert singled out the roofs. Picture 3 shows the faults, first with the paint off and then with snow scooped away.
+Robert singled out the roofs. Picture 3 shows the prototype's faults, first with the paint off and then with snow scooped away. These are the rules that came out of it, and `web/kit/` now does them for every building.
 
-- There is a dark gap where the snow on the front edge meets the main slope. Snow must wrap the edge in one piece.
-- Snow has no thickness. A scooped patch looks like a hole cut in paper. Show a rim, a shadow inside it and the roof's own material below.
-- One roof is mottled and the next is smooth, under the same snow. Use one snow surface everywhere, lit the same way.
-- The snow at the eaves should hang over the wall, sag a little, and cast a shadow on it.
-- Walls meet the ground in a hard straight line, and the far cabin floats. Snow should bank up against walls, posts and fences.
-- A patch of snow hangs in the air above the firewood.
+- Snow wraps the edge of a roof in one piece, with no gap between the front edge and the slope.
+- Snow has thickness. A scooped patch shows a rim, a shadow inside it and the roof's own material below.
+- One snow surface everywhere, lit the same way.
+- The snow at the eaves hangs over the wall, sags a little, and casts a shadow on it.
+- Snow banks up against walls, posts and fences. Nothing floats, and no wall meets the ground in a hard straight line.
 - The slope, ridge and walls must agree on one viewpoint. Draw roofs from a few measurements, such as width, depth, pitch and overhang, so every building in every place is right and not only this one.
-- Snow sliding off should break away along the eave and land in a heap below.
+- Snow sliding off breaks away along the eave and lands in a heap below.
 
 ## Surprises
 
@@ -121,17 +120,17 @@ Each place has a mailbox, poster board or similar in the local style. It holds a
 
 ## How it has to run
 
-These are targets. **Nobody has measured it on a real phone yet.** On Robert's Mac (Apple M4, Chrome without a window, December 26, 2026), one frame of the prototype takes:
+These are targets. **Nobody has measured it on a real phone yet.** On Robert's Mac (Apple M4, Chrome without a window, December 26, 2026), one frame takes:
 
-| Size | A quiet scene | With 22 loose snowballs | Brushwork alone |
+| Size | A quiet scene | With 22 loose snowballs | The brush strokes alone |
 | --- | --- | --- | --- |
-| Phone, 780 × 1,688 pixels drawn | 11 ms | 15 ms | 6 ms |
-| Desktop, 1,549 × 968 pixels drawn | 14 ms | 18 ms | 8 ms |
+| Phone, 780 × 1,688 pixels drawn | 5 ms | 8 ms | under 1 ms |
+| Desktop, 1,549 × 968 pixels drawn | 7 ms | 10 ms | under 1 ms |
 
-60 frames a second leaves 16.7 ms, so a fast laptop has little to spare, and a phone is likely to miss it. **The brushwork is more than half of a quiet frame,** and the largest cost in a busy one. Less paint is both the look Robert wants and the way to make it fast.
+60 frames a second leaves 16.7 ms. The prototype took about twice as long as this, because it worked out 36 possible strokes for every pixel. Now each stroke is drawn once.
 
 - 60 frames a second on a current iPhone and on a laptop without a separate graphics card. Never below 30.
-- If it runs slowly, simplify the brushwork first, then lower the sharpness, then thin the falling snow. Never slow the game itself.
+- If it runs slowly, lower the sharpness first, then thin the falling snow. Never slow the game itself.
 - The first picture appears within 2 seconds on a home connection.
 - Only the place you are in is loaded.
 - Drawing stops when the page is hidden.

@@ -89,7 +89,7 @@ export function start(canvas, place, { still = false } = {}) {
 
 // What the page, the tests, the picture tools (this one and the studio site's) and speed checks use
 export const api = {
-  blend: [0.46, 0.15],
+  blend: [0.3, 0.08],
   fire,
   mk,
   gl: () => gl,

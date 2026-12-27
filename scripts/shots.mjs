@@ -14,8 +14,8 @@ const dir = arg('dir', 'web'), out = arg('out', 'shots'), place = arg('place', '
 const SIZES = { phone: [390, 844], 'phone-wide': [844, 390], tablet: [820, 1180], desk: [1440, 900], big: [1920, 1080] };
 const snowman = `const L = Lumi, V = L.view(), x = V.x + V.w * .44, a = L.mk(x, 330, 50), b = L.mk(x, 332, 36), c = L.mk(x, 334, 26); b.on = a; c.on = b; c.dress = 1; c.hat = 0;`;
 const STATES = {
-  // 'less-paint' shows the brush setting the PRD starts from. Delete it once that is the default.
-  'less-paint': snowman + `L.blend = [.30, .08]`,
+  // 'no-paint' takes the brush strokes off, which is how to find flat drawing underneath
+  'no-paint': snowman + `L.blend = [0, 0]`,
   start: '', snowman,
   'lantern-out': `Lumi.lamps()[0].poke(3)`,
   scooped: `for (const t of Lumi.things()) if (t.block) t.carve(t.x + (t.flip ? -1 : 1) * 200 * t.k, t.y - 165 * t.k, 34 * t.k)`,

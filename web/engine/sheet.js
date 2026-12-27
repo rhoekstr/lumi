@@ -88,6 +88,14 @@ export class Sheet {
     this.a.fill(p);
     return this;
   }
+  shade(p, w, col) {
+    // darkens what is already painted, and only that
+    const c = this.a;
+    c.globalCompositeOperation = 'source-atop';
+    this.ink(p, w, col);
+    c.globalCompositeOperation = 'source-over';
+    return this;
+  }
   tint(p, col) {
     const c = (this.over || this).a;
     c.globalCompositeOperation = 'source-atop';

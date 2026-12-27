@@ -4,6 +4,8 @@ import { SNOW, clamp, ease, gl, groundY, mix, rnd, scaleAt } from '../engine/sta
 import { Lamp, Thing } from '../engine/things.js';
 import { dent, footprint, puff, surf } from '../engine/snowfield.js';
 import { draw, quad } from '../engine/draw.js';
+import { roof, roofShade, roofShape } from '../kit/roof.js';
+import { bank, dice, heap, lip } from '../kit/snow.js';
 import { fire } from '../engine/surprises.js';
 import { api } from '../engine/engine.js';
 import { world } from '../engine/world.js';
@@ -237,6 +239,7 @@ class Cabin extends Thing {
         }
     for (const q of this.sideWin || []) this.sideWindow(s, q, sd, hh, eb);
     for (const q of this.win) this.window(s, q, fz);
+    this.shape = roofShape(P, { width: w, side: sd, wall: hh, gable: g });
     const d = this.door;
     s.fill(box(...P(d - 5, 101), 56, 111, 2), C.trim || '#5a4636', fz + 3);
     this.leaf(s, ...P(d, 96), 46, 104, 0);
@@ -256,13 +259,14 @@ class Cabin extends Thing {
       fz - 40,
       0.2
     );
+    roofShade(s, this.shape);
     this.ch0 = [w * 0.72 + sd * 0.3 + 13, hh + g + 34];
     if (this.skis) {
       const [x, y] = P(this.skis, 0);
       for (const e of [0, 9]) s.ink(path(`M${x + e} ${y}L${x + e + 9} ${y - 104}q1 -7 5 -8`), 3.6, '#c08a4a');
     }
     if (this.wood) {
-      const [x, y] = P(this.wood, 0);
+      const [x, y] = P(this.wood, 14);
       for (let r = 0; r < 4; r++)
         for (let i = 0; i < 6 - (r > 2 ? 1 : 0); i++) {
           s.fill(
@@ -346,75 +350,26 @@ class Cabin extends Thing {
     s.fill(oval(x + ww * 0.84, y + h * 0.55, 2.2), '#d9b36a', this.z + 8);
   }
   roof() {
-    const s = this.sheet,
-      { w, side: sd, hh, gable: g, z } = this,
-      t = this.snow,
-      P = (u, v) => this.pt(u, v),
-      ov = 24,
-      sl = g / (w / 2),
-      a = P(-ov, hh - ov * sl),
-      b = P(w / 2, hh + g),
-      c = P(w + ov, hh - ov * sl),
-      br = P(w / 2 + sd * 0.92, hh + g + 2),
-      er = P(w + ov + sd, hh - ov * sl + sd * 0.13),
-      up = t * 1.12;
-    S = (99 + this.x) | 0;
-    this.eave = [c, er, b, br];
-    s.fill(poly(b, br, er, c), '#3b2c2c', z - 30, 0.5, 0.3);
-    for (let i = 1; i < 9; i++)
-      s.ink(
-        poly([mix(b[0], c[0], i / 9), mix(b[1], c[1], i / 9)], [mix(br[0], er[0], i / 9), mix(br[1], er[1], i / 9)]),
-        2,
-        i % 2 ? 'rgba(10,6,10,.55)' : 'rgba(150,110,90,.25)'
-      );
-    s.line(path(`M${a.join()}L${b.join()}L${c.join()}`), 9, this.col.trim || '#4a372c', z + 14, 0, 0.1);
-    for (let i = 0; i < 8; i++) {
-      const q = R(),
-        x = mix(c[0], er[0], q),
-        y = mix(c[1], er[1], q) + 3,
-        l = R(6, 20);
-      s.fill(poly([x - 1.8, y], [x + 1.8, y], [x, y + l]), '#cfe4f4', z - 10, 0, 0.1);
-    }
-    let d = `M${b[0]} ${b[1] - up}L${br[0]} ${br[1] - up}Q${br[0] + 8} ${br[1] - up + 2} ${br[0] + 10} ${br[1] - up + 10}L${er[0] + 4} ${er[1] - t * 0.7}Q${er[0] + 9} ${er[1] + 3} ${er[0]} ${er[1] + 5}`;
-    const n = 7;
-    for (let i = n - 1; i >= 0; i--) {
-      const q = i / n,
-        x = mix(c[0], er[0], q),
-        y = mix(c[1], er[1], q);
-      d += `Q${x + (sd / n) * R(0.3, 0.7)} ${y + R(6, 12 + t * 0.4)} ${x} ${y + R(1, 7)}`;
-    }
-    d += `L${c[0]} ${c[1] - t}Z`;
-    s.fill(path(d), SNOW, z - 24, 0.5, 0.74);
-    s.tint(poly([c[0], c[1] - 1], er, [er[0], er[1] + 14], [c[0], c[1] + 16]), 'rgba(88,112,172,.36)');
-    for (let i = 0; i < 26; i++) {
-      const q = R(0.02, 0.98),
-        k = R(0.1, 0.95),
-        x = mix(mix(b[0], br[0], q), mix(c[0], er[0], q), k),
-        y = mix(b[1] - up, er[1], k);
-      s.tint(oval(x, y, R(10, 38), R(2, 6), 0.12), i % 2 ? 'rgba(110,138,196,.17)' : 'rgba(255,252,244,.30)');
-    }
-    const edge = (p, q, nx) => {
-      const m = 6;
-      let e = `M${p[0]} ${p[1] - 2}`;
-      for (let i = 1; i <= m; i++) {
-        const u = i / m,
-          x = mix(p[0], q[0], u),
-          y = mix(p[1], q[1], u);
-        e += `Q${x - ((q[0] - p[0]) / m) * R(0.3, 0.7)} ${y - ((q[1] - p[1]) / m) * 0.5 + R(3, 10)} ${x} ${y - R(0, 4)}`;
-      }
-      e += `L${q[0]} ${q[1] - t * 1.12}Q${mix(p[0], q[0], 0.5)} ${mix(p[1], q[1], 0.5) - t * 1.3} ${p[0] - nx * 5} ${p[1] - t * 0.8}Q${p[0] + nx * 9} ${p[1] - t * 0.45} ${p[0]} ${p[1] - 2}Z`;
-      s.fill(path(e), SNOW, z + 16, nx * 0.35, 0.35);
-    };
-    edge(a, b, -1);
-    edge(c, b, 1);
-    const [cx, cy] = P(this.ch0[0], this.ch0[1] - 4);
-    s.fill(
-      path(`M${cx - 16} ${cy}q0 -${6 + t * 0.5} 8 -${7 + t * 0.5}h16q8 1 8 ${7 + t * 0.5}z`),
+    const { sheet, z, snow, w, side } = this,
+      roll = dice(99 + (this.x | 0)),
+      { right, backRight, top, backTop } = this.shape;
+    this.eave = [right, backRight, top, backTop];
+    roof(sheet, this.shape, { z, snow, trim: this.col.trim }, roll);
+    const [x, y] = this.pt(this.ch0[0], this.ch0[1] - 4);
+    const cap = 7 + snow * 0.3;
+    sheet.fill(
+      path(`M${x - 16} ${y + 1}q-3 -${cap * 0.8} 6 -${cap}q10 -5 20 0q9 ${cap * 0.2} 6 ${cap}q-16 5 -32 0z`),
       SNOW,
       z - 38,
       0,
       0.7
     );
+    // drifts against the walls, with the door left clear
+    const foot = 13 + 4 / this.k; // farther cabins stand deeper
+    const drift = (a, b, high, z, side) => bank(sheet, [this.pt(a, foot), this.pt(b, foot)], high, z, roll, side);
+    if (this.door > 50) drift(-16, this.door - 12, 20, z + 12);
+    if (this.door + 60 < w) drift(this.door + 62, w + 8, 24, z + 12);
+    drift(w - 4, w + side + 16, 24, z - 10, 0.3);
   }
   tick(dt) {
     if (this.dark > 0) {
@@ -588,6 +543,17 @@ function ground(x, z) {
       q = Math.hypot(X, Z),
       k = Math.abs(x - c.wx(c.door + 23)) < 42 * c.k && z > c.z - 20 ? 0.1 : 1;
     h += 19 * c.k * Math.exp(-q / 24) * k;
+  }
+  // snow gathers around the feet of whatever stands in the open: [thing, how far to the side the foot is]
+  for (const [t, side] of [
+    [post, -19],
+    [sign, -61],
+    [sign, 63],
+    [mail, 1]
+  ]) {
+    const X = (x - t.x) / t.k - side,
+      Z = (z - t.z) / t.k;
+    h += 15 * t.k * Math.exp(-(X * X) / 900 - (Z * Z) / 1500);
   }
   return h;
 }
@@ -787,17 +753,33 @@ function build() {
     for (let i = 0; i < 9; i++) s.ink(poly([60 + i * 2, 264 - i * 11], [78 + i * 2, 262 - i * 11]), 2.6, '#8f7355');
     s.ink(poly([60, 266], [80, 162]), 3, '#8f7355');
     s.ink(poly([78, 266], [98, 162]), 3, '#8f7355');
-    s.fill(
-      path('M14 90L104 14Q108 10 112 14L198 90Q204 100 192 100Q176 104 168 92L107 44L46 92Q34 106 20 99Q8 98 14 90Z'),
-      SNOW,
-      6,
-      0,
-      0.45
+    lip(
+      s,
+      [
+        {
+          line: [
+            [18, 96],
+            [105, 25]
+          ],
+          z: 6,
+          side: -0.5,
+          sag: 0.3
+        },
+        {
+          line: [
+            [105, 25],
+            [192, 96]
+          ],
+          z: 6,
+          side: 0.5,
+          sag: 0.3
+        }
+      ],
+      15,
+      dice(31)
     );
-    s.line(path('M20 86L106 14'), 8, '#eef4fb', 4, -0.5, 0.75);
-    s.line(path('M110 14L192 86'), 8, '#eef4fb', 4, 0.5, 0.75);
     s.fill(path('M26 164q80 -12 158 0q0 6 -10 5h-140q-10 0 -8 -5z'), SNOW, 8, 0, 0.8);
-    s.fill(path('M30 268q34 -18 60 -6t100 4v4H30z'), SNOW, 6, 0, 0.85);
+    for (const x of [60, 154]) heap(s, x, 262, 46, 13);
   }
   fence = new Sheet(520, 90, { ss: 1.5, snow: 1 });
   {
@@ -807,6 +789,7 @@ function build() {
       const x = 14 + i * 61;
       s.fill(poly([x, 86], [x + R(-3, 3), 26], [x + 8, 26], [x + 8, 86]), '#66503d', 0, 0, 0.1);
       s.fill(oval(x + 4, 26, 8, 6), SNOW, 0, 0, 0.8);
+      heap(s, x + 4, 78, 34, 9);
     }
     for (const y of [42, 62]) {
       s.line(path(`M4 ${y + 4}Q260 ${y - 6} 516 ${y + 3}`), 5, '#76604b', 3, 0, 0.2);

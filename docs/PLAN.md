@@ -10,11 +10,11 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 - [ ] Open lumi.awrylabs.com/?speed on your iPhone, play for a minute, and send a screenshot of the numbers. Does it feel smooth, and does the picture stay sharp?
 - [ ] The questions at the end of the PRD
-- [ ] Should awrylabs.com mention the early draft, or wait for launch? The draft is hidden from search engines, but a public page would lead people to it.
+- [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
 ## What could sink it
 
-1. **Speed on phones.** The brushwork takes about half of each frame, and a fast laptop has little to spare. Nobody has tried a phone. Step 0 measures, and Step 1 fixes it before more places depend on it.
+1. **Speed on phones.** A frame now takes 5 to 10 ms on a fast laptop, but nobody has tried a phone. It has to hold up there before more places depend on it.
 2. **The cost of a place.** Inari is 72 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
 3. **Taking paint off shows flat drawing underneath.** Do light, snow and materials first, then lower the paint, and compare pictures at each stage.
 
@@ -42,12 +42,12 @@ Where the modules go:
 In this order, because each one changes how the next looks.
 
 - [x] The still view: take out the mouse shift
-- [ ] A cheaper brushwork pass that looks the same at the lighter setting. Aim for under 3 ms on the M4.
-- [ ] The ground drawn from shared points
-- [ ] One snow surface everywhere, with thickness: a rim, a shadow inside a scoop, the bare material below
-- [ ] Roofs from a few measurements: width, depth, pitch, overhang. Snow wraps the edge, sags and shades the wall.
-- [ ] Snow banked against walls, posts and fences. Nothing floats.
-- [ ] Lower the paint to `[.30, .08]` and tune it with Robert
+- [x] A cheaper brushwork pass that looks the same at the lighter setting: under 1 ms on the M4, down from 6 to 8
+- [x] The ground drawn from shared points
+- [x] One snow surface everywhere, with thickness: a rim, a shadow inside a scoop, the bare material below
+- [x] Roofs from a few measurements: width, depth, pitch, overhang. Snow wraps the edge, sags and shades the wall.
+- [x] Snow banked against walls, posts and fences. Nothing floats.
+- [ ] Tune the paint with Robert. It is at `[.30, .08]` now.
 - [ ] Clean touch: each finger tracked by itself, tap and drag kept apart, touch areas that follow the shape, a clear way to lift
 - [ ] Every row of "Things to touch" in the PRD
 - [ ] Hints that stay clear of the snow they talk about. The candle hint covers it on a wide window.

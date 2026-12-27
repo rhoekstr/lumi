@@ -15,6 +15,7 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/hands.js` | Touch and mouse |
 | `engine/surprises.js`, `keep.js` | Visitors, and saving |
 | `places/inari.js` | Everything about Lapland, including its sticker |
+| `kit/roof.js`, `kit/snow.js` | Parts any place can use: roofs from measurements, snow on edges and against walls |
 | `map/map.js` | The paper map, the 20 places and their small pictures |
 | `map/land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
 | `main.js` | The page: buttons, panels and hints |
@@ -50,9 +51,6 @@ Robert's notes and the drawing faults are in the PRD. These are in the code.
 - A lost graphics context reloads the page. The code should rebuild instead.
 - `Fresh snow` clears everything at once, with no way back.
 - `roll()` never corrects small errors in a ball's rotation.
-- With the brushwork off, bright snow shows a fine checkered pattern. It comes from the shadow sampling.
-- The brushwork repaints every pixel in four sizes of stroke and takes about half of each frame.
-- The ground is redrawn from 414,000 corner points every frame. Sharing points between neighbors would need about 70,000.
 
 ## What was tested
 

@@ -16,6 +16,7 @@ let fb = {},
   bitVao,
   vao,
   shFb,
+  shSoft,
   cssK = 1;
 function target(w, h2, kind) {
   const t = gl.createTexture();
@@ -71,8 +72,13 @@ export function view() {
       tone: target(fw, fh, 'mip'),
       j1: target(...q(4), 'hdr'),
       j2: target(...q(4), 'hdr'),
-      paint: target(fw, fh)
+      paint: target(fw, fh),
+      thick: target(fw, fh)
     };
+    // strokes write their color and their thickness together
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb.paint.f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, fb.thick.t, 0);
+    gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
   }
   world.scene.layout && world.scene.layout(world.view);
 }
@@ -107,6 +113,29 @@ function flakes(n, seed, size, sp, z, al, wind) {
   gl.uniform4f(u.uK, al, wind, 0, 0);
   gl.uniform1f(u.uPx, fh / world.view.h);
   gl.drawArrays(gl.POINTS, 0, (n * Math.min(1, world.view.w / W + 0.15)) | 0);
+}
+// Repaints the picture in overlapping strokes: broad ones first, then finer ones only where there is detail.
+// Each row: size, how blurred the color it picks up is, how much detail it needs, seed.
+const STROKES = [
+  [4.2, 3.3, 0, 1],
+  [2.1, 2.1, 0.022, 7],
+  [1.1, 0.9, 0.026, 13]
+];
+function brush(size) {
+  const u = use('stroke');
+  tex([fb.tone.t, fb.j1.t]);
+  gl.uniform2f(u.uD, fw, fh);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  for (const [k, blur, detail, seed] of STROKES) {
+    const across = Math.ceil(fw / (k * size)) + 2,
+      down = Math.ceil(fh / (k * size)) + 2;
+    gl.uniform4f(u.uL, k * size, blur, detail, seed);
+    gl.uniform1i(u.uC, across);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, across * down);
+  }
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.disable(gl.BLEND);
 }
 function shadows(list) {
   bind(shFb);
@@ -150,6 +179,9 @@ function shadows(list) {
     }
   }
   gl.colorMask(true, true, true, true);
+  gl.disable(gl.BLEND);
+  full('soften', shSoft, [shFb.t], u => gl.uniform2f(u.uD, 1 / shFb.w, 0));
+  full('soften', shFb, [shSoft.t], u => gl.uniform2f(u.uD, 0, 1 / shFb.h));
 }
 export function render() {
   world.frame++;
@@ -199,7 +231,7 @@ export function render() {
   {
     const u = use('ground');
     gl.uniform2f(u.uZr, -905, zAt(world.view.y + world.view.h) + 170);
-    gl.drawArrays(gl.TRIANGLES, 0, GRID[0] * GRID[1] * 6);
+    gl.drawElements(gl.TRIANGLES, GRID[0] * GRID[1] * 6, gl.UNSIGNED_INT, 0);
   }
   gl.enable(gl.BLEND);
   const items = list.map(t => ({ z: t.z, draw: () => t.draw() }));
@@ -271,15 +303,14 @@ export function render() {
   bl(fb.j1, fb.j2, 1.2 / fb.j1.w, 0, 0);
   bl(fb.j2, fb.j1, 0, 1.2 / fb.j1.h, 0);
   const S = Math.max(3, 6 * cssK * (world.view.w < 1000 ? 0.8 : 1) * Math.min(1, fw / cssK / 1100 + 0.35));
-  full('paint', fb.paint, [fb.tone.t, fb.j1.t], u => {
-    gl.uniform2f(u.uD, fw, fh);
-    gl.uniform1f(u.uS, S);
-    gl.uniform2f(u.uMix, ...api.blend);
-  });
-  full('varnish', null, [fb.paint.t], u => {
+  const paint = u => {
     gl.uniform2f(u.uD, fw, fh);
     gl.uniform1f(u.uS, (S / 7) * 2.2);
-  });
+    gl.uniform2f(u.uMix, ...api.blend);
+  };
+  full('soft', fb.paint, [fb.tone.t]);
+  brush(S);
+  full('varnish', null, [fb.tone.t, fb.paint.t, fb.thick.t], paint);
   gl.enable(gl.BLEND);
   flakes(420, 3, 3, calm ? 16 : 44, -420, 0.55, calm ? 0 : 9);
   points(world.bits, p => [p.x, groundY(p.z) - p.y, p.s, p.z, 0.95, 0.97, 1, (1 - p.t / p.l) * (p.up ? 0.35 : 0.9)]);
@@ -345,6 +376,20 @@ function dress(t) {
   D(p.nose, X + lx * 1.5, hy + ly * 1.4 + hr * 0.06, { px: 0.1, py: 0.5, k, rot: 0.08 + ly * 0.01 });
   D(p.hats[hd.hat], X, hy - hr * 0.62, { py: 0.82, k, rot: -0.07 + wb });
 }
+// The ground is a grid of squares, two triangles each. Neighbors share their corners, so each corner is worked out once.
+function groundSquares() {
+  const [across, down] = GRID,
+    corners = new Uint32Array(across * down * 6);
+  let n = 0;
+  for (let j = 0; j < down; j++)
+    for (let i = 0; i < across; i++) {
+      const a = j * (across + 1) + i,
+        b = a + across + 1;
+      corners.set([a, a + 1, b, a + 1, b + 1, b], n);
+      n += 6;
+    }
+  return corners;
+}
 export function openFrame() {
   half = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
   vao = gl.createVertexArray();
@@ -357,6 +402,9 @@ export function openFrame() {
     gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16);
   }
   gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, groundSquares(), gl.STATIC_DRAW);
   gl.activeTexture(gl.TEXTURE4);
   shFb = target(1024, 512);
+  shSoft = target(1024, 512);
 }
