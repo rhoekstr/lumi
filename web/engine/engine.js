@@ -4,6 +4,7 @@ import { world } from './world.js';
 import { mood } from './draw.js';
 import { SNOW, calm, cv, gl, mix, openStage, rnd } from './stage.js';
 import { fire, surprises } from './surprises.js';
+import { stepWater } from './water.js';
 import { gather, mk, step } from './balls.js';
 import { openFrame, render, view } from './frame.js';
 import { openSnowfield, settle } from './snowfield.js';
@@ -30,6 +31,7 @@ function tick(dt) {
   world.scene.mood(mood, calm ? 0 : world.time, dt);
   surprises(dt);
   runLater(dt);
+  stepWater(dt);
   if ((healT += dt) > 0.5) {
     healT = 0;
     look();

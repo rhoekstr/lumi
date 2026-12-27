@@ -92,7 +92,7 @@ export function draw(s, x, y, o = {}) {
   }
   gl.uniform1f(u.uMk, o.mask ? 1 : 0);
   const px = o.flip ? 1 - (o.px ?? 0.5) : (o.px ?? 0.5);
-  gl.uniform4f(u.uR, x, y, s.w * k, s.h * k);
+  gl.uniform4f(u.uR, x, y, s.w * k, s.h * k * (o.under ? -1 : 1));
   gl.uniform4f(u.uQ, px, o.py ?? 1, o.rot || 0, 0);
   gl.uniform1f(u.uZ, o.z ?? -9999);
   gl.uniform1f(u.uZc, o.sz ?? o.z ?? 0);

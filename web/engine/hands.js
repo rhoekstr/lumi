@@ -7,6 +7,7 @@ import { dent, puff, surf } from './snowfield.js';
 import { api } from './engine.js';
 import { later } from './later.js';
 import { save } from './keep.js';
+import { ring } from './water.js';
 
 const MOVED = 9, // a finger that slides this many points means to drag
   HOLD = 0.25, // and so does one that rests this many seconds
@@ -35,6 +36,8 @@ function under(x, y) {
   if (ball) return { ball, trick: () => tapBall(ball) };
   const z = zAt(y);
   if (z > -600) return { ground: clamp(z, Z0, zMax()) };
+  const { water } = world.scene;
+  if (water && y > water.y) return { trick: () => ring(x, y) };
   const sky = world.scene.sky && world.scene.sky(x, y);
   return sky ? { trick: () => fire(sky) } : {};
 }

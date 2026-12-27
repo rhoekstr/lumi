@@ -2,7 +2,7 @@
 
 A small, free web game about playing in the snow by lantern light, in real places around the world. By [awryLabs](https://awrylabs.com/).
 
-**Play the early draft at [lumi.awrylabs.com](https://lumi.awrylabs.com/).** It has five places so far: Inari in Finnish Lapland, Xuexiang in northeast China, York in England, Woodstock in Vermont, and Khövsgöl in Mongolia. Expect rough edges.
+**Play the early draft at [lumi.awrylabs.com](https://lumi.awrylabs.com/).** It has six places so far: Inari in Finnish Lapland, Xuexiang in northeast China, York in England, Woodstock in Vermont, Khövsgöl in Mongolia, and Reine in Norway. Expect rough edges.
 
 No account, no ads, no tracking. What you build, and the last place you were in, stay on your device.
 

@@ -12,9 +12,10 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/sheet.js`, `things.js` | Painted objects, the snow on them, and lamps |
 | `engine/snowfield.js`, `balls.js` | The ground, snowballs, snowmen and snow lanterns |
 | `engine/draw.js`, `shaders.js`, `frame.js` | Light, and how a picture is made. The rough texture of snow and paint is made once, at the start |
+| `engine/water.js` | Still water that doubles what stands behind it, and its rings and splashes |
 | `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
 | `engine/surprises.js`, `later.js`, `keep.js` | Visitors, things that happen a moment from now, and saving |
-| `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
+| `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
 | `kit/` | Parts any place can use: houses and roofs from measurements, snow on edges and against walls, boxes with depth, trees, hills, people and what they pull, deer, snowmen, a lantern, lights that stand still, the map board and the notice board |
 | `map/map.js` | The paper map, the 20 places and their small pictures |
 | `map/land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
@@ -30,17 +31,18 @@ Run it with `npm start`, then open http://localhost:8000.
 - **Depth is one number.** `x` is across, `z` is depth and `y` is height. `groundY(z)` and `scaleAt(z)` turn depth into a place and a size on screen.
 - **Shadows are thrown outlines.** The outlines of standing objects are projected onto the ground, away from each of the four strongest lights. When a lamp swings, its shadows swing. Balls use exact round shadows instead.
 - **Lamps are pendulums.** The `Lamp` class takes `tap: 'douse'` or `tap: 'swing'`.
+- **Water is the picture again, upside down.** When everything behind the water is drawn, what is above the far waterline is copied, turned over and pulled into streaks. So a lamp that goes out goes dark in the water too, and nobody has to remember it. Boats stand nearer than the water, so each draws its own reflection first. A snowball flies out over it and falls in. That, a tap or a boat's wake sends out a ring, which breaks the reflections up.
 - **Brushwork comes last.** The finished picture is repainted in three sizes of stroke and mixed back over the crisp one. `blend` sets how much shows, first in quiet areas and then in detailed ones.
 
 ## Order of a frame
 
-Shadows, sky, far hills, ground, everything standing (far to near), glow, tone, brushwork, varnish, then falling snow on top.
+Shadows, sky, far hills, ground, everything standing (far to near, with the water in its place among them), glow, tone, brushwork, varnish, then falling snow on top.
 
 ## What a place provides
 
 `id`, `name`, `focus` (what to keep in view on a narrow screen), `build`, `ground(x, z)`, `things`, `lamps`, `parts`, `layout(view)`, `backdrop`, `lights`, `mood`, `sky`, `events`, `picture` (a sentence for people who cannot see it), `about` (a few words and links for the About panel), `notices` (the slips on its notice board) and `sticker`.
 
-Two more are optional: `lanternAt`, where the first snow lantern stands in a place that has them, and `board`, the colors of the notice board.
+Three more are optional: `lanternAt`, where the first snow lantern stands in a place that has them; `board`, the colors of the notice board; and `water`, with its far edge, its near edge and its depth in the scene.
 
 ## Known faults
 

@@ -88,6 +88,14 @@ void main(){vec3 c=texture(uA,vu).rgb+texture(uG,vu).rgb*.42+texture(uE,vu).rgb*
   flow: `in vec2 vu;out vec4 o;uniform sampler2D uA;uniform vec2 uD;
 float L(vec2 u){return dot(textureLod(uA,u,2.).rgb,vec3(.35,.5,.15));}
 void main(){vec2 d=uD;float a=L(vu+d*vec2(-1,-1)),b=L(vu+d*vec2(0,-1)),c=L(vu+d*vec2(1,-1)),e=L(vu+d*vec2(-1,0)),f=L(vu+d*vec2(1,0)),g=L(vu+d*vec2(-1,1)),h=L(vu+d*vec2(0,1)),i=L(vu+d);float x=c+2.*f+i-a-2.*e-g,y=g+2.*h+i-a-2.*b-c;o=vec4(x*x,y*y,x*y,1)*4.;}`,
+  // Water: the picture above the far waterline, upside down. Ripples pull each light into a long streak, more so toward us.
+  // What stands above the top of the screen was never drawn, so there the water stays dark
+  water: `in vec2 vu,vw;out vec4 o;uniform sampler2D uA;uniform vec2 uD;uniform vec4 uRg[6];
+void main(){float d=vw.y-uD.x,t=vu.y;vec2 p=vec2(vw.x/70.,d*(1.5-t)/7.);float n=fbm(p+vec2(uT*.05,-uT*.11))-.47,m=fb2(p*vec2(.4,.55)+vec2(-uT*.03,uT*.05))-.5;
+float r=0.;for(int i=0;i<6;i++){vec4 g=uRg[i];if(g.w<=0.||g.z>5.)continue;vec2 q=(vw-g.xy)*vec2(1.,3.6);float a=length(q)-g.z*58.;r+=g.w*sin(a*.2)*exp(-a*a/900.)*exp(-g.z*.9);}
+float sw=(n*22.+m*9.)*(.25+t)+r*16.,up=(m*16.)*(.2+t)+r*12.;vec3 deep=uAmb*.35+uMoon*.12,c=vec3(0);float s=0.;
+for(int i=0;i<9;i++){float k=float(i)/8.,w=1.-.75*k;vec2 q=vec2(vw.x+sw*(.4+k),uD.x-1.-max(0.,d*(.94+k*(.12+.5*t))+up*k));vec2 e=vec2((q.x-uV.x)/uV.z,1.-(q.y-uV.y)/uV.w);c+=w*mix(texture(uA,clamp(e,.002,.998)).rgb,deep,smoothstep(.97,1.,e.y));s+=w;}
+c/=s;c=mix(deep,c*vec3(.74,.84,.98),.8-.16*t);c+=(uAmb+uMoon*.5)*max(0.,n+r*.6)*.28*t;o=vec4(c,1);}`,
   // One brush stroke: bristles, ragged ends, and a little paint thickness for the varnish to catch
   stroke: `in vec2 q;flat in vec3 kc;flat in vec4 sh;flat in float vo;layout(location=0) out vec4 o;layout(location=1) out vec4 o2;
 void main(){vec2 p=vec2(q.x,q.y+q.x*q.x*(sh.y-.5)*.5);float wid=.34+.16*sh.z,ax=abs(p.x),ay=abs(p.y);if(ay>wid)discard;float br=ns(vec2(p.x*2.2+sh.x*40.,p.y*19.+sh.y*60.));

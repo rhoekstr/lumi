@@ -49,7 +49,7 @@ export class Thing {
   trickAt(x, y) {
     const spot = this.spots && this.spots.find(s => this.inBox(s.box, x, y));
     if (spot) return { trick: spot.act, spot };
-    if (this.touch) return { trick: this.touch };
+    if (this.touch) return { trick: () => this.touch() };
     return this.bend ? { trick: () => this.shake(x, y) } : null;
   }
   // Whether a point is in a box on the sheet, once the box is at least `least` to each side of its middle
@@ -68,7 +68,7 @@ export class Thing {
     if (!this.touch && !this.tray) return null;
     const box = this.outline();
     if (Math.min(box[2], box[3]) * this.k > least * 2) return null; // large enough to hit as it is drawn
-    return this.inBox(box, x, y, least) && { trick: this.touch };
+    return this.inBox(box, x, y, least) && { trick: () => this.touch() };
   }
   // The box around the drawn part of the sheet. A moving figure is drawn afresh, so it says its own size.
   outline() {
@@ -126,17 +126,19 @@ export class Thing {
       m = this.mask;
     if (!m) return;
     const c = s.over.cover(),
-      n = Math.round(9 * f);
-    let got = 0;
-    for (let i = 0, tries = 0; i < n && tries < 90; tries++) {
-      const u = i < 2 ? this.local(x, y)[0] + rnd(-0.09, 0.09) : rnd(),
-        v = i < 2 ? this.local(x, y)[1] + rnd(-0.06, 0.06) : rnd(0.03, 0.97);
-      if (this.at(c, u, v) < 90 || m.d[((v * c.h) | 0) * c.w + ((u * c.w) | 0)] < 120) continue;
+      n = Math.round(9 * f),
+      snowy = q => c.a[q] >= 90 && m.d[q] >= 120,
+      left = [...c.a.keys()].filter(snowy);
+    for (let i = 0, tries = 0; i < n && left.length && tries < 60; tries++) {
+      const here = i < 2 && tries < 30, // by the finger first, then wherever there is snow
+        q = left[(Math.random() * left.length) | 0],
+        u = here ? this.local(x, y)[0] + rnd(-0.09, 0.09) : ((q % c.w) + 0.5) / c.w,
+        v = here ? this.local(x, y)[1] + rnd(-0.06, 0.06) : (((q / c.w) | 0) + 0.5) / c.h;
+      if (u < 0 || v < 0 || u >= 1 || v >= 1 || !snowy(((v * c.h) | 0) * c.w + ((u * c.w) | 0))) continue;
       i++;
       const X = this.x + ((this.flip ? 1 - u : u) - (this.flip ? 1 - this.px : this.px)) * s.w * this.k,
-        Y = this.y + (v - this.py) * s.h * this.k,
-        q = this.carve(X, Y, rnd(0.05, 0.1) * s.w * this.k);
-      got += q;
+        Y = this.y + (v - this.py) * s.h * this.k;
+      this.carve(X, Y, rnd(0.05, 0.1) * s.w * this.k);
       later(i * 0.045, () => puff(X, groundY(this.z) - Y, this.z + 14, 9, 34, 9));
       if (groundY(this.z) - Y < 900) later(0.5 + i * 0.045, () => dent(X, this.z + 26, 26 * scaleAt(this.z), -4, 0));
     }
@@ -183,6 +185,7 @@ export class Thing {
       rot: this.rot || 0,
       clip: this.clip ?? 1
     };
+    if (this.afloat) draw(this.sheet, this.x, this.y, { ...o, under: 1, rot: -o.rot, al: 0.66, sway: 0.004 }); // its own reflection, upside down
     draw(this.sheet, this.x, this.y, o);
     if (this.sheet.over) draw(this.sheet.over, this.x, this.y, { ...o, mask: this.mask });
     this.extra && this.extra();

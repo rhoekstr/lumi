@@ -22,8 +22,8 @@ export const P = [
     67.9,
     556,
     14,
-    'Oil lamps on red fishing cabins, doubled in the water',
-    'A rowing boat coming in late'
+    'Warm windows doubled in the water, and a paper star',
+    'A small fishing boat, and an otter'
   ],
   ['york', 'York', 'England', -1.1, 54, 474, 76, 'Old gas lanterns by the Minster', 'A cyclist, and someone walking a dog'],
   [
@@ -191,7 +191,7 @@ const PIC = {
     `<rect x="-30" y="7" width="60" height="24" fill="#17304a"/>` +
     hut(-20, 8, 13, 8, 6, '#a5342a') +
     hut(-3, 8, 13, 8, 6, '#a5342a') +
-    `<path d="M-15 12v9M4 12v9" stroke="${W}" stroke-width="2" opacity=".6"/><path d="M12 15h12l-3 5h-7z" fill="#3a2618"/>`,
+    `<path d="M-15 12v9M4 12v9" stroke="${W}" stroke-width="2" opacity=".6"/><path d="M10 15h15l-3 5h-10zM17 15v-4h5v4z" fill="#dfe3e8"/>`,
   york:
     `<path d="M-30 12v-30l7 -7l7 7v30z" fill="#4a3c3c"/><path d="M12 12v-26l8 -8l10 8v26z" fill="#54433e"/><path d="M-3 12v-20l5 -12l5 12v20z" fill="#3a3f52"/>` +
     win(-25, -12) +

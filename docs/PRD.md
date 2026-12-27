@@ -58,6 +58,7 @@ Everything here changes the light and the shadows, not just the picture.
 | A door | Someone comes out and walks to another door |
 | A passer-by | They notice you |
 | The sky | Something small, such as a shooting star |
+| Still water | A ring spreads and breaks up the reflections |
 | The map | The paper map opens |
 | The mailbox, or its local equivalent | The travel sticker |
 | The notice board | The slips pinned to it, to read |
@@ -179,7 +180,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | **York, England** | Old gas lanterns by the Minster | A cyclist, someone walking a dog |
 | **Woodstock, Vermont** | A covered bridge, village lamps and a star on the hill | A neighbor crossing the bridge, a deer |
 | **Khövsgöl, Mongolia** | Lamps in felt gers, a shop's bulb and the stars | A rider, a big dog, a neighbor with firewood |
-| Reine, Norway | Oil lamps on red fishing cabins | A rowing boat |
+| Reine, Norway | Warm windows doubled in the water, and a paper star | A small fishing boat, an otter, a neighbor |
 | Rothenburg, Germany | Candlelit windows | The night watchman |
 | Wengen, Switzerland | Chalets up the mountainside | Skiers with torches |
 | Zakopane, Poland | Torches | A sleigh with bells |
@@ -211,7 +212,7 @@ Stop at the end of each step and show Robert. The tasks for each step are in `do
 **Step 3. York, then launch.** Finish keyboard play and the sharing picture.
 *Done when* the launch list below is complete.
 
-**Step 4. The other 17,** Woodstock and Khövsgöl first, then three to five at a time. Each batch can go live by itself.
+**Step 4. The other 17,** Woodstock, Khövsgöl and Reine first, then three to five at a time. Each batch can go live by itself.
 
 **Step 5. Music and sound,** from Timbrel. Not before.
 

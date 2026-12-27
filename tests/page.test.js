@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -570,6 +570,64 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('a lamp that goes out is gone from the water too, and a snowball thrown in is gone', async () => {
+    const { page, faults, close } = await open(null, null, '?place=reine', true, { width: 800, height: 500 });
+    await page.evaluate(fingers);
+    const seen = await page.evaluate(() => {
+      const v = Lumi.view(), gl = Lumi.gl(), { y, to } = Lumi.scene().water;
+      // how many bright, warm points there are in a band across the picture
+      const warm = (top, bottom) => {
+        Lumi.frame(0.001);
+        const at = q => Math.round(gl.drawingBufferHeight * (1 - (q - v.y) / v.h)), low = at(bottom), high = at(top), w = gl.drawingBufferWidth;
+        const px = new Uint8Array(w * (high - low) * 4);
+        gl.readPixels(0, low, w, high - low, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        let n = 0;
+        for (let i = 0; i < px.length; i += 4) if (px[i] > 170 && px[i] > px[i + 2] + 50) n++;
+        return n;
+      };
+      wait(2);
+      const out = { lit: warm(y + 8, y + 70) };
+      const village = Lumi.things().find(t => t.sheet === Lumi.scene().parts.village);
+      tap(560, 395); wait(12);
+      out.off = village.out > 0;
+      out.dark = warm(y + 8, y + 70);
+      const ball = Lumi.mk(960, -560, 10, { y: 60, thrown: 1, vz: -1300, vy: 800 });
+      wait(20);
+      out.flies = !ball.dead && ball.z < -610 && ball.y > 100; // however hard it is thrown, it does not vanish in the air
+      wait(40);
+      out.gone = ball.dead && !Lumi.balls().includes(ball);
+      const rolled = Lumi.mk(820, -590, 20, { vz: -300 });
+      wait(20);
+      out.stays = Lumi.balls().includes(rolled); // one that only rolls stops at the edge
+      return out;
+    });
+    assert.ok(seen.lit > 100, `the windows shine in the water: ${seen.lit}`);
+    assert.ok(seen.dark < seen.lit * 0.25, `and go dark with the village: ${seen.dark} of ${seen.lit}`);
+    assert.ok(seen.off, 'a tap puts the village out');
+    assert.ok(seen.flies, 'a snowball flies on over the water');
+    assert.ok(seen.gone, 'a snowball thrown in is gone');
+    assert.ok(seen.stays, 'one that rolls stops at the shore');
+    // a new size makes new pictures to draw in, and nothing behind the water may be lost on the first of them
+    const [first, second] = await page.evaluate(async () => {
+      const house = () => {
+        Lumi.frame(0.001);
+        const v = Lumi.view(), gl = Lumi.gl(), px = new Uint8Array(4), at = [];
+        for (let x = 600; x < 1400; x += 16) {
+          gl.readPixels(Math.round((x - v.x) / v.w * gl.drawingBufferWidth), Math.round((1 - (380 - v.y) / v.h) * gl.drawingBufferHeight), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          at.push(px[0]);
+        }
+        return at.reduce((a, b) => a + b) / at.length;
+      };
+      wait(4);
+      document.getElementById('c').style.width = '700px';
+      dispatchEvent(new Event('resize'));
+      return [house(), house()];
+    });
+    assert.ok(Math.abs(first - second) < 6, `the first picture at a new size has the village in it: ${first}, then ${second}`);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('grass is never in the way of the snow', async () => {
     const { page, faults, close } = await open(null, null, '?place=khovsgol', false, { width: 1440, height: 900 });
     await page.evaluate(fingers);
@@ -645,7 +703,7 @@ describe('the page', { concurrency: 4 }, () => {
     assert.deepEqual(await marks(), []);
     await page.evaluate(() => { document.getElementById('d').close(); const v = Lumi.view(); Lumi.mk(v.x + v.w / 2, 250, 30); });
     await page.locator('#map').click();
-    await page.locator('.pl[data-id=reine]').click(); // not built yet, so there is no way there
+    await page.locator('.pl[data-id=rothenburg]').click(); // not built yet, so there is no way there
     assert.equal(await page.locator('#go').textContent(), 'Back to the snow');
     await page.locator('.pl[data-id=xuexiang]').click();
     assert.equal(await page.locator('#go').textContent(), 'Go to Xuexiang');

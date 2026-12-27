@@ -28,11 +28,13 @@ Frame times are the middle of about 90 frames. They move with whatever else the 
 - **The snow is shaped once,** and faster.
 - **The outlines that touch needs are worked out after the scene appears,** one in each frame, so the first picture does not wait for them. After the first second a touch does not either, but an earlier one still can: a touch after 5 frames took 71 ms. While that goes on, the longest run of our own code in a frame was 6 ms, or 13 ms with the processor slowed 4 times.
 
+**Reine's water** was measured later the same night, on the same laptop. Doubling the village in it takes about 0.3 ms of a 3.6 ms frame at phone size, and 0.4 ms of a 4.2 ms frame at desk size. Places without water do none of that work.
+
 ## Choices from here
 
 1. **Measure a real iPhone first (suggested).** Open lumi.awrylabs.com/?speed and send the numbers. Everything below depends on them.
 2. **Draw the sky and the glow at half size.** Both are soft, so it should not show. The sky costs about 0.7 ms at desk size. A small job.
-3. **Fewer lights for each point.** Every point goes through every light in use, though it skips the far ones early. That is 6 lights in a quiet Khövsgöl, 8 in Inari, 10 in York, 11 in Woodstock, 14 in Xuexiang, and 16 at most. Xuexiang takes about 0.2 ms longer for each frame at phone size, and 0.6 ms at desk size, with a few more objects too. Sorting the lights by area first might win some of that back. A medium job for a small gain.
+3. **Fewer lights for each point.** Every point goes through every light in use, though it skips the far ones early. That is 5 lights in a quiet Reine, 6 in Khövsgöl, 8 in Inari, 10 in York, 11 in Woodstock, 14 in Xuexiang, and 16 at most. Xuexiang takes about 0.2 ms longer for each frame at phone size, and 0.6 ms at desk size, with a few more objects too. Sorting the lights by area first might win some of that back. A medium job for a small gain.
 4. **Only redraw what changed.** The view is still, so objects nobody has touched could be kept as a picture. But the lights flicker, and light falls on everything, so less can be kept than it seems. A large job. Not worth it before a phone shows the need.
 5. **WebGPU instead of WebGL.** Newer and better at heavy work, but older phones do not have it, so both versions would be needed.
 6. **A core in Rust.** Rust would replace our own code, not the graphics card's work. Even if it took no time at all, a frame would be a few percent faster, or perhaps 10% with many loose snowballs. It would add a build step, a larger download and a second language, against our rule of plain files. It would make sense if Lumi grew something heavy to calculate, such as thousands of loose snowballs or snow that flows.

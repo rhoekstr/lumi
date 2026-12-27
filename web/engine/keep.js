@@ -1,4 +1,5 @@
 import { world } from './world.js';
+import { clearWater } from './water.js';
 import { LR, SLOTS, mk } from './balls.js';
 import { smooth, surf } from './snowfield.js';
 import { forget } from './later.js';
@@ -71,6 +72,7 @@ export function fresh() {
   world.balls = [];
   world.candles = [];
   world.splats = [];
+  clearWater();
   smooth();
   if (!world.scene.lanternAt) return; // not every place builds snow lanterns
   const [x, z] = world.scene.lanternAt(world.view),

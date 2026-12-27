@@ -2,6 +2,7 @@ import { Z0, Z1, clamp, ease, groundY, mix, rnd, scaleAt, zAt } from './stage.js
 import { CX, CZ, NX, NZ, dent, h, h0, puff, surf } from './snowfield.js';
 import { world } from './world.js';
 import { acts } from './surprises.js';
+import { splash } from './water.js';
 
 /* ---------- Balls, snowmen, snow lanterns ---------- */
 let bid = 1;
@@ -362,6 +363,15 @@ export function step(dt) {
           break;
         }
       if (b.dead) continue;
+      // out over the water it flies on until it falls in, short of whatever stands on the other side
+      if (world.scene.water && b.z < -610) {
+        b.z = Math.max(b.z, -900);
+        if (b.y <= 0) {
+          splash(b.x, b.z);
+          b.dead = 1;
+        }
+        continue;
+      }
     }
     if (b.y < rest) {
       const v = Math.hypot(b.vx, b.vy, b.vz);

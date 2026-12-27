@@ -155,6 +155,7 @@ function lattice(s, x, y, w, h, color, z) {
 //   walls                what draws them. Logs, if left out
 //   lattice, arch        square bars in the windows instead of curtains, or a Finnish Christmas arch of candles between them
 //   adorn(sheet, at, z)  draws what hangs on or leans against the front
+//   chimney() {}         leaves the chimney out
 //   snow, sag            how thick it lies on the roof, and how far it hangs over the eave
 //   banked               how high it has drifted against the walls
 export class House extends Thing {
@@ -361,7 +362,7 @@ export class House extends Thing {
         puff(ex, ey, this.z + 24, 3, 46, 11);
         if (Math.random() < 0.5) dent(ex, this.z + 34, 34 * this.k, -2.6);
       }
-      // the last of it goes with the rest, so no crumbs hang along that slope's edges
+      // the last of it goes with the rest, so no crumbs are left on that slope
       if (this.slide <= 0)
         for (const [p, q, up] of [
           ...(this.long ? [0, 0.6, 1.2].map(up => [...this.shape.edges[1].slice(1), up]) : []), // the slope behind
@@ -370,7 +371,8 @@ export class House extends Thing {
           [b, br, 0.3],
           [b, br, 1.2],
           [br, er, 0.3],
-          [b, c, 0.3]
+          [b, c, 0.3],
+          ...[0.2, 0.4, 0.6, 0.8].map(v => [b.map((n, i) => mix(n, c[i], v)), br.map((n, i) => mix(n, er[i], v)), 0.2])
         ])
           for (let t = 0; t <= 1; t += Math.min(0.07, 12 / this.w))
             this.carve(
@@ -410,6 +412,7 @@ export class House extends Thing {
         em: 2.2 * Math.min(1, this.open * 2)
       });
     }
+    if (!this.ch0) return; // not every house has a chimney
     const [u, v] = this.ch0,
       k = this.k;
     quad('smoke', this.wx(u) - 70 * k, this.y - v * k - 270 * k, 140 * k, 274 * k, q =>

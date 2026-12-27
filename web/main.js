@@ -9,7 +9,7 @@ import { savePicture } from './save-picture.js';
 import { showSpeed } from './speed.js';
 
 // Each has a file in places/, and only the one you are in is loaded
-const BUILT = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol'];
+const BUILT = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine'];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
   still = asked.has('still');
@@ -35,7 +35,7 @@ if (!still)
 /* ---------- Hints, one at a time ---------- */
 const HINTS = {
   1: ['Let go on top of another ball to stack them. A quick pull upward lifts it.', 7000],
-  3: ['Tap a tree, a lantern or a door', 7000],
+  3: ['Tap a lantern, a window or a door', 7000],
   6: ['Tap the candle box, then tap the snow near the new candle to build a lantern around it', 8000]
 };
 let scoops = 0,

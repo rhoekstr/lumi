@@ -319,9 +319,17 @@ function larch(w, h, seed) {
         up = R() < 0.4;
       s.ink(path(`M${a} ${b}q${out * 0.5} ${up ? -2 : 3} ${out} ${up ? -R(4, 10) : R(4, 15)}`), R(0.7, 1.1), TWIG);
     }
-    if (R() < 0.34) {
-      const t = R(0.05, 0.4);
-      s.line(path(`M${at(t)}L${at(t + 0.1)}L${at(t + R(0.16, 0.36))}`), R(1.4, 2.6), SNOW, 24, side * 0.2, 0.8);
+    if (R() < 0.62) {
+      const t = R(0.03, 0.35),
+        long = R(0.26, 0.5); // it lies along the bend of the branch
+      s.line(
+        path('M' + [0, 0.25, 0.5, 0.75, 1].map(q => at(Math.min(1, t + long * q))).join('L')),
+        R(2.2, 3.8),
+        SNOW,
+        24,
+        side * 0.2,
+        0.8
+      );
     }
   }
   return s;

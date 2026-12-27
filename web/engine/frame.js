@@ -6,6 +6,7 @@ import { acts } from './surprises.js';
 import { LR, Rad, SLOTS, above, freeSlot, ptr, sy, tower, seat } from './balls.js';
 import { NX, NZ, h, hTex, surf } from './snowfield.js';
 import { api } from './engine.js';
+import { drawWater } from './water.js';
 
 /* ---------- Frame ---------- */
 let fb = {},
@@ -184,6 +185,8 @@ function shadows(list) {
   full('soften', shFb, [shSoft.t], u => gl.uniform2f(u.uD, 0, 1 / shFb.h));
 }
 export function render() {
+  // only a place with water needs this one. It is made here because making one stops whatever is being drawn into
+  if (world.scene.water) fb.copy ||= target(Math.max(1, fw >> 1), Math.max(1, fh >> 1), 'hdr');
   world.frame++;
   world.lights = [];
   for (const l of world.lamps) l.light();
@@ -237,6 +240,7 @@ export function render() {
   }
   gl.enable(gl.BLEND);
   const items = list.map(t => ({ z: t.z, draw: () => t.draw() }));
+  if (world.scene.water) items.push({ z: world.scene.water.z, draw: () => drawWater(fb.scene, fb.copy) });
   for (const l of world.lamps) items.push({ z: l.z + 0.5, draw: () => l.t.draw() });
   for (const s of world.splats)
     items.push({
@@ -264,7 +268,13 @@ export function render() {
         })
     });
   for (const b of world.balls)
-    items.push({ z: b.z + (b === world.held && b.y > surf(b.x, b.z) + Rad(b) ? 3 : 0), draw: () => one(b) });
+    items.push({
+      // one flying out over the water is in front of all of it
+      z:
+        Math.max(b.z, world.scene.water ? world.scene.water.z + 0.2 : -Infinity) +
+        (b === world.held && b.y > surf(b.x, b.z) + Rad(b) ? 3 : 0),
+      draw: () => one(b)
+    });
   for (const b of world.balls)
     if (b.on && !above(b) && b !== world.held) {
       const t = tower(b);

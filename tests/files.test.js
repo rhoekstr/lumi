@@ -8,6 +8,7 @@ import xuexiang from '../web/places/xuexiang-notices.js';
 import york from '../web/places/york-notices.js';
 import woodstock from '../web/places/woodstock-notices.js';
 import khovsgol from '../web/places/khovsgol-notices.js';
+import reine from '../web/places/reine-notices.js';
 
 const web = new URL('../web/', import.meta.url);
 const files = readdirSync(web, { recursive: true }).filter(f => /\.(js|css|html)$/.test(f));
@@ -32,7 +33,7 @@ test('the engine never names a place, and never imports one', () => {
 });
 
 test('every true slip on a notice board has its source in the notes, and no made-up one is about the Sámi', () => {
-  for (const [place, notices] of Object.entries({ inari, xuexiang, york, woodstock, khovsgol })) {
+  for (const [place, notices] of Object.entries({ inari, xuexiang, york, woodstock, khovsgol, reine })) {
     const notes = readFileSync(new URL(`../docs/places/${place}.md`, import.meta.url), 'utf8');
     for (const slip of notices) {
       if (slip.true) assert.ok(notes.includes(`| ${slip.title} |`), `${place}: no source noted for "${slip.title}"`);
