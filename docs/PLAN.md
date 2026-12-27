@@ -92,6 +92,15 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - Most old houses there are hotels now. Should a slip say so?
   - The game's fonts have no ğ, ş or İ. Should we add them?
   - Someone from Göreme should check the lane, the roofs in snow and the slips. Nobody has been contacted.
+- [ ] Bukchon, before it is drawn. The research is done (`docs/places/bukchon.md`), and it changes the idea:
+  - Residents asked for quiet, and since March 2025 sightseers must leave the busiest lanes by 5 pm. A night scene there would show what they asked people not to do. Move it to the front yard of Unhyeongung, a historic house right beside Bukchon where nobody lives? Suggested: yes. The yard closes at 6 or 6:30 pm in winter, perhaps at 9 on Fridays, so a later scene is our choice there too.
+  - What should it be called then? Suggested: "Unhyeongung, by Bukchon".
+  - No red and blue silk lanterns were found hanging in the lanes. They belong to weddings, festivals and palace tours. One handmade lantern by a door, with a slip that explains it, or none? Suggested: one.
+  - Or move to Namsangol Hanok Village, 2 km south, where such lanterns hung in November (late December is not confirmed)? It is not Bukchon.
+  - Children with a sled are not supported there. Someone who closes up with a flashlight, and a raccoon dog, instead? Suggested: yes.
+  - Rows of snow ducks, made with a mold, as the thing to build? They were a craze in Seoul in January 2021, and need a new tool in the engine. Suggested: yes.
+  - On December 26 there is usually no snow or a dusting, and at most about 6 cm falls in the week before. Is deep snow all right to show?
+  - A Korean speaker from Seoul should read the slips, and one question to the house could settle its evening lights. Nobody has been contacted.
 - [ ] The notice boards: read the slips in all ten places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] The icon, a lantern in the snow, and the sharing picture, Inari with a snowman (`web/icon.svg`, `web/share.jpg`). Are they right?
