@@ -118,6 +118,24 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - A mule after dark is not confirmed. Led, with no load, early in the evening? Suggested: yes, if someone from the valley agrees.
   - A minaret stands in the view. Turn a little to leave it out? Suggested: yes.
   - A Tashelhit speaker should check every word. Nobody has been contacted.
+- [ ] Semonkong, before it is drawn. The research is done (`docs/places/semonkong.md`), and it suggests waiting:
+  - In March 2026 a newspaper reported that police had reopened a string of killings in this small town. No outcome was found. Wait until that news has been checked again and someone from Semonkong has read the scene? Suggested: yes, and do not launch it if no reader is found.
+  - The light is mostly electric. Two sources say the town's power goes off at ten every night, but repair of the power station was launched in August 2026, so check that this is still true. Lit windows, one paraffin lamp, and a tap that darkens the whole town, in place of paraffin lamps and cooking fires? Suggested: yes.
+  - No source shows riders after dark. Shepherds on their way to or from the town's real night school, with a dog, instead? Suggested: yes, without the school's name, and tell the school before launch.
+  - Snowstorms have killed shepherds in Lesotho, in July 2016 and again in 2025. Is it right to show shepherds walking home in snow? Suggested: only two grown-ups together, on the town road, close to lit windows. Ask the reader from Semonkong.
+  - A blanket's colors and patterns can mark rank, marriage or a banned gang. One plain gray blanket if a reader from Lesotho agrees, or none? Suggested: just that. No grass hat, and neither one on a snowman.
+  - Snow falls three or four times in a normal winter. Is 10 to 15 cm all right, with a slip that says how rare it is? Suggested: yes.
+  - It would be a July night there too, as in Ushuaia. A Sesotho speaker should check the words. Nobody has been contacted.
+- [ ] Namche Bazaar, before it is drawn. The research is done (`docs/places/namche.md`):
+  - In August 2026 a flood about 140 km west of Namche killed thousands of people. Nepal counted 4,568 dead on December 24. Send another place out first, and launch this one only once someone from Khumbu agrees? Suggested: yes.
+  - Butter lamps are offerings, also lit for the dead. Electric windows round a dark bowl instead? Suggested: yes.
+  - No source shows a yak train at night. A village dog and a neighbor with a headlamp, and one unloaded crossbreed with a bell only if someone local says it is plausible? Suggested: yes.
+  - In a book of Sherpa sayings a shooting star, or an owl, means that someone will die. A place that goes without shooting stars? Suggested: yes.
+  - It is bare on December 26 in most years. Is 10 to 15 cm all right, with a slip that says so? Suggested: yes.
+  - The stupa and the prayer flags would be left out, with one sentence in the About text that says why. All right? Suggested: yes.
+  - The porters who carry everything up there: one plain sentence in the About text? Suggested: yes.
+  - The lane slopes, so it would be joined with a real playground 60 m away to make a level yard. All right? Suggested: yes.
+  - A Sherpa who lives in Namche and a Nepali speaker should read it. Nobody has been contacted.
 - [ ] The notice boards: read the slips in all eleven places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] The icon, a lantern in the snow, and the sharing picture, Inari with a snowman (`web/icon.svg`, `web/share.jpg`). Are they right?
