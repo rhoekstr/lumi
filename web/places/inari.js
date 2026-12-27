@@ -11,12 +11,7 @@ import { api } from '../engine/engine.js';
 import { world } from '../engine/world.js';
 
 const SNOWD = '#b9c8dd';
-let S = 7;
-const R = (a = 1, b) => {
-  S = (S * 16807) % 2147483647;
-  const v = S / 2147483647;
-  return b === undefined ? v * a : a + v * (b - a);
-}; // same scenery every time
+let R = dice(7); // same scenery every time
 let far,
   store,
   fence,
@@ -35,7 +30,7 @@ const parts = {};
 
 /* ---------- Trees, laid in bough by bough ---------- */
 function spruce(w, h, seed, load) {
-  S = seed;
+  R = dice(seed);
   const s = new Sheet(w, h, { ss: 1.3, snow: 1 }),
     cx = w / 2,
     n = Math.round(h / 15),
@@ -115,7 +110,7 @@ function spruce(w, h, seed, load) {
 }
 function birch(w, h, seed) {
   // bare and frosted
-  S = seed;
+  R = dice(seed);
   const s = new Sheet(w, h, { ss: 1.4, snow: 1 });
   const go = (x, y, a, l, t) => {
     const x1 = x + Math.cos(a) * l,
@@ -196,7 +191,7 @@ class Cabin extends Thing {
       fz = z,
       C = this.col,
       eb = hh + sd * 0.1;
-    S = (5 + this.x) | 0;
+    R = dice((5 + this.x) | 0);
     s.fill(poly(P(w, -10), P(w + sd, sd * 0.2 - 10), P(w + sd, eb), P(w, hh)), C.side, fz - 30, 0.72, 0);
     for (let v = 8; v < hh; v += 12)
       s.ink(poly(P(w, v), P(w + sd, sd * 0.2 + (v * (eb - sd * 0.2)) / hh)), 2, 'rgba(8,8,16,.45)');
@@ -264,21 +259,6 @@ class Cabin extends Thing {
     if (this.skis) {
       const [x, y] = P(this.skis, 0);
       for (const e of [0, 9]) s.ink(path(`M${x + e} ${y}L${x + e + 9} ${y - 104}q1 -7 5 -8`), 3.6, '#c08a4a');
-    }
-    if (this.wood) {
-      const [x, y] = P(this.wood, 14);
-      for (let r = 0; r < 4; r++)
-        for (let i = 0; i < 6 - (r > 2 ? 1 : 0); i++) {
-          s.fill(
-            oval(x + i * 11 + (r % 2) * 5, y - 6 - r * 10, 5.4),
-            R() < 0.5 ? '#b98a5c' : '#a3754a',
-            fz + 16,
-            0,
-            0.1
-          );
-          s.ink(oval(x + i * 11 + (r % 2) * 5, y - 6 - r * 10, 2.4), 0.8, '#6d4a2c');
-        }
-      s.fill(path(`M${x - 8} ${y - 40}q36 -18 72 0q2 8 -8 6h-56q-12 2 -8 -6z`), SNOW, fz + 18, 0, 0.8);
     }
   }
   window(s, [u, v, ww, wh], z) {
@@ -351,9 +331,7 @@ class Cabin extends Thing {
   }
   roof() {
     const { sheet, z, snow, w, side } = this,
-      roll = dice(99 + (this.x | 0)),
-      { right, backRight, top, backTop } = this.shape;
-    this.eave = [right, backRight, top, backTop];
+      roll = dice(99 + (this.x | 0));
     roof(sheet, this.shape, { z, snow, trim: this.col.trim }, roll);
     const [x, y] = this.pt(this.ch0[0], this.ch0[1] - 4);
     const cap = 7 + snow * 0.3;
@@ -379,7 +357,7 @@ class Cabin extends Thing {
     this.em = 2.3 * this.lit;
     if (this.slide > 0) {
       this.slide -= dt;
-      const [c, er, b, br] = this.eave,
+      const { right: c, backRight: er, top: b, backTop: br } = this.shape,
         k = 1 - this.slide / 1.1;
       for (let i = 0; i < 4; i++) {
         const q = Math.random(),
@@ -393,6 +371,20 @@ class Cabin extends Thing {
         puff(ex, ey, this.z + 24, 3, 46, 11);
         if (Math.random() < 0.5) dent(ex, this.z + 34, 34 * this.k, -2.6);
       }
+      // the last of it goes with the rest, so no crumbs hang along the edges
+      if (this.slide <= 0)
+        for (const [p, q] of [
+          [c, er],
+          [b, br],
+          [br, er],
+          [b, c]
+        ])
+          for (let t = 0; t <= 1; t += 0.08)
+            this.carve(
+              this.wx(mix(p[0], q[0], t) - this.ox),
+              this.y - (this.oy - mix(p[1], q[1], t) + this.snow * 0.5) * this.k,
+              this.snow * 1.7 * this.k
+            );
     }
   }
   shed() {
@@ -549,18 +541,21 @@ function ground(x, z) {
     [post, -19],
     [sign, -61],
     [sign, 63],
-    [mail, 1]
+    [mail, 1],
+    [crate, -36],
+    [crate, 0],
+    [crate, 36]
   ]) {
     const X = (x - t.x) / t.k - side,
       Z = (z - t.z) / t.k;
-    h += 15 * t.k * Math.exp(-(X * X) / 900 - (Z * Z) / 1500);
+    h += (t === crate ? 9 : 19) * t.k * Math.exp(-(X * X) / 700 - (Z * Z) / 1300);
   }
   return h;
 }
 
 /* ---------- Build ---------- */
 function build() {
-  S = 7;
+  R = dice(7);
   far = new Sheet(2080, 340);
   const fell = (y0, pts, col, nx) => {
     let p = `M-10 340L-10 ${y0}`;
@@ -671,7 +666,6 @@ function build() {
       door: 142,
       win: [[34, 42, 62, 44]],
       sideWin: [[0.3, 40, 0.3, 42]],
-      wood: 212,
       snow: 25
     }),
     new Cabin({ x: 900, z: -650, col: old, w: 190, side: 130, door: 34, win: [[108, 42, 48, 42]], snow: 18 }),
@@ -746,6 +740,7 @@ function build() {
       s.fill(path(`M${x - 10} 178q18 -10 38 0z`), '#54402f', 0);
     }
     s.fill(box(30, 164, 150, 11, 3), '#5d4937', 0, 0, 0.2);
+    s.fill(poly([42, 166], [42, 82], [105, 26], [168, 82], [168, 166]), '#4b392c', 0); // the wall behind the logs
     for (let y = 84; y < 164; y += 11) s.fill(box(40, y, 130, 10, 4), y % 2 ? '#7b624b' : '#6b543f', 0, 0, 0.2);
     s.fill(poly([40, 86], [105, 34], [170, 86]), '#6b543f', 0);
     s.fill(box(86, 104, 38, 58, 2), '#3f3026', 2);
@@ -783,7 +778,7 @@ function build() {
   }
   fence = new Sheet(520, 90, { ss: 1.5, snow: 1 });
   {
-    S = 5;
+    R = dice(5);
     const s = fence;
     for (let i = 0; i < 9; i++) {
       const x = 14 + i * 61;
@@ -925,15 +920,31 @@ function buildParts() {
     ])
       s.fill(oval(...p, 2.4), '#c9b27c', 9);
     s.line(path('M18 66L121 22L224 66'), 9, '#54402f', 5, 0, 0.1);
-    s.fill(
-      path('M8 68Q10 56 24 50L112 8Q121 3 130 8L218 50Q232 56 234 68Q226 76 214 66L121 28L28 66Q16 76 8 68Z'),
-      SNOW,
-      8,
-      0,
-      0.5
+    lip(
+      s,
+      [
+        {
+          line: [
+            [16, 66],
+            [121, 20]
+          ],
+          z: 8,
+          side: -0.5,
+          sag: 0.3
+        },
+        {
+          line: [
+            [121, 20],
+            [226, 66]
+          ],
+          z: 8,
+          side: 0.5,
+          sag: 0.3
+        }
+      ],
+      17,
+      dice(47)
     );
-    s.line(path('M22 54L117 9'), 6, '#eef4fb', 6, -0.5, 0.75);
-    s.line(path('M125 9L220 54'), 6, '#eef4fb', 6, 0.5, 0.75);
     s.fill(path('M42 184q80 -9 158 0q-2 5 -10 3h-140q-8 1 -8 -3z'), SNOW, 8, 0, 0.8);
     s.line(path('M52 96H36Q30 96 30 104'), 3, '#3b3a3d', 4);
   }
@@ -1105,7 +1116,7 @@ function buildParts() {
   parts.hats = [knit, felt, fur];
   const b = (parts.bough = new Sheet(560, 380, { ss: 1.2, snow: 1 }));
   {
-    S = 31;
+    R = dice(31);
     const s = b;
     const br = (x0, y0, x1, y1, w) => {
       const at = t => [

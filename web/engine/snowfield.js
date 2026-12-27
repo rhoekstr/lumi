@@ -67,6 +67,17 @@ export function openSnowfield() {
   ])
     gl.texParameteri(gl.TEXTURE_2D, a, b);
 }
+// The window changed shape and things moved with it. The ground shifts under them, and tracks and scoops stay.
+export function settle() {
+  for (let j = 0; j < NZ; j++)
+    for (let i = 0; i < NX; i++) {
+      const k = j * NX + i,
+        now = world.scene.ground((i + 0.5) * CX, (j + 0.5) * CZ + Z0);
+      h[k] += now - h0[k];
+      h0[k] = now;
+    }
+  world.hDirty = true;
+}
 // a clean blanket: the ground as the place describes it, and full snow on everything that holds it
 export function smooth() {
   for (let j = 0; j < NZ; j++)

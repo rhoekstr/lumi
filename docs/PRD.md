@@ -76,7 +76,7 @@ Robert asked for the interaction to be cleaner. In practice:
 
 ## Roofs, and snow on things
 
-Robert singled out the roofs. Picture 3 shows the prototype's faults, first with the paint off and then with snow scooped away. These are the rules that came out of it, and `web/kit/` now does them for every building.
+Robert singled out the roofs. Picture 3 shows the prototype's faults, first with the paint off and then with snow scooped away. These are the rules that came out of it, and `web/kit/` now does all but the last for any building.
 
 - Snow wraps the edge of a roof in one piece, with no gap between the front edge and the slope.
 - Snow has thickness. A scooped patch shows a rim, a shadow inside it and the roof's own material below.

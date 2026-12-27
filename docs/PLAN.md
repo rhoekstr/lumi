@@ -15,7 +15,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 ## What could sink it
 
 1. **Speed on phones.** A frame now takes 5 to 10 ms on a fast laptop, but nobody has tried a phone. It has to hold up there before more places depend on it.
-2. **The cost of a place.** Inari is 72 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
+2. **The cost of a place.** Inari is 70 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
 3. **Taking paint off shows flat drawing underneath.** Do light, snow and materials first, then lower the paint, and compare pictures at each stage.
 
 ## Step 0. Set up

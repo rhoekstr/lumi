@@ -6,7 +6,7 @@ import { SNOW, calm, cv, gl, mix, openStage, rnd } from './stage.js';
 import { fire, surprises } from './surprises.js';
 import { mk, step } from './balls.js';
 import { openFrame, render, view } from './frame.js';
-import { openSnowfield, smooth } from './snowfield.js';
+import { openSnowfield, settle, smooth } from './snowfield.js';
 import { openShaders } from './shaders.js';
 import { Sheet, oval } from './sheet.js';
 import { fresh, load, save } from './keep.js';
@@ -28,6 +28,11 @@ function tick(dt) {
   const n = Math.ceil(dt / 0.012);
   for (let i = 0; i < n; i++) step(dt / n);
 }
+function reshape() {
+  const { x, w } = world.view;
+  view();
+  if (world.view.x !== x || world.view.w !== w) settle();
+}
 function loop(t) {
   raf = requestAnimationFrame(loop);
   const dt = Math.min(0.05, (t - tp) / 1000 || 0.016);
@@ -40,7 +45,7 @@ function loop(t) {
     }
   }
   tp = t;
-  if (world.needView) view();
+  if (world.needView) reshape();
   tick(dt);
   render();
 }
@@ -104,7 +109,7 @@ export const api = {
     save();
   },
   frame: dt => {
-    if (world.needView) view();
+    if (world.needView) reshape();
     tick(dt);
     render();
   }

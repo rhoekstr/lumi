@@ -33,11 +33,18 @@ export function roofShade(sheet, { left, top, right, backRight }) {
   }
 }
 
-export function roof(sheet, shape, { z, snow, boards = '#5b4640', trim = '#4a372c' }, roll) {
+export function roof(sheet, shape, { z, snow, trim = '#4a372c' }, roll) {
   const { left, top, right, backTop, backRight } = shape,
     between = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)],
     up = ([x, y], by) => [x, y - by];
-  sheet.fill(poly(top, backTop, backRight, right), boards, z - 30, 0.5, 0.3);
+  // the boards reach a little way up into the snow, so a scoop along the ridge shows wood and not sky
+  sheet.fill(
+    poly(up(top, snow * 0.45), up(backTop, snow * 0.45), up(backRight, 3), up(right, 3)),
+    '#5b4640',
+    z - 30,
+    0.5,
+    0.3
+  );
   for (let i = 1; i < 12; i++)
     sheet.ink(
       poly(between(top, right, i / 12), between(backTop, backRight, i / 12)),

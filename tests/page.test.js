@@ -127,6 +127,23 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('after a turn, the snow gathers where things stand now', async () => {
+    const { page, faults, close } = await open();
+    await page.setViewportSize({ width: 900, height: 400 });
+    const { off, wide } = await page.evaluate(async () => {
+      dispatchEvent(new Event('resize')); // the browser's own can arrive after this step
+      step(1);
+      const { h, NX, NZ, CX, CZ } = await import('./engine/snowfield.js'), { Z0 } = await import('./engine/stage.js');
+      let most = 0;
+      for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) most = Math.max(most, Math.abs(h[j * NX + i] - Lumi.scene().ground((i + 0.5) * CX, (j + 0.5) * CZ + Z0)));
+      return { off: most, wide: Lumi.view().w };
+    });
+    assert.ok(wide > 1000, 'the view should have widened');
+    assert.ok(off < 0.1, `the ground is up to ${off} out of place`);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('the speed readout shows when asked for', async () => {
     const { page, faults, close } = await open(null, null, '?speed');
     await page.evaluate(() => {

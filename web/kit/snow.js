@@ -3,10 +3,14 @@ import { oval } from '../engine/sheet.js';
 import { SNOW } from '../engine/stage.js';
 
 // A row of random numbers that comes out the same every time
-export const dice = seed => (from, to) => {
-  seed = (seed * 16807) % 2147483647;
-  return from + (seed / 2147483647) * (to - from);
-};
+export const dice =
+  seed =>
+  (a = 1, b) => {
+    // dice() is 0 to 1, dice(a) is 0 to a, dice(a, b) is a to b
+    seed = (seed * 16807) % 2147483647;
+    const v = seed / 2147483647;
+    return b === undefined ? v * a : a + v * (b - a);
+  };
 // Points along a line of corners, evenly spaced
 function walk(corners, gap) {
   const steps = [];
@@ -35,7 +39,7 @@ export function lip(sheet, edges, thick, roll) {
   for (let i = 0; i < LAYERS; i++) {
     const q = i / (LAYERS - 1), // 0 under the lip, 1 on top of it
       low = -0.12 + 0.8 * q * q;
-    for (const { steps, z, side, sag = 0.2 } of rows)
+    for (const { steps, z, side, sag } of rows)
       sheet.line(
         curve(
           steps.map(([x, y, drop], n) => {
@@ -72,6 +76,6 @@ export function bank(sheet, corners, high, z, roll, side = 0) {
 }
 
 // A little snow gathered around the foot of a post
-export function heap(sheet, x, y, wide, high, z = 6) {
-  for (const [k, up] of ROUNDED) sheet.fill(oval(x, y, (wide / 2) * k, high * k), SNOW, z, 0, up);
+export function heap(sheet, x, y, wide, high) {
+  for (const [k, up] of ROUNDED) sheet.fill(oval(x, y, (wide / 2) * k, high * k), SNOW, 6, 0, up);
 }

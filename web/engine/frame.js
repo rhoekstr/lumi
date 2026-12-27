@@ -303,14 +303,13 @@ export function render() {
   bl(fb.j1, fb.j2, 1.2 / fb.j1.w, 0, 0);
   bl(fb.j2, fb.j1, 0, 1.2 / fb.j1.h, 0);
   const S = Math.max(3, 6 * cssK * (world.view.w < 1000 ? 0.8 : 1) * Math.min(1, fw / cssK / 1100 + 0.35));
-  const paint = u => {
+  full('soft', fb.paint, [fb.tone.t]);
+  brush(S);
+  full('varnish', null, [fb.tone.t, fb.paint.t, fb.thick.t], u => {
     gl.uniform2f(u.uD, fw, fh);
     gl.uniform1f(u.uS, (S / 7) * 2.2);
     gl.uniform2f(u.uMix, ...api.blend);
-  };
-  full('soft', fb.paint, [fb.tone.t]);
-  brush(S);
-  full('varnish', null, [fb.tone.t, fb.paint.t, fb.thick.t], paint);
+  });
   gl.enable(gl.BLEND);
   flakes(420, 3, 3, calm ? 16 : 44, -420, 0.55, calm ? 0 : 9);
   points(world.bits, p => [p.x, groundY(p.z) - p.y, p.s, p.z, 0.95, 0.97, 1, (1 - p.t / p.l) * (p.up ? 0.35 : 0.9)]);

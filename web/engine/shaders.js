@@ -20,7 +20,7 @@ vec3 lit(vec3 P,vec3 N,float tr,int sh,int self){ // sh: 0 none, 1 balls, 2 ball
   vec3 c=uAmb*(.6+.4*N.y)+uAur*(.2+.8*max(N.y,0.));vec3 M=normalize(vec3(-.55,.62,.3));float mo=max(dot(N,M),0.);if(sh>0&&mo>0.)mo*=mix(1.,shade(P,M,1e5,self),.8);c+=uMoon*mo;
   vec4 cs=sh==2?thrown(P):vec4(1);
   for(int i=0;i<uN;i++){vec3 d=uLp[i].xyz-P;float r=uLp[i].w,q=dot(d,d),L=sqrt(q)+.001;if(L>r*5.)continue;float hw=uLc[i].w,nl=dot(N,d)/L,k=max(nl*.9+.1,0.),s=1.;
-    if(hw>0.){float dz=P.z-uLp[i].z;if(dz<-1.)continue;float sp=hw+max(dz,0.)*.42;float u=abs(d.x)/sp;s=smoothstep(1.15,.55,u)*(1.-.45*smoothstep(.13,.02,u)*step(4.,dz));}
+    if(hw>0.){float dz=P.z-uLp[i].z;if(dz<(sh==2?-30.:-1.))continue;float sp=hw+max(dz,0.)*.42;float u=abs(d.x)/sp;s=smoothstep(1.15,.55,u)*(1.-.45*smoothstep(.13,.02,u)*step(4.,dz));}
     else if(hw<0.){float a=atan(d.z,d.x);s=.62+.38*sin(a*7.+sin(a*3.)*1.2);}
     if(i<uNS){s*=cs[i];if(sh>0&&k>0.&&hw>=0.)s*=shade(P,d/L,L,self);}
     float f=1./(1.+4.5*q/(r*r));f*=smoothstep(5.,2.5,L/r);c+=uLc[i].rgb*(k*s*f+tr*exp(-L/(r*.17)));}
