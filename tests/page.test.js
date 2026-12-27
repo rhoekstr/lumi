@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -964,6 +964,34 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { lamp: true, pigeon: true, gone: true, slides: true, walks: true, stands: true, goes: true, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Bukchon the stove, the street lamp and a silk lantern go out, the friends wait at the gate, and a tiled roof sheds its snow', async () => {
+    const { page, faults, close } = await open(null, null, '?place=bukchon', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
+      for (const [name, x, y] of [['stove', 0, 40], ['pole', -27, 120], ['silk', 0, 50]]) {
+        const lamp = find(parts[name]);
+        tap(lamp.x + x * lamp.k, lamp.y - y * lamp.k);
+        out[name] = lamp.out > 0;
+      }
+      const roof = Lumi.things().find(t => t.shed && t.door > 0);
+      tap(roof.wx(150), roof.y - (roof.hh + 20) * roof.k);
+      out.slides = roof.slide > 0;
+      Lumi.fire('gifts');
+      out.alone = !Lumi.fire('seller'); // one party at the gate at a time
+      const [me] = visitors.acts.at(-1).things(), gate = Lumi.things().filter(t => t.shed).at(-1);
+      gate.ajar ||= 0;
+      let opened = 0, slam = 0, stood = 0, was = me.x;
+      for (let i = 0; i < 1600; i++) { const ajar = gate.ajar; wait(1); slam = Math.max(slam, Math.abs(gate.ajar - ajar)); opened = Math.max(opened, gate.ajar); if (i % 10) continue; stood += me.x === was; was = me.x; }
+      Object.assign(out, { opened, stood: stood > 10, goes: me.x > gate.x + gate.w * gate.k, shut: gate.ajar === 0, gently: slam < 0.1 });
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { stove: true, pole: true, silk: true, slides: true, alone: true, opened: 1, stood: true, goes: true, shut: true, gently: true, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

@@ -10,7 +10,7 @@ import { FlatHouse } from '../kit/flat.js';
 import { Flame } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
-import { ridge } from '../kit/hills.js';
+import { haze, ridge } from '../kit/hills.js';
 import { House, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { owl } from '../kit/owl.js';
@@ -29,6 +29,7 @@ let houses = [], // all with a door
   lamps = [],
   flames = [];
 const parts = {};
+const perch = [0, 0]; // where the owl lands
 const WOOD = '#6b4a34',
   TURQUOISE = '#2fa3b8',
   GLASS = ['#c9742c', '#f3a04a', '#ffc877'], // oil light, from the top down
@@ -248,10 +249,7 @@ function valley() {
     far.wash(path(`M${at(-1.5, 0.02)}Q${at(-1.2, 0.4)} ${at(-0.6, 0.95)}Q${at(-0.7, 0.4)} ${at(-0.5, 0.02)}Z`), 'rgba(206,218,246,.42)'); // prettier-ignore
     lit();
   }
-  const low = far.a.createLinearGradient(0, 250, 0, 340);
-  low.addColorStop(0, 'rgba(150,164,206,0)');
-  low.addColorStop(1, 'rgba(150,164,206,.8)');
-  far.wash(box(0, 250, 2080, 90), low);
+  haze(far, 250);
 }
 
 /* ---------- The houses ---------- */
@@ -670,6 +668,7 @@ export default {
     at(wall, n ? 0.02 : 0.2, n ? 20 : -20, n ? 0.8 : 1);
     at(pillar, n ? 0.36 : 0.315, n ? 24 : -14, n ? 0.88 : 1);
     Object.assign(flames[0], { x: pillar.x - 14 * pillar.k, z: pillar.z + 1, k: pillar.k, up: 62 * pillar.k });
+    Object.assign(perch, [pillar.x, 163 * pillar.k]);
     at(mail, n ? 0.15 : 0.4, n ? 110 : 10, n ? 0.8 : 0.92);
     at(board.legs, n ? 0.6 : 0.655, n ? 90 : 0, n ? 0.84 : 0.95);
     Object.assign(board, { x: board.legs.x, z: board.legs.z + 1, k: board.legs.k, up: 62 * board.legs.k });
@@ -701,7 +700,7 @@ export default {
   events: {
     walk: { odds: 5, start: from => visit(houses, LOOKS, from, { carry: firewood, glow: 0, around: [cote] }) },
     donkey: { odds: 4, start: loaded },
-    owl: { odds: 2, start: () => owl(pillar, [pillar.x, 163 * pillar.k], LITTLE) },
+    owl: { odds: 2, start: () => owl(pillar, perch, LITTLE) },
     cat: { odds: 2.4, start: () => cat(-172, [0.4, 0.62]) },
     fox: { odds: 2, start: () => fox(-560, [0.62, 0.72], undefined, 0.6) },
     shed: { odds: 1.6, start: () => slideOff(houses.filter(h => h !== home)) },

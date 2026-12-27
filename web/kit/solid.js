@@ -41,3 +41,12 @@ export function cap(sheet, x, y, wide, deep, thick, z, roll) {
   sheet.fill(blanket, SNOW, z - deep / 2, 0, 0.8);
   sheet.line(blanket, thick * 0.4, SNOW, z - deep / 2, 0, 0.8);
 }
+
+// Something round, as `n` upright strips that turn away to each side. `strip(a, b, side)` draws one of them, from a to b
+// where -1 is its left edge and 1 its right, and `side` is how far it faces right
+export function round(n, strip) {
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [i, i + 1.15].map(u => Math.sin((Math.min(n, u) / n - 0.5) * Math.PI));
+    strip(a, b, (a + b) * 0.45);
+  }
+}

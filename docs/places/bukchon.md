@@ -9,9 +9,9 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Best spot:** the front yard of **Unhyeongung**, a historic house right beside Bukchon. Nobody lives there. It is level, open and free to visit. Look east.
 - **Red and blue silk lanterns: not true as a nightly light.** We found none hanging in Bukchon's lanes. They belong to weddings, festivals and palace tours. At Unhyeongung, visitors could **make one** at the winter solstice in 2025.
 - **The true light:** a black lamp post with lantern-shaped lamps, small lamps under the eaves, and warm paper windows.
-- **Children with a sled: not supported here.** Seoul children do sled, but mostly on made slopes, by day.
+- **Children with a sled:** homemade sleds were common in Korean towns. We found none recorded in Bukchon itself. Today's children mostly sled on made slopes, by day.
 - **Snow:** usually none, or a dusting. New snow fell on December 24, 25 or 26 in 10 of the last 30 years. Deep snow is our choice.
-- **For Robert to decide before drawing:** the move to Unhyeongung, and what the place is then called.
+- **Settled:** an open place in Bukchon on a winter night in the 1960s, long before the evening rule. See the end. The notes on Unhyeongung below are kept, but the scene is not set there. Where older advice below differs, on flames, lanterns, the sled, the mailbox, clothes, colors or the link, "What the scene shows" is what we did.
 
 ## What has happened lately
 
@@ -191,6 +191,37 @@ From the Korean weather service's Seoul station, number 108: [new snow](https://
 - **By eye, December 2022, [2023](https://mediahub.seoul.go.kr/archives/2009870) and 2026:** long padded coats, mostly black, some pale purple, orange or red. Hoods, knit hats, jeans, boots. Children in bright red or blue padded jackets with backpacks. Dress everybody like this.
 - **No hanbok.** Hanbok in photos of Bukchon is mostly rented for the day (unconfirmed how much). In this yard it is worn by performers. Leave it out, along with guards' uniforms, drummers' ribbons and black horsehair hats.
 
+## The 1960s
+
+Added on December 27, 2026, when the scene was moved back. What we found is about Seoul or Korea. Little of it is about Bukchon itself.
+
+**The box of wedding gifts (ham)**
+
+- It is carried on the back to the bride's house, usually the day before the wedding. A painting from the late 1800s shows the evening before: two carriers, with two lantern bearers in front ([Encyclopedia of Korean Culture](https://encykorea.aks.ac.kr/Article/E0012338)).
+- The groom's friends shout *ham saseyo*, buy a box. The carrier wears a dried squid or charcoal on the face, against bad spirits ([Pressian](https://www.pressian.com/pages/articles/2021052107285422492)).
+- They come around sunset with red and blue lanterns, are offered food and drink, and refuse to go in ([Lingua Asia](https://linguasia.com/hahm)). They had to be paid for each step. The custom was common until about 2001 ([Korea JoongAng Daily](https://www.koreajoongangdaily.com/korea/all-wrapped-up-for-wedding-day/10824706)).
+- **A rule from June 1973 told people to stop** ([the rule](https://ko.wikisource.org/wiki/가정의례준칙_(제6680호)), [National Archives](https://theme.archives.go.kr/next/koreaOfRecord/homeRule.do)). So the scene is in the 1960s, before it.
+- Not found: a dated account of the squid mask from the 1960s, what the friends wore, or lanterns hung at the bride's gate.
+
+**Night sellers**
+
+- Sellers carried buckwheat jelly and rice cakes in a wooden tray on one shoulder, and called out late in the evening ([Kyunghyang](https://www.khan.co.kr/article/200402090806511)). A column from 1995 already misses the call ([Seoul Shinmun](https://www.seoul.co.kr/news/1995/01/15/19950115005002)).
+- People had to be indoors from midnight to 4 am until 1982 ([National Archives](https://theme.archives.go.kr/next/koreaOfRecord/curfew.do)). The scene is earlier in the evening.
+
+**Sweet potatoes.** Sellers first appeared around 1954, and are remembered with a stove made from a drum ([Koreana](https://www.koreana.or.kr/koreana/na/ntt/selectNttInfo.do?mi=1076&nttSn=51667&bbsId=1118&langTy=KOR)). The drum on its side with drawers seems to be later, so ours stands upright (our reading).
+
+**Sleds.** A board on two runners edged with wire, and a short spiked stick in each hand. Used on snowy paths as well as ice. Friends push, or link sleds into a train, and some town sleds had a wooden bumper ([Encyclopedia of Korean Culture](https://encykorea.aks.ac.kr/Article/E0034184)). By eye, riders sit with their legs crossed ([2001 photo](https://mediahub.seoul.go.kr/archives/2006535)).
+
+**Sauce jars.** They stand on a low platform of stones and flat slabs, usually behind the kitchen ([Encyclopedia of Korean Culture](https://encykorea.aks.ac.kr/Article/E0048394)). By eye, each lid wears a round cushion of snow ([photo](https://www.hankyung.com/article/2025012366451)).
+
+**Coal.** Pressed coal with holes heated homes from the mid-1950s ([National Archives](https://theme.archives.go.kr/next/koreaOfRecord/briguette.do)). Burned out, it was piled in the lanes ([National Archives](https://theme.archives.go.kr/next/pages/new_newsletter/2017/html/vol_96/sub01.html)) and crumbled over ice ([Weekly Kyunghyang](https://weekly.khan.co.kr/article/201301081413361)). Two of these pages mention people poisoned by the fumes. Show only the ash.
+
+**Poles and mailboxes.** Most poles were wood before the 1970s ([OhmyNews](https://m.ohmynews.com/NWS_Web/Mobile/at_pg.aspx?CNTN_CD=A0001763976)). Mailboxes were red and blue from 1967, and all red only from 1982 ([National Archives](https://theme.archives.go.kr/next/koreaOfRecord/postOffice.do)). Their shape then, and which part was which color, are our guess.
+
+**Magpies.** One that calls in the morning means a welcome visitor ([Encyclopedia of Korean Culture](https://encykorea.aks.ac.kr/Article/E0011213)). The last persimmons are left on the tree for them, and are called *kkachibap* ([same](https://encykorea.aks.ac.kr/Article/E0075063)).
+
+**In Bukchon itself:** packed tiled roofs from the air in 1954, and a lane in Gahoe-dong with a plank door, rough stone wall bases and tiled eaves in 1953 ([Seoul city](https://mediahub.seoul.go.kr/archives/1234516)).
+
 ## Names and language
 
 Use **Revised Romanization,** South Korea's official system since 2000. It needs only the 26 plain letters and no marks ([Wikipedia](https://en.wikipedia.org/wiki/Revised_Romanization_of_Korean)), so the game's fonts can already write it. The older system, McCune–Reischauer, needs ŏ and ŭ. Do not mix the two.
@@ -224,7 +255,16 @@ Sources are in the sections above unless given.
 10. **The raccoon dog.** If you meet one, do not feed it or touch it. It lives here too.
 11. **A boy of twelve,** by Korean count, lived in this house until he was made king, in January 1864.
 
-Number 1 is the best. It is about snow, it is a joke, and it is on record.
+Found later, with their sources under "The 1960s":
+
+12. **Box for sale.** The groom's friends, their box and their shout.
+13. **The squid.** A mask against bad spirits.
+14. **Late snack.** Rice cakes and buckwheat jelly, sold by voice.
+15. **Hot potatoes.** Around 1954.
+16. **Sled train.** Linked sleds, and bumpers in town.
+17. **Mind your step.** Burned-out coal crumbled over ice.
+18. **Good news.** A magpie in the morning.
+19. **Magpie food.** The last persimmons.
 
 ## With care
 
@@ -237,21 +277,43 @@ Number 1 is the best. It is about snow, it is a joke, and it is on record.
 - **Crowds and calm.** An empty yard at night with deep snow is our choice.
 - **The building is protected.** Snowballs hit the snow, the tree and the wall top. Nobody climbs on a roof.
 
-## What the scene could show
+## What the scene shows
 
-- **When:** just before closing on a cold, dark evening after a big snow. Later, the moon comes up behind the tree.
-- **Left to right:** pines and the patterned brick wall, the lamp post, the small building with the big gate, the zelkova in its stone ring, the long low building, the guards' house with paper doors. Behind, a few high office windows, dim.
-- **Lights to touch:** the lamp post, the paper windows and doors one by one, the small lamp by the guards' door. Perhaps one red and blue lantern.
-- **Snow to scoop:** the roofs, the tops of the walls, the stone ring, the branches of the zelkova, the pines, the step of the guards' house, the swept heaps, the mailbox.
-- **Surprises:**
-  - somebody in a long padded coat comes out of the guards' house with a flashlight, crosses to the gate and goes in. Snow shows the light on the ground
-  - a raccoon dog or a cat crosses the whole yard, close to the wall, and leaves prints
-  - a magpie shakes snow from the bare tree
-  - snow slides off the tiles and leaves dark stripes
-  - the moon rises
-- **To build:** a two-ball snowman with a crown of leaves, and a row of snow ducks.
-- **Sticker:** a tiled roof with stripes of snow, a paper door glowing under it, and one snow duck on the step.
-- **On the map:** today's little picture of Bukchon has a red and blue lantern between two roofs (`web/map/map.js`). If the lantern goes, change that too.
+- **An open place in Bukchon on a winter night in the 1960s.** The page says so. Three low houses with curved tiled roofs, a gate, a garden wall of patterned brick with tiles on top, roofs climbing a slope, and a rocky hill behind.
+- **Light.** Two red and blue silk lanterns at the gate, papered windows, a small lamp by two doors, a bulb on a wooden pole, the fire in a drum stove, and the lamp on the map board. A tap puts out any of them.
+- **Tiled roofs** curve up at the corners. A tap brings the snow down and leaves the dark rows of tiles.
+- **Things in the lane.** Sauce jars with caps of snow on their stone stand, burned-out coal with some of it crumbled over the snow, a red and blue mailbox, and a bare persimmon tree with the last fruit on it.
+- **Who passes.** The friends of a groom with a box of gifts on one back, a squid mask, and a silk lantern in front. They stop at the gate until it has been opened. A tap, and they hop with joy. A seller with a tray of rice cakes, who stops there too. A child on a homemade sled with another pushing, a neighbor with a lantern, a magpie that comes for the fruit, and a cat.
+- **Made up.** The open place itself, since the lanes are narrow and steep. The two lanterns hung at the gate, the notice board, the map board, the shape of the mailbox, and the plain dark coats.
+- **More snow than in most winters.**
+- **Not shown.** Any real home or lane, national dress, a charcoal face, drink or haggling over money, and any coal fire indoors.
+
+## About text
+
+The link goes to photos of Bukchon on Wikimedia Commons. The text says that people still live in its lanes and like their evenings quiet. It sends nobody there at night.
+
+## Notices
+
+The slips pinned with a round pin are true. The numbers are those under "True notices", with their sources:
+
+| Slip | Where it comes from |
+| --- | --- |
+| Box for sale! | Number 12 |
+| Why the squid? | Number 13 |
+| Late snack | Number 14 |
+| Sled train | Number 16 |
+| Hot potatoes | Number 15 |
+| Mind your step | Number 17 |
+| Snow or medicine? | Number 1 |
+| Magpie food | Number 19 |
+| One small word | Numbers 2 and 4 |
+| Good news | Number 18 |
+
+The taped slips are only for fun: the squid and the cat, and the last sled of the train.
+
+## Sticker
+
+A snowy tiled roof with a magpie on it, papered doors with light behind them, and a silk lantern on each side. It says Bukchon and Seoul, and Bukchon again in Korean, in the open font Gowun Batang.
 
 ## What we could not check
 
@@ -262,13 +324,14 @@ Number 1 is the best. It is about snow, it is a joke, and it is on record.
 - Any cat, magpie or raccoon dog inside this yard.
 - Whether anything private happened to residents this year. We could only search what is open to all.
 
-## Open questions for Robert
+## Questions, and how they were settled
 
-1. **Move from the lanes to Unhyeongung?** *Yes. The lanes have an evening curfew that residents asked for, and there is no level ground.*
-2. **What should the place be called?** It is beside Bukchon, not in the lanes. *"Unhyeongung, by Bukchon". If the list must say Bukchon, the scene's own text should say where it really is.*
-3. **Or Namsangol instead?** It is the one place where we saw red and blue lanterns on old houses, it is open until 8 pm all winter, and nobody lives there. *Only if the lanterns matter more to you than Bukchon. Then confirm the lanterns in late December first.*
-4. **One silk lantern, or none?** *One, by the guards' door, handmade, with a slip that explains it. None is also honest.*
-5. **The sled?** *Drop it here. Use the person with the flashlight, and the raccoon dog. If you want children, a grown-up and a child who set down a row of snow ducks on their way out.*
-6. **Snow ducks as the thing to build?** *Yes. They were a craze in Seoul in January 2021, and they are funny. They need a new tool, so add it to the engine in general terms.*
-7. **Office blocks behind the roofs?** *Yes, two or three, very dim. It makes the place Seoul and not a film set.*
-8. **Who could check this?** *A Korean speaker from Seoul for the slips, and one question to the house itself about its evening lights and its Friday hours in December. You would have to ask. We contact nobody.*
+Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, and that the pictures should show the culture's history more than today's building. So:
+
+1. **Where?** In Bukchon, but in the 1960s and not in any real lane. The evening rule is from 2025, and the page asks for quiet all the same.
+2. **What is it called?** Bukchon, as in the list.
+3. **The silk lanterns:** kept, because the scene is the evening before a wedding.
+4. **The sled:** kept, homemade, as people remember it.
+5. **Snow ducks:** not now. They are from 2021.
+6. **Office blocks:** none, because the scene is set before them.
+7. **Letters:** the slips use only words the fonts can write. The Korean on the sticker is drawn as shapes.

@@ -14,6 +14,7 @@ import { crossing, live, passer, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { bank, dice, lip, ragged } from '../kit/snow.js';
+import { haze } from '../kit/hills.js';
 import { snowman } from '../kit/snowman.js';
 import { block, cap } from '../kit/solid.js';
 import { farSpruce, sift, spruce } from '../kit/trees.js';
@@ -266,11 +267,7 @@ function hills() {
     far.fill(farSpruce(x, y, h, R), '#2c3758', -990 + i / 40, 0, 0.2);
     far.wash(farSpruce(x - 3, y - 8, h * 0.8, R), 'rgba(205,217,246,.42)');
   }
-  // paler toward the foot, where the snow lies open
-  const low = far.a.createLinearGradient(0, 290, 0, 420);
-  low.addColorStop(0, 'rgba(150,164,206,0)');
-  low.addColorStop(1, 'rgba(150,164,206,.75)');
-  far.wash(box(0, 290, 2080, 130), low);
+  haze(far, 290, 0.75);
 }
 
 // Young firs where the open snow ends, to each side of the houses

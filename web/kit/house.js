@@ -426,6 +426,7 @@ export class House extends Thing {
           rows = Array.from({ length: count - 1 }, (_, i) => (i + 1) / count);
         this.crumbs = [
           ...(this.long ? [0, 0.6, 1.2].map(up => [...this.shape.edges[1].slice(1), up]) : []), // the slope behind
+          ...(this.shape.aside || []).flatMap(row => [0.2, 1.1].map(up => [...row, up])),
           [c, er, 0.4],
           [c, er, -0.8], // the icicles
           [b, br, 0.3],

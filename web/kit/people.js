@@ -93,7 +93,7 @@ export function visit(houses, looks, from, { carry, glow = [1.2, 0.6, 0.21], hig
   // The way there goes around whatever house stands in it, or anything in `around`, not through it.
   // It gives up after a few turns, so it cannot go round forever
   const way = (p, q, tries = 3) => {
-    const inTheWay = [...houses, ...around].find(h => {
+    const inTheWay = [...around, ...houses].find(h => {
       const t = (h.z - p.z) / (q.z - p.z),
         x = mix(p.x, q.x, t);
       return t > 0 && t < 1 && x > h.ends[0] - 30 && x < h.ends[1] + 30;

@@ -6,7 +6,8 @@ import { world } from '../engine/world.js';
 import { Actor, live } from './people.js';
 
 // It glides in, sits for a while, and goes on. The snow it lands on slips off.
-//   on    what it sits on, and `at` where that is: across the stage, and how high over the thing's foot
+//   on    what it sits on, and `at` where that is: across the stage, and how high over the thing's foot. If that can move,
+//         keep `at` up to date from `layout`
 //   sits, flies   (sheet, time) draw it, facing right, on a sheet 150 wide and 110 high
 //   tone          how light it is, if not as dark as the other figures. 1 is as painted
 export function lands(on, at, name, sits, flies, tone) {
@@ -40,6 +41,7 @@ export function lands(on, at, name, sits, flies, tone) {
         return true;
       }
       sat += dt;
+      Object.assign(me, { x: at[0], up: at[1], z: on.z + 14 }); // what it sits on moves when the screen is turned
       if (sat < 6) return true;
       gone += dt;
       me.x = at[0] + dir * (40 * gone + 90 * gone * gone);

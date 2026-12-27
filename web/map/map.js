@@ -134,7 +134,7 @@ export const P = [
     1092,
     262,
     'Red and blue silk lanterns',
-    'Children dragging a sled uphill'
+    'Friends with a box of wedding gifts'
   ],
   [
     'ginzan',

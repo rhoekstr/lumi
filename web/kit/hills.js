@@ -84,3 +84,11 @@ export function crag(far, pts, rock, snow, R) {
   });
   return height;
 }
+
+// Paler toward the foot, where the snow lies open. It starts at `y`
+export function haze(far, y, strong = 0.8) {
+  const low = far.a.createLinearGradient(0, y, 0, far.h);
+  low.addColorStop(0, 'rgba(150,164,206,0)');
+  low.addColorStop(1, `rgba(150,164,206,${strong})`);
+  far.wash(box(0, y, far.w, far.h - y), low);
+}

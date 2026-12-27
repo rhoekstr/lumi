@@ -24,7 +24,8 @@ const BUILT = [
   'ushuaia',
   'rothenburg',
   'ginzan',
-  'goreme'
+  'goreme',
+  'bukchon'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
