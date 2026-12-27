@@ -1,6 +1,6 @@
 // Houses with a flat roof of packed earth, seen from a little above, so the top of the roof shows
 import { SNOW } from '../engine/stage.js';
-import { poly } from '../engine/sheet.js';
+import { box, poly } from '../engine/sheet.js';
 import { House } from './house.js';
 import { block, cap } from './solid.js';
 import { dice, lip } from './snow.js';
@@ -90,4 +90,12 @@ export class FlatHouse extends House {
     this.onRoof?.(this.sheet, (u, back = 0) => this.set(u, hh, back), z);
     this.drift(this.roll);
   }
+}
+
+// One of them far away, by itself: `foot` is where it stands, `d` how deep it looks
+export function farFlat(far, x, foot, [w, h, d], color, side, z) {
+  const [left, right, top] = [x - w / 2, x + w / 2, foot - h];
+  far.fill(box(left, top, w, h), color, z, 0, 0.05);
+  far.fill(poly([right, top], [right + d, top - 3], [right + d, foot - 3], [right, foot]), side, z, 0.7, 0);
+  far.fill(poly([left - 2, top + 2], [left + d, top - 5], [right + d + 1, top - 5], [right + 1, top + 2]), '#c3cfea', z + 0.1, 0, 0.8); // prettier-ignore
 }

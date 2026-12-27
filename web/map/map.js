@@ -100,8 +100,8 @@ export const P = [
     -29.8,
     742,
     462,
-    'Paraffin lamps and cooking fires',
-    'Riders wrapped in blankets'
+    'One switch for the whole town, and then the stars',
+    'Friends on their way home from night school'
   ],
   [
     'khovsgol',
@@ -283,7 +283,8 @@ const PIC = {
     win(-21, 6) +
     win(-7, 1) +
     win(7, 5) +
-    glow(22, 7, 9),
+    // a brass lantern with holes
+    `<path d="M18 -7v5M14 0q4 -5 8 0l1.500 3v8l-5.500 5l-5.500 -5v-8z" fill="#eba936" stroke="#7a4a1a" stroke-width="1.200"/><path d="M15.500 5h.1M18 5h.1M20.500 5h.1M16.700 9h.1M19.300 9h.1" stroke="#fff3c0" stroke-width="1.900" stroke-linecap="round"/>`,
   semonkong:
     mt('M-30 4Q-14 -14 0 -6T30 -8V12H-30z', '#7d90ad') +
     [

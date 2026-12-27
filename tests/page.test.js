@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -1022,6 +1022,36 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { brass: true, oven: true, spots: true, back: true, slides: true, walks: true, stands: true, goes: true, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+  test('in Semonkong one bulb takes the whole town with it, the lamp by the door stays lit, and the pony wakes when it is touched', async () => {
+    const { page, faults, close } = await open(null, null, '?place=semonkong', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
+      const bulb = find(parts.glow), lamp = find(parts.shelf), homes = Lumi.things().filter(t => t.shed);
+      tap(bulb.x, bulb.y);
+      wait(40);
+      out.dark = homes.filter(h => h.lit < 0.05).length; out.bulb = bulb.lit < 0.05; out.lamp = lamp.lit > 0.9;
+      tap(lamp.x, lamp.y - 54 * lamp.k);
+      out.douses = lamp.out > 0;
+      find(parts.pole).touch(); wait(90); out.back = homes.every(h => h.lit > 0.9) && bulb.lit > 0.9;
+      const hut = homes.find(h => h.straw && !h.win.length), [x, y] = hut.thatch(0.4, 0);
+      tap(hut.wx(x - hut.ox), hut.y - (hut.oy - y) * hut.k);
+      out.slides = hut.slide > 0;
+      const pony = Lumi.things().find(t => t.awake);
+      tap(pony.x, pony.y - 70 * pony.k);
+      wait(30); out.wakes = pony.awake.up > 0.5; out.shakes = pony.snowy < 0.2;
+      wait(200); out.dozes = pony.awake.up < 0.1;
+      Lumi.fire('students');
+      const [me] = visitors.acts.at(-1).things();
+      wait(60);
+      const walks = me.x; wait(10); out.walks = me.x !== walks;
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { dark: 7, bulb: true, lamp: true, douses: true, back: true, slides: true, wakes: true, shakes: true, dozes: true, walks: true, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

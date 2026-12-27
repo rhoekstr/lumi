@@ -50,3 +50,17 @@ export function round(n, strip) {
     strip(a, b, (a + b) * 0.45);
   }
 }
+
+// Rough stones from the fields, for the face of a wall. `at(along, up)` is a point on it
+export function fieldstone(s, at, wide, high, z, R, colors = ['#8f7a68', '#7d6b5f', '#a08a72', '#86705f']) {
+  for (let v = 2; v < high - 5; v += 13)
+    for (let u = -R(16); u < wide; ) {
+      const long = R(14, 34),
+        [a, b] = [Math.max(1, u), Math.min(wide - 1, u + long - 2.4)];
+      if (b > a + 4) {
+        const [[x0, y1], [x1, y0]] = [at(a, v), at(b, Math.min(high - 1, v + 11))];
+        s.fill(path(`M${x0 + 3} ${y0}H${x1 - 2}Q${x1 + 1} ${(y0 + y1) / 2} ${x1 - 3} ${y1}H${x0 + 2}Q${x0 - 1} ${(y0 + y1) / 2} ${x0 + 3} ${y0}Z`), colors[(R() * 4) | 0], z, R(-0.2, 0.2), R(0, 0.2)); // prettier-ignore
+      }
+      u += long;
+    }
+}

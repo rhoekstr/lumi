@@ -118,9 +118,15 @@ export function candleBox() {
   return s;
 }
 
+// The slips on a notice board, unless a place brings its own
+// prettier-ignore
+const FEW = [
+  [28, 38, 32, 26, -0.04, '#f2e7cf', 3], [66, 37, 28, 34, 0.03, '#e6d2a4', 5], [101, 38, 34, 24, -0.03, '#f4ecda', 3],
+  [27, 71, 30, 32, 0.04, '#eadcc0', 4], [63, 77, 36, 24, -0.05, '#f0dfb4', 3], [105, 69, 28, 34, 0.04, '#f2e7cf', 5]
+];
 // A plank board of notices, to nail to a post by its right edge. Each slip is
 // [x, y, wide, high, how far it is turned, color, lines of writing]
-export function noticeBoard({ wood, back, snow = 11 }, slips) {
+export function noticeBoard({ wood, back, snow = 11 }, slips = FEW) {
   const s = new Sheet(176, 130, { ss: 2.4, snow: 1, side: 10 }),
     roll = dice(29);
   block(s, 14, 26, 136, 92, 9, wood);
@@ -135,5 +141,29 @@ export function noticeBoard({ wood, back, snow = 11 }, slips) {
       s.fill(oval(w / 2, 2.6, 1.9), '#b5382a', 2);
     });
   cap(s, 14, 26, 136, 9, snow, 3, roll);
+  return s;
+}
+// Two posts for it to hang between
+export function boardLegs(color, roll) {
+  const s = new Sheet(190, 190, { ss: 1.7, snow: 1 });
+  for (const x of [16, 150]) block(s, x, 12, 12, 176, 10, color);
+  for (const x of [16, 150]) cap(s, x, 12, 12, 10, 8, 2, roll);
+  return s;
+}
+
+// A wooden pole with a bulb under a tin shade, at (88, 69) on its sheet. `R` is a dice
+export function lampPole(R) {
+  const s = new Sheet(130, 330, { ss: 1.8, snow: 1 });
+  s.fill(poly([30, 326], [33, 10], [42, 10], [46, 326]), '#5b4738', 0, 0.1, 0.1);
+  s.wash(poly([38, 326], [38, 10], [42, 10], [46, 326]), 'rgba(16,12,34,.35)');
+  for (let i = 0; i < 12; i++) s.ink(path(`M${35 + R(0, 7)} ${R(20, 200)}v${R(30, 90)}`), 1, 'rgba(20,12,16,.4)');
+  s.line(path('M38 52Q66 36 88 50'), 4, '#2c2a2e', 3, 0, 0.3);
+  s.fill(path('M66 66Q70 50 88 49Q106 50 110 66Z'), '#54606a', 6, 0, 0.4);
+  s.fill(oval(88, 69, 8, 9), '#8f8a80', 5, 0, 0, '#ffe2a0');
+  s.fill(path('M68 60Q70 44 88 43T108 60Q88 50 68 60Z'), SNOW, 8, 0, 0.8);
+  s.fill(path('M31 12Q30 2 38 2T45 12Z'), SNOW, 4, 0, 0.8);
+  s.fill(box(20, 24, 36, 5, 1), '#4a3a2e', 4, 0, 0.3);
+  for (const x of [24, 52]) s.fill(box(x - 3, 16, 6, 9, 2), '#d8d2c4', 5, 0, 0.3);
+  s.line(path('M20 23H56'), 4, SNOW, 6, 0, 0.8);
   return s;
 }

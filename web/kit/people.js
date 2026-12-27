@@ -25,12 +25,14 @@ export class Actor extends Thing {
   }
 }
 // Someone walking to the right, with their feet at (70, 140). With `look.oneArm` they have no arm on this side, and the
-// place draws it. With `look.hood` the hood of the coat is up, in place of a hat
+// place draws it. With `look.hood` the hood of the coat is up, in place of a hat.
+// `look.skin` is for a darker face than the usual one
 export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
   const st = Math.sin(t * 7),
     bob = Math.abs(Math.cos(t * 7)) * 2.4,
     y = -bob,
     down = look.long ? 18 : 0, // how much longer the coat is
+    [skin, warm] = look.skin ? [look.skin, '#1c0f08'] : ['#d9a17c', '#3a2012'], // a face catches its own lantern
     leg = (a, c) => {
       const kx = 66 + a * 9,
         fx = 66 + a * 19,
@@ -55,8 +57,8 @@ export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
   if (look.long)
     for (let v = 68; v < 116; v += 10) s.ink(path(`M50 ${v + y}Q66 ${v + 5 + y} 82 ${v + y}`), 1.3, 'rgba(0,0,0,.3)'); // quilted
   s.fill(oval(57, 53 + y, 10, 8), look.coatD, 1, -0.3, 0.2); // the hood, down
-  s.fill(oval(68, 40 + y, 12, 13), '#d9a17c', 2, 0.2, 0, '#3a2012'); // a face catches its own lantern
-  s.fill(path(`M79 ${39 + y}q5 3 0 6z`), '#d9a17c', 2, 0.5, 0, '#3a2012');
+  s.fill(oval(68, 40 + y, 12, 13), skin, 2, 0.2, 0, warm);
+  s.fill(path(`M79 ${39 + y}q5 3 0 6z`), skin, 2, 0.5, 0, warm);
   s.wash(oval(75, 38 + y, 1.6), '#20150f');
   s.fill(
     path(`M54 ${54 + y}Q68 ${62 + y} 82 ${53 + y}L82 ${60 + y}Q68 ${68 + y} 54 ${61 + y}Z`),
@@ -211,6 +213,20 @@ export function handsUp() {
     tick(dt) {
       left = Math.max(0, left - dt);
       this.up += ((left > 0 ? 1 : 0) - this.up) * Math.min(1, dt * 6);
+    }
+  };
+}
+
+// `trip` is a crossing whose people stand still while they answer a touch, instead of hurrying on. `hands` is theirs, from
+// `handsUp`
+export function pausing(trip, hands) {
+  const [me] = trip.things();
+  me.touch = me.onhit = hands.raise;
+  return {
+    ...trip,
+    step(t, dt) {
+      hands.tick(dt);
+      return hands.up > 0.3 || trip.step(t, dt);
     }
   };
 }

@@ -2,8 +2,8 @@
 //   x, y        where it passes, if someone touched the sky
 //   low, left   the lowest it may start, and how far along the view at the least, from 0 to 1. For places with high
 //               mountains
-import { Sheet, box } from '../engine/sheet.js';
-import { ease, rnd } from '../engine/stage.js';
+import { Sheet, box, oval } from '../engine/sheet.js';
+import { ease, mix, rnd } from '../engine/stage.js';
 import { draw } from '../engine/draw.js';
 import { world } from '../engine/world.js';
 
@@ -61,4 +61,34 @@ export function northernLights(strength = 1) {
     },
     swells: { odds: 1.6, start: () => ((swell = 1), { step: t => t < 14 }) }
   };
+}
+// The Milky Way, as a sheet for the backdrop: a pale band of light through the points of `line`, with a dark cleft along it
+// and more stars in it than beside it. `wide` is how far it spreads
+export function milkyWay(w, h, line, wide, R) {
+  const s = new Sheet(w, h, { ss: 0.8 }),
+    // a point that far along the band, from 0 to 1, moved off to the side by `off`
+    at = (t, off) => {
+      const f = t * (line.length - 1),
+        i = Math.min(line.length - 2, f | 0),
+        [[ax, ay], [bx, by]] = [line[i], line[i + 1]],
+        long = Math.hypot(bx - ax, by - ay);
+      return [mix(ax, bx, f - i) - ((by - ay) / long) * off, mix(ay, by, f - i) + ((bx - ax) / long) * off];
+    },
+    side = spread => (R(-1, 1) + R(-1, 1)) * spread,
+    // a soft round patch, bright or dark. The band fades out before the edge of the sheet, so no cut shows
+    patch = ([x, y], r, [color, glow], strength) => {
+      if (Math.min(x, y, w - x, h - y) < r) return;
+      for (const [q, rgb] of [[s.a, color], [s.e, glow]]) {
+        const g = q.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${rgb},${strength})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        q.fillStyle = g;
+        q.fill(oval(x, y, r, r));
+      }
+    }; // prettier-ignore
+  const N = 760;
+  for (let i = 0; i < N; i++) patch(at(i / N, side(wide * 0.36)), R(30, 100), ['190,200,240', '128,146,214'], R(0.02, 0.055)); // prettier-ignore
+  for (let i = 0; i < 140; i++) patch(at(i / 140, side(wide * 0.1) + wide * 0.05 * Math.sin(i / 9)), R(8, 34), ['12,15,40', '6,8,24'], R(0.12, 0.34)); // prettier-ignore
+  for (let i = 0; i < 3000; i++) s.fill(oval(...at(R(), side(wide * (i % 2 ? 0.55 : 0.3))), R() ** 5 * 1.6 + 0.5), '#fff', -990, 0, 0, R() < 0.2 ? '#ffe2c0' : '#dfe8ff'); // prettier-ignore
+  return s;
 }

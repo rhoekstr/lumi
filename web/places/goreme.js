@@ -6,16 +6,16 @@ import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
 import { cat } from '../kit/cat.js';
 import { donkey } from '../kit/donkey.js';
-import { FlatHouse } from '../kit/flat.js';
+import { FlatHouse, farFlat } from '../kit/flat.js';
 import { Flame } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { haze, ridge } from '../kit/hills.js';
 import { House, slideOff } from '../kit/house.js';
-import { lantern } from '../kit/lantern.js';
+import { hungLantern, lantern, oilLamp } from '../kit/lantern.js';
 import { owl } from '../kit/owl.js';
-import { crossing, handsUp, live, person, visit } from '../kit/people.js';
-import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
+import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -234,10 +234,8 @@ function valley() {
       foot = Math.min(hill(x) + 4 + near * 34, 214 + near * 14),
       lit = () => R() < 0.4 && far.fill(box(x + R(-6, 6), foot - R(10, 18) - near * 10, 4, 6, 1), '#ffb15a', -940, 0, 0, '#ffb15a'); // prettier-ignore
     if (R() < 0.42) {
-      const [w, h, d] = [R(26, 44) * (0.7 + near * 0.6), R(18, 30) * (0.7 + near * 0.6), R(8, 14)];
-      far.fill(box(x - w / 2, foot - h, w, h), '#8f8792', -960 + i / 4, 0, 0.05);
-      far.fill(poly([x + w / 2, foot - h], [x + w / 2 + d, foot - h - 3], [x + w / 2 + d, foot - 3], [x + w / 2, foot]), '#5d5a72', -960 + i / 4, 0.7, 0); // prettier-ignore
-      far.fill(poly([x - w / 2 - 2, foot - h + 2], [x - w / 2 + d, foot - h - 5], [x + w / 2 + d + 1, foot - h - 5], [x + w / 2 + 1, foot - h + 2]), '#c3cfea', -958 + i / 4, 0, 0.8); // prettier-ignore
+      const size = [R(26, 44) * (0.7 + near * 0.6), R(18, 30) * (0.7 + near * 0.6), R(8, 14)];
+      farFlat(far, x, foot, size, '#8f8792', '#5d5a72', -960 + i / 4);
       lit();
       continue;
     }
@@ -344,29 +342,13 @@ function buildHouses() {
 }
 
 /* ---------- Things in the lane ---------- */
-// A small oil lamp of tin with a glass chimney
-function oilLamp(s, x, y) {
-  const g = s.e.createRadialGradient(x, y - 32, 1, x, y - 34, 26);
-  g.addColorStop(0, '#fff6d8');
-  g.addColorStop(0.4, '#f5b45c');
-  g.addColorStop(1, '#8a5220');
-  s.fill(path(`M${x - 7} ${y - 20}Q${x - 14} ${y - 36} ${x - 5} ${y - 46}V${y - 58}H${x + 5}V${y - 46}Q${x + 14} ${y - 36} ${x + 7} ${y - 20}Z`), '#d9c8a4', 2, 0, 0.1, g); // prettier-ignore
-  s.fill(path(`M${x} ${y - 42}q6 10 0 17q-6 -7 0 -17z`), '#fff', 3, 0, 0, '#fff8e0');
-  s.fill(box(x - 9, y - 21, 18, 6, 2), '#8c6a3a', 4, 0, 0.3);
-  s.fill(path(`M${x - 16} ${y}Q${x - 19} ${y - 15} ${x - 8} ${y - 16}H${x + 8}Q${x + 19} ${y - 15} ${x + 16} ${y}Z`), '#a37c44', 5, 0, 0.2); // prettier-ignore
-  s.ink(oval(x + 20, y - 8, 5), 2.4, '#8c6a3a');
-}
 function buildParts() {
   const R = dice(47);
   {
     const s = (parts.lamp = new Sheet(60, 70, { ss: 2.6 }));
     oilLamp(s, 28, 66);
   }
-  {
-    const s = (parts.hung = new Sheet(64, 104, { ss: 2.4 }));
-    lantern(s, 32, 62);
-    s.ink(path('M32 11V4'), 2.4, '#2a2624');
-  }
+  parts.hung = hungLantern();
   {
     // on an iron arm from a wall
     const s = (parts.bracket = new Sheet(96, 124, { ss: 2.2, snow: 1 }));
@@ -426,16 +408,8 @@ function buildParts() {
     s.fill(box(33, 95, 26, 3, 1), '#f3c84a', 7, 0, 0.5);
     s.fill(path('M46 4Q56 18 66 34Q74 46 86 56Q74 61 64 54Q52 62 42 54Q30 62 22 55Q12 60 6 56Q22 44 28 32Q38 14 46 4Z'), SNOW, 9, 0, 0.7); // prettier-ignore
   }
-  // prettier-ignore
-  parts.board = noticeBoard({ wood: '#5b3f2e', back: '#94795a', snow: 9 }, [
-    [28, 38, 32, 26, -0.04, '#f2e7cf', 3], [66, 37, 28, 34, 0.03, '#e6d2a4', 5], [101, 38, 34, 24, -0.03, '#f4ecda', 3],
-    [27, 71, 30, 32, 0.04, '#eadcc0', 4], [63, 77, 36, 24, -0.05, '#f0dfb4', 3], [105, 69, 28, 34, 0.04, '#f2e7cf', 5]
-  ]);
-  {
-    const s = (parts.legs = new Sheet(190, 190, { ss: 1.7, snow: 1 }));
-    for (const x of [16, 150]) block(s, x, 12, 12, 176, 10, '#4d3628');
-    for (const x of [16, 150]) cap(s, x, 12, 12, 10, 8, 2, R);
-  }
+  parts.board = noticeBoard({ wood: '#5b3f2e', back: '#94795a', snow: 9 });
+  parts.legs = boardLegs('#4d3628', R);
   {
     // split logs, stacked with their ends toward us
     const s = (parts.pile = new Sheet(230, 120, { ss: 1.8, snow: 1, side: 10 }));
@@ -582,17 +556,8 @@ function loaded() {
       s.fill(path(`M32 ${y - 8}Q50 ${y - 20} 70 ${y - 17}T102 ${y - 8}Q84 ${y - 4} 66 ${y - 8}T32 ${y - 8}Z`), SNOW, 13, 0, 0.7);
       s.ink(path(`M${halter}Q${(halter[0] + 208) / 2} ${Math.max(halter[1], 95) + 14} ${218 + 14 * st} 97`), 2.2, '#8c6b4c');
       s.through([1, 0, 0, 1, 160, 6], () => person(s, step, look));
-    },
-    trip = crossing({ sheet: s, paint, z: -130, k: 0.94, speed: 42, hitW: 130, hitH: 120, tracks: [], steps: [[-80, 2.4], [70, 4]], lamp: [262, 44], glow: [1.3, 0.68, 0.25], reach: 270, tone: 0.45 }), // prettier-ignore
-    [me] = trip.things();
-  me.touch = me.onhit = stop.raise;
-  return {
-    ...trip,
-    step(t, dt) {
-      stop.tick(dt);
-      return stop.up > 0.3 || trip.step(t, dt);
-    }
-  };
+    };
+  return pausing(crossing({ sheet: s, paint, z: -130, k: 0.94, speed: 42, hitW: 130, hitH: 120, tracks: [], steps: [[-80, 2.4], [70, 4]], lamp: [262, 44], glow: [1.3, 0.68, 0.25], reach: 270, tone: 0.45 }), stop); // prettier-ignore
 }
 // The small owl that lives in holes in the rock here. Its eyes are yellow
 const LITTLE = { body: '#a08a72', face: '#8f7a66', ring: '#cfc0aa', eye: '#f0c23c', pupil: '#17110d', wing: ['#7d6a58', '#8d7a67'], tone: 1.2 }; // prettier-ignore

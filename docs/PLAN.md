@@ -2,7 +2,7 @@
 
 The PRD says what Lumi should be. This says what to do next, in order. Tick things off here as they land, and stop at the end of each step to show Robert.
 
-**Now: Step 4, the last four places.** Lumi launched on December 27, 2026 with eleven, and Rothenburg, Ginzan Onsen, Göreme, Bukchon and Imlil were added the same day. A few checks are left over from the earlier steps.
+**Now: Step 4, the last three places.** Lumi launched on December 27, 2026 with eleven, and Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil and Semonkong were added the same day. A few checks are left over from the earlier steps.
 
 ## Waiting for Robert
 
@@ -105,24 +105,25 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Inari, before the shared kit | 57 KB | 14 KB | 3 KB |
 | Inari now | 20 KB | 14 KB | 3 KB |
 | Xuexiang | 25 KB | 17 KB | 3 KB |
-| York | 32 KB | 10 KB | 3 KB |
+| York | 31 KB | 10 KB | 3 KB |
 | Woodstock | 25 KB | 12 KB | 3 KB |
 | Khövsgöl | 29 KB | 15 KB | 3 KB |
 | Reine | 22 KB | 13 KB | 3 KB |
 | Wengen | 24 KB | 14 KB | 2 KB |
-| Québec City | 36 KB | 8 KB | 3 KB |
+| Québec City | 37 KB | 8 KB | 3 KB |
 | Zakopane | 21 KB | 8 KB | 3 KB |
 | Ilulissat | 25 KB | 7 KB | 3 KB |
 | Ushuaia | 29 KB | 7 KB | 3 KB |
 | Rothenburg | 36 KB | 12 KB | 3 KB |
 | Ginzan Onsen | 39 KB | 17 KB | 2 KB |
-| Göreme | 30 KB | 8 KB | 3 KB |
-| Bukchon | 27 KB | 14 KB | 3 KB |
-| Imlil | 22 KB | 9 KB | 3 KB |
+| Göreme | 28 KB | 8 KB | 3 KB |
+| Bukchon | 26 KB | 14 KB | 3 KB |
+| Imlil | 20 KB | 9 KB | 3 KB |
+| Semonkong | 24 KB | 11 KB | 3 KB |
 
-- The kit is 117 KB, and every place uses most of it.
+- The kit is 129 KB, and every place uses most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the lamplighter, the cab and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the sledges with torches. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat. For Ushuaia it was the mountains, the town on its hill, the port, the two houses with the tower, the lamp, the bench, the mailbox, the house on sledges and the heron. For Rothenburg it was the four old houses and the town wall, the iron lanterns, the stone wall, the mailbox, the bench, the watchman, the child with a sledge and the cat. For Ginzan Onsen it was the street of inns in perspective, the river with its bridges, the two inns that face us, the gas lamps, the railing, the round mailbox, the foot bath with its steam, the roof over the board, the umbrella, the snow pusher and the raccoon dog. For Göreme it was the two cones of rock with their rooms, the dovecote and its pigeon, the stone houses, the pillar with its oil lamp, the wall, the mailbox, the jars, the roof roller and the town on the slope. For Bukchon it was the gate with its silk lanterns, the patterned wall, the sauce jars, the drum stove, the burned-out coal, the wooden pole, the mailbox, the persimmon tree, the friends with their box, the seller, the sled and the magpie. For Imlil it was the brass lantern with its spots of light, the oven, the stone wall, the jars, the village on its slope and the mule.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the lamplighter, the cab and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the sledges with torches. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat. For Ushuaia it was the mountains, the town on its hill, the port, the two houses with the tower, the lamp, the bench, the mailbox, the house on sledges and the heron. For Rothenburg it was the four old houses and the town wall, the iron lanterns, the stone wall, the mailbox, the bench, the watchman, the child with a sledge and the cat. For Ginzan Onsen it was the street of inns in perspective, the river with its bridges, the two inns that face us, the gas lamps, the railing, the round mailbox, the foot bath with its steam, the roof over the board, the umbrella, the snow pusher and the raccoon dog. For Göreme it was the two cones of rock with their rooms, the dovecote and its pigeon, the stone houses, the pillar with its oil lamp, the wall, the mailbox, the jars, the roof roller and the town on the slope. For Bukchon it was the gate with its silk lanterns, the patterned wall, the sauce jars, the drum stove, the burned-out coal, the wooden pole, the mailbox, the persimmon tree, the friends with their box, the seller, the sled and the magpie. For Imlil it was the brass lantern with its spots of light, the oven, the stone wall, the jars, the village on its slope and the mule. For Semonkong it was the tin roofs with their stones, the pot, the paraffin lamp, the mailbox, the pony, the two walkers and the rider.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So research comes first, for several places at once, and then the places are drawn one at a time.
 
@@ -152,7 +153,8 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [ ] Start over, or say so, when an engine or page file arrives but does not fit the rest, as can happen for ten minutes after a push. Places and the kit do this already, also when a kit file has every name but does something else, and a missing file gets a message. Needed before a push that renames what one engine or page file takes from another.
 - [x] Bukchon: research, scene, notice board, sticker, both layouts, and curved tiled roofs for other places to use
 - [x] Imlil: research, scene, notice board, sticker, both layouts, and snowy peaks and a hood for other places to use
-- [ ] The other 4, one at a time: Semonkong, Namche Bazaar, Suzdal and Srinagar
+- [x] Semonkong: research, scene, notice board, sticker, both layouts, and round thatched houses and the Milky Way for other places to use
+- [ ] The other 3, one at a time: Namche Bazaar, Suzdal and Srinagar
 
 ## Step 5. Music and sound
 

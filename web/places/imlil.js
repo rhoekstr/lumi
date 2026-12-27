@@ -1,23 +1,23 @@
 // A village on its slope in the High Atlas, on a winter evening before the electric light came. Everything special to this
 // place lives here.
-import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
+import { Sheet, box, oval, path } from '../engine/sheet.js';
 import { SNOW, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
 import { cat } from '../kit/cat.js';
 import { donkey } from '../kit/donkey.js';
-import { FlatHouse } from '../kit/flat.js';
+import { FlatHouse, farFlat } from '../kit/flat.js';
 import { Flame } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { haze, peaks, ridge } from '../kit/hills.js';
 import { slideOff } from '../kit/house.js';
-import { lantern } from '../kit/lantern.js';
-import { crossing, handsUp, live, person, visit } from '../kit/people.js';
-import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { hungLantern, lantern } from '../kit/lantern.js';
+import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
+import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
-import { block, cap, round } from '../kit/solid.js';
+import { block, cap, fieldstone, round } from '../kit/solid.js';
 import { dice, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { birch, sift } from '../kit/trees.js';
@@ -72,9 +72,7 @@ function valley() {
     const near = 0.7 + ((foot - 140) / 200) * 0.6,
       [w, h, d] = [R(34, 62) * near, R(22, 46) * near, R(10, 16)],
       z = -960 + i / 4;
-    far.fill(box(x - w / 2, foot - h, w, h), ['#8d6f6c', '#94786a', '#7c6462', '#9b7f74'][i % 4], z, 0, 0.05);
-    far.fill(poly([x + w / 2, foot - h], [x + w / 2 + d, foot - h - 3], [x + w / 2 + d, foot - 3], [x + w / 2, foot]), '#54496a', z, 0.7, 0); // prettier-ignore
-    far.fill(poly([x - w / 2 - 2, foot - h + 2], [x - w / 2 + d, foot - h - 5], [x + w / 2 + d + 1, foot - h - 5], [x + w / 2 + 1, foot - h + 2]), '#c3cfea', z + 0.1, 0, 0.8); // prettier-ignore
+    farFlat(far, x, foot, [w, h, d], ['#8d6f6c', '#94786a', '#7c6462', '#9b7f74'][i % 4], '#54496a', z);
     for (let u = x - w / 2 + 7; u < x + w / 2 - 6; u += 13) far.fill(box(u, foot - h * 0.66, 4.5, 6, 0.5), R() < 0.3 ? '#ffb15a' : '#3a3048', z + 0.2, 0, 0, R() < 0.3 && '#ffb15a'); // prettier-ignore
   });
   haze(far, 330);
@@ -91,19 +89,6 @@ function plaster(s, at, wide, high, z, R) {
     const [x, y] = at(R(20, wide - 20), R(30, high - 10));
     s.ink(path(`M${x} ${y}q${R(-8, 8)} ${R(6, 12)} ${R(-6, 6)} ${R(14, 24)}`), 1, 'rgba(50,20,18,.22)');
   }
-}
-// Rough stones from the fields, laid in earth
-function fieldstone(s, at, wide, high, z, R) {
-  for (let v = 2; v < high - 5; v += 13)
-    for (let u = -R(16); u < wide; ) {
-      const long = R(14, 34),
-        [a, b] = [Math.max(1, u), Math.min(wide - 1, u + long - 2.4)];
-      if (b > a + 4) {
-        const [[x0, y1], [x1, y0]] = [at(a, v), at(b, Math.min(high - 1, v + 11))];
-        s.fill(path(`M${x0 + 3} ${y0}H${x1 - 2}Q${x1 + 1} ${(y0 + y1) / 2} ${x1 - 3} ${y1}H${x0 + 2}Q${x0 - 1} ${(y0 + y1) / 2} ${x0 + 3} ${y0}Z`), ['#8f7a68', '#7d6b5f', '#a08a72', '#86705f'][(R() * 4) | 0], z, R(-0.2, 0.2), R(0, 0.2)); // prettier-ignore
-      }
-      u += long;
-    }
 }
 // Brushwood laid along the edge of a roof, under the earth, so that the rain drips clear of the wall
 function brushEdge(s, at, wide, high, z) {
@@ -186,11 +171,7 @@ function spotSheet() {
 }
 function buildParts() {
   const R = dice(29);
-  {
-    const s = (parts.hung = new Sheet(64, 104, { ss: 2.4 }));
-    lantern(s, 32, 62);
-    s.ink(path('M32 11V4'), 2.4, '#2a2624');
-  }
+  parts.hung = hungLantern();
   {
     const s = (parts.bracket = new Sheet(96, 124, { ss: 2.2, snow: 1 }));
     lantern(s, 56, 74, 0.9);
@@ -270,16 +251,8 @@ function buildParts() {
     s.fill(oval(50, 82, 2.2), '#6b4712', 4);
     cap(s, 14, 34, 50, 14, 14, 4, R);
   }
-  // prettier-ignore
-  parts.board = noticeBoard({ wood: '#5b3f2e', back: '#a08058', snow: 9 }, [
-    [28, 38, 32, 26, -0.04, '#f2e7cf', 3], [66, 37, 28, 34, 0.03, '#e6d2a4', 5], [101, 38, 34, 24, -0.03, '#f4ecda', 3],
-    [27, 71, 30, 32, 0.04, '#eadcc0', 4], [63, 77, 36, 24, -0.05, '#f0dfb4', 3], [105, 69, 28, 34, 0.04, '#f2e7cf', 5]
-  ]);
-  {
-    const s = (parts.legs = new Sheet(190, 190, { ss: 1.7, snow: 1 }));
-    for (const x of [16, 150]) block(s, x, 12, 12, 176, 10, '#4d3628');
-    for (const x of [16, 150]) cap(s, x, 12, 12, 10, 8, 2, R);
-  }
+  parts.board = noticeBoard({ wood: '#5b3f2e', back: '#a08058', snow: 9 });
+  parts.legs = boardLegs('#4d3628', R);
   parts.sign = mapBoard({ post: '#4d3628', wood: '#7d5a40', snow: 14 });
   Object.assign(parts, snowman());
 }
@@ -335,8 +308,8 @@ function build() {
 /* ---------- Visitors ---------- */
 // Plain wool. The first two have the hood up, and one of them leads the mule
 const LOOKS = [
-  { long: 1, hood: 1, coat: '#6b543f', coatD: '#523f2f', mitten: '#8c5a3a', scarf: '#c9b48c', hat: '#6b543f', trouser: '#2c2624' }, // prettier-ignore
-  { long: 1, hood: 1, coat: '#8a7f70', coatD: '#6c6257', mitten: '#7a4a34', scarf: '#8c3f34', hat: '#8a7f70', trouser: '#2f2a28' }, // prettier-ignore
+  { long: 1, hood: 1, coat: '#6b543f', coatD: '#523f2f', mitten: '#8c5a3a', scarf: '#c9b48c', trouser: '#2c2624' }, // prettier-ignore
+  { long: 1, hood: 1, coat: '#8a7f70', coatD: '#6c6257', mitten: '#7a4a34', scarf: '#8c3f34', trouser: '#2f2a28' }, // prettier-ignore
   { long: 1, coat: '#7a3f46', coatD: '#5e3036', mitten: '#d8cfba', scarf: '#d9a44a', hat: '#c9a24a', trouser: '#2a262e' }, // prettier-ignore
   { coat: '#3f5a66', coatD: '#30454f', mitten: '#c9a24a', scarf: '#d8cfba', hat: '#7a4632', trouser: '#2a2a30' }
 ];
@@ -361,17 +334,8 @@ function mule() {
       halter = [24 + halter[0] * k, 164 - (144 - halter[1]) * k];
       s.ink(path(`M${halter}Q${(halter[0] + 236) / 2} ${Math.max(halter[1], 105) + 16} ${248 + 14 * st} 117`), 2.2, '#c9b48c'); // prettier-ignore
       s.through([1, 0, 0, 1, 190, 26], () => person(s, step, look));
-    },
-    trip = crossing({ sheet: s, paint, z: -130, k: 0.94, speed: 42, hitW: 140, hitH: 130, tracks: [], steps: [[-90, 2.6], [76, 4]], lamp: [292, 44], glow: [1.3, 0.68, 0.25], reach: 270, tone: 0.5 }), // prettier-ignore
-    [me] = trip.things();
-  me.touch = me.onhit = stop.raise;
-  return {
-    ...trip,
-    step(t, dt) {
-      stop.tick(dt);
-      return stop.up > 0.3 || trip.step(t, dt);
-    }
-  };
+    };
+  return pausing(crossing({ sheet: s, paint, z: -130, k: 0.94, speed: 42, hitW: 140, hitH: 130, tracks: [], steps: [[-90, 2.6], [76, 4]], lamp: [292, 44], glow: [1.3, 0.68, 0.25], reach: 270, tone: 0.5 }), stop); // prettier-ignore
 }
 
 /* ---------- The sticker, a mule and its driver under a brass lantern ---------- */

@@ -9,8 +9,8 @@ import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
-import { crossing, handsUp, live, person, visit } from '../kit/people.js';
-import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
+import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -550,12 +550,7 @@ function buildParts() {
     [27, 37, 30, 28, 0.04, '#f6f0e2', 4], [62, 36, 36, 22, -0.03, '#f0dfb4', 2], [103, 38, 32, 32, 0.05, '#e7ddc8', 5],
     [28, 70, 38, 24, -0.05, '#ecd591', 3], [72, 63, 24, 38, 0.03, '#f6f0e2', 5], [104, 75, 30, 26, -0.04, '#e2d8c6', 3]
   ]);
-  {
-    // the two posts the board hangs between
-    const s = (parts.legs = new Sheet(190, 190, { ss: 1.7, snow: 1 }));
-    for (const x of [16, 150]) block(s, x, 12, 12, 176, 10, '#4a332a');
-    for (const x of [16, 150]) cap(s, x, 12, 12, 10, 8, 2, R);
-  }
+  parts.legs = boardLegs('#4a332a', R);
   Object.assign(parts, snowman());
 }
 
@@ -659,16 +654,7 @@ function watchman() {
       }
     });
   };
-  const trip = crossing({ sheet: s, paint, z: 40, k: 1, speed: 44, hitW: 44, hitH: 150, tracks: [], steps: [[-8, 4]], lamp: [139, 44], glow: [1.05, 0.56, 0.2], reach: 270, tone: 0.3 }), // prettier-ignore
-    [me] = trip.things();
-  me.touch = me.onhit = hands.raise;
-  return {
-    ...trip,
-    step(t, dt) {
-      hands.tick(dt);
-      return hands.up > 0.3 || trip.step(t, dt); // he stands still to blow
-    }
-  };
+  return pausing(crossing({ sheet: s, paint, z: 40, k: 1, speed: 44, hitW: 44, hitH: 150, tracks: [], steps: [[-8, 4]], lamp: [139, 44], glow: [1.05, 0.56, 0.2], reach: 270, tone: 0.3 }), hands); // prettier-ignore
 }
 // A child with a sledge on a rope, on the way home
 function sledge() {

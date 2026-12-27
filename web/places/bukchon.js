@@ -14,8 +14,8 @@ import { haze, ridge } from '../kit/hills.js';
 import { slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { lands } from '../kit/owl.js';
-import { crossing, handsUp, live, person, visit } from '../kit/people.js';
-import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
+import { lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -146,21 +146,7 @@ function buildParts() {
     for (const y of [32, 57, 82]) s.fill(box(12, y, 40, 3), WOOD, 3, 0, 0.2);
     s.ink(path('M32 32V6'), 2.4, '#2a2624');
   }
-  {
-    // a wooden pole with a bulb under a tin shade
-    const s = (parts.pole = new Sheet(130, 330, { ss: 1.8, snow: 1 }));
-    s.fill(poly([30, 326], [33, 10], [42, 10], [46, 326]), '#5b4738', 0, 0.1, 0.1);
-    s.wash(poly([38, 326], [38, 10], [42, 10], [46, 326]), 'rgba(16,12,34,.35)');
-    for (let i = 0; i < 12; i++) s.ink(path(`M${35 + R(0, 7)} ${R(20, 200)}v${R(30, 90)}`), 1, 'rgba(20,12,16,.4)');
-    s.line(path('M38 52Q66 36 88 50'), 4, '#2c2a2e', 3, 0, 0.3);
-    s.fill(path('M66 66Q70 50 88 49Q106 50 110 66Z'), '#54606a', 6, 0, 0.4);
-    s.fill(oval(88, 69, 8, 9), '#ffe9b0', 5, 0, 0, '#ffe2a0');
-    s.fill(path('M68 60Q70 44 88 43T108 60Q88 50 68 60Z'), SNOW, 8, 0, 0.8);
-    s.fill(path('M31 12Q30 2 38 2T45 12Z'), SNOW, 4, 0, 0.8);
-    s.fill(box(20, 24, 36, 5, 1), '#4a3a2e', 4, 0, 0.3);
-    for (const x of [24, 52]) s.fill(box(x - 3, 16, 6, 9, 2), '#d8d2c4', 5, 0, 0.3);
-    s.line(path('M20 23H56'), 4, SNOW, 6, 0, 0.8);
-  }
+  parts.pole = lampPole(R);
   {
     // jars on their low stone stand
     const s = (parts.jars = new Sheet(270, 170, { ss: 1.9, snow: 1, side: 10 }));
@@ -205,11 +191,7 @@ function buildParts() {
     s.ink(box(22, 70, 32, 28, 3), 1.6, 'rgba(10,20,60,.6)');
     s.fill(path('M10 26Q12 6 38 5Q64 6 73 22Q62 18 54 22Q42 17 32 22Q20 19 10 26Z'), SNOW, 6, 0, 0.75);
   }
-  // prettier-ignore
-  parts.board = noticeBoard({ wood: WOOD, back: '#a58a66', snow: 9 }, [
-    [28, 38, 32, 26, -0.04, '#f2e7cf', 3], [66, 37, 28, 34, 0.03, '#e6d2a4', 5], [101, 38, 34, 24, -0.03, '#f4ecda', 3],
-    [27, 71, 30, 32, 0.04, '#eadcc0', 4], [63, 77, 36, 24, -0.05, '#f0dfb4', 3], [105, 69, 28, 34, 0.04, '#f2e7cf', 5]
-  ]);
+  parts.board = noticeBoard({ wood: WOOD, back: '#a58a66', snow: 9 });
   {
     // its legs, and the small tiled roof over it
     const s = (parts.legs = new Sheet(260, 260, { ss: 1.7, snow: 1 }));
@@ -333,36 +315,27 @@ function giftBox() {
     [bearer, ahead, behind] = LOOKS,
     call = callAt(houses[3], 118);
   const paint = t => {
-      const step = call.still || stop.up > 0.4 ? 0 : t,
-        cheer = 10 * stop.up,
-        one = (x, look, late, carry) => s.through([1, 0, 0, 1, x, 14 - cheer * Math.abs(Math.sin(t * 9 + late))], () => person(s, step + late, look, carry)); // prettier-ignore
-      one(0, behind, 0.4, () => {});
-      // the box, in a wrapping cloth gathered on top, on a band across the shoulders
-      s.through([1, 0, 0, 1, 118, 14], () => {
-        s.fill(box(16, 56, 42, 40, 3), RED, 3, 0, 0.1);
-        s.wash(poly([16, 96], [58, 96], [58, 80]), 'rgba(60,8,20,.35)');
-        s.fill(path('M26 46Q30 40 37 44Q44 40 49 46L42 57H32Z'), '#ef6a50', 4, 0, 0.5);
-        s.fill(box(31, 52, 13, 6, 1), '#efe8d8', 5, 0, 0.2);
-        s.line(path('M22 60Q50 48 66 62M24 92Q52 96 68 84'), 4, '#efe8d8', 12, 0, 0.3);
-      });
-      one(118, bearer, 0, () => {});
-      squid(s, 118 + 73, 14 + 42);
-      one(236, ahead, 0.8, (x, y, sheet) => silk(sheet, x + 3, y + 8, 0.5));
-    },
-    trip = crossing({
-      from: { x: world.view.x - 225, dir: 1 }, sheet: s, paint, z: -120, k: 0.92, speed: 38, hitW: 190, hitH: 120, tracks: [], tone: 0.5, // prettier-ignore
-      steps: [[-130, 4], [-12, 4], [106, 4]], lamp: [338, 44], glow: [0.8, 0.4, 0.24], reach: 230,
-      stop: call
-    }), // prettier-ignore
-    [me] = trip.things();
-  me.touch = me.onhit = stop.raise;
-  return {
-    ...trip,
-    step(t, dt) {
-      stop.tick(dt);
-      return stop.up > 0.3 || trip.step(t, dt);
-    }
+    const step = call.still || stop.up > 0.4 ? 0 : t,
+      cheer = 10 * stop.up,
+      one = (x, look, late, carry) => s.through([1, 0, 0, 1, x, 14 - cheer * Math.abs(Math.sin(t * 9 + late))], () => person(s, step + late, look, carry)); // prettier-ignore
+    one(0, behind, 0.4, () => {});
+    // the box, in a wrapping cloth gathered on top, on a band across the shoulders
+    s.through([1, 0, 0, 1, 118, 14], () => {
+      s.fill(box(16, 56, 42, 40, 3), RED, 3, 0, 0.1);
+      s.wash(poly([16, 96], [58, 96], [58, 80]), 'rgba(60,8,20,.35)');
+      s.fill(path('M26 46Q30 40 37 44Q44 40 49 46L42 57H32Z'), '#ef6a50', 4, 0, 0.5);
+      s.fill(box(31, 52, 13, 6, 1), '#efe8d8', 5, 0, 0.2);
+      s.line(path('M22 60Q50 48 66 62M24 92Q52 96 68 84'), 4, '#efe8d8', 12, 0, 0.3);
+    });
+    one(118, bearer, 0, () => {});
+    squid(s, 118 + 73, 14 + 42);
+    one(236, ahead, 0.8, (x, y, sheet) => silk(sheet, x + 3, y + 8, 0.5));
   };
+  return pausing(crossing({
+    from: { x: world.view.x - 225, dir: 1 }, sheet: s, paint, z: -120, k: 0.92, speed: 38, hitW: 190, hitH: 120, tracks: [], tone: 0.5, // prettier-ignore
+    steps: [[-130, 4], [-12, 4], [106, 4]], lamp: [338, 44], glow: [0.8, 0.4, 0.24], reach: 230,
+    stop: call
+  }), stop); // prettier-ignore
 }
 // A dried squid with two holes to look through, worn as a mask
 function squid(s, x, y) {

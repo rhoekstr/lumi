@@ -396,7 +396,7 @@ export class House extends Thing {
     this.open = Math.max(this.ajar || 0, ease(Math.min(1, 1.6 - this.peek, this.peek) * 1.4) * 0.6); // ajar: a neighbor is at the door
     if (this.dark > 0) {
       this.dark -= dt;
-      this.lit = Math.max(0.03, this.lit - dt * 5);
+      this.lit = Math.max(0, this.lit - dt * 5);
     } else this.lit = Math.min(1, this.lit + dt * 0.8);
     this.em = 2.3 * this.lit;
     if (this.slide > 0) {
@@ -475,7 +475,7 @@ export class House extends Thing {
         flip: this.flip,
         sz: this.z,
         clip: 1,
-        em: 2.2 * Math.min(1, this.open * 2)
+        em: 2.2 * Math.min(1, this.open * 2) * this.lit
       });
     }
     if (!this.ch0) return; // not every house has a chimney
@@ -497,13 +497,14 @@ export class House extends Thing {
           q === this.win[0] && this.z > -400 ? 1 : 0
         );
     }
-    if (this.open > 0.02)
+    const door = this.open * this.lit;
+    if (door > 0.02)
       add(
         this.wx(this.door + 23),
         44 * this.k,
         this.z + 8,
         230 * this.k,
-        [3 * this.open, 1.5 * this.open, 0.55 * this.open],
+        [3 * door, 1.5 * door, 0.55 * door],
         24 * this.k
       );
   }

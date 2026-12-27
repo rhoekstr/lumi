@@ -11,6 +11,7 @@ import { ridge } from '../kit/hills.js';
 import { House, boarded, slideOff } from '../kit/house.js';
 import { crossing, live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
+import { RoundHouse } from '../kit/roundhouse.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -111,9 +112,8 @@ function hills() {
 }
 
 /* ---------- The ger ---------- */
-const FELT = 0.0875; // how far a level ring bends toward us, as a share of its width
 // A ger is round, so it has no side wall. Felt lets no light through: it shows only at the door and the ring in the roof
-class Ger extends House {
+class Ger extends RoundHouse {
   constructor(o) {
     super({
       w: 330,
@@ -126,19 +126,6 @@ class Ger extends House {
       col: { door: '#c9642c', trim: '#a34a20', felt: '#d8d4ca' },
       ...o
     });
-  }
-  // a point on a level ring: its radius, its height, and how far around to the right it is
-  ring(r, v, a) {
-    return this.pt(this.w / 2 + r * Math.sin(a), v - r * FELT * Math.cos(a));
-  }
-  // a band around it, from one ring to another
-  band(s, [r1, v1], [r2, v2], color, z, up, glow) {
-    const N = 44;
-    for (let i = 0; i < N; i++) {
-      const a = ((i - 0.3) / N - 0.5) * Math.PI,
-        b = ((i + 1.3) / N - 0.5) * Math.PI;
-      s.fill(poly(this.ring(r1, v1, a), this.ring(r1, v1, b), this.ring(r2, v2, b), this.ring(r2, v2, a)), color, z, Math.sin((a + b) / 2) * 0.85, up, glow); // prettier-ignore
-    }
   }
   rope(s, r, v, wide, color) {
     const at = [];

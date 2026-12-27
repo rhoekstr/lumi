@@ -19,7 +19,7 @@ export class Flame extends Thing {
   }
   tick(dt) {
     this.out = Math.max(0, this.out - dt);
-    this.lit = clamp(this.lit + (this.out > 0 ? -7 : 0.9) * dt, 0.02, 1);
+    this.lit = clamp(this.lit + (this.out > 0 ? -7 : 0.9) * dt, 0, 1);
     this.em = this.bright * this.lit;
   }
   lights(add, fl) {
@@ -39,7 +39,7 @@ export class Flame extends Thing {
 export function relight(dt, all) {
   for (const [t, em] of all) {
     if (t.out > 0) t.out = Math.max(0, t.out - dt);
-    t.em = clamp((t.em ?? em) + (t.out ? -dt * 9 : dt * 2), 0.05, em);
+    t.em = clamp((t.em ?? em) + (t.out ? -dt * 9 : dt * 2), 0, em);
     t.lit = t.em / em;
   }
 }

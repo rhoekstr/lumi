@@ -26,7 +26,8 @@ const BUILT = [
   'ginzan',
   'goreme',
   'bukchon',
-  'imlil'
+  'imlil',
+  'semonkong'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),

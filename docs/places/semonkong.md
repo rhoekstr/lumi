@@ -4,6 +4,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. Many pages 
 
 ## In short
 
+- **Settled:** draw it now, with its electric windows, one switch for the whole town, a pot over embers, and grown-ups on their way home. See the end. Where older advice below differs, on waiting, the huts, the blanket, the fire, the rider or a local reader, "What the scene shows" is what we did.
 - **Wait, for now.** The snow, the light and the walkers are well supported. But murder cases in this same small town were reopened in March 2026, and we found no outcome. It is safe to sketch. We suggest not launching it until that news has been checked again and someone from Semonkong has read the scene.
 - **The lamps: mostly electric.** The town has had its own power, switched off every night at ten. That is a better story than paraffin, if it is still true. Paraffin lamps are real too, in one home or two.
 - **Cooking fires: not outdoors at nine on a snowy night.** We found no source for that.
@@ -180,31 +181,15 @@ Lesotho and South Africa spell the same language differently. **Use Lesotho's sp
 
 **Snow play.** We found nothing on snowmen in Semonkong, for or against.
 
-## True notices
+## What the scene shows
 
-Sources are in the sections above.
-
-1. It is July. This is the middle of winter. ("Sky")
-2. *Lehloa:* snow. Two lessons in one evening: the word, and the cold feet. ("Names and language")
-3. The town's lights go out at ten. The stars stay on. ("Lamps and light". **Check that it is still so**)
-4. Night school, every weeknight. The room is full by eight. The oldest student is 55. ("What could cross at night")
-5. Some students walk two hours to class. Then they walk home. ("What could cross at night")
-6. Semonkong means "Place of Smoke". It is not smoke. It is the waterfall. ("Names and language". That the smoke is spray is general knowledge)
-7. The falls: 192 meters, in one go. ("Which spot")
-8. Horse races, last Saturday of each winter month, unless there has been heavy snow. The jockey is usually the owner. ([Lodge](https://www.semonkonglodge.com/horse-racing-in-lesotho/))
-9. A Basotho pony is never taller than 147 centimeters. It does not wish to discuss it. ("What could cross at night")
-10. Snow comes three or four times in a normal winter. It is seldom this deep. ("Snow, cold and wind")
-11. *Naleli* is one star. *Linaleli* are many. Tonight you need the second word. ("Names and language")
-
-**Spare, if a Mosotho reader likes it:** The Southern Cross is behind you. In old Sotho stories it is part of a group of giraffes.
-
-## What the scene could show
-
-- **View.** A still July night after snow, looking east over open white ground. A low stone house with an orange lamp by its door. A long row with several doors and small lit windows. A bigger house under a four-sided metal roof, one round hut at the side, a dark conifer. Smooth white hills with one pointed top.
-- **Sky.** The largest in the game. The Milky Way climbs from the left. No moon.
-- **Light.** A few electric windows, far apart, and one paraffin lamp. One tap darkens the town and brings out the stars.
-- **Who passes.** See "What could cross at night". Also a shooting star, and snow slipping off a tin roof.
-- **Changed on purpose.** The stone house and the row of doors are turned to face you. The hill is nearer and taller. Snow is deeper than most early Julys. No mast, wires, airfield, graves or signs.
+- **A July evening after snow, before ten.** The page says that July is the middle of winter there and that snow is seldom this deep. A low house of brown stone with an orange door, a long row of four rented rooms with stones on the roof, two round thatched huts, and a bigger house under a tin roof. More of the town lies scattered over the plain, below smooth hills with one pointed top.
+- **Light.** Electric windows, near and far, and a bulb on a wooden pole. A tap on the bulb or the pole puts out every one of them at once, and the Milky Way comes out. They come back by themselves, or after another tap. It also happens now and then without a tap. A paraffin lamp by the door of one hut, the lamp on the map board and the embers stay lit, and go out one at a time.
+- **Sky.** The band of the Milky Way rises from low on the left toward straight overhead. On a wide screen it leans over further than it would there, because only a low strip of the sky is in view. No moon and no Southern Cross, which is behind you.
+- **Things on the open ground.** A three-legged iron pot over embers, a small tin mailbox with no mark on it, and a bay pony that dozes with one hind foot tipped. A tap wakes it, and it shakes off its snow.
+- **Who passes.** Two grown-ups on their way home from night school, one in a plain gray blanket pinned at the shoulder, one with a book bag and a torch, and a dog. Someone in the same gray, riding home late, who raises a hand. A neighbor with a lantern, and a shooting star. Snow slips off a roof or a tree.
+- **Made up.** How the houses stand to each other, the pole, the pot outdoors at night, the lamp on its shelf, the rider after dark, the notice board, the map board and the mailbox.
+- **Not shown.** The airfield, the mast, wires, graves, signs, the school itself, children, herds, sticks, grass hats, and any blanket with a pattern or a color that has a meaning.
 
 ## With care
 
@@ -229,15 +214,43 @@ Sources are in the sections above.
 
 **Only someone from there should decide:** whether the blanket is drawn at all and how it is fastened, the Sesotho on the slips, the star stories, and whether a night scene in this town feels right after the killings.
 
-## Open questions for Robert
+## About text
 
-1. **Now or later?** *We suggest later. Sketch it, but keep it out of the next batch. Check the court news again, and find one reader from Semonkong.*
-2. **If no reader is found?** *We suggest not launching it. Another highland town would escape the murder news but not the other questions.*
-3. **Paraffin lamps and cooking fires.** *We suggest electric windows with one paraffin lamp, and no outdoor fire. The PRD's line would change to "A town whose lights go out at ten".*
-4. **Riders in blankets.** *We suggest night-school walkers instead, and a pony standing by.*
-5. **The blanket.** *We suggest one, plain gray, with a Mosotho reader's yes. Otherwise none.*
-6. **The school.** It is real and small, and run by nuns. *We suggest no name and no nun in the game, and telling the sisters before launch.*
-7. **The lights-out trick.** *We suggest building it. If the town now has power all night, say "used to".*
-8. **Snow.** *We suggest 10 to 15 cm, and slip 10 to say how rare it is.*
+The link goes to a photo of the whole town from the hill to the south, on Wikimedia Commons, and not to the folder it is in, which has photos with faces and exact places. The height is from "Which spot". The text says that the buildings stand closer together than they do.
+
+## Notices
+
+The slips pinned with a round pin are true. Their sources are in the sections named here:
+
+| Slip | Where it comes from |
+| --- | --- |
+| Lights out at ten | "Lamps and light" |
+| Midwinter | "Sky" |
+| Night school | "What could cross at night". That they learn to read and write is from the same reports |
+| About the pony | "What could cross at night" |
+| Where there is smoke | "Names and language", and "Which spot" for the height |
+| Horse races | [The lodge](https://www.semonkonglodge.com/horse-racing-in-lesotho/) |
+| Two words for tonight | "Names and language" |
+| How often it snows | "Snow, cold and wind" |
+| Before you go home | "Names and language" |
+
+The taped slips are only for fun: the snowman's nose, the snowball rules, and the switch.
+
+## Sticker
+
+A thatched hut with an orange door and a pony, under the Milky Way. It says Semonkong and Lesotho, in the open font Marcellus.
+
+## Questions, and how they were settled
+
+Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, that sad events do not stop a place being drawn, and that the pictures should show the culture's history more than today's building. So:
+
+1. **Now or later?** Now. Nothing on the page hints at the killings.
+2. **A reader from there?** None is sought.
+3. **Lamps and fires:** electric windows, one paraffin lamp, and one pot over embers. Cooking outdoors is real by day. At night in snow it is ours.
+4. **Riders:** one, late home, and two walkers from night school. The rider after dark is ours.
+5. **The blanket:** plain gray, without lines or pattern, on grown-ups who are simply warm in it. Never on the snowman or the sticker.
+6. **The school:** no name, no nun and no picture of it.
+7. **The lights-out trick:** built. The slip says the power company "has long" switched the town off at ten, which stays true if that has changed.
+8. **Snow:** the page and a slip both say it is seldom this deep.
 
 **What we could not check.** Any photo at night, or of this spot in snow. A measured snow depth beyond the one report. Whether the power hours still hold after August 2026. School holidays in July. Riders after dark. How the murder cases ended. Lesotho's government site, the British Museum, Daily Sabah and two News Agency pages refused us or did not answer. We found no Sesotho dictionary from Lesotho.
