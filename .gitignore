@@ -1,0 +1,5 @@
+node_modules/
+shots/
+.DS_Store
+*.zip
+.claude/settings.local.json

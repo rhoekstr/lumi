@@ -1,0 +1,19 @@
+# Lumi's art
+
+Copyright (c) 2026 Robert Hoekstra (Awry Labs). All rights reserved.
+
+The code in this project is free to reuse under the MIT License in `LICENSE`. The art is not. You may look at it, play with it on lumi.awrylabs.com and run this project to try it or to suggest a change. Please ask before using the art anywhere else: coffee@awrylabs.com.
+
+A sticker you save from the game is yours to keep and share, as long as you do not sell it.
+
+**Art, all rights reserved**
+- Every place, including its scene and its sticker: `web/place-*.js`
+- The paper map and its small pictures: `web/map.js`
+- Pictures of the game: `reference/`
+- The name Lumi and the awryLabs name and mark
+
+**Someone else's, under their own terms**
+- The fonts in `web/fonts/`, under the SIL Open Font License beside them
+- The coastlines in `web/land.js`, from Natural Earth, which is in the public domain
+
+**Everything else is code,** under the MIT License.

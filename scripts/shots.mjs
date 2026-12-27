@@ -1,0 +1,37 @@
+// Takes the same pictures of Lumi every time, for the visual review.
+//   node scripts/shots.mjs                      every size and state, into shots/
+//   node scripts/shots.mjs --size phone,desk --state start,map
+//   node scripts/shots.mjs --dir web            which folder to serve (default: web)
+// Pictures land in shots/. Compare them with the last approved set, and look at each one at full size.
+// Randomness and the clock are fixed, so two runs of the same code match and any difference is a real change.
+import { mkdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import { serve } from './serve.mjs';
+
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; };
+const dir = arg('dir', 'web'), out = arg('out', 'shots');
+const SIZES = { phone: [390, 844], 'phone-wide': [844, 390], tablet: [820, 1180], desk: [1440, 900], big: [1920, 1080] };
+const snowman = `const L = Lumi, V = L.view(), x = V.x + V.w * .44, a = L.mk(x, 330, 50), b = L.mk(x, 332, 36), c = L.mk(x, 334, 26); b.on = a; c.on = b; c.dress = 1; c.hat = 0;`;
+const STATES = {
+  // 'less-paint' shows the brush setting the PRD starts from. Delete it once that is the default.
+  'less-paint': snowman + `L.blend = [.30, .08]`,
+  start: '', snowman,
+  'lantern-out': `Lumi.lamps()[0].poke(3)`,
+  scooped: `for (const t of Lumi.things()) if (t.block) t.carve(t.x + (t.flip ? -1 : 1) * 200 * t.k, t.y - 165 * t.k, 34 * t.k)`,
+  tree: `const t = Lumi.things().find(t => t.bend && t.z > 0 && t.z < 400); t.shake(t.x, t.y - t.sheet.h * t.k * .5, 1)`,
+  walker: `Lumi.fire('walk', 0); __step(110)`, sleigh: `Lumi.fire('sleigh'); __step(190)`,
+  map: `document.getElementById('map').click()`, sticker: `document.getElementById('mailb').click()`, about: `document.getElementById('logo').click()`
+};
+const pick = (all, want) => want ? want.split(',').map(k => { if (!all[k]&&all[k]!=='') throw Error(`No such choice: ${k}. Choose from ${Object.keys(all).join(', ')}`); return k; }) : Object.keys(all);
+const site = await serve(dir);
+const browser = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
+let bad = 0; await mkdir(out, { recursive: true });
+for (const size of pick(SIZES, arg('size'))) for (const state of pick(STATES, arg('state'))) {
+  const [width, height] = SIZES[size], page = await browser.newPage({ viewport: { width, height } });
+  page.on('pageerror', e => { bad++; console.error(`${size} ${state}: ${e.message}`); });
+  await page.addInitScript(() => { let s = 7, now = 0, id = 0, q = new Map(); Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; performance.now = () => now; window.requestAnimationFrame = f => (q.set(++id, f), id); window.cancelAnimationFrame = i => q.delete(i); window.__step = n => { for (let i = 0; i < n; i++) { now += 33; const c = [...q.values()]; q.clear(); c.forEach(f => f(now)); } }; });
+  await page.goto(site.url); await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(code => { __step(3); new Function(code)(); __step(8); document.getAnimations().forEach(a => a.finish()); }, STATES[state]);
+  await page.screenshot({ path: `${out}/${size}-${state}.png`, timeout: 120000 }); console.log(`${size}-${state}.png`); await page.close();
+}
+await browser.close(); site.close(); process.exit(bad ? 1 : 0);

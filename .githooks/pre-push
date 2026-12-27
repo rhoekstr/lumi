@@ -1,0 +1,11 @@
+#!/bin/sh
+# Stops a push that has not been through /review-push.
+dir="$(git rev-parse --git-common-dir)/reviewed"
+while read -r _ sha _ _; do
+  case "$sha" in *[!0]*) ;; *) continue ;; esac # deleting a branch
+  sha="$(git rev-parse "$sha^{commit}")"
+  if [ ! -e "$dir/$sha" ]; then
+    echo "Not pushed: commit $(git rev-parse --short "$sha") has no finished review. Run /review-push first." >&2
+    exit 1
+  fi
+done

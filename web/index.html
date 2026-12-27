@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumi</title>
+<meta name="description" content="A small, free web game about playing in the snow by lantern light. An early draft with one place to play.">
+<!-- An early draft: keep it out of search engines until launch. -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/alegreya-sans-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2")}
+@font-face{font-family:"IM Fell English";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/im-fell-english-400.woff2) format("woff2")}
+@font-face{font-family:"IM Fell English";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/im-fell-english-400-italic.woff2) format("woff2")}
+:root{color-scheme:dark;--snow:#f1f5fb;--ink:#4a321a;--red:#a5342a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#081222;color:var(--snow);overflow:hidden;font:17px/1.45 "IM Fell English",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:6px 22px;padding:max(10px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 26px max(22px,env(safe-area-inset-left));pointer-events:none;background:linear-gradient(rgba(6,12,28,.62),rgba(6,12,28,.34) 55%,transparent);text-shadow:0 1px 8px rgba(6,12,28,.8)}
+header h1{margin:0;font-weight:400;font-size:36px;line-height:1.2}
+header p{margin:0;font-size:17px;line-height:1.2}
+header small{display:block;font-size:14px;font-style:italic;opacity:.85}
+header button,header a{pointer-events:auto}
+nav{display:flex;gap:8px;margin-left:4px}
+nav button{min-height:44px;padding:0 17px;border-radius:22px;border:1px solid rgba(241,245,251,.42);background:rgba(12,22,46,.55);white-space:nowrap}
+nav button:hover{background:rgba(30,50,90,.85)}
+#logo{margin-left:auto;min-height:44px;padding:0 4px;border:0;background:none;font:17px/1 "Alegreya Sans",system-ui,sans-serif}
+.mark i{font-style:italic;font-weight:400;opacity:.85}.mark b{font-weight:700}
+#hint{position:fixed;left:50%;bottom:clamp(26px,5vh,48px);transform:translateX(-50%);margin:0;width:max-content;max-width:min(88vw,30em);text-align:center;font-size:20px;font-style:italic;pointer-events:none;text-shadow:0 1px 10px rgba(6,14,30,.9),0 0 3px rgba(6,14,30,.8);transition:opacity .9s}
+#hint.off{opacity:0}
+dialog{border:0;padding:0;background:none;color:var(--ink);width:min(1240px,96vw);max-width:none;max-height:96dvh;overflow:visible}
+dialog::backdrop{background:rgba(5,10,22,.72)}
+dialog[open]{animation:open .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes open{from{opacity:0;transform:translateY(26px) scale(.96) rotate(-1deg)}}
+.paper{position:relative;background:#dcc48f radial-gradient(120% 100% at 50% 45%,#ecd9ab 0,#e0c892 55%,#c5a263 88%,#a57f45 100%);box-shadow:0 24px 80px rgba(0,0,0,.6);border-radius:5px 9px 4px 8px;display:flex;flex-direction:column;max-height:96dvh;overflow:hidden}
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 24.8%,rgba(90,58,22,.20) 25%,rgba(255,244,214,.28) 25.25%,transparent 26%,transparent 49.8%,rgba(90,58,22,.20) 50%,rgba(255,244,214,.28) 50.25%,transparent 51%,transparent 74.8%,rgba(90,58,22,.20) 75%,rgba(255,244,214,.28) 75.25%,transparent 76%),linear-gradient(transparent 49.7%,rgba(90,58,22,.18) 50%,rgba(255,244,214,.25) 50.4%,transparent 51.2%)}
+.wrap{overflow:auto;padding:12px 12px 0;overscroll-behavior:contain}
+.wrap svg{display:block;width:100%;height:auto;min-width:940px;max-height:calc(96dvh - 128px)}
+.fell{font-family:"IM Fell English",Georgia,serif}
+.nm{fill:#3f2a14;paint-order:stroke;stroke:#ead6a8;stroke-width:4px;stroke-linejoin:round}
+.pl{cursor:pointer;outline:none}
+.pl .ring{fill:#f3e6c4;stroke:none;opacity:.75}
+.pl:hover .ring,.pl:focus-visible .ring,.pl.on .ring{fill:#ffcf6b;opacity:1}
+.card{position:relative;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:10px 24px 16px;min-height:108px}
+.card h2{margin:0;font-weight:400;font-size:25px;line-height:1.15}
+.card p{margin:3px 0 0;line-height:1.35}
+.card button{flex:none;min-height:46px;padding:0 20px;border-radius:23px;border:0;background:var(--red);color:#fff4dc}
+.card button:hover{background:#8a2820}
+#s,#about{width:min(460px,94vw);max-height:94dvh;margin:auto}
+.post{background:#e8d6aa radial-gradient(120% 110% at 40% 30%,#f3e6c4,#e3cd98 70%,#cfae72);border-radius:8px;padding:18px 24px 24px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.6);max-height:94dvh;overflow:auto}
+.post h2{margin:0;font-weight:400;font-size:28px;line-height:1.15}.post p{margin:6px 0 16px}
+#pic svg{display:block;width:min(100%,46dvh);height:auto;margin:10px auto 6px;transform:rotate(-4deg);filter:drop-shadow(0 6px 8px rgba(70,40,10,.4))}
+.two{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.two button{min-height:46px;padding:0 20px;border-radius:23px;border:1px solid rgba(74,50,26,.5);background:none}.two .main{border:0;background:var(--red);color:#fff4dc}.two .main:hover{background:#8a2820}
+#about .post{background:#101d3a;color:var(--snow);text-align:left;font-family:"Alegreya Sans",system-ui,sans-serif;border:1px solid rgba(241,245,251,.18);border-radius:20px}
+#about a{color:inherit}#about .home{display:flex;align-items:center;gap:10px;font-size:32px;text-decoration:none}#about .home svg{width:48px;height:48px}#about ul{list-style:none;margin:0 0 18px;padding:0 16px;border-radius:14px;background:rgba(241,245,251,.08)}#about li+li{border-top:1px solid rgba(241,245,251,.15)}#about li a{display:flex;align-items:center;min-height:50px;text-decoration:none}#about li a:hover{text-decoration:underline}#about .two button{border-color:rgba(241,245,251,.4)}
+#fail{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:30px;font-size:21px}
+[hidden]{display:none!important}
+@media(max-width:700px){header{padding-inline:16px;padding-bottom:20px}header h1{font-size:32px}header p{font-size:15px}nav{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));margin:0;justify-content:center}.card{flex-direction:column;align-items:stretch;gap:10px;padding:10px 18px 16px}.wrap svg{min-width:0;width:1000px;max-height:none}#hint{font-size:18px;bottom:76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A snowy village in Finnish Lapland at night. Press the snow and drag to roll a snowball."></canvas>
+<p id="hint">Press the snow and drag to roll a snowball</p>
+<header><h1>Lumi</h1><p><span id="where"></span><small>Early draft</small></p><nav aria-label="Lumi"><button id="map">Map</button><button id="mailb">Mailbox</button><button id="clear">Fresh snow</button></nav><button id="logo" class="mark" aria-label="About awryLabs" aria-haspopup="dialog"><i>awry</i><b>Labs</b></button></header>
+<dialog id="d" aria-label="World map"><div class="paper"><div class="wrap" id="w"></div><div class="card"><div><h2 id="t"></h2><p id="l"></p><p id="v"></p></div><button id="go">Back to the snow</button></div></div></dialog>
+<dialog id="s" aria-labelledby="st"><div class="post"><h2 id="st">Something in the mailbox</h2><div id="pic"></div><p id="sm" role="status">A sticker for your suitcase.</p><div class="two"><button class="main" id="keep">Save sticker</button><button id="sx">Back to the snow</button></div></div></dialog>
+<dialog id="about" aria-label="About awryLabs"><div class="post"><a class="home" href="https://awrylabs.com/" target="_blank" rel="noopener" aria-label="awryLabs, opens awrylabs.com"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none"><rect x="2" y="2" width="20" height="20" rx="4.375" fill="currentColor"/><path style="fill:#0b1730" d="M12.8 16.03H12.75Q12.59 16.17 12.37 16.37Q12.14 16.57 11.84 16.75Q11.56 16.93 11.22 17.07Q10.88 17.21 10.49 17.21Q9.43 17.21 8.82 16.44Q8.22 15.68 8.22 14.36Q8.22 13.46 8.55 12.6Q8.89 11.74 9.48 11.06Q10.05 10.41 10.82 10.01Q11.6 9.61 12.42 9.61Q12.94 9.61 13.41 9.75Q13.89 9.89 14.16 10.06L15.5 9.72L15.59 9.83L14.47 14.55Q14.41 14.78 14.35 15.11Q14.29 15.43 14.29 15.59Q14.29 16 14.46 16.15Q14.64 16.3 15.06 16.3Q15.2 16.3 15.45 16.25Q15.71 16.21 15.85 16.16L15.74 16.63Q15.08 16.89 14.76 17.01Q14.44 17.12 13.97 17.12Q13.45 17.12 13.14 16.82Q12.83 16.51 12.8 16.03ZM13.85 11.4Q13.85 11.16 13.8 10.94Q13.75 10.72 13.59 10.53Q13.44 10.35 13.18 10.24Q12.93 10.13 12.54 10.13Q12 10.13 11.5 10.48Q10.99 10.83 10.59 11.43Q10.21 11.98 9.97 12.77Q9.73 13.56 9.73 14.38Q9.73 14.82 9.78 15.17Q9.83 15.51 9.97 15.8Q10.11 16.08 10.38 16.23Q10.64 16.38 11.04 16.38Q11.45 16.38 11.9 16.15Q12.36 15.92 12.92 15.34Z"/></g></svg><span class="mark"><i>awry</i><b>Labs</b></span></a><p>This is an early draft with one place to play. Expect rough edges.</p><p>Lumi collects nothing about you. Your snowmen stay on this device and are never sent anywhere. No account, no ads, no tracking.</p><ul><li><a href="https://awrylabs.com/" target="_blank" rel="noopener">awrylabs.com</a></li><li><a href="mailto:coffee@awrylabs.com?subject=Lumi">coffee@awrylabs.com</a></li></ul><div class="two"><button id="ax">Close</button></div></div></dialog>
+<div id="fail" hidden></div>
+<script src="land.js"></script>
+<script src="map.js"></script>
+<script src="engine.js"></script>
+<script src="place-inari.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), HERE = 'inari', hint = $('hint');
+const say = (t, ms) => { hint.textContent = t; hint.classList.remove('off'); clearTimeout(say.t); if (ms) say.t = setTimeout(() => hint.classList.add('off'), ms); };
+function pick(id) { const p = LumiMap.P.find(q => q[0] === id); $('t').textContent = p[1] + ', ' + p[2]; $('l').textContent = 'Lit by: ' + p[7]; $('v').textContent = 'Passing through: ' + p[8] + (id === HERE ? '' : '. Not built yet.'); $('w').querySelectorAll('.pl').forEach(g => g.classList.toggle('on', g.dataset.id === id)); }
+function openMap() { if (!$('w').firstChild) { $('w').innerHTML = LumiMap.svg(HERE); $('w').addEventListener('click', e => { const g = e.target.closest('.pl'); if (g) pick(g.dataset.id); }); $('w').addEventListener('keydown', e => { const g = e.target.closest('.pl'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.id); } }); } pick(HERE); $('d').showModal(); const w = $('w'), s = w.scrollWidth; w.scrollLeft = s * 668 / 1200 - w.clientWidth / 2; }
+$('map').onclick = openMap; $('go').onclick = () => $('d').close(); $('d').addEventListener('click', e => { if (e.target === $('d')) $('d').close(); });
+$('clear').onclick = () => { Lumi.fresh(); say('A clean blanket of snow', 2600); };
+const shutOn = d => d.addEventListener('click', e => { if (e.target === d) d.close(); }); shutOn($('s')); shutOn($('about')); $('logo').onclick = () => $('about').showModal(); $('ax').onclick = () => $('about').close(); $('sx').onclick = () => $('s').close();
+$('where').textContent = Lumi.scene().name;
+function mail() { $('pic').innerHTML = Lumi.scene().sticker(); $('sm').textContent = 'A sticker for your suitcase.'; $('s').showModal(); }
+Lumi.onmail = $('mailb').onclick = mail;
+async function png() { const u = URL.createObjectURL(new Blob([Lumi.scene().sticker()], { type: 'image/svg+xml' })); try { const i = new Image(); i.src = u; await i.decode(); const k = document.createElement('canvas'); k.width = k.height = 1400; k.getContext('2d').drawImage(i, 0, 0, 1400, 1400); return await new Promise((y, n) => k.toBlob(b => b ? y(b) : n(Error('no picture')), 'image/png')); } finally { URL.revokeObjectURL(u); } }
+$('keep').onclick = async () => { const filename = 'lumi-' + Lumi.scene().id + '-sticker.png'; try { const b = await png(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); $('sm').textContent = 'Saved. Stick it somewhere good.'; } catch (e) { $('sm').textContent = 'The sticker wasn\u2019t saved. Press Save sticker to try again.'; } };
+Lumi.onmap = openMap; let n = 0;
+Lumi.onscoop = () => { n++; if (n === 1) say('Let go on top of another ball to stack them', 6000); if (n === 3) say('Tap a tree, a lantern or a door', 7000); if (n === 6) say('Tap the candle box, then tap the snow near the new candle to build a lantern around it', 8000); };
+try { Lumi.start($('c')); } catch (e) { console.error(e); hint.hidden = true; $('fail').hidden = false; $('fail').textContent = 'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.'; }
+}
+</script>
+</body>
+</html>
