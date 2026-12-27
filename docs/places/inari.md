@@ -179,15 +179,15 @@ The board itself is made up, like the lamp post. The slips held by a round pin a
 
 | Slip | Where the facts come from |
 | --- | --- |
-| How to build a snow lantern | "Snow lanterns" above |
+| How to build a snow lantern | "Snow lanterns" above. The gaps between the balls and the open top are our advice |
 | The sun | "Polar night" above |
 | Why is that shed on legs? | "Raised storehouse" above |
 | Seven lights in the window | "Window candle arches" above. Shops, not institutions |
 | Northern lights | "Northern lights" above. The figure is for Saariselkä, in the same municipality |
 | Reindeer, then and now | "Reindeer sleigh" above |
-| Four languages, one village | "Name and place" below. The link is to Siida |
+| Four official languages | "Name and place" below. The link is to Siida |
 
-The taped slips are only for fun: the village meeting, the mittens, the big pine, the sled partner and the hat. None of them is about Sámi people or culture, and `npm test` checks that.
+The taped slips are only for fun: the village meeting, the mittens, the big pine, the sled partner and the hat. None of them is about Sámi people or culture. `npm test` checks that none of them uses the word.
 
 ## Name and place
 

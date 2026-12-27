@@ -26,7 +26,7 @@ Frame times are the middle of about 90 frames. They move with whatever else the 
 
 - **The rough texture of snow and paint is made once.** It used to be worked out again for every point of every frame, though the view never moves. With no texture at all, a frame takes 4.5 ms at desk size, so little is left to win here.
 - **The snow is shaped once,** and faster.
-- **The outlines that touch needs are worked out after the scene appears,** one in each frame, so neither the first picture nor the first touch waits for them. While that goes on, the longest run of our own code in a frame was 6 ms, or 13 ms with the processor slowed 4 times.
+- **The outlines that touch needs are worked out after the scene appears,** one in each frame, so the first picture does not wait for them. After the first second a touch does not either, but an earlier one still can: a touch after 5 frames took 71 ms. While that goes on, the longest run of our own code in a frame was 6 ms, or 13 ms with the processor slowed 4 times.
 
 ## Choices from here
 

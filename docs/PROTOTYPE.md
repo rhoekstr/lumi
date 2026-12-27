@@ -51,7 +51,7 @@ Robert's notes and the drawing faults are in the PRD. These are in the code.
 
 ## What was tested
 
-All of it used simulated mouse and touch input. `npm test` now repeats part of it: starting, rolling a ball, keeping it after a reload, surviving damaged saved data, putting the ball down when a touch is cancelled, tapping windows, a door, a tree and the candle box, one finger at a time, lifting, a drag that starts on the mailbox, a full snow lantern, a new candle beside a full lantern, a lantern saved when it held more balls, a held ball saved when the page goes away, coming back after lost graphics, explaining itself without WebGL 2, keeping still with reduced motion, holding a `&still` picture, moving the ground with things after a turn, the `?speed` readout, and opening each panel.
+All of it used simulated mouse and touch input. `npm test` repeats part of it. The names of the tests say what.
 
 - **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the mailbox, saving the sticker in Chrome, and building a snow lantern by hand.
 - **The first version only,** before the snow and touch code was rewritten: stacking three.

@@ -106,12 +106,12 @@ function newCandle(x, z, y) {
 }
 function tapTray() {
   // somewhere in the open, away from the other candles
-  let best = [];
-  for (let i = 0; i < 60 && !(best[2] > 150); i++) {
+  let best = [0, 0, -1];
+  for (let i = 0; i < 60 && best[2] <= 150; i++) {
     const x = world.view.x + world.view.w * rnd(0.2, 0.8),
       z = rnd(70, Math.min(330, zMax())),
       room = Math.min(...world.candles.map(c => Math.hypot(c.x - x, (c.z - z) * 0.6)));
-    if (!(room <= best[2])) best = [x, z, room];
+    if (room > best[2]) best = [x, z, room];
   }
   const [x, z] = best;
   newCandle(x, z, surf(x, z) + 50);

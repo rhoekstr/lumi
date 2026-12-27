@@ -52,7 +52,7 @@ function reshape() {
   }
 }
 // Outlines are only needed for touch. One is worked out in each frame after the scene appears,
-// so neither the first picture nor the first touch waits for all of them.
+// so the first picture does not wait for them, and after the first second a touch does not either.
 function outline() {
   for (const { sheet } of world.things) for (const s of [sheet, sheet.over]) if (s && !s.cov) return s.cover();
 }

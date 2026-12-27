@@ -40,7 +40,7 @@ Where the modules go:
 | --- | --- |
 | `web/engine/` | Stage, sheets, snow, lamps, balls, touch, surprises, saving, and the drawing passes |
 | `web/kit/` | Things many places share: roofs, snow, solid boxes and trees so far. Windows, fences and people next |
-| `web/places/` | One file for each place, with its sticker |
+| `web/places/` | Two files for each place: the scene with its sticker, and its notices |
 | `web/map/` | The paper map and coastlines |
 
 ## Step 1. Get Lapland right

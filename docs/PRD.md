@@ -157,7 +157,7 @@ These are targets. **Nobody has measured it on a real phone yet.** On Robert's M
 
 ## What makes a place
 
-A place is one file plus its sticker. The engine never mentions a place by name.
+A place is two files: one for the scene and its sticker, and one for its notices. The engine never mentions a place by name.
 
 1. **Research.** Notes with sources in `docs/places/`: the buildings, the lamps, the clothes, the trees, the mailbox, the snow. The table below comes from general knowledge, so check every line.
 2. **Real and specific.** This village, not "a Chinese street". No costumes or symbols used as decoration. Inari is a center of Sámi culture, so take care there.
