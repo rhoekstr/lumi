@@ -180,6 +180,7 @@ function lattice(s, x, y, w, h, color, z) {
 //   walls                what draws them. Logs, if left out
 //   lattice, arch        square bars in the windows instead of curtains, or a Finnish Christmas arch of candles between them
 //   adorn(sheet, at, z)  draws what hangs on or leans against the front
+//   glass                the light in the windows, from the top down
 //   flue                 how far the chimney stands above the ridge. `chimney() {}` leaves it out
 //   snow, sag            how thick it lies on the roof, and how far it hangs over the eave
 //   banked               how high it has drifted against the walls
@@ -196,6 +197,7 @@ export class House extends Thing {
         walls: logs,
         sideWin: [],
         flue: 30,
+        glass: ['#d9822f', '#ffc163', '#ffdf98'],
         ...o
       },
       ox = 42 + Math.max(0, c.snow - 20) * 0.7, // room for the eaves, and more under thick snow
@@ -269,9 +271,7 @@ export class House extends Thing {
       T = this.col.trim || '#8a6a4c';
     s.fill(box(x - 5, y - 5, ww + 10, wh + 10, 2), T, z + 3);
     const g = s.e.createLinearGradient(0, y, 0, y + wh);
-    g.addColorStop(0, '#d9822f');
-    g.addColorStop(0.55, '#ffc163');
-    g.addColorStop(1, '#ffdf98');
+    this.glass.forEach((color, i) => g.addColorStop([0, 0.55, 1][i], color));
     s.fill(box(x, y, ww, wh, 1), '#5a3a1c', z + 2, 0, 0, g);
     s.fill(
       path(`M${x - 8} ${y + wh + 5}q${ww / 2 + 8} -13 ${ww + 16} 0q2 5 -5 5h-${ww + 6}q-7 0 -5 -5z`),

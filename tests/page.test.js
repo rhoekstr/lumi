@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -560,6 +560,37 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { dark: 4, sleigh: true, taps: 3, dropped: 0, past: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Ilulissat a tap puts out the stars on the rock and rocks the sled, the raven lands, and nothing hits the boat', async () => {
+    const { page, faults, close } = await open(null, null, '?place=ilulissat', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene();
+      const [upper, shed, sled] = ['upper', 'shed', 'sled'].map(name => Lumi.things().find(t => t.sheet === parts[name])), before = Lumi.balls().length;
+      const middle = t => tap(t.x, t.y - t.sheet.h * t.k * 0.4);
+      tap(upper.x + 60, upper.y - 40); middle(shed);
+      tap(sled.x + 40 * sled.k, sled.y - 45 * sled.k);
+      out.dark = [upper, shed].map(t => t.out > 0);
+      out.jolt = sled.jolt > 0;
+      out.dropped = Lumi.balls().length - before;
+      const v = Lumi.view(), real = Math.random;
+      out.outside = [0.2, 0.8].map(side => { Math.random = () => side; const [b] = Lumi.scene().events.raven.start().things(); Math.random = real; return b.x < v.x - 30 || b.x > v.x + v.w + 30; });
+      Lumi.fire('raven');
+      const [bird] = visitors.acts.at(-1).things(), was = [];
+      for (let i = 0; i < 240; i++) { wait(1); was.push(bird.x); }
+      out.sits = was.filter((x, i) => i && x === was[i - 1]).length > 60;
+      Lumi.fire('boat');
+      const [me] = visitors.acts.at(-1).things();
+      for (let i = 0; i < 3000 && Math.abs(me.x - 1150) > 20; i++) wait(1);
+      const from = me.x, ball = Lumi.mk(me.x, me.z + 40, 14, { y: me.up + 16, thrown: 1, vz: -900, vy: 0 });
+      for (let i = 0; i < 60 && !ball.dead && ball.z > me.z - 30; i++) wait(1);
+      out.past = ball.z <= me.z - 30; out.sails = me.x !== from;
+      return out;
+    });
+    assert.deepEqual(did, { dark: [true, true], jolt: true, dropped: 0, outside: [true, true], sits: true, past: true, sails: true });
     assert.deepEqual(faults, []);
     await close();
   });

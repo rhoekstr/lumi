@@ -1,16 +1,20 @@
-// A barred owl that comes to sit on something for a while
+// Birds that come to sit on something for a while, and a barred owl
 import { oval, path } from '../engine/sheet.js';
 import { clamp, ease, mix } from '../engine/stage.js';
 import { puff } from '../engine/snowfield.js';
+import { world } from '../engine/world.js';
 import { Actor, live } from './people.js';
 
 // It glides in, sits for a while, and goes on. The snow it lands on slips off.
 //   on    what it sits on, and `at` where that is: across the stage, and how high over the thing's foot
-export function owl(on, at) {
-  const s = live('owl', 150, 110),
+//   sits, flies   (sheet, time) draw it, facing right, on a sheet 150 wide and 110 high
+export function lands(on, at, name, sits, flies) {
+  const s = live(name, 150, 110),
     dir = Math.random() < 0.5 ? 1 : -1,
     IN = 5,
-    me = new Actor({ sheet: s, x: at[0] - dir * 900, z: on.z + 14, k: 0.5, hitW: 30, hitH: 60, flip: dir < 0 ? 1 : 0 }); // prettier-ignore
+    v = world.view,
+    far = Math.max(900, dir > 0 ? at[0] - v.x + 60 : v.x + v.w + 60 - at[0]), // so that it comes from outside the view
+    me = new Actor({ sheet: s, x: at[0] - dir * far, z: on.z + 14, k: 0.5, hitW: 30, hitH: 60, flip: dir < 0 ? 1 : 0 }); // prettier-ignore
   let sat = 0,
     gone = 0,
     landed = false;
@@ -20,13 +24,13 @@ export function owl(on, at) {
   me.touch = me.onhit = leave;
   me.paint = t => {
     s.clear();
-    landed && !gone ? perched(s, t) : gliding(s, t);
+    landed && !gone ? sits(s, t) : flies(s, t);
   };
   return {
     step(t, dt) {
       if (!landed) {
         const q = ease(clamp(t / IN, 0, 1));
-        me.x = at[0] - dir * 900 * (1 - q);
+        me.x = at[0] - dir * far * (1 - q);
         me.up = at[1] + Math.sin(q * Math.PI) * -26 + 150 * (1 - q) ** 2;
         if (t < IN) return true;
         landed = true;
@@ -44,6 +48,7 @@ export function owl(on, at) {
     things: () => [me]
   };
 }
+export const owl = (on, at) => lands(on, at, 'owl', perched, gliding);
 const BARRED = '#c4b3a0';
 function perched(s, t) {
   const x = 75,

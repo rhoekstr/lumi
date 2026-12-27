@@ -177,7 +177,7 @@ export class Thing {
       py: this.py,
       k: this.k,
       sz: this.z,
-      z: this.flat ? this.z : undefined,
+      z: this.flat ? (this.far ?? this.z) : undefined, // `far` puts it out of reach of the lights near where it is drawn
       flip: this.flip,
       em: this.em,
       fog: this.fog,

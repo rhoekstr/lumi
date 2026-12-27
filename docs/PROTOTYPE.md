@@ -16,8 +16,8 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
 | `engine/keys.js` | The keyboard: a hand that the arrow keys move and the space bar presses |
 | `engine/surprises.js`, `later.js`, `keep.js` | Visitors, things that happen a moment from now, and saving |
-| `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
-| `kit/` | Parts any place can use: houses and roofs from measurements, snow on edges and against walls, boxes with depth, trees, hills, people and what they pull, deer, a fox, an owl, snowmen, a lantern, lights that stand still, the map board and the notice board |
+| `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js`, `places/ilulissat.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
+| `kit/` | Parts any place can use: houses and roofs from measurements, snow on edges and against walls, boxes with depth, trees, hills, people and what they pull, deer, a fox, an owl, snowmen, a lantern, lights that stand still, things that float, the map board and the notice board |
 | `map/map.js` | The paper map, the 20 places and their small pictures |
 | `map/land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
 | `main.js` | The page: buttons, panels and hints |

@@ -58,7 +58,17 @@ export const P = [
     'Chalet windows up the mountainside, and a fir full of lights',
     'The cog train, a snow groomer and a sledge'
   ],
-  ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 786, 148, 'Warm windows, and the lights of a town far below', 'A horse-drawn sleigh with torches, and a deer'],
+  [
+    'zakopane',
+    'Zakopane',
+    'Poland',
+    20,
+    49.3,
+    786,
+    148,
+    'Warm windows, and the lights of a town far below',
+    'A horse-drawn sleigh with torches, and a deer'
+  ],
   [
     'suzdal',
     'Suzdal',
@@ -147,8 +157,8 @@ export const P = [
     69.2,
     430,
     -4,
-    'Paper stars in the windows of bright houses',
-    'A dog sled'
+    'Orange paper stars in the windows of bright houses',
+    'A raven, and a small boat between the icebergs'
   ],
   [
     'quebec',
@@ -206,6 +216,10 @@ const PIC = {
     hut(-9, 12, 19, 10, 9, '#8c3426') +
     `<g fill="#ffd9a0"><circle cx="15" cy="13" r="3"/><circle cx="21" cy="13" r="3"/><circle cx="18" cy="8" r="3"/></g>` +
     glow(18, 11, 10),
+  ilulissat:
+    `<rect x="-30" y="2" width="60" height="16" fill="#17304a"/><path d="M-4 4L4 -18L9 -26L14 -14L20 -11L27 4zM-30 4l5 -6l9 -1l5 7z" fill="#a9c0e2"/><path d="M9 -26L14 -14L11 4L4 4zM20 -11L27 4H18z" fill="#6d8abb"/><path d="M-30 17Q0 10 30 17V31H-30z" fill="${W}"/>` +
+    hut(-17, 22, 20, 12, 10, '#d9ae34') +
+    `<path d="M-7 11.5l1.3 3.2l3.3 -.7l-2 2.7l2 2.7l-3.3 -.7l-1.3 3.2l-1.3 -3.2l-3.3 .7l2 -2.7l-2 -2.7l3.3 .7z" fill="#ff7a1e"/>`,
   reine:
     mt('M-30 6L-12 -24L-2 -8L10 -26L30 4z', '#7389ab') +
     `<rect x="-30" y="7" width="60" height="24" fill="#17304a"/>` +
@@ -235,10 +249,7 @@ const PIC = {
     mt('M-30 12L-10 -26L4 -6L14 -20L30 8V12z') +
     `<path d="M-10 -26L-16 -14L-10 -17L-5 -12z" fill="${S}"/><path d="M-2 4L26 -3" stroke="#ffcf7a" stroke-width="2.600" stroke-dasharray="2.200 1.800"/>` +
     hut(-22, 14, 18, 8, 6, '#6b4327'),
-  zakopane:
-    tree(-21, 12, 20) +
-    tree(21, 12, 24) +
-    hut(-11, 12, 23, 6, 17, '#6b4327', win(-2, -7, 4, 4)),
+  zakopane: tree(-21, 12, 20) + tree(21, 12, 24) + hut(-11, 12, 23, 6, 17, '#6b4327', win(-2, -7, 4, 4)),
   suzdal:
     `<path d="M8 12v-16h12v16z" fill="#dfe3ea"/><path d="M14 -24q9 9 6 14q-2 5 -6 6q-4 -1 -6 -6q-3 -5 6 -14z" fill="#2f5a9a"/><path d="M14 -24v-5M12 -27h4" stroke="#e0b84a" stroke-width="1.400"/>` +
     hut(
@@ -364,16 +375,9 @@ const PIC = {
       )
       .join('') +
     '<path d="M-24 -4Q-4 6 24 -8" fill="none" stroke="#eee" stroke-width=".6"/><path d="M-18 -2v4M-10 0v4M-2 0v4M6 -1v4M14 -4v4" stroke="#d5382c" stroke-width="2.600" stroke-dasharray="3 9"/>',
-  ilulissat:
-    `<path d="M-30 4l8 -16l8 5l7 -12l9 14l8 -6l10 14v9h-50z" fill="#a9c6dd"/>` +
-    hut(-25, 14, 13, 8, 7, '#c23b2c') +
-    hut(-7, 14, 13, 8, 7, '#2f6fa8') +
-    hut(11, 14, 13, 8, 7, '#e0a92e') +
-    glow(-18.5, 9, 6) +
-    glow(-0.5, 9, 6),
   quebec:
-    `<path d="M4 14L13 -24H19L18 14z" fill="${S}"/><path d="${[-20, -15, -9, -2, 6].map((y, i) => `M${12 - i * 1.7} ${y}q${3.4 + i * 0.7} -${4 + i} ${6.6 + i * 1.5} 0`).join('')}" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray=".5 2.600" stroke-linecap="round"/>` +
-    `<path d="M-23 14V0M-17 14V1M-7 14V1M-1 14V0" stroke="#2c5a4b" stroke-width="1.600"/><path d="M-12 -15Q-15 -5 -27 0H3Q-9 -5 -12 -15z" fill="#e8e3d4"/><path d="M-12 -15Q-14 -5 -20 0H-15.500zM-12 -15Q-10 -5 -4 0H-8.500z" fill="#2f6a58"/>`,
+    `<path d="M4 14L13 -24H19L18 14z" fill="${S}"/><path d="${[-20, -15, -9, -2, 6].map((y, i) => `M${12 - i * 1.7} ${y}q${3.4 + i * 0.7} -${4 + i} ${6.6 + i * 1.5} 0`).join('')}" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray=".5 2.6" stroke-linecap="round"/>` +
+    `<path d="M-23 14V0M-17 14V1M-7 14V1M-1 14V0" stroke="#2c5a4b" stroke-width="1.6"/><path d="M-12 -15Q-15 -5 -27 0H3Q-9 -5 -12 -15z" fill="#e8e3d4"/><path d="M-12 -15Q-14 -5 -20 0H-15.5zM-12 -15Q-10 -5 -4 0H-8.5z" fill="#2f6a58"/>`,
   woodstock:
     tree(-22, 10, 20) +
     tree(24, 9, 17) +
@@ -384,12 +388,12 @@ const PIC = {
     `<rect x="-30" y="13" width="60" height="18" fill="#17304a"/>` +
     hut(-26, 13, 10, 5, 5, '#c98f3c') +
     hut(-12, 13, 10, 5, 5, '#3f7f8c') +
-    `<path d="M4 13h6v-9h4v4h11v5z" fill="#22252c"/><circle cx="9" cy="14" r="2.200" fill="#8c3426"/><circle cx="20" cy="14" r="2.200" fill="#8c3426"/><path d="M12 2q-5 -5 1 -8q5 -3 1 -7" fill="none" stroke="${S}" stroke-width="2.400" opacity=".7"/>` +
+    `<path d="M4 13h6v-9h4v4h11v5z" fill="#22252c"/><circle cx="9" cy="14" r="2.2" fill="#8c3426"/><circle cx="20" cy="14" r="2.2" fill="#8c3426"/><path d="M12 2q-5 -5 1 -8q5 -3 1 -7" fill="none" stroke="${S}" stroke-width="2.4" opacity=".7"/>` +
     glow(25, 9, 6)
 };
 const INK = '#6b4a28';
 // A little snowman pinned beside a place where you built something
-const SNOWMAN = `<g class="yours" transform="translate(27 13)"><circle cy="3" r="8.500" fill="#fff" stroke="${INK}" stroke-width="1.300"/><circle cy="-9" r="6" fill="#fff" stroke="${INK}" stroke-width="1.300"/><path d="M-6 -13h12M-3.500 -13v-6h7v6" fill="#a5342a" stroke="#a5342a" stroke-width="1.500"/><path d="M0 -8.500l6 1.500l-6 .8z" fill="#d9762b"/><circle cx="-2" cy="-10.500" r=".9"/><circle cx="2.500" cy="-10.500" r=".9"/></g>`;
+const SNOWMAN = `<g class="yours" transform="translate(27 13)"><circle cy="3" r="8.5" fill="#fff" stroke="${INK}" stroke-width="1.3"/><circle cy="-9" r="6" fill="#fff" stroke="${INK}" stroke-width="1.3"/><path d="M-6 -13h12M-3.5 -13v-6h7v6" fill="#a5342a" stroke="#a5342a" stroke-width="1.5"/><path d="M0 -8.5l6 1.5l-6 .8z" fill="#d9762b"/><circle cx="-2" cy="-10.5" r=".9"/><circle cx="2.5" cy="-10.5" r=".9"/></g>`;
 function rose(x, y, r) {
   let s = `<g transform="translate(${x} ${y})"><circle r="${r}" fill="none" stroke="${INK}"/><circle r="${r * 0.82}" fill="none" stroke="${INK}" stroke-width=".7"/>`;
   for (let i = 0; i < 16; i++) {
@@ -410,14 +414,14 @@ export function svg(cur, built, yours) {
       rh += `M${cx} ${cy}l${(Math.cos(a) * 1500).toFixed(0)} ${(Math.sin(a) * 1500).toFixed(0)}`;
     }
   return `<svg viewBox="0 -62 1200 712" role="group" aria-label="World map with 20 places"><defs><clipPath id="r"><circle r="28"/></clipPath><linearGradient id="n" x2="0" y2="1"><stop offset="0" stop-color="#0b1730"/><stop offset="1" stop-color="#31507a"/></linearGradient><clipPath id="fr"><rect x="16" y="-46" width="1168" height="680"/></clipPath></defs>
-<g clip-path="url(#fr)"><path d="${rh}" stroke="${INK}" stroke-width=".5" opacity=".26"/><g fill="none" stroke="#7d6a4a" stroke-linejoin="round"><path d="${LAND}" stroke-width="15" opacity=".10"/><path d="${LAND}" stroke-width="9" opacity=".13"/><path d="${LAND}" stroke-width="4.500" opacity=".2"/></g><path d="${LAND}" fill="#eddcb2" stroke="${INK}" stroke-width="1.300" stroke-linejoin="round"/></g>
-<g fill="none" stroke="${INK}"><rect x="16" y="-46" width="1168" height="680" stroke-width="1.200"/><rect x="9" y="-53" width="1182" height="694" stroke-width="3"/><path d="M12.500 -53V641M1187.500 -53V641" stroke-width="5" stroke-dasharray="34 34" opacity=".55"/><path d="M9 -49.500H1191M9 637.500H1191" stroke-width="5" stroke-dasharray="40 40" opacity=".55"/></g>
+<g clip-path="url(#fr)"><path d="${rh}" stroke="${INK}" stroke-width=".5" opacity=".26"/><g fill="none" stroke="#7d6a4a" stroke-linejoin="round"><path d="${LAND}" stroke-width="15" opacity=".10"/><path d="${LAND}" stroke-width="9" opacity=".13"/><path d="${LAND}" stroke-width="4.5" opacity=".2"/></g><path d="${LAND}" fill="#eddcb2" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/></g>
+<g fill="none" stroke="${INK}"><rect x="16" y="-46" width="1168" height="680" stroke-width="1.2"/><rect x="9" y="-53" width="1182" height="694" stroke-width="3"/><path d="M12.5 -53V641M1187.5 -53V641" stroke-width="5" stroke-dasharray="34 34" opacity=".55"/><path d="M9 -49.5H1191M9 637.5H1191" stroke-width="5" stroke-dasharray="40 40" opacity=".55"/></g>
 <g fill="${INK}">${rose(112, 470, 44)}<g transform="translate(1000 560)"><path d="M-34 0q34 14 70 0l-8 15h-52z" fill="${INK}"/><path d="M-14 -2v-42M12 -2v-48" stroke="${INK}" stroke-width="2"/><path d="M-13 -42q20 12 1 34q-14 -2 -18 2q4 -20 17 -36zM13 -48q24 14 2 40q-14 -2 -17 2q3 -24 15 -42z" fill="#ead6a8" stroke="${INK}"/><path d="M-60 19q8 -6 16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="${INK}"/></g><text x="735" y="596" text-anchor="middle" font-size="30" font-style="italic">Lumi, twenty snowy nights</text></g>
-${P.map(p => `<path d="M${X(p[3]).toFixed(1)} ${Y(p[4]).toFixed(1)}L${p[5]} ${p[6]}" stroke="#a5342a" stroke-width="1.100" stroke-dasharray="4 3"/><circle cx="${X(p[3]).toFixed(1)}" cy="${Y(p[4]).toFixed(1)}" r="3.400" fill="#a5342a" stroke="#f3e6c4"/>`).join('')}
+${P.map(p => `<path d="M${X(p[3]).toFixed(1)} ${Y(p[4]).toFixed(1)}L${p[5]} ${p[6]}" stroke="#a5342a" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="${X(p[3]).toFixed(1)}" cy="${Y(p[4]).toFixed(1)}" r="3.4" fill="#a5342a" stroke="#f3e6c4"/>`).join('')}
 ${P.map(p => {
   const here = p[0] === cur,
     mine = yours.includes(p[0]),
     k = here ? 1.16 : 1;
-  return `<g class="pl${built.includes(p[0]) ? '' : ' later'}" data-id="${p[0]}" role="button" tabindex="0" aria-label="${p[1]}, ${p[2]}${mine ? '. You built something here' : ''}" transform="translate(${p[5]} ${p[6]})"><circle class="ring" r="${33 * k}"/><g transform="scale(${k})"><g clip-path="url(#r)"><rect x="-30" y="-30" width="60" height="60" fill="url(#n)"/><g fill="#dfe8f6"><circle cx="-17" cy="-20" r=".8"/><circle cx="6" cy="-23" r=".7"/><circle cx="20" cy="-15" r=".9"/><circle cx="-6" cy="-14" r=".6"/></g><path d="M-30 11Q-10 7 8 11T30 10V30H-30z" fill="#c9d6e8"/>${PIC[p[0]]}<path d="M-30 19Q-8 13 10 18T30 16V30H-30z" fill="#eef3fa"/></g><circle r="28" fill="none" stroke="${here ? '#a5342a' : INK}" stroke-width="${here ? 3 : 2}"/></g><text y="${28 * k + 16}" text-anchor="middle" font-size="15.500" class="nm">${p[1]}</text>${mine ? SNOWMAN : ''}</g>`;
+  return `<g class="pl${built.includes(p[0]) ? '' : ' later'}" data-id="${p[0]}" role="button" tabindex="0" aria-label="${p[1]}, ${p[2]}${mine ? '. You built something here' : ''}" transform="translate(${p[5]} ${p[6]})"><circle class="ring" r="${33 * k}"/><g transform="scale(${k})"><g clip-path="url(#r)"><rect x="-30" y="-30" width="60" height="60" fill="url(#n)"/><g fill="#dfe8f6"><circle cx="-17" cy="-20" r=".8"/><circle cx="6" cy="-23" r=".7"/><circle cx="20" cy="-15" r=".9"/><circle cx="-6" cy="-14" r=".6"/></g><path d="M-30 11Q-10 7 8 11T30 10V30H-30z" fill="#c9d6e8"/>${PIC[p[0]]}<path d="M-30 19Q-8 13 10 18T30 16V30H-30z" fill="#eef3fa"/></g><circle r="28" fill="none" stroke="${here ? '#a5342a' : INK}" stroke-width="${here ? 3 : 2}"/></g><text y="${28 * k + 16}" text-anchor="middle" font-size="15.5" class="nm">${p[1]}</text>${mine ? SNOWMAN : ''}</g>`;
 }).join('')}</svg>`;
 }

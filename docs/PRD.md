@@ -192,7 +192,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Ginzan Onsen, Japan | Gas lamps along the river | Bathers with paper umbrellas |
 | Srinagar, Kashmir | Lamps on houseboats | A shikara |
 | Namche Bazaar, Nepal | Butter lamps | A yak train |
-| Ilulissat, Greenland | Paper stars in windows | A dog sled |
+| Ilulissat, Greenland | Orange paper stars in windows | A raven, a small boat between the icebergs, an arctic fox |
 | Québec City, Canada | Golden hoops of lights over a toboggan slide, and globe lamps | A toboggan, people with hot drinks, an owl |
 | Ushuaia, Argentina | Harbor lights | A little steam train |
 

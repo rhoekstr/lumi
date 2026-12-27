@@ -7,6 +7,7 @@ import { puff } from '../engine/snowfield.js';
 import { ring } from '../engine/water.js';
 import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
+import { afloat, ruffle } from '../kit/afloat.js';
 import { putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
@@ -330,11 +331,6 @@ function build() {
   feet = [...mapFeet(sign), [boat, -100, 0.7], [boat, 0, 0.7], [boat, 100, 0.7], [post, 0], ...racks.flatMap(r => [-120, 0, 120].map(d => [r, d, 0.6]))]; // prettier-ignore
 }
 
-// Sets something on the water, with its foot at this height on the stage
-function afloat(thing, y) {
-  return Object.assign(thing, { afloat: 1, up: groundY(thing.z) - y, sink: 0, clip: 0, fog: 0, shadow: false });
-}
-
 /* ---------- Visitors ---------- */
 const LOOKS = [
   { coat: '#24405c', coatD: '#1b3046', mitten: '#1c1e22', scarf: '#d8d2c0', hat: '#a83a30', trouser: '#22252b' },
@@ -405,20 +401,7 @@ const otter = () =>
     speed: 88
   });
 // A gust ruffles the inlet and blows dry snow off the cabin roof
-function gust() {
-  let last = -1;
-  return {
-    step(t) {
-      if (t - last > 0.35 && t < 4) {
-        last = t;
-        const v = world.view;
-        ring(v.x + rnd(v.w), rnd(440, 560), 0.6);
-        puff(cabin.wx(rnd(20, 330)), 190 * cabin.k, cabin.z, 5, 70, 7, 120);
-      }
-      return t < 5;
-    }
-  };
-}
+const gust = () => ruffle(0.6, () => puff(cabin.wx(rnd(20, 330)), 190 * cabin.k, cabin.z, 5, 70, 7, 120));
 // The clouds part, and the moon lights the whole face of the mountain
 const moon = () => ({ step: t => ((moonlight = Math.sin(clamp(t / 16, 0, 1) * Math.PI) ** 0.7), t < 16) });
 
