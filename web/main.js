@@ -9,7 +9,7 @@ import { savePicture } from './save-picture.js';
 import { showSpeed } from './speed.js';
 
 // Each has a file in places/, and only the one you are in is loaded
-const BUILT = ['inari', 'xuexiang'];
+const BUILT = ['inari', 'xuexiang', 'york'];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
   still = asked.has('still');

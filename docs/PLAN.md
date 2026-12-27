@@ -2,7 +2,7 @@
 
 The PRD says what Lumi should be. This says what to do next, in order. Tick things off here as they land, and stop at the end of each step to show Robert.
 
-**Now: York (Step 3).** What is left of Steps 0, 1 and 2 needs Robert.
+**Now: the rest of Step 3, before launch.** What is left of Steps 0, 1 and 2 needs Robert.
 
 **Overnight, December 26 to 27, 2026.** Robert asked for the work to go on through the night: build a piece, review it, push it if the review is clean, tell the awrylabs session, take the next. After Inari, go on with the next places. For this one night the stops at the end of each step do not hold the work up. They wait for him in the list below.
 
@@ -20,7 +20,11 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - Ice lanterns made in a bucket are a custom of the region. No source puts them in this village. Keep them as its own light?
   - Reindeer pull sleds there now, as a show for visitors. They were left out, because reindeer herding in China belongs to the Ewenki, far away.
   - Someone who reads Chinese should check the name before 雪乡 goes on the sticker or the map.
-- [ ] The notice boards: read the slips in Inari and Xuexiang. Are the jokes yours, and is anything missing?
+- [ ] York, after checking it against sources (`docs/places/york.md`):
+  - It is set today, on College Green by the Minster. The lamplighter and the horse-drawn cab are gone: neither could be shown to be true now. A cyclist and someone with a dog cross instead. Is that right?
+  - The lamps are drawn as old gas lanterns. No source says that the ones on this street still burn gas, so the map says "old gas lanterns". One email to York Civic Trust could settle it. Nobody has been contacted.
+  - The Minster is lit low, so that the lamps lead. Brighter, or right as it is?
+- [ ] The notice boards: read the slips in Inari, Xuexiang and York. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
@@ -98,16 +102,17 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Inari, before the shared kit | 57 KB | 14 KB | 3 KB |
 | Inari now | 22 KB | 14 KB | 3 KB |
 | Xuexiang | 27 KB | 17 KB | 3 KB |
+| York | 30 KB | 10 KB | 3 KB |
 
-- The kit is 61 KB, and both places use most of it.
+- The kit is 64 KB, and all three places use most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns, the deer and the sleds.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns, the deer and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So the plan for the other 17 holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
 ## Step 3. York, then launch
 
-- [ ] York: research, scene, notice board, sticker, both layouts
+- [x] York: research, scene, notice board, sticker, both layouts
 - [ ] Keyboard play, and a pass with a screen reader
 - [ ] Try it in Safari and Firefox, and on an older iPhone and an Android phone
 - [ ] Ten minutes of steady play without slowing down

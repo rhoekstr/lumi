@@ -1,6 +1,6 @@
 // Things to use: the board that opens the map, the notice board, and a box of candles.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW } from '../engine/stage.js';
+import { SNOW, groundY } from '../engine/stage.js';
 import { roof, roofShade, roofShape } from './roof.js';
 import { dice, lip } from './snow.js';
 import { block, cap } from './solid.js';
@@ -51,8 +51,8 @@ export function mapBoard({ post, wood, snow, sag = 0.5 }) {
   return s;
 }
 
-// Where that lantern hangs
-export const boardLamp = sign => [sign.x - 118 * sign.k, 169 * sign.k - 30];
+// Where the lantern on the map board's arm hangs. It stands a little in front of the board, at `z`, to light the map
+export const boardLamp = (sign, z) => [sign.x - 118 * sign.k, 169 * sign.k - 32 + groundY(z) - groundY(sign.z)];
 
 // An open box of candles to take from
 export function candleBox() {

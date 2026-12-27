@@ -176,7 +176,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | --- | --- | --- |
 | **Inari, Finnish Lapland** | Snow lanterns, windows, northern lights | Reindeer sleigh, fox, neighbors |
 | **Xuexiang, China** | Strings of red lanterns | A candied hawthorn seller |
-| **York, England** | Gas lamps | The lamplighter, a horse-drawn cab |
+| **York, England** | Old gas lanterns by the Minster | A cyclist, someone walking a dog |
 | **Woodstock, Vermont** | Kerosene lanterns | A horse-drawn carriage through the covered bridge |
 | **Khövsgöl, Mongolia** | Open fires between felt tents | Horsemen |
 | Reine, Norway | Oil lamps on red fishing cabins | A rowing boat |

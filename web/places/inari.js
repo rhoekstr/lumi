@@ -1,7 +1,7 @@
 // A village in Finnish Lapland. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, ease, groundY, scaleAt } from '../engine/stage.js';
-import { Lamp, Thing, standIn } from '../engine/things.js';
+import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { drifts, level, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
@@ -216,22 +216,9 @@ function build() {
       pine(320, 760, 83, { bare: 0.6 })
     ],
     bi = [birch(380, 380, 9), birch(360, 360, 77)];
-  const T = (x, z, s, k = 1, o = {}) => {
-    const t = new Thing({
-      sheet: s,
-      x,
-      z,
-      k: k * scaleAt(z),
-      flat: 1,
-      sink: 12,
-      sway: 0.002,
-      bend: 0.03,
-      flip: ((x * 7) | 0) % 2,
-      ...o
-    });
-    things.push(t);
-    return t;
-  };
+  const O = standIn(things);
+  const T = (x, z, s, k = 1, o) =>
+    O(s, x, z, { k: k * scaleAt(z), sink: 12, sway: 0.002, bend: 0.03, flip: ((x * 7) | 0) % 2, ...o });
   for (const [x, z, i, k] of [
     [60, -420, 0, 1],
     [200, -520, 1, 1.05],
@@ -293,7 +280,6 @@ function build() {
     }
   }
   buildParts();
-  const O = standIn(things);
   O(store, 385, -370, { k: 0.82, sink: 8 });
   rails = [O(fence, 1300, -186, { k: 0.9, sink: 32 }), O(fence, 320, -160, { k: 0.92, sink: 32 })];
   post = O(parts.post, 230, -64, { k: 1.02, sink: 22, solid: 1, fog: 0 });
@@ -371,7 +357,9 @@ function build() {
       grab: 34,
       range: 190,
       color: [2.3, 1.1, 0.36],
-      at: () => boardLamp(sign)
+      at() {
+        return boardLamp(sign, this.z);
+      }
     })
   ];
 }

@@ -1,22 +1,23 @@
 // A forest village in northeast China. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.js';
-import { Lamp, Thing, standIn } from '../engine/things.js';
+import { SNOW, ease, groundY, mix, scaleAt } from '../engine/stage.js';
+import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, passer, person, visit } from '../kit/people.js';
 import { boardLamp, mapBoard, noticeBoard } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
-import { dice, heap, lip, pile } from '../kit/snow.js';
+import { dice, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { block, cap } from '../kit/solid.js';
 import { birch, boughs, sift, spruce } from '../kit/trees.js';
 import notices from './xuexiang-notices.js';
 
-let far, feet, home, stall, stallLamp, stumps, pole, board, sign, mail, bough;
+let far, feet, home, stall, stallLamp, stumps, pole, board, sign, signLamp, mail, bough;
 let houses = [],
   things = [],
   lamps = [],
@@ -71,36 +72,27 @@ function globe(s, x, y, k = 1, z = 0) {
     s.fill(box(-15, 80, 30, 7, 2), '#b98a34', z, 0, -0.2);
     for (let i = -5; i <= 5; i++)
       s.ink(path(`M${i * 2.2} 87Q${i * 2.6} 98 ${i * 2.4} 108`), 1.7, i % 2 ? '#d8a63e' : '#a97a24');
-    pile(
-      s,
-      0,
-      21,
-      25,
-      9,
-      [
-        [1, 0.4],
-        [0.7, 0.8]
-      ],
-      z
-    );
+    for (const [r, up] of [
+      [1, 0.4],
+      [0.7, 0.8]
+    ])
+      s.fill(oval(0, 21, 25 * r, 9 * r), SNOW, z, 0, up);
   });
 }
 // A block of ice from a bucket, hollow, with a candle in it
-class Ice extends Thing {
-  constructor(x, z, k) {
-    super({ sheet: parts.ice, x, z, k: scaleAt(z) * k, sink: 9, flat: 1, solid: 1, fog: 0, lit: 1, out: 0 });
-    this.touch = () => (this.out = this.out > 0 ? 0 : 20);
-  }
-  tick(dt) {
-    this.out = Math.max(0, this.out - dt);
-    this.lit = clamp(this.lit + (this.out > 0 ? -7 : 0.9) * dt, 0.02, 1);
-    this.em = 0.8 * this.lit;
-  }
-  lights(add, fl) {
-    const f = fl(this.x, 0.08) * this.lit;
-    add(this.x, 40 * this.k, this.z + 16, 210 * this.k, [0.95 * f, 0.5 * f, 0.2 * f]);
-  }
-}
+const iceLantern = (x, z, k) =>
+  new Flame({
+    sheet: parts.ice,
+    x,
+    z,
+    k: scaleAt(z) * k,
+    sink: 9,
+    solid: 1,
+    high: 40,
+    range: 210,
+    color: [0.95, 0.5, 0.2],
+    bright: 0.8
+  });
 
 /* ---------- Build ---------- */
 function hills() {
@@ -371,18 +363,11 @@ function buildParts() {
         R(-0.4, 0.4),
         0.05
       );
-      pile(
-        s,
-        x + w / 2,
-        top - 3,
-        8.5,
-        7.5,
-        [
-          [1, 0.45],
-          [0.6, 0.8]
-        ],
-        2
-      );
+      for (const [r, up] of [
+        [1, 0.45],
+        [0.6, 0.8]
+      ])
+        s.fill(oval(x + w / 2, top - 3, 8.5 * r, 7.5 * r), SNOW, 2, 0, up);
     }
   }
   {
@@ -400,21 +385,13 @@ function buildParts() {
     s.fill(path('M42 126L45 66H76L80 126Z'), '#5a4433', 0, 0, 0.05);
     for (let i = 0; i < 9; i++)
       s.ink(path(`M${R(47, 75)} ${R(70, 84)}v${R(20, 40)}`), 1.4, i % 2 ? 'rgba(20,10,5,.5)' : 'rgba(200,150,110,.25)');
-    pile(
-      s,
-      60,
-      48,
-      50,
-      32,
-      [
-        [1, 0.25],
-        [0.86, 0.5],
-        [0.62, 0.74],
-        [0.36, 0.9]
-      ],
-      6,
-      16
-    );
+    for (const [r, up] of [
+      [1, 0.25],
+      [0.86, 0.5],
+      [0.62, 0.74],
+      [0.36, 0.9]
+    ])
+      s.fill(oval(60, 48 - (1 - r) * 16, 50 * r, 32 * r), SNOW, 6, 0, up);
   }
   {
     const s = (parts.wood = new Sheet(230, 130, { ss: 1.7, snow: 1, side: 16 }));
@@ -466,20 +443,12 @@ function buildParts() {
     s.fill(path('M22 58Q60 70 98 58V68Q60 82 22 68Z'), '#387a5d', 9, 0, 0.1);
     for (let i = -6; i <= 6; i++) s.fill(oval(60 + i * 5.9, 73.5 - (i * i) / 9, 1.8), '#d9b256', 11, 0, 0.3);
     s.fill(oval(60, 58, 38, 9), '#3f8768', 6, 0, 0.8);
-    pile(
-      s,
-      60,
-      40,
-      41,
-      23,
-      [
-        [1, 0.3],
-        [0.84, 0.6],
-        [0.55, 0.85]
-      ],
-      12,
-      12
-    );
+    for (const [r, up] of [
+      [1, 0.3],
+      [0.84, 0.6],
+      [0.55, 0.85]
+    ])
+      s.fill(oval(60, 40 - (1 - r) * 12, 41 * r, 23 * r), SNOW, 12, 0, up);
   }
   {
     const s = (parts.ice = new Sheet(84, 92, { ss: 2 })),
@@ -595,7 +564,7 @@ function build() {
     touch: () => api.onmap && api.onmap()
   });
   mail = O(parts.mail, 1360, 60, { sink: 14, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
-  ice = [new Ice(600, 40, 0.95), new Ice(676, 96, 0.75), new Ice(1130, 60, 0.9)];
+  ice = [iceLantern(600, 40, 0.95), iceLantern(676, 96, 0.75), iceLantern(1130, 60, 0.9)];
   things.push(...ice);
   bough = O(parts.bough, 0, 430, {
     k: 0.95,
@@ -613,7 +582,8 @@ function build() {
     [pole, 0],
     [sign, -61],
     [sign, 63],
-    [mail, 0],
+    [mail, -28],
+    [mail, 28],
     ...ice.map(i => [i, 0, 0.6]),
     [gate, -68],
     [gate, 44],
@@ -666,18 +636,19 @@ function build() {
       color: [2, 1.05, 0.4],
       at: () => [stall.x + (stall.flip ? 28 : -28) * stall.k, 206 * stall.k]
     })),
-    new Lamp({
+    (signLamp = new Lamp({
       sheet: parts.shade,
       cast: 0,
-      z: 96,
       k: 0.8,
       py: 0,
       len: 38,
       grab: 32,
       range: 190,
       color: [1.6, 0.85, 0.34],
-      at: () => boardLamp(sign)
-    })
+      at() {
+        return boardLamp(sign, this.z);
+      }
+    }))
   ];
 }
 
@@ -732,7 +703,7 @@ function sled(name, load, lamp) {
     s.fill(box(26, y - 24, 120, 8, 2), '#9a7a52', 2, 0, 0.5);
     load(s, y - 24, t);
   };
-  return crossing({ sheet: s, paint, z: -20, k: 0.94, speed: 58, hitW: 150, hitH: 120, lamp, steps: 86 });
+  return crossing({ sheet: s, paint, z: -20, k: 0.94, speed: 58, hitW: 150, hitH: 120, lamp, steps: [[86, 4]] });
 }
 const seller = () =>
   sled(
@@ -886,6 +857,7 @@ export default {
     Object.assign(stallLamp, { z: stall.z + 22, k: stall.k * 1.08, len: stall.k * 50 });
     at(stumps[2], 0.985, -30, 1.15);
     at(sign, n ? 0.87 : 0.89, n ? 60 : 90, n ? 0.86 : 1.02);
+    signLamp.z = sign.z + 16;
     at(ice[0], n ? 0.12 : 0.34, n ? 200 : 150, 0.95);
     at(ice[1], n ? 0.27 : 0.4, n ? 262 : 90, 0.75);
     at(ice[2], n ? 0.6 : 0.665, n ? 220 : 120, 0.95);

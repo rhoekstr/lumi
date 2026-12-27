@@ -25,7 +25,7 @@ export const P = [
     'Oil lamps on red fishing cabins, doubled in the water',
     'A rowing boat coming in late'
   ],
-  ['york', 'York', 'England', -1.1, 54, 474, 76, 'Gas lamps', 'The lamplighter, and a horse-drawn cab'],
+  ['york', 'York', 'England', -1.1, 54, 474, 76, 'Old gas lanterns by the Minster', 'A cyclist, and someone walking a dog'],
   [
     'rothenburg',
     'Rothenburg',

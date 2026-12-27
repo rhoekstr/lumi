@@ -49,11 +49,11 @@ export function roofShade(sheet, { long, edges: [eave, gable] }) {
   }
 }
 
-// `snow` is how thick the blanket lies, and `sag` how far it hangs over the eave
+// `snow` is how thick the blanket lies, `sag` how far it hangs over the eave, and `boards` the color of what it lies on
 export function roof(
   sheet,
   { long, slope, edges: [eave, front], under },
-  { z, snow, sag = 0.5, trim = '#4a372c' },
+  { z, snow, sag = 0.5, trim = '#4a372c', boards = '#5b4640' },
   roll
 ) {
   const [top, backTop, right, backRight] = slope,
@@ -64,7 +64,7 @@ export function roof(
   // On a long roof the ridge ends at the peak of the gable, and they have to meet it there
   const tall = long ? 4 : snow * 0.45;
   if (under) sheet.fill(poly(...under), '#33262a', z - 34, 0.6, -0.4);
-  sheet.fill(poly(up(top, tall), up(backTop, tall), up(backRight, 3), up(right, 3)), '#5b4640', z - 30, side, 0.3);
+  sheet.fill(poly(up(top, tall), up(backTop, tall), up(backRight, 3), up(right, 3)), boards, z - 30, side, 0.3);
   for (let i = 1; i < 12; i++)
     sheet.ink(
       poly(between(top, right, i / 12), between(backTop, backRight, i / 12)),

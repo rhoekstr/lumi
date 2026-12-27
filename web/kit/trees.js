@@ -215,15 +215,15 @@ export function spruce(w, h, seed, load) {
   return s;
 }
 
-// A bare birch, white with frost
-export function birch(w, h, seed) {
+// A bare tree in winter. It is a birch, white with frost, unless it gets another `bark`. `thick` is its trunk
+export function birch(w, h, seed, { bark = '#b9b2ab', twig = '#5d4c49', thick = 9 } = {}) {
   const R = dice(seed),
     s = new Sheet(w, h, { ss: 1.4, snow: 1 });
   const go = (x, y, a, l, t) => {
     const x1 = x + Math.cos(a) * l,
       y1 = y + Math.sin(a) * l,
       bx = R(-6, 6);
-    s.line(path(`M${x} ${y}q${bx} ${-l * 0.5} ${x1 - x} ${y1 - y}`), t, t > 3.4 ? '#b9b2ab' : '#5d4c49', 0, 0.1, 0.1);
+    s.line(path(`M${x} ${y}q${bx} ${-l * 0.5} ${x1 - x} ${y1 - y}`), t, t > 3.4 ? bark : twig, 0, 0.1, 0.1);
     if (t > 3.4)
       for (let i = 0; i < 4; i++) {
         const u = R();
@@ -243,23 +243,19 @@ export function birch(w, h, seed) {
     for (let i = 0; i < n; i++) go(x1, y1, a + R(-0.62, 0.62), l * R(0.62, 0.86), t * 0.66);
     if (t > 3) go(mix(x, x1, 0.6), mix(y, y1, 0.6), a + (R() < 0.5 ? -1 : 1) * R(0.6, 1), l * 0.6, t * 0.5);
   };
-  go(w / 2, h, -1.5708, h * 0.24, 9);
+  go(w / 2, h, -1.5708, h * 0.24, thick);
   return s;
 }
 
-// Boughs reaching into the picture from its edge. Each is [x, y, tip x, tip y, thickness].
-export function boughs(
-  wide = 560,
-  high = 380,
-  seed = 31,
-  branches = [
-    [-10, 60, 235, 235, 12],
-    [-10, 10, 285, 104, 14],
-    [60, -20, 330, 30, 12]
-  ]
-) {
-  const sheet = new Sheet(wide, high, { ss: 1.2, snow: 1 }),
-    roll = dice(seed),
+// Boughs reaching into the picture from its edge. Each branch is [x, y, tip x, tip y, thickness].
+export function boughs() {
+  const branches = [
+      [-10, 60, 235, 235, 12],
+      [-10, 10, 285, 104, 14],
+      [60, -20, 330, 30, 12]
+    ],
+    sheet = new Sheet(560, 380, { ss: 1.2, snow: 1 }),
+    roll = dice(31),
     tufts = [];
   for (const [x0, y0, x1, y1, thick] of branches) {
     const at = t => [mix(x0, x1, t), mix(y0, y1, t) - 48 * t * (1 - t)];

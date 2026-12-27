@@ -111,7 +111,7 @@ export function gather() {
         z0 = Math.min(o.z, front),
         x0 = clamp(o.x, v.x + r, v.x + v.w - r),
         inward = x0 < v.x + v.w / 2 ? 1 : -1,
-        wall = (x, z) => world.blocks.some(t => x > t.x0 - r && x < t.x1 + r && z > t.z - 100 && z < t.z + r),
+        wall = (x, z) => world.blocks.some(t => x > t.ends[0] - r && x < t.ends[1] + r && z > t.z - 100 && z < t.z + r),
         clear = (x, z) => !wall(x, z) && placed.every(p => Math.hypot(p.x - x, (p.z - z) / 1.35) >= p.r + r); // lanterns are deeper than wide
       for (const off of [0, -50, 50, -100, 100, -150, 150, -200, 200, -250, 250, 300])
         for (let d = 0; d < v.w - 2 * r; d += 12)
@@ -345,7 +345,8 @@ export function step(dt) {
           break;
         }
       if (b.dead) continue;
-      const list = world.things.concat(...acts.map(a => (a.things ? a.things() : [])));
+      // nearest first, so that a lantern on a wall is hit before the wall
+      const list = world.things.concat(...acts.map(a => (a.things ? a.things() : []))).sort((a, b) => b.z - a.z);
       for (const t of list)
         if (t.z <= pz && t.z > b.z - 4 && t.solidAt && t.z > -900 && (t.solidAt(b.x, sy(b)) || t.snowAt(b.x, sy(b)))) {
           b.z = t.z + 4;
@@ -402,7 +403,14 @@ export function step(dt) {
       b.vz = Math.abs(b.vz) * 0.2;
     }
     for (const t of world.blocks)
-      if (b.z < t.z + R * 0.9 && b.z > t.z - 130 && b.y < 150 * t.k && b.x > t.x0 && b.x < t.x1) {
+      if (
+        !b.thrown &&
+        b.z < t.z + R * 0.9 &&
+        b.z > t.z - 130 &&
+        b.y < 150 * t.k &&
+        b.x > t.ends[0] &&
+        b.x < t.ends[1]
+      ) {
         b.z = t.z + R * 0.9;
         b.vz = Math.abs(b.vz) * 0.25;
       }

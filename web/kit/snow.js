@@ -85,9 +85,6 @@ export function bank(sheet, corners, high, z, roll, side = 0) {
 }
 
 // A little snow gathered around the foot of a post
-export const heap = (sheet, x, y, wide, high) => pile(sheet, x, y, wide / 2, high, ROUNDED, 6);
-// Rounds of snow laid on each other, each [its size as a share of the first, how far it faces up].
-// `lift` is how much higher the smallest ones sit
-export function pile(sheet, x, y, wide, high, rounds, z, lift = 0) {
-  for (const [k, up] of rounds) sheet.fill(oval(x, y - (1 - k) * lift, wide * k, high * k), SNOW, z, 0, up);
+export function heap(sheet, x, y, wide, high) {
+  for (const [k, up] of ROUNDED) sheet.fill(oval(x, y, (wide / 2) * k, high * k), SNOW, 6, 0, up);
 }

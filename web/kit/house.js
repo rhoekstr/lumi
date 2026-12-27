@@ -56,19 +56,24 @@ function logs(house, s, R) {
         s.ink(oval(...P(u, v), 3.4), 0.8, 'rgba(20,10,5,.5)');
       }
 }
+// The end of the house, up to the peak of its gable
+export function endWall(house, s) {
+  const { w, side, hh, gable, z, col } = house,
+    ends = [
+      [w, -10],
+      [w + side, side * 0.2 - 10],
+      [w + side, hh + side * 0.1],
+      [w + side * 0.5, hh + gable],
+      [w, hh]
+    ];
+  s.fill(poly(...ends.map(at => house.pt(...at))), col.side, z - 30, 0.72, 0);
+}
 // Smooth plaster over a stone foot, with the long side toward us
 export function plaster(house, s, R) {
-  const { w, side, hh, gable, z, col } = house,
+  const { w, side, hh, z, col } = house,
     P = (u, v) => house.pt(u, v),
-    end = [
-      P(w, -10),
-      P(w + side, side * 0.2 - 10),
-      P(w + side, hh + side * 0.1),
-      P(w + side * 0.5, hh + gable),
-      P(w, hh)
-    ],
     front = poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8));
-  s.fill(poly(...end), col.side, z - 30, 0.72, 0);
+  endWall(house, s);
   s.fill(front, col.front, z, 0, 0.05);
   // where the trowel went, and where years of weather have
   for (let i = 0; i < 90; i++) {
@@ -93,6 +98,25 @@ export function plaster(house, s, R) {
   );
   for (let u = R(10, 26); u < w; u += R(20, 40)) s.ink(poly(P(u, 0), P(u + R(-3, 3), 16)), 1.4, 'rgba(8,8,16,.5)');
   for (const u of [0, w - 8]) s.fill(box(...P(u, hh + 6), 8, hh + 12), col.post, z + 5, 0, 0.1); // corner posts
+}
+
+// Old brick, with the long side toward us
+export function brick(house, s, R) {
+  const { w, side, hh, z, col } = house,
+    P = (u, v) => house.pt(u, v);
+  endWall(house, s);
+  s.fill(poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8)), col.front, z, 0, 0.05);
+  for (let v = 0, row = 0; v < hh; v += 6, row++) {
+    s.ink(poly(P(0, v), P(w, v)), 0.8, 'rgba(255,226,196,.13)');
+    s.ink(poly(P(w, v), P(w + side, side * 0.2 + (v * (hh - side * 0.1)) / hh)), 0.8, 'rgba(255,226,196,.08)');
+    // no two bricks came out of the kiln the same
+    for (let u = (row % 2) * 7; u < w - 14; u += 14)
+      if (R() < 0.4)
+        s.wash(
+          box(...P(u + 0.6, v + 5.6), 12.8, 5),
+          ['rgba(255,170,110,.14)', 'rgba(50,16,20,.2)', 'rgba(90,60,90,.14)'][(R() * 3) | 0]
+        );
+  }
 }
 
 /* ---------- What the glass shows ---------- */
@@ -124,14 +148,16 @@ function lattice(s, x, y, w, h, color, z) {
 //   w, side, hh, gable   how wide, how deep, how high the walls are, and the roof above them
 //   long                 the long side faces us, and the roof slopes down over the door
 //   door                 how far along the front it is
-//   win, sideWin         windows on the front [along, up, wide, high], and on the side with along as a share of it
+//   win, sideWin         windows on the front [along, up, wide, high], and on the side with along as a share of it.
+//                        A 0 at the end of a front one keeps its light off the snow
 //   walls                what draws them. Logs, if left out
 //   lattice, arch        square bars in the windows instead of curtains, or a Finnish Christmas arch of candles between them
 //   adorn(sheet, at, z)  draws what hangs on or leans against the front
 //   snow, sag            how thick it lies on the roof, and how far it hangs over the eave
+//   banked               how high it has drifted against the walls
 export class House extends Thing {
   constructor(o) {
-    const c = { w: 210, side: 170, hh: 122, gable: 92, snow: 20, sag: 0.5, walls: logs, sideWin: [], ...o },
+    const c = { w: 210, side: 170, hh: 122, gable: 92, snow: 20, sag: 0.5, banked: 1, walls: logs, sideWin: [], ...o },
       ox = 42 + Math.max(0, c.snow - 20) * 0.7, // room for the eaves, and more under thick snow
       cw = c.w + c.side + 2 * ox + 6,
       ch = c.hh + c.gable + 90;
@@ -282,7 +308,7 @@ export class House extends Thing {
   roof() {
     const { sheet, z, snow, w, side } = this,
       roll = dice(99 + (this.x | 0));
-    roof(sheet, this.shape, { z, snow, sag: this.sag, trim: this.col.trim }, roll);
+    roof(sheet, this.shape, { z, snow, sag: this.sag, trim: this.col.trim, boards: this.col.roof }, roll);
     const [x, y] = this.pt(this.ch0[0], this.ch0[1] - 4);
     const cap = 7 + snow * 0.3;
     sheet.fill(
@@ -294,7 +320,8 @@ export class House extends Thing {
     );
     // drifts against the walls, with the door left clear
     const foot = 13 + 4 / this.k; // farther cabins stand deeper
-    const drift = (a, b, high, z, side) => bank(sheet, [this.pt(a, foot), this.pt(b, foot)], high, z, roll, side);
+    const drift = (a, b, high, z, side) =>
+      bank(sheet, [this.pt(a, foot), this.pt(b, foot)], high * this.banked, z, roll, side);
     if (this.door > 50) drift(-16, this.door - 12, 20, z + 12);
     if (this.door + 60 < w) drift(this.door + 62, w + 8, 24, z + 12);
     drift(w - 4, w + side + 16, 24, z - 10, 0.3);
@@ -311,7 +338,7 @@ export class House extends Thing {
       this.slide -= dt;
       const [b, br, c, er] = this.shape.slope,
         k = 1 - this.slide / 1.1;
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < Math.max(4, this.w / 55); i++) {
         const q = Math.random(),
           v = clamp(1 - k + rnd(-0.25, 0.1), 0, 1),
           X = mix(mix(b[0], br[0], q), mix(c[0], er[0], q), v) - this.ox,
@@ -334,7 +361,7 @@ export class House extends Thing {
           [br, er, 0.3],
           [b, c, 0.3]
         ])
-          for (let t = 0; t <= 1; t += 0.07)
+          for (let t = 0; t <= 1; t += Math.min(0.07, 12 / this.w))
             this.carve(
               this.wx(mix(p[0], q[0], t) - this.ox),
               this.y - (this.oy - mix(p[1], q[1], t) + this.snow * up) * this.k,
@@ -380,6 +407,7 @@ export class House extends Thing {
   }
   lights(add, t, fl) {
     for (const q of this.win) {
+      if (q[4] === 0) continue;
       const f = fl(q[0] + this.x, 0.05) * this.lit;
       if (f > 0.05)
         add(

@@ -1,0 +1,31 @@
+// A light that stands still. A tap or a snowball puts it out for a while, and then it comes back by itself.
+//   high    where its light is, measured up from its foot
+//   range   how far the light reaches, and `color` how strong it is
+//   bright  how bright the drawing of it glows
+import { clamp } from '../engine/stage.js';
+import { Thing } from '../engine/things.js';
+
+export class Flame extends Thing {
+  constructor(o) {
+    super({ flat: 1, fog: 0, lit: 1, out: 0, bright: 1.5, cast: 0, ...o });
+    this.touch = () => (this.out = this.out > 0 ? 0 : 20);
+    this.onhit = () => (this.out = 20);
+  }
+  tick(dt) {
+    this.out = Math.max(0, this.out - dt);
+    this.lit = clamp(this.lit + (this.out > 0 ? -7 : 0.9) * dt, 0.02, 1);
+    this.em = this.bright * this.lit;
+  }
+  lights(add, fl) {
+    const f = fl(this.x, 0.05) * this.lit;
+    add(
+      this.x,
+      (this.up || 0) + this.high * this.k,
+      this.z + 16,
+      this.range * this.k,
+      this.color.map(c => c * f),
+      0,
+      this.cast
+    );
+  }
+}

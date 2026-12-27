@@ -87,7 +87,8 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
     B = any(houses.filter(h => h !== A));
   if (A.open || B.open) return;
   const look = any(looks);
-  // The way there goes around whatever house stands in it, not through it
+  // The way there goes around whatever house stands in it, not through it.
+  // It gives up after a few turns, so it cannot go round forever
   const way = (p, q, tries = 3) => {
     const inTheWay = houses.find(h => {
       const t = (h.z - p.z) / (q.z - p.z),
@@ -192,11 +193,25 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
   };
 }
 
-// Someone rides or pulls a sled from one side to the other, and hurries on if they are touched.
-//   paint(time)   draws them on the sheet, facing right with the runners at its foot
+// Someone crosses from one side to the other, and hurries on if they are touched.
+//   paint(time)   draws them on the sheet, facing right with the ground at its foot
 //   lamp          where their light is, if they have one: how far along the sheet, and how high
-//   steps         they walk, so they leave footprints as well as two tracks
-export function crossing({ sheet, paint, z, k, speed, hitW, hitH, lamp, steps }) {
+//   glow          the color of that light
+//   tracks        how far to each side the runners or wheels leave a line
+//   steps         whoever walks leaves footprints. Each is [how far ahead of the middle, size]
+export function crossing({
+  sheet,
+  paint,
+  z,
+  k,
+  speed,
+  hitW,
+  hitH,
+  lamp,
+  glow = [1.5, 0.75, 0.26],
+  tracks = [12, -16],
+  steps = []
+}) {
   const dir = Math.random() < 0.5 ? 1 : -1,
     v = world.view,
     away = sheet.w / 2 + 25,
@@ -228,14 +243,16 @@ export function crossing({ sheet, paint, z, k, speed, hitW, hitH, lamp, steps })
       if (Math.abs(me.x - last) > 14) {
         last = me.x;
         const X = me.x - dir * sheet.w * 0.28;
-        for (const side of [12, -16]) dent(X, z + side, 8, 4, 0.4, 14);
-        if (steps) footprint(me.x + dir * steps, z + (foot = -foot) * 7, 4);
+        for (const side of tracks) dent(X, z + side, 8, 4, 0.4, 14);
+        foot = -foot;
+        for (const [ahead, size] of steps) footprint(me.x + dir * ahead, z + foot * 1.8 * size, size);
         puff(me.x + dir * sheet.w * 0.19, 6, z, (1 + hurry * 4) | 0, 50, 5);
       }
-      return dir > 0 ? me.x < v.x + v.w + away + 20 : me.x > v.x - away - 20;
+      const now = world.view; // the screen may have been turned since
+      return dir > 0 ? me.x < now.x + now.w + away + 20 : me.x > now.x - away - 20;
     },
     lights(add) {
-      if (lamp) add(me.x + dir * (lamp[0] - sheet.w / 2) * k, lamp[1] * k, z + 4, 250, [1.5, 0.75, 0.26]);
+      if (lamp) add(me.x + dir * (lamp[0] - sheet.w / 2) * k, lamp[1] * k, z + 4, 250, glow);
     },
     things: () => [me]
   };
@@ -285,7 +302,8 @@ export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74 }) {
         ph += dt * (13 + run * 10);
         if (Math.random() < dt * 7) footprint(me.x, z, 3);
       }
-      if (dir > 0 ? me.x > v.x + v.w + 60 : me.x < v.x - 60) return false;
+      const now = world.view; // the screen may have been turned since
+      if (dir > 0 ? me.x > now.x + now.w + 60 : me.x < now.x - 60) return false;
     },
     things: () => [me]
   };
