@@ -21,7 +21,7 @@ const LAST = 'lumi2:last';
 function anywhere() {
   let last;
   try {
-    last = localStorage.getItem(LAST);
+    if (!still) last = localStorage.getItem(LAST);
   } catch {}
   const others = BUILT.filter(id => id !== last);
   return others[Math.floor(Math.random() * others.length)];

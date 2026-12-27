@@ -426,6 +426,24 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  for (const place of ['inari', 'xuexiang']) test(`on a phone, every lamp in ${place} is drawn where its light is`, async () => {
+    const { page, faults, close } = await open(null, null, `?place=${place}`);
+    const apart = await page.evaluate(() => Lumi.lamps().filter(l => l.t.z !== l.z || l.t.k !== l.k).length);
+    assert.equal(apart, 0);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a still link opens the same place, wherever you were last', async () => {
+    const seen = new Set();
+    for (const last of ['inari', 'xuexiang']) {
+      const { page, close } = await open(null, `localStorage.setItem('lumi2:last', '${last}')`, '?still');
+      seen.add(await page.evaluate(() => Lumi.scene().id));
+      await close();
+    }
+    assert.equal(seen.size, 1);
+  });
+
   test('without a link you never start where you were last time', async () => {
     const { page, faults, close } = await open(null, null, '');
     const seen = [];

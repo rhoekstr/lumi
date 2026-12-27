@@ -215,8 +215,8 @@ export class Lamp {
   }
   place() {
     const [x, y] = this.at();
-    this.t.x = x;
-    this.t.up = y;
+    // a new layout may move the lamp nearer or farther, so its picture asks each time
+    Object.assign(this.t, { x, up: y, z: this.z, k: this.k });
     this.t.rot = this.a;
     const warm = world.warm && world.warm.lamp === this;
     this.t.em = 3.4 * this.lit + (warm ? 1.8 : 0);
