@@ -1,16 +1,24 @@
 # How the prototype works
 
-The code in `web/` is still the prototype. It was written quickly to find the look and the feel. Keep the ideas and the numbers. Rewrite the files freely. They are dense. The drawing has run on one real graphics card, an Apple M4, and the PRD has the numbers.
+The code in `web/` is still the prototype, split into modules. It was written quickly to find the look and the feel. Keep the ideas and the numbers. Rewrite the files freely. The names inside are short and the functions are long. The drawing has run on one real graphics card, an Apple M4, and the PRD has the numbers.
 
 Run it with `npm start`, then open http://localhost:8000.
 
 | File | Holds |
 | --- | --- |
-| `engine.js` | Light, snow, brushwork, snowballs, touch, saving |
-| `place-inari.js` | Everything about Lapland, including its sticker |
-| `map.js` | The paper map, the 20 places and their small pictures |
-| `land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
-| `index.html` | The page, its panels and saving the sticker |
+| `engine/engine.js` | Starting up, the clock, and what the page can ask for |
+| `engine/world.js` | Everything that changes while you play and that several parts need |
+| `engine/stage.js` | The size of the stage, and small math |
+| `engine/sheet.js`, `things.js` | Painted objects, the snow on them, and lamps |
+| `engine/snowfield.js`, `balls.js` | The ground, snowballs, snowmen and snow lanterns |
+| `engine/draw.js`, `shaders.js`, `frame.js` | Light, and how a picture is made |
+| `engine/hands.js` | Touch and mouse |
+| `engine/surprises.js`, `keep.js` | Visitors, and saving |
+| `places/inari.js` | Everything about Lapland, including its sticker |
+| `map/map.js` | The paper map, the 20 places and their small pictures |
+| `map/land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
+| `main.js` | The page: buttons, panels and hints |
+| `save-picture.js`, `speed.js` | Saving a sticker, and the speed readout |
 
 ## The ideas worth keeping
 
@@ -34,7 +42,6 @@ Shadows, sky, far hills, ground, everything standing (far to near), glow, tone, 
 
 Robert's notes and the drawing faults are in the PRD. These are in the code.
 
-- The mouse shift is `par` and `parT`. Take out `shift()` and everything that uses it.
 - A second finger replaces the first, because presses are not tracked by pointer.
 - Snow shaken from a tree lands through `setTimeout`. It still arrives after Fresh snow is pressed, and it ignores a paused page. Use the game clock.
 - Everything under the pointer is worked out again on every mouse move.
@@ -51,7 +58,7 @@ Robert's notes and the drawing faults are in the PRD. These are in the code.
 
 All of it used simulated mouse and touch input. `npm test` now repeats part of it: starting, rolling a ball, keeping it after a reload, surviving damaged saved data, putting the ball down when a touch is cancelled, explaining itself without WebGL 2, keeping still with reduced motion, and opening each panel.
 
-- **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the mailbox, and saving the sticker in Chrome.
-- **The first version only,** before the snow and touch code was rewritten: stacking three, building a snow lantern by hand, and remembering a scene after a reload.
+- **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the mailbox, saving the sticker in Chrome, and building a snow lantern by hand.
+- **The first version only,** before the snow and touch code was rewritten: stacking three.
 
 **Not tested:** real phones, Safari, Firefox, real touch input, and long sessions.

@@ -1,0 +1,223 @@
+import { calm, clamp, groundY, rnd, scaleAt } from './stage.js';
+import { dent, puff } from './snowfield.js';
+import { draw, flick, light } from './draw.js';
+import { world } from './world.js';
+import { ptr } from './balls.js';
+
+/* ---------- Things: a sheet standing in the scene. The snow on it can be scooped and grows back ---------- */
+export class Thing {
+  constructor(o) {
+    Object.assign(this, { k: 1, px: 0.5, py: 1, sink: 6, fog: 0.6, em: 2.4, shadow: true, sway: 0, up: 0 }, o);
+    const s = this.sheet;
+    if (s.over) {
+      const c = s.over.cover();
+      this.mask = { w: c.w, h: c.h, d: new Uint8Array(c.w * c.h).fill(255), dirty: true, full: true, t: null };
+    }
+  }
+  get y() {
+    return groundY(this.z) + this.sink - this.up;
+  }
+  local(x, y) {
+    const s = this.sheet;
+    let u = (x - this.x) / (s.w * this.k);
+    if (this.rot) {
+      const a = -this.rot,
+        dx = x - this.x,
+        dy = y - this.y;
+      u = (dx * Math.cos(a) - dy * Math.sin(a)) / (s.w * this.k);
+      y = this.y + dx * Math.sin(a) + dy * Math.cos(a);
+    }
+    if (this.flip) u = -u;
+    return [u + this.px, (y - this.y) / (s.h * this.k) + this.py];
+  }
+  at(c, u, v) {
+    return u < 0 || v < 0 || u >= 1 || v >= 1 ? 0 : c.a[((v * c.h) | 0) * c.w + ((u * c.w) | 0)];
+  }
+  solidAt(x, y) {
+    const [u, v] = this.local(x, y);
+    return this.at(this.sheet.cover(), u, v) > 110;
+  }
+  snowAt(x, y) {
+    if (!this.mask) return false;
+    const [u, v] = this.local(x, y),
+      m = this.mask;
+    return this.at(this.sheet.over.cover(), u, v) > 90 && m.d[((v * m.h) | 0) * m.w + ((u * m.w) | 0)] > 120;
+  }
+  carve(x, y, r, add) {
+    // take snow off (or put it back); returns how much moved
+    const m = this.mask;
+    if (!m) return 0;
+    const c = this.sheet.over.cover(),
+      [u, v] = this.local(x, y),
+      cx = u * m.w,
+      cy = v * m.h,
+      R = r / this.k / 3,
+      w = rnd(9);
+    let n = 0;
+    for (let j = Math.max(0, (cy - R) | 0); j <= Math.min(m.h - 1, cy + R); j++)
+      for (let i = Math.max(0, (cx - R) | 0); i <= Math.min(m.w - 1, cx + R); i++) {
+        const A = Math.atan2(j - cy, i - cx),
+          q =
+            (Math.hypot(i - cx, (j - cy) * 1.35) / R) *
+            (1.18 + 0.16 * Math.sin(A * 3 + w) + 0.1 * Math.sin(A * 5 + w * 2));
+        if (q >= 1) continue;
+        const k = j * m.w + i,
+          o = m.d[k],
+          t = add ? Math.min(255, o + 255 * (1 - q * q)) : Math.min(o, 255 * q * q * q);
+        if (c.a[k] > 90) n += Math.abs(o - t) / 255;
+        m.d[k] = t;
+      }
+    m.dirty = true;
+    m.full = false;
+    return n * 9 * this.k * this.k;
+  }
+  shake(x, y, f = 1) {
+    // snow lets go in clumps and the whole thing sways
+    if (!this.bend) return;
+    this.bv = (this.bv || 0) + (Math.random() < 0.5 ? -1 : 1) * this.bend * f * 9;
+    const s = this.sheet,
+      m = this.mask;
+    if (!m) return;
+    const c = s.over.cover(),
+      n = Math.round(9 * f);
+    let got = 0;
+    for (let i = 0, tries = 0; i < n && tries < 90; tries++) {
+      const u = i < 2 ? this.local(x, y)[0] + rnd(-0.09, 0.09) : rnd(),
+        v = i < 2 ? this.local(x, y)[1] + rnd(-0.06, 0.06) : rnd(0.03, 0.97);
+      if (this.at(c, u, v) < 90 || m.d[((v * c.h) | 0) * c.w + ((u * c.w) | 0)] < 120) continue;
+      i++;
+      const X = this.x + ((this.flip ? 1 - u : u) - (this.flip ? 1 - this.px : this.px)) * s.w * this.k,
+        Y = this.y + (v - this.py) * s.h * this.k,
+        q = this.carve(X, Y, rnd(0.05, 0.1) * s.w * this.k);
+      got += q;
+      setTimeout(() => puff(X, groundY(this.z) - Y, this.z + 14, 9, 34, 9), i * 45);
+      if (groundY(this.z) - Y < 900) setTimeout(() => dent(X, this.z + 26, 26 * scaleAt(this.z), -4, 0), 500 + i * 45);
+    }
+  }
+  spring(dt) {
+    if (!this.bend || calm) return;
+    this.br = this.br || 0;
+    this.bv = (this.bv || 0) + (-this.br * 46 - this.bv * 2.1) * dt;
+    this.br += this.bv * dt;
+    this.rot = this.br;
+  }
+  heal() {
+    const m = this.mask;
+    if (!m || m.full) return;
+    let low = 255;
+    for (let i = 0; i < m.d.length; i++) {
+      const q = m.d[i];
+      if (q < 255) {
+        m.d[i] = Math.min(255, q + 2);
+        low = Math.min(low, m.d[i]);
+      }
+    }
+    m.full = low === 255;
+    m.dirty = true;
+  }
+  draw() {
+    const o = {
+      px: this.px,
+      py: this.py,
+      k: this.k,
+      sz: this.z,
+      z: this.flat ? this.z : undefined,
+      flip: this.flip,
+      em: this.em,
+      fog: this.fog,
+      sway: this.sway,
+      rot: this.rot || 0,
+      clip: this.clip ?? 1
+    };
+    draw(this.sheet, this.x, this.y, o);
+    if (this.sheet.over) draw(this.sheet.over, this.x, this.y, { ...o, mask: this.mask });
+    this.extra && this.extra();
+  }
+}
+
+export class Lamp {
+  // a hanging light: it swings when touched, and some kinds go out for a while
+  constructor(o) {
+    Object.assign(this, { a: 0, v: 0, lit: 1, out: 0, len: 40, k: 1, tap: 'douse', range: 300, seed: rnd(9) }, o);
+    this.t = new Thing({
+      sheet: this.sheet,
+      x: 0,
+      z: this.z,
+      k: this.k,
+      px: 0.5,
+      py: this.py ?? 0,
+      sink: 0,
+      clip: 0,
+      flat: 1,
+      fog: 0
+    });
+  }
+  place() {
+    const [x, y] = this.at();
+    this.t.x = x;
+    this.t.up = y;
+    this.t.rot = this.a;
+    this.t.em = 3.4 * this.lit;
+  }
+  step(dt) {
+    if (world.held === this) {
+      const [x, y] = this.at(),
+        T = clamp(Math.atan2(-(ptr.x - x), Math.max(12, ptr.y - (groundY(this.z) - y))), -1.1, 1.1);
+      this.v = (T - this.a) * 14;
+      this.a += this.v * dt;
+    } else {
+      const w = 1500 / this.len;
+      this.v +=
+        (-w * Math.sin(this.a) - this.v * 0.55 + (calm || world.still ? 0 : Math.sin(world.time * 0.7 + this.seed) * 0.22)) * dt;
+      this.a += this.v * dt;
+    }
+    if (this.out > 0) {
+      this.out -= dt;
+      this.lit = Math.max(0, this.lit - dt * 7);
+      if (this.out <= 0) this.lit = 0.05;
+    } else this.lit = Math.min(1, this.lit + dt * (this.lit < 0.5 ? 0.5 : 0.9));
+    this.place();
+  }
+  poke(f = 0) {
+    this.v += f || (Math.random() < 0.5 ? -1 : 1) * 2.6;
+    if (this.tap === 'douse' && this.out <= 0) {
+      this.out = 20;
+      const [x, y] = this.pos();
+      for (let i = 0; i < 9; i++)
+        world.bits.push({
+          x,
+          y,
+          z: this.z + 4,
+          vx: rnd(-8, 8),
+          vy: rnd(18, 60),
+          vz: 0,
+          s: rnd(5, 10),
+          l: rnd(0.9, 1.8),
+          t: 0,
+          up: 1
+        });
+    }
+  }
+  pos() {
+    const [x, y] = this.at();
+    return [x - Math.sin(this.a) * this.len, y - Math.cos(this.a) * this.len];
+  }
+  hit(x, y) {
+    const [a, b] = this.pos();
+    return Math.hypot(x - a, y - (groundY(this.z) - b)) < this.grab;
+  }
+  light() {
+    const [x, y] = this.pos(),
+      f = this.lit * flick(this.seed, this.lit < 0.9 ? 0.5 : 0.06);
+    if (f > 0.02)
+      light(
+        x,
+        y,
+        this.z + 6,
+        this.range,
+        this.color.map(c => c * f),
+        0,
+        this.cast ?? 1
+      );
+  }
+}

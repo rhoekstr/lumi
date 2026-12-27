@@ -1,0 +1,111 @@
+// Lumi's engine: light, snow, paint and play. It knows nothing about any one place.
+// A place is a module in places/ that describes itself; start() brings it to life.
+import { world } from './world.js';
+import { mood } from './draw.js';
+import { SNOW, calm, cv, gl, mix, openStage, rnd } from './stage.js';
+import { fire, surprises } from './surprises.js';
+import { mk, step } from './balls.js';
+import { openFrame, render, view } from './frame.js';
+import { openSnowfield, smooth } from './snowfield.js';
+import { openShaders } from './shaders.js';
+import { Sheet, oval } from './sheet.js';
+import { fresh, load, save } from './keep.js';
+import { onCancel, onDown, onMove, onUp } from './hands.js';
+
+let raf = 0,
+  tp = 0,
+  slow = 0,
+  cnt = 0;
+function tick(dt) {
+  if (!world.still) world.time += dt;
+  world.scene.mood(mood, calm ? 0 : world.time, dt);
+  world.still || surprises(dt);
+  if ((world.healT += dt) > 0.5) {
+    world.healT = 0;
+    world.things.forEach(t => t.heal());
+  }
+  const n = Math.ceil(dt / 0.012);
+  for (let i = 0; i < n; i++) step(dt / n);
+}
+function loop(t) {
+  raf = requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (t - tp) / 1000 || 0.016);
+  if (tp) {
+    slow = mix(slow, t - tp, 0.05);
+    if (++cnt > 80 && slow > 36 && world.res > 0.5) {
+      world.res *= 0.82;
+      world.needView = true;
+      cnt = 0;
+    }
+  }
+  tp = t;
+  if (world.needView) view();
+  tick(dt);
+  render();
+}
+export function start(canvas, place, { still = false } = {}) {
+  world.scene = place;
+  world.still = still;
+  openStage(canvas);
+  openFrame();
+  openSnowfield();
+  openShaders();
+  {
+    const s = (api.splat = new Sheet(80, 80, { ss: 1 }));
+    s.fill(oval(40, 40, 20, 18), SNOW, 0, 0, 0.3);
+    for (let i = 0; i < 26; i++) {
+      const a = rnd(7),
+        d = rnd(14, 34),
+        r = rnd(1.5, 7) * (1.2 - d / 40);
+      s.fill(oval(40 + Math.cos(a) * d, 40 + Math.sin(a) * d, r), SNOW, 0, 0, 0.3);
+    }
+  }
+  place.build();
+  world.things = place.things;
+  world.lamps = place.lamps;
+  world.blocks = world.things.filter(t => t.block);
+  view();
+  smooth();
+  load() || fresh();
+  cv.addEventListener('pointerdown', onDown);
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerup', onUp);
+  cv.addEventListener('pointercancel', onCancel);
+  addEventListener('resize', () => (world.needView = true));
+  addEventListener('pagehide', save);
+  cv.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    cancelAnimationFrame(raf);
+  });
+  cv.addEventListener('webglcontextrestored', () => location.reload());
+  document.addEventListener('visibilitychange', () => {
+    cancelAnimationFrame(raf);
+    tp = 0;
+    if (!document.hidden) raf = requestAnimationFrame(loop);
+  });
+  raf = requestAnimationFrame(loop);
+}
+
+// What the page, the picture tool and the tests use
+export const api = {
+  stroke: 1,
+  blend: [0.46, 0.15],
+  fire,
+  mk,
+  gl: () => gl,
+  view: () => world.view,
+  scene: () => world.scene,
+  things: () => world.things,
+  lamps: () => world.lamps,
+  balls: () => world.balls,
+  candles: () => world.candles,
+  fresh: () => {
+    fresh();
+    save();
+  },
+  frame: dt => {
+    if (world.needView) view();
+    tick(dt);
+    render();
+  }
+};

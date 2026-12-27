@@ -4,6 +4,14 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 **Now: Step 0.**
 
+**Overnight, December 26 to 27, 2026.** Robert asked for the work to go on through the night: build a piece, review it, push it if the review is clean, tell the awrylabs session, take the next. For this one night the stops at the end of each step do not hold the work up. They wait for him in the list below.
+
+## Waiting for Robert
+
+- [ ] Open lumi.awrylabs.com/?speed on your iPhone, play for a minute, and send a screenshot of the numbers. Does it feel smooth, and does the picture stay sharp?
+- [ ] The questions at the end of the PRD
+- [ ] Should awrylabs.com mention the early draft, or wait for launch? The draft is hidden from search engines, but a public page would lead people to it.
+
 ## What could sink it
 
 1. **Speed on phones.** The brushwork takes about half of each frame, and a fast laptop has little to spare. Nobody has tried a phone. Step 0 measures, and Step 1 fixes it before more places depend on it.
@@ -14,10 +22,10 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 - [x] Public repository, tests, licenses, and fonts in the project
 - [x] Measure on a real graphics card and find what takes the time
-- [ ] Early draft live at lumi.awrylabs.com, over HTTPS
-- [ ] Split `web/` into small modules, one job each, with no change on screen. Compare pictures before and after.
-- [ ] A link that opens one place, `?place=inari`, and a still version, `&still`, with fixed snowfall and no surprises. The studio site needs both for its pictures.
-- [ ] A small speed readout behind `?speed`: frame time, sharpness, phone model
+- [x] Early draft live at lumi.awrylabs.com, over HTTPS
+- [x] Split `web/` into small modules, one job each, with no change on screen. All 55 pictures matched before and after.
+- [x] A link that opens one place, `?place=inari`, and a still version, `&still`, with fixed snowfall and no surprises. The studio site needs both for its pictures.
+- [x] A small speed readout behind `?speed`: frames a second, slowest frame, sharpness and graphics card
 - [ ] Robert opens it on his iPhone. Write the numbers in the PRD.
 
 Where the modules go:
@@ -33,7 +41,7 @@ Where the modules go:
 
 In this order, because each one changes how the next looks.
 
-- [ ] The still view: take out the mouse shift
+- [x] The still view: take out the mouse shift
 - [ ] A cheaper brushwork pass that looks the same at the lighter setting. Aim for under 3 ms on the M4.
 - [ ] The ground drawn from shared points
 - [ ] One snow surface everywhere, with thickness: a rim, a shadow inside a scoop, the bare material below
@@ -42,6 +50,8 @@ In this order, because each one changes how the next looks.
 - [ ] Lower the paint to `[.30, .08]` and tune it with Robert
 - [ ] Clean touch: each finger tracked by itself, tap and drag kept apart, touch areas that follow the shape, a clear way to lift
 - [ ] Every row of "Things to touch" in the PRD
+- [ ] Hints that stay clear of the snow they talk about. The candle hint covers it on a wide window.
+- [ ] A full snow lantern ignores further taps close by. Today they leave a loose ball or a tiny snowman against it.
 - [ ] Falling snow on the game clock, not timers
 - [ ] A phone layout of its own
 - [ ] Rebuild after the graphics are interrupted. Keep everything on screen after a turn.

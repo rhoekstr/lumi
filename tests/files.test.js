@@ -2,20 +2,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { P as MAP } from '../web/map/map.js';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const code = readdirSync(new URL('../web', import.meta.url)).filter(f => /\.(js|html)$/.test(f));
+const web = new URL('../web/', import.meta.url);
+const files = readdirSync(web, { recursive: true }).filter(f => /\.(js|css|html)$/.test(f));
+const read = file => readFileSync(new URL(file, web), 'utf8');
 
 test('the page mentions no outside address except the studio and the SVG namespace', () => {
   const allowed = new Set(['awrylabs.com', 'www.w3.org']);
-  for (const file of code)
-    for (const [, host] of read('web/' + file).matchAll(/https?:\/\/([^/"'\s)`]+)/g))
+  for (const file of files)
+    for (const [, host] of read(file).matchAll(/https?:\/\/([^/"'\s)`]+)/g))
       assert.ok(allowed.has(host), `${file} mentions ${host}`);
 });
 
-test('the engine never names a place', () => {
-  const places = [...read('web/map.js').matchAll(/^ {2}\['(\w+)', '([^']+)'/gm)].flatMap(m => [m[1], m[2]]);
-  assert.equal(places.length, 40, 'the map should list 20 places');
-  const engine = read('web/engine.js').toLowerCase();
-  for (const name of places) assert.ok(!engine.includes(name.toLowerCase()), `engine.js mentions ${name}`);
+test('the engine never names a place, and never imports one', () => {
+  assert.equal(MAP.length, 20, 'the map should list 20 places');
+  const engine = files.filter(f => f.startsWith('engine/'));
+  assert.ok(engine.length > 5, 'the engine should be in web/engine/');
+  for (const file of engine) {
+    const code = read(file).toLowerCase();
+    assert.ok(!code.includes('../places/'), `${file} imports a place`);
+    for (const name of MAP.flatMap(p => p.slice(0, 2))) assert.ok(!code.includes(name.toLowerCase()), `${file} mentions ${name}`);
+  }
 });

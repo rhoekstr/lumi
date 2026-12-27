@@ -1,19 +1,19 @@
-// Opens the real page in a browser. This runs without a graphics card, so it says nothing about speed.
+// Opens the real page in a browser and plays it. It says nothing about speed.
 import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
   before(async () => {
     site = await serve('web');
-    browser = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
+    browser = await openBrowser();
   });
   after(async () => { await browser?.close(); site?.close(); });
 
   // Frames only advance when a test asks, so a slow machine gives the same answer as a fast one.
-  async function open(saved, before) {
+  async function open(saved, before, link = '') {
     const context = await browser.newContext({ viewport: { width: 390, height: 700 } });
     const page = await context.newPage(), faults = [];
     page.on('pageerror', e => faults.push(e.message));
@@ -27,7 +27,7 @@ describe('the page', { concurrency: 4 }, () => {
     });
     if (saved) await page.addInitScript(text => localStorage.setItem('lumi2:inari', text), saved);
     if (before) await page.addInitScript(before);
-    await page.goto(site.url);
+    await page.goto(site.url + link);
     await page.evaluate(async () => { await document.fonts.ready; step(3); });
     return { page, faults, close: () => context.close() };
   }
@@ -108,6 +108,27 @@ describe('the page', { concurrency: 4 }, () => {
     assert.equal(same, true);
     assert.deepEqual(faults, []);
     await close();
+  });
+
+  test('a still link holds the whole picture, snow included', async () => {
+    const { page, faults, close } = await open(null, null, '?place=inari&still');
+    const same = await page.evaluate(() => {
+      const look = () => { step(1); const gl = Lumi.gl(), { width: w, height: h } = gl.canvas, p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
+      step(1); const before = look(); step(8); const after = look();
+      return before.every((v, i) => Math.abs(v - after[i]) < 3);
+    });
+    assert.equal(same, true);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('the speed readout shows only when asked for', async () => {
+    const plain = await open(), asked = await open(null, null, '?speed');
+    assert.equal(await plain.page.locator('#speed').count(), 0);
+    await asked.page.evaluate(() => step(62));
+    assert.match(await asked.page.locator('#speed').textContent(), /^\d+ frames a second/);
+    assert.deepEqual([...plain.faults, ...asked.faults], []);
+    await Promise.all([plain.close(), asked.close()]);
   });
 
   test('the map, the mailbox and the About panel open and close', async () => {

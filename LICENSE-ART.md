@@ -7,13 +7,13 @@ The code in this project is free to reuse under the MIT License in `LICENSE`. Th
 A sticker you save from the game is yours to keep and share, as long as you do not sell it.
 
 **Art, all rights reserved**
-- Every place, including its scene and its sticker: `web/place-*.js`
-- The paper map and its small pictures: `web/map.js`
+- Every place, including its scene and its sticker: `web/places/`
+- The paper map and its small pictures: `web/map/map.js`
 - Pictures of the game: `reference/`
 - The name Lumi and the awryLabs name and mark
 
 **Someone else's, under their own terms**
 - The fonts in `web/fonts/`, under the SIL Open Font License beside them
-- The coastlines in `web/land.js`, from Natural Earth, which is in the public domain
+- The coastlines in `web/map/land.js`, from Natural Earth, which is in the public domain
 
 **Everything else is code,** under the MIT License.
