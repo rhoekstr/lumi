@@ -445,6 +445,35 @@ dialog[open] {
   }
   #about .post {
     padding-block: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  #about .home {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+  #about .two {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: end;
+    margin-bottom: 8px;
+  }
+  #about .post > p {
+    margin: 0 0 8px;
+  }
+  #about #place {
+    grid-row: 2 / 4;
+    grid-column: 2;
+  }
+  #about .post > ul {
+    margin-bottom: 8px;
+  }
+  #about li a {
+    min-height: 44px;
+  }
+  #hint {
+    max-width: 88vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {

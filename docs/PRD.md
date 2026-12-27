@@ -41,7 +41,8 @@ The engine uses `blend: [.30, .08]`, down from `[.46, .15]` in the prototype. Co
 - **Roll** a ball along the ground and it grows and leaves a trail.
 - **Stack** two or more and they become a snowman with a face, a scarf and a hat. Tap the head to change the hat.
 - **Throw** by flicking. A ball splats on walls, knocks snow off trees and can put out a lantern.
-- **Build a snow lantern** by placing a candle and packing snowballs around it. It glows from inside.
+- **Build a snow lantern,** in Inari only: place a candle and pack snowballs around it. It is hollow, with a way in at the front, gaps between the balls and an open top, so the candle has air and the heat gets out. It glows from inside.
+- **Everything you can build or light belongs to the place.** Each place gets something of its own, or nothing.
 - **Snowmen stay.** What you build in a place is there when you come back on the same device. Because visits start somewhere random, the map marks the places where you have built something, so you can find it again.
 
 ## Things to touch

@@ -11,8 +11,8 @@ export class Thing {
     Object.assign(this, { k: 1, px: 0.5, py: 1, sink: 6, fog: 0.6, em: 2.4, shadow: true, sway: 0, up: 0 }, o);
     const s = this.sheet;
     if (s.over) {
-      const c = s.over.cover();
-      this.mask = { w: c.w, h: c.h, d: new Uint8Array(c.w * c.h).fill(255), dirty: true, full: true, t: null };
+      const [w, h] = s.over.small;
+      this.mask = { w, h, d: new Uint8Array(w * h).fill(255), dirty: true, full: true, t: null };
     }
   }
   get y() {
@@ -161,8 +161,9 @@ export class Thing {
     m.dirty = true;
   }
   draw() {
-    const w = world.warm;
-    this.heat = mix(this.heat || 0, w && w.thing === this && (w.trick || this.tray) ? 1 : 0, 0.25);
+    const w = world.warm,
+      mine = w && w.trick && w.thing && (w.thing === this || (this.kin && this.kin === w.thing.kin)); // a tree and the bough in front of it are kin
+    this.heat = mix(this.heat || 0, mine || this.hover ? 1 : 0, 0.25);
     if (w && w.thing === this) this.hot = w.spot;
     const o = {
       heat: this.heat,
@@ -208,7 +209,9 @@ export class Lamp {
     this.t.x = x;
     this.t.up = y;
     this.t.rot = this.a;
-    this.t.em = 3.4 * this.lit + (world.warm && world.warm.lamp === this ? 0.8 : 0);
+    const warm = world.warm && world.warm.lamp === this;
+    this.t.em = 3.4 * this.lit + (warm ? 1.8 : 0);
+    this.t.hover = warm;
   }
   step(dt) {
     if (world.held === this) {

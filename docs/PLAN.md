@@ -14,11 +14,12 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - What is the sleigh ride? Suggested: a ride from a nearby reindeer farm, which is true today.
   - Should the map card show the Sámi names too: Aanaar, Anár, Aanar? They need checking with a Sámi source first.
   - Should someone in Inari, such as the Sámi Parliament, be asked to look before launch? Nobody has been contacted.
+- [ ] Speed: the choices in `docs/SPEED.md`. Suggested: measure your iPhone first, and no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
 ## What could sink it
 
-1. **Speed on phones.** A frame now takes 5 to 10 ms on a fast laptop, but nobody has tried a phone. It has to hold up there before more places depend on it.
+1. **Speed on phones.** A frame now takes about 5 ms on a fast laptop, but nobody has tried a phone. It has to hold up there before more places depend on it.
 2. **The cost of a place.** Inari is 69 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
 3. **Taking paint off shows flat drawing underneath.** Do light, snow and materials first, then lower the paint, and compare pictures at each stage.
 
@@ -58,6 +59,8 @@ In this order, because each one changes how the next looks.
 - [x] Hints up in the sky, clear of the snow they talk about
 - [x] A full snow lantern ignores further taps close by
 - [x] Falling snow on the game clock, not timers
+- [x] A hollow snow lantern. Robert found the candle under a solid pile strange: it would go out, or melt it.
+- [x] Faster frames and loading (`docs/SPEED.md`)
 - [x] A phone layout of its own
 - [x] Start again in the same place after the graphics are interrupted, with what was built. Keep everything on screen after a turn.
 - [x] Sharpness comes back when a device has caught up
@@ -68,6 +71,8 @@ In this order, because each one changes how the next looks.
 - [ ] Save the approved pictures in `reference/approved/`
 
 ## Step 2. Xuexiang
+
+The snow lantern stays in Finland. Robert, December 26: everything in a scene should match the local area.
 
 - [ ] Research, with sources
 - [ ] The scene, from the kit. Add to the kit what the next place will also need.

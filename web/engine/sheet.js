@@ -111,11 +111,13 @@ export class Sheet {
     draw();
     for (const c of layers) c.restore();
   }
+  get small() {
+    return [this.w, this.h].map(n => Math.max(4, Math.ceil(n / 3)));
+  }
   cover() {
     // small copy of the outline, for touch
     if (this.cov) return this.cov;
-    const w = Math.max(4, Math.ceil(this.w / 3)),
-      h = Math.max(4, Math.ceil(this.h / 3)),
+    const [w, h] = this.small,
       c = document.createElement('canvas');
     c.width = w;
     c.height = h;

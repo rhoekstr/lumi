@@ -80,7 +80,7 @@ export function settle() {
 }
 // a clean blanket: the ground as the place describes it, and full snow on everything that holds it
 export function smooth() {
-  settle();
+  world.hDirty = true;
   h.set(h0);
   for (const t of world.things)
     if (t.mask) {

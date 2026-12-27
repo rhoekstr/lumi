@@ -3,6 +3,7 @@ import { G0, GK, W, Z0, Z1, gl } from './stage.js';
 /* ---------- Shaders ---------- */
 export const NL = 16,
   NB = 26;
+const CELLS = 32; // bumps across the baked texture
 const COMMON = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
 uniform float uT; uniform vec4 uV; uniform int uN, uNS; uniform vec4 uLp[${NL}]; uniform vec4 uLc[${NL}];
@@ -10,8 +11,10 @@ uniform vec3 uAmb, uAur, uMoon; uniform int uNB; uniform vec4 uB[${NB}]; uniform
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 hash2(vec2 p){float n=hash(p);return vec2(n,hash(p+n+3.1));}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
-float fb2(vec2 p){return .65*ns(p)+.35*ns(p*2.1+5.3);}
+// two kinds of rough texture, baked once into an image that repeats: working them out for every point of every frame was a third of the cost
+uniform sampler2D uNz;
+float fbm(vec2 p){return textureLod(uNz,p/${CELLS}.,0.).r;}
+float fb2(vec2 p){return textureLod(uNz,p/${CELLS}.,0.).g;}
 vec2 huv(vec2 p){return vec2(p.x/${W}.,(p.y-(${Z0}.))/${Z1 - Z0}.);}
 float ht(vec2 p){return texture(uHt,huv(p)).r;}
 float shade(vec3 P,vec3 L,float dist,int self){float s=1.;for(int j=0;j<uNB;j++){if(j==self)continue;vec3 o=uB[j].xyz-P;float t=dot(o,L);if(t<=0.||t>dist)continue;float r=uB[j].w;float q=sqrt(max(dot(o,o)-t*t,0.))/r;float w=.1+.3*clamp(t/420.,0.,1.);s*=smoothstep(1.-w,1.+w*.7,q);}return s;}
@@ -47,8 +50,12 @@ vec3 P=vec3(vw.x,${G0}.+uZc*${GK}-vw.y,z);if(uClip>.5){float cl=smoothstep(-2.5,
 if(cutf>.01)N=normalize(mix(N,vec3(0,.1,1),cutf));vec2 np=vw/(uMk>.5?30.:13.);float b1=fbm(np);N=normalize(N+vec3(b1-fbm(np+vec2(.35,0)),fbm(np+vec2(0,.35))-b1,0)*(uMk>.5?.22:.45));
 al*=(.8+.4*fbm(vw/vec2(26.,11.)))*(1.-.3*cutf);al=mix(al,al*vec3(1.16,.97,.86),fbm(vw/34.+9.));
 vec3 c=al*lit(P,N,uMk>.5?.1:0.,0,-1)+lin(e)*uEm;
-if(uHeat>.01){vec2 s=smoothstep(uHot.xy-.02,uHot.xy+.01,u)*(1.-smoothstep(uHot.zw-.01,uHot.zw+.02,u));c+=(al*vec3(.16,.12,.07)+c*.35+vec3(.02,.013,.006))*uHeat*s.x*s.y*step(.5,al2);} // what a tap will reach warms up
+if(uHeat>.01){vec2 s=smoothstep(uHot.xy-.02,uHot.xy+.01,u)*(1.-smoothstep(uHot.zw-.01,uHot.zw+.02,u));c+=(al*vec3(.075,.04,.012)+c*vec3(.34,.2,.06)+vec3(.012,.006,.001))*uHeat*s.x*s.y;} // what a tap will reach warms up
 c=mix(c,uFc,uFog*smoothstep(-200.,-1000.,uZc));o=vec4(c*al2,al2+hole*(1.-al2))*uAl;}`,
+  // The baked texture itself. Every layer repeats a whole number of times, so its edges meet.
+  rough: `in vec2 vu;out vec4 o;
+float rep(vec2 p,float n){vec2 i=floor(p),f=fract(p),j=mod(i+1.,n);i=mod(i,n);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(vec2(j.x,i.y)),f.x),mix(hash(vec2(i.x,j.y)),hash(j),f.x),f.y);}
+void main(){vec2 p=vu*${CELLS}.;float s=0.,a=.5,k=1.;for(int i=0;i<4;i++){s+=a*rep(p*k+float(i)*7.,${CELLS}.*k);k*=2.;a*=.5;}o=vec4(s,.65*rep(p,${CELLS}.)+.35*rep(p*2.+5.,${CELLS}.*2.),0,1);}`,
   sky: `in vec2 vu,vw;out vec4 o;uniform float uAu;uniform vec3 uS0,uS1;
 float cur(vec2 p,float s){float w=fbm(vec2(p.x*1.2+s*7.3,uT*.022+s));float b=.2+.13*sin(p.x*2.1+s*2.4+w*5.)+.1*s;float y=p.y-b-w*.16;float ray=.35+.65*ns(vec2(p.x*46.+w*42.,uT*.2+s*9.));float fine=.75+.25*ns(vec2(p.x*160.+w*90.,uT*.35));
  float m=smoothstep(.22,.72,ns(vec2(p.x*1.25-uT*.017+s*4.,s*3.7+uT*.01)));return smoothstep(-.012,.05,y)*exp(-max(y,0.)*(5.5-s))*ray*fine*m;}
@@ -153,4 +160,24 @@ export function openShaders() {
   prog('stroke', STROKE, FS.stroke);
   prog('flake', FLAKE, FS.dot);
   prog('bit', BIT, FS.dot);
+  bake();
+}
+function bake() {
+  const size = CELLS * 32,
+    t = gl.createTexture(),
+    f = gl.createFramebuffer();
+  gl.activeTexture(gl.TEXTURE6);
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); // it repeats unless told otherwise
+  gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  gl.viewport(0, 0, size, size);
+  const { p, u } = progs.rough;
+  gl.useProgram(p);
+  gl.uniform4f(u.uV, 0, 0, 1, 1);
+  gl.uniform4f(u.uR, 0, 0, 1, 1);
+  gl.uniform4f(u.uQ, 0, 0, 0, 0);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  gl.deleteFramebuffer(f);
 }

@@ -29,6 +29,7 @@ npm install && npx playwright install chromium
 - `docs/PRD.md`: what it should be, and why
 - `docs/PLAN.md`: the tasks, in order
 - `docs/PROTOTYPE.md`: how the code works, and its known faults
+- `docs/SPEED.md`: where the time goes, and the choices for making it faster
 - `reference/`: the look to aim for, and the faults to fix
 - `.claude/`: the review that runs before every push
 

@@ -46,6 +46,7 @@ export function use(name) {
   u.uHt && gl.uniform1i(u.uHt, 3);
   u.uSh && gl.uniform1i(u.uSh, 4);
   u.uM && gl.uniform1i(u.uM, 5);
+  u.uNz && gl.uniform1i(u.uNz, 6);
   u.uA && gl.uniform1i(u.uA, 0);
   u.uG && gl.uniform1i(u.uG, 1);
   u.uE && gl.uniform1i(u.uE, 2);

@@ -40,10 +40,10 @@ Niliaitta appears to be the Finnish word for a njalla, but the encyclopedia page
 
 ## Snow lanterns
 
-**The scene shows** a hollow cone of snowballs with a light inside.
+**The scene shows** a hollow ring of snowballs, narrower toward the top, with a candle standing inside. The opening at the front and the open top are ours, so that you can see the candle and it has air.
 
 **What is true**
-- That is the usual form. Lighting them is a Christmas custom in Finland, Sweden and Norway, and the Finnish name is lumilyhty ([Wikipedia](https://en.wikipedia.org/wiki/Snow_lantern)).
+- A hollow cone of snowballs with a light inside is the usual form. Lighting them is a Christmas custom in Finland, Sweden and Norway, and the Finnish name is lumilyhty ([Wikipedia](https://en.wikipedia.org/wiki/Snow_lantern)).
 - Finns remember them from childhood, built in the yard where they could be seen from bed. Ice lanterns and garden lights have made them less common ([Finnish living heritage wiki](https://wiki.aineetonkulttuuriperinto.fi/wiki/Playing_in_the_snow)).
 
 **Unconfirmed:** any custom special to Inari. Nothing found limits them to Christmas Day.
@@ -189,7 +189,7 @@ These are shops, not institutions, so treat this as good but not strong evidence
 ## With care
 
 **Why it matters**
-- Inari village is the center of Sámi culture in Finland, and almost a third of the municipality's people are Sámi ([Inari municipality](https://www.inari.fi/en/services/make-inari-your-home/living-in-inari/mixture-of-cultures.html)). The Sámi Parliament works from the Sajos building there ([Sámi Parliament](https://samediggi.fi/en/about-us/)), and Siida is there too.
+- Inari village is the center of Sámi culture in Finland, and almost a third of the municipality's people are Sámi ([Inari municipality](https://www.inari.fi/en/services/make-inari-your-home/living-in-inari/mixture-of-cultures.html)). The Sámi Parliament works from the Sajos building there ([Sámi Parliament](https://samediggi.fi/en/about-us/)). Siida, the national museum for Sámi culture, is in the village too ([Siida](https://siida.fi/en/)).
 - So these are not background figures from "Lapland". Many neighbors in a true scene of Inari would be Sámi people in ordinary winter clothes.
 
 **What Sámi institutions say**

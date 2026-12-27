@@ -11,7 +11,7 @@ import { save } from './keep.js';
 const MOVED = 9, // a finger that slides this many points means to drag
   HOLD = 0.25, // and so does one that rests this many seconds
   FINGERTIP = 22, // a small thing answers a finger this many points from its middle, so 44 across
-  PULL = 1500; // a pull upward this fast lifts the ball off the ground
+  PULL = 800; // a pull upward this many points a second lifts the ball off the ground
 
 /* ---------- What is under the finger ---------- */
 const order = () =>
@@ -29,7 +29,7 @@ function under(x, y) {
     if (ball && ball.z >= thing.z) break;
     const snow = thing.snowAt(x, y);
     if (!snow && !thing.solidAt(x, y)) continue;
-    const hit = thing.trickAt(x, y);
+    const hit = thing.tray ? { trick: tapTray } : thing.trickAt(x, y);
     if (snow || hit || thing.block || thing.solid) return { thing, snow, ...hit };
   }
   if (ball) return { ball, trick: () => tapBall(ball) };
@@ -42,23 +42,45 @@ function under(x, y) {
 // `beside` keeps what is right under the finger, for when it turns out to be a drag.
 function near(x, y, least) {
   const k = under(x, y);
-  if (!least || k.lamp || k.ball || (k.thing && (k.trick || k.thing.tray))) return k;
+  if (!least || k.lamp || k.ball || (k.thing && k.trick)) return k;
   for (const lamp of world.lamps) if (lamp.hit(x, y, least)) return { lamp, trick: () => lamp.poke(), beside: k };
   for (const thing of order()) {
     if (k.thing && k.thing.z > thing.z) break;
     const hit = thing.trickNear(x, y, least);
-    if (hit) return { thing, ...hit, beside: k };
+    if (hit) return { thing, ...hit, ...(thing.tray && { trick: tapTray }), beside: k };
   }
-  return k;
+  if (k.thing) return k;
+  const [ball] = world.balls
+    .filter(b => !b.lan)
+    .map(b => [b, Math.hypot(b.x - x, sy(b) - y)])
+    .filter(([, far]) => far < least)
+    .sort((a, b) => a[1] - b[1])
+    .map(([b]) => b);
+  return ball ? { ball, trick: () => tapBall(ball) } : k;
 }
 
 /* ---------- Tricks ---------- */
 const room = () => {
-  if (world.balls.length > 90) {
-    const o = world.balls.find(b => !b.lan && !b.on && !above(b));
+  const loose = world.balls.filter(b => !b.lan);
+  if (loose.length > 90) {
+    const o = loose.find(b => !b.on && !above(b));
     if (o) o.dead = 1;
   }
 };
+// Snow out of the ground, or off a thing
+function dig(x, z, deep) {
+  room();
+  dent(x, z, 22 * scaleAt(z), deep, 0.5);
+  puff(x, surf(x, z) + 4, z, 8, 70);
+  return mk(x, z, 14);
+}
+function scoop(t, x, y, more) {
+  room();
+  const n = t.carve(x, y, 32 * Math.max(0.6, t.k)),
+    z = t.z + 12;
+  puff(x, groundY(z) - y, z, 13, 65);
+  return mk(x, z, clamp(Math.sqrt(n) * 0.21, 6, 15), { y: groundY(z) - y, ...more(z) });
+}
 function tapBall(b) {
   if (b.lan)
     b.lan.glow = 2.2; // a snow lantern flares
@@ -68,28 +90,17 @@ function tapBall(b) {
   } else if (!b.on && !above(b)) b.vy = 260;
 }
 function tapGround(x, z) {
-  const close = c => Math.hypot(x - c.x, (z - c.z) * 0.6),
-    full = world.candles.find(c => freeSlot(c) < 0 && close(c) < 130);
-  if (full) {
-    full.glow = 2.2; // it needs no more snow
+  const far = c => Math.hypot(x - c.x, (z - c.z) * 0.6),
+    [close] = [...world.candles].sort((a, b) => far(a) - far(b));
+  if (close && far(close) < 130 && freeSlot(close) < 0) {
+    close.glow = 2.2; // it needs no more snow
     return;
   }
-  room();
-  dent(x, z, 20 * scaleAt(z), 9, 0.5);
-  puff(x, surf(x, z) + 4, z, 8, 70);
-  const b = mk(x, z, 14);
+  const b = dig(x, z, 9);
   if (toLantern(b, 230)) {
     const q = mk(b.x + 8, b.z + 10, 12);
     toLantern(q, 260) || (q.dead = 1);
   } else Object.assign(b, { vy: 240, vx: rnd(-30, 30), vz: rnd(10, 40) });
-}
-// a clump comes loose and rolls off
-function tapSnow(t, x, y) {
-  room();
-  const n = t.carve(x, y, 30 * Math.max(0.6, t.k)),
-    z = t.z + 12;
-  puff(x, groundY(z) - y, z, 12, 60);
-  mk(x, z, clamp(Math.sqrt(n) * 0.2, 6, 14), { y: groundY(z) - y, vy: 30, vz: 70, vx: rnd(-20, 20) });
 }
 function newCandle(x, z, y) {
   if (world.candles.length >= 5) world.candles.shift().lost = 1;
@@ -103,15 +114,16 @@ function tapTray() {
   for (let i = 0; i < 20; i++) {
     x = world.view.x + world.view.w * rnd(0.36, 0.7);
     z = rnd(120, Math.min(330, zMax()));
-    if (world.candles.every(c => Math.hypot(c.x - x, c.z - z) > 150)) break;
+    if (world.candles.every(c => Math.hypot(c.x - x, (c.z - z) * 0.6) > 150)) break;
   }
   newCandle(x, z, surf(x, z) + 50);
 }
 
 /* ---------- One finger, by where it is in the scene ---------- */
 let press = null; // { x, y, k: what was under it, took: whether it holds something }
-function take() {
-  // the finger means to drag: pick up whatever is there
+// The finger means to drag: pick up whatever is there. With nothing to pick up, one that moved is no tap either,
+// but one that only rested still is.
+function take(moved) {
   if (!press || press.took) return;
   const { x, y } = press,
     k = press.k.beside || press.k;
@@ -130,37 +142,29 @@ function take() {
     b.lift = up ? b.z : undefined;
     world.held = b;
   } else if (k.snow) {
-    const t = k.thing,
-      n = t.carve(x, y, 34 * Math.max(0.6, t.k)),
-      z = t.z + 12;
-    room();
-    puff(x, groundY(z) - y, z, 14, 70);
-    world.held = mk(x, z, clamp(Math.sqrt(n) * 0.22, 6, 15), { y: groundY(z) - y, src: t, lift: z });
+    world.held = scoop(k.thing, x, y, z => ({ src: k.thing, lift: z }));
     api.onscoop && api.onscoop();
   } else if (k.ground !== undefined) {
-    room();
-    const z = k.ground;
-    dent(x, z, 24 * scaleAt(z), 13, 0.5);
-    puff(x, surf(x, z) + 4, z, 8, 70);
-    world.held = mk(x, z, 14);
+    world.held = dig(x, k.ground, 13);
     api.onscoop && api.onscoop();
-  } else press.took = false; // a bare wall or the sky: nothing to pick up
+  } else press.took = moved; // a bare wall, a window or the sky
+  if (press.took) world.warm = null;
 }
 function down(x, y, reach) {
-  Object.assign(ptr, { x, y, vx: 0, vy: 0, t: performance.now(), down: true });
+  Object.assign(ptr, { x, y, vx: 0, vy: 0, t: performance.now() });
   const mine = (press = { x, y, k: near(x, y, reach) });
   world.warm = press.k;
   if (press.k.ground !== undefined && !press.k.trick) puff(x, surf(x, press.k.ground) + 2, press.k.ground, 3, 40);
-  later(HOLD, () => press === mine && take());
+  later(HOLD, () => press === mine && take(false));
 }
-function move(x, y, slack) {
+function move(x, y, slack, pull) {
   const now = performance.now(),
     dt = Math.max(8, now - (ptr.t || 0)) / 1000;
   ptr.vx = mix(ptr.vx, (x - ptr.x) / dt, 0.5);
   ptr.vy = mix(ptr.vy, (y - ptr.y) / dt, 0.5);
   Object.assign(ptr, { t: now, x, y });
   if (!press) return;
-  if (!press.took && Math.hypot(x - press.x, y - press.y) > slack) take();
+  if (!press.took && Math.hypot(x - press.x, y - press.y) > slack) take(true);
   const b = world.held;
   if (world.tray) {
     const z = clamp(zAt(y + 20), -560, zMax()),
@@ -169,10 +173,10 @@ function move(x, y, slack) {
   } else if (b && b.src && b.src.snowAt(x, y)) {
     const n = b.src.carve(x, y, 26 * Math.max(0.6, b.src.k));
     if (n > 30) {
-      b.r = Math.min(34, Math.sqrt(b.r ** 2 + n * 0.1));
+      b.r = Math.max(b.r, Math.min(34, Math.sqrt(b.r ** 2 + n * 0.1)));
       puff(x, groundY(b.z) - y, b.z, 4, 50);
     }
-  } else if (b && b.r && b.lift === undefined && -ptr.vy > PULL) {
+  } else if (b && b.r && b.lift === undefined && -ptr.vy > pull) {
     b.lift = b.z;
     puff(b.x, b.y - Rad(b) * 0.6, b.z, 8, 60);
   }
@@ -181,22 +185,22 @@ function up(calledOff) {
   if (!press) return;
   const { k, took, x, y } = press;
   press = world.warm = null;
-  ptr.down = false;
   if (calledOff || performance.now() - ptr.t > 90) ptr.vx = ptr.vy = 0;
   if (took) {
     if (world.held && world.held.r) letGo(world.held);
     world.held = world.tray = null;
   } else if (!calledOff) {
-    if (k.thing && k.thing.tray) tapTray();
-    else if (k.trick) k.trick();
-    else if (k.snow) tapSnow(k.thing, x, y);
+    if (k.trick) k.trick();
+    else if (k.snow)
+      scoop(k.thing, x, y, () => ({ vy: 30, vz: 70, vx: rnd(-20, 20) })); // a clump comes loose and rolls off
     else if (k.ground !== undefined) tapGround(x, k.ground);
   }
   save();
 }
 
 /* ---------- The mouse, the pen and the finger ---------- */
-let finger = null; // the one that is playing. Any other is ignored until it lifts
+let finger = null, // the one that is playing. Any other is ignored until it lifts
+  mouse = null; // where it rests
 const at = e => {
     const r = cv.getBoundingClientRect(),
       v = world.view;
@@ -214,16 +218,18 @@ export function onDown(e) {
 }
 export function onMove(e) {
   if (finger !== null) {
-    if (e.pointerId === finger) move(...at(e), points(MOVED));
+    if (e.pointerId === finger) move(...at(e), points(MOVED), points(PULL));
     return;
   }
   if (e.pointerType !== 'mouse') return;
-  const k = (world.warm = under(...at(e)));
-  cv.style.cursor = k.trick
-    ? 'pointer'
-    : k.ball || k.snow || k.ground !== undefined || (k.thing && k.thing.tray)
-      ? 'grab'
-      : 'default';
+  mouse = at(e);
+  look();
+}
+// What the mouse rests on. Figures walk past under it, so the engine asks again now and then.
+export function look() {
+  if (finger !== null || !mouse) return;
+  const k = (world.warm = under(...mouse));
+  cv.style.cursor = k.trick ? 'pointer' : k.snow || k.ground !== undefined ? 'grab' : 'default';
 }
 const lift = (e, calledOff) => {
   if (e.pointerId !== finger) return;
@@ -233,4 +239,13 @@ const lift = (e, calledOff) => {
 };
 export const onUp = e => lift(e, false);
 export const onCancel = e => lift(e, true); // the phone took the touch away: put the ball down, neither a tap nor a throw
-export const onLeave = () => finger === null && (world.warm = null);
+export const onLeave = () => {
+  mouse = null;
+  if (finger === null) world.warm = null;
+};
+// Let go of whatever is held, before saving or clearing the snow
+export const putDown = () => {
+  finger = null;
+  up(true);
+  save();
+};

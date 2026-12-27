@@ -174,9 +174,6 @@ class Cabin extends Thing {
     this.spots = this.spotsToTouch();
     this.body();
     this.roof();
-    this.sheet.over.cover();
-    this.mask.d = new Uint8Array(this.mask.w * this.mask.h).fill(255);
-    delete this.sheet.over.cov;
     const a = this.wx(-10),
       b = this.wx(this.w + this.side + 10);
     this.x0 = Math.min(a, b);
@@ -381,10 +378,8 @@ class Cabin extends Thing {
     drift(w - 4, w + side + 16, 24, z - 10, 0.3);
   }
   tick(dt) {
-    if (this.peek > 0) {
-      this.peek -= dt;
-      this.open = this.peek > 0 ? ease(Math.min(1, 1.6 - this.peek, this.peek) * 1.4) * 0.6 : 0;
-    }
+    this.peek = Math.max(0, (this.peek || 0) - dt);
+    this.open = Math.max(this.ajar || 0, ease(Math.min(1, 1.6 - this.peek, this.peek) * 1.4) * 0.6); // ajar: a neighbor is at the door
     if (this.dark > 0) {
       this.dark -= dt;
       this.lit = Math.max(0.03, this.lit - dt * 5);
@@ -487,10 +482,15 @@ class Cabin extends Thing {
 }
 
 /* ---------- The lie of the snow ---------- */
+const DICE = new Float64Array(65536).fill(-1); // each corner's number, worked out once: the ground asks for them a million times
 const vn = (x, y) => {
   const h = (a, b) => {
-      const q = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
-      return q - Math.floor(q);
+      const k = ((b & 255) << 8) | (a & 255);
+      if (DICE[k] < 0) {
+        const q = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+        DICE[k] = q - Math.floor(q);
+      }
+      return DICE[k];
     },
     i = Math.floor(x),
     j = Math.floor(y);
@@ -540,9 +540,9 @@ const near = (x, z) => {
         u = c - a,
         v = d - b,
         t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v), 0, 1);
-      m = Math.min(m, Math.hypot(x - a - u * t, (z - b - v * t) * 0.8) / scaleAt(z));
+      m = Math.min(m, (x - a - u * t) ** 2 + ((z - b - v * t) * 0.8) ** 2);
     }
-  return m;
+  return Math.sqrt(m) / scaleAt(z);
 };
 function ground(x, z) {
   const s = scaleAt(z),
@@ -755,8 +755,8 @@ function build() {
     T(x, z, sp[i], k);
   T(1095, -520, bi[0], 0.72, { bend: 0.045 });
   T(250, -400, bi[1], 0.8, { bend: 0.045 });
-  bigL = T(0, 300, sp[4], 1.12, { bend: 0.02, flip: 0 });
-  bigR = T(1900, 210, sp[5], 1.2, { bend: 0.02, flip: 1 });
+  bigL = T(0, 300, sp[4], 1.12, { bend: 0.02, flip: 0, kin: 'left' });
+  bigR = T(1900, 210, sp[5], 1.2, { bend: 0.02, flip: 1, kin: 'right' });
   const trees = things.filter(t => t.z > -450); // only trees so far. The ones farther back are too small for a mound
   store = new Sheet(210, 270, { ss: 1.5, snow: 1 });
   {
@@ -817,12 +817,19 @@ function build() {
     solid: 1,
     fog: 0,
     flip: 1,
-    bend: 0,
-    touch: () => {
-      api.onmail && api.onmail();
-    }
+    touch: () => api.onmail && api.onmail()
   });
-  bouL = O(parts.bough, 0, 420, { k: 1, px: 0, py: 0, clip: 0, sway: 0.003, bend: 0.035, fog: 0, shadow: false });
+  bouL = O(parts.bough, 0, 420, {
+    k: 1,
+    px: 0,
+    py: 0,
+    clip: 0,
+    sway: 0.003,
+    bend: 0.035,
+    fog: 0,
+    shadow: false,
+    kin: 'left'
+  });
   bouR = O(parts.bough, 0, 430, {
     k: 0.9,
     px: 0,
@@ -832,7 +839,8 @@ function build() {
     bend: 0.035,
     fog: 0,
     flip: 1,
-    shadow: false
+    shadow: false,
+    kin: 'right'
   });
   things.push(...cabins);
   // [thing, how far to the side its foot is, how much snow gathers]. The two big pines stand in a thin drift
@@ -1114,7 +1122,7 @@ const tmp = {},
   sheet = (n, w, h) => (tmp[n] ||= new Sheet(w, h, { ss: 1.6, live: 1 }));
 class Actor extends Thing {
   constructor(o) {
-    super({ flat: 1, clip: 1, sink: 2, fog: 0.5, hop: 0, tone: 0.45, ...o }); // dark enough to stand out against a lit window
+    super({ flat: 1, clip: 1, sink: 2, fog: 0.5, hop: 0, tone: 0.14, ...o }); // dark enough to stand out against a lit window
   }
   solidAt(x, y) {
     const w = this.hitW * this.k,
@@ -1152,8 +1160,8 @@ function person(s, t, look) {
   );
   s.ink(path(`M71 ${58 + y}Q74 ${80 + y} 75 ${102 + y}M54 ${84 + y}l12 2`), 1.6, 'rgba(0,0,0,.35)');
   s.fill(oval(57, 53 + y, 10, 8), look.coatD, 1, -0.3, 0.2); // the hood, down
-  s.fill(oval(68, 40 + y, 12, 13), '#d9a17c', 2, 0.2);
-  s.fill(path(`M79 ${39 + y}q5 3 0 6z`), '#d9a17c', 2, 0.5);
+  s.fill(oval(68, 40 + y, 12, 13), '#d9a17c', 2, 0.2, 0, '#3a2012'); // a face catches its own lantern
+  s.fill(path(`M79 ${39 + y}q5 3 0 6z`), '#d9a17c', 2, 0.5, 0, '#3a2012');
   s.wash(oval(75, 38 + y, 1.6), '#20150f');
   s.fill(
     path(`M54 ${54 + y}Q68 ${62 + y} 82 ${53 + y}L82 ${60 + y}Q68 ${68 + y} 54 ${61 + y}Z`),
@@ -1233,8 +1241,8 @@ function walker(from) {
       me.hop = Math.max(0, me.hop - dt * 1.6);
       const d = clamp(w * sp, 0, tot * sp),
         t0 = w + 0.8;
-      A.open = t0 < 0.8 ? ease(t0 / 0.8) : ease(1 - (w - 1.5) / 0.8);
-      B.open = w > tot - 2.1 ? (w < tot + 0.3 ? ease((w - tot + 2.1) / 0.8) : ease(1 - (w - tot - 0.3) / 0.8)) : 0;
+      A.ajar = t0 < 0.8 ? ease(t0 / 0.8) : ease(1 - (w - 1.5) / 0.8);
+      B.ajar = w > tot - 2.1 ? (w < tot + 0.3 ? ease((w - tot + 2.1) / 0.8) : ease(1 - (w - tot - 0.3) / 0.8)) : 0;
       let q = d,
         i = 0;
       while (i < 2 && q > T[i]) q -= T[i++];
@@ -1260,7 +1268,7 @@ function walker(from) {
         footprint(me.x + (i === 1 ? 0 : foot * 4), me.z + (i === 1 ? foot * 7 : 0), 4);
       }
       if (w > tot + 1.2) {
-        A.open = B.open = 0;
+        A.ajar = B.ajar = 0;
         return false;
       }
     },
@@ -1392,7 +1400,7 @@ function sleigh() {
     );
     s.line(path(`M116 ${y - 86 + j}Q130 ${y - 72 + j} 146 ${y - 78 + j}`), 9, rider.coatD, 5, 0.2);
     s.fill(oval(148, y - 78 + j, 5), rider.mitten, 6);
-    s.fill(oval(112, y - 108 + j, 11, 12), '#d9a17c', 3, 0.2);
+    s.fill(oval(112, y - 108 + j, 11, 12), '#d9a17c', 3, 0.2, 0, '#3a2012');
     s.wash(oval(118, y - 110 + j, 1.5), '#20150f');
     s.fill(
       path(
@@ -1591,7 +1599,7 @@ export default {
   id: 'inari',
   name: 'Inari, Finnish Lapland',
   about: {
-    text: 'Inari village is the center of Sámi culture in Finland. To learn about it from Sámi people, start here:',
+    text: 'Inari village is the center of Sámi culture in Finland. To learn more, start here:',
     links: [
       ['Siida, the Sámi museum', 'https://siida.fi/'],
       ['The Sámi Parliament in Finland', 'https://samediggi.fi/']

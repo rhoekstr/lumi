@@ -5,18 +5,19 @@ import { acts } from './surprises.js';
 
 /* ---------- Balls, snowmen, snow lanterns ---------- */
 let bid = 1;
-export const ptr = { x: 960, y: 500, vx: 0, vy: 0, down: false };
-export const LR = 15,
-  SLOTS = [];
+export const ptr = { x: 960, y: 500, vx: 0, vy: 0 };
+export const LR = 16.5,
+  SLOTS = []; // where the snowballs of a snow lantern go
+// It is hollow: rings with gaps between the balls, a way in at the front two balls high, and open at the top
+// so the heat gets out and the candle has air. Each ring: how many places, how wide, how high, how many are filled.
 [
-  [8, 39, 0],
-  [6, 28.5, 1],
-  [4, 17, 2],
-  [1, 0, 3]
-].forEach(([n, r, l]) => {
-  for (let i = 0; i < n; i++) {
-    const a = ((i + l * 0.5) / n) * Math.PI * 2 + 0.3;
-    SLOTS.push([Math.cos(a) * r, 11 + l * 21, Math.sin(a) * r * 1.35]);
+  [8, 46, 12, 7],
+  [7, 36, 35, 6],
+  [5, 22, 57, 5]
+].forEach(([n, r, y, filled]) => {
+  for (let i = 1; i <= filled; i++) {
+    const a = Math.PI / 2 + (i / n) * Math.PI * 2; // the first place would be straight in front
+    SLOTS.push([Math.cos(a) * r, y, Math.sin(a) * r * 1.35]);
   }
 });
 const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1],
@@ -88,16 +89,28 @@ export function drop(b) {
 // After a turn, or on a smaller screen than last time, whatever would be out of sight comes back to the edge
 export function gather() {
   const v = world.view,
+    placed = [],
     into = (o, room) => {
-      const x = clamp(o.x, v.x + room, v.x + v.w - room),
-        z = Math.min(o.z, zMax());
-      return x === o.x && z === o.z ? null : [x, z];
+      const z = Math.min(o.z, zMax()),
+        inward = o.x < v.x + v.w / 2 ? 1 : -1;
+      let x = clamp(o.x, v.x + room, v.x + v.w - room);
+      const moved = x !== o.x || z !== o.z;
+      // side by side at the edge, not one inside the other
+      if (moved)
+        for (const p of placed.sort((a, b) => (a.x - b.x) * inward))
+          if (Math.abs(p.z - z) < p.room + room && Math.abs(p.x - x) < p.room + room)
+            x = clamp(p.x + inward * (p.room + room), v.x + room, v.x + v.w - room);
+      placed.push({ x, z, room });
+      return moved ? [x, z] : null;
     };
-  for (const c of world.candles) {
+  // what is already in view keeps its place, so it goes first
+  const inView = o => o.x > v.x + 60 && o.x < v.x + v.w - 60 && o.z <= zMax(),
+    settled = (a, b) => inView(b) - inView(a);
+  for (const c of [...world.candles].sort(settled)) {
     const to = into(c, 60);
     if (to) Object.assign(c, { x: to[0], z: to[1], y: surf(...to) });
   }
-  for (const b of world.balls) {
+  for (const b of [...world.balls].sort(settled)) {
     const to = !b.on && !b.lan && b !== world.held && into(b, Rad(b) + 6);
     if (!to) continue;
     const [dx, dz, dy] = [to[0] - b.x, to[1] - b.z, surf(...to) - surf(b.x, b.z)];

@@ -80,23 +80,12 @@ $('keep').onclick = async () => {
 
 /* ---------- Everything else ---------- */
 $('where').textContent = place.name;
-if (place.about) {
-  const links = place.about.links.map(([name, href]) => {
-    const link = Object.assign(document.createElement('a'), {
-        textContent: name,
-        href,
-        target: '_blank',
-        rel: 'noopener'
-      }),
-      row = document.createElement('li');
-    row.append(link);
-    return row;
-  });
-  const text = Object.assign(document.createElement('p'), { textContent: place.about.text }),
-    list = document.createElement('ul');
-  list.append(...links);
-  $('place').append(text, list);
-}
+$('place').innerHTML =
+  `<p>${place.about.text}</p><ul>` +
+  place.about.links
+    .map(([name, to]) => `<li><a href="${to}" target="_blank" rel="noopener">${name}</a></li>`)
+    .join('') +
+  '</ul>';
 $('clear').onclick = () => {
   api.fresh();
   say('A clean blanket of snow', 2600);

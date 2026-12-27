@@ -29,8 +29,8 @@ export function save() {
     );
   } catch {}
 }
-// a saved ball this version can draw: every value a number, with a real place in its lantern and a real hat
-const sound = r => r.length === 9 && r.every(Number.isFinite) && (!r[6] || SLOTS[r[7]]) && world.scene.parts.hats[r[8]];
+// a saved ball this version can draw: every value a number, and a real hat
+const sound = r => r.length === 9 && r.every(Number.isFinite) && world.scene.parts.hats[r[8]];
 export function load() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY()));
@@ -39,12 +39,14 @@ export function load() {
     const m = {};
     world.balls = [];
     for (const [id, x, z, r, seed, on, lan, slot, hat] of d.b) {
+      if (lan && !SLOTS[slot]) continue; // lanterns used to take more balls
       m[id] = mk(x, z, r, { seed, hat });
       Object.assign(m[id], { _on: on, _l: lan, slot });
     }
     for (const b of world.balls) {
       b.on = m[b._on] || null;
       if (b._l && world.candles[b._l - 1]) {
+        b.r = LR;
         b.lan = world.candles[b._l - 1];
         b.fly = 1;
       }

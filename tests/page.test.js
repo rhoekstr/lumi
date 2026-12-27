@@ -60,7 +60,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(() => step(2));
     await page.mouse.move(230, 620);
     await page.evaluate(() => step(4));
-    await page.waitForTimeout(300); // longer than a tap, which is timed by the real clock
+    await page.waitForTimeout(300); // long enough that the ball is put down, not thrown
     await page.mouse.up();
     assert.equal(await loose(page), 1);
     await page.reload();
@@ -74,11 +74,19 @@ describe('the page', { concurrency: 4 }, () => {
     'cut short': '{"b":[[1,2',
     'missing its candles': '{"b":[]}',
     'with a candle in no real place': '{"b":[],"c":[["a",200]]}',
-    'with a ball in no real place': '{"b":[[1,900,200,15,1,0,1,99,0]],"c":[[900,200]]}'
+    'with a hat nobody has': '{"b":[[1,900,200,15,1,0,0,0,99]],"c":[[900,200]]}'
   };
   for (const [how, saved] of Object.entries(damaged)) test(`saved data ${how} gives a fresh scene`, async () => {
     const { page, faults, close } = await open(saved);
-    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [19, 1]);
+    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [18, 1]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a snow lantern saved with more balls than fit now keeps those that do', async () => {
+    const lantern = JSON.stringify({ b: [...Array(19).keys()].map(i => [i + 1, 900, 200, 15, 1, 0, 1, i, 0]), c: [[900, 200]] });
+    const { page, faults, close } = await open(lantern);
+    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [18, 1]);
     assert.deepEqual(faults, []);
     await close();
   });
@@ -197,12 +205,12 @@ describe('the page', { concurrency: 4 }, () => {
       const [ball] = loose(), start = ball.r;
       for (let i = 1; i < 25; i++) { slide(x + i * 8, y - i * 2); wait(1); }
       out.rolling = ball.r > start && ball.lift === undefined;
-      for (let i = 1; i < 6; i++) { slide(x + 192, y - 48 - i * 60); wait(1); }
+      for (let i = 1; i < 6; i++) { slide(x + 192, y - 48 - i * 110); wait(1); }
       out.lifted = ball.lift !== undefined;
       const carried = ball.r;
-      for (let i = 1; i < 20; i++) { slide(x + 192 - i * 6, y - 348); wait(1); }
+      for (let i = 1; i < 20; i++) { slide(x + 192 - i * 6, y - 598); wait(1); }
       out.grew = ball.r - carried;
-      wait(8); lift(x + 78, y - 348); wait(60);
+      wait(8); lift(x + 78, y - 598); wait(60);
       out.landed = loose().length;
       return out;
     });
@@ -211,6 +219,44 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('a drag that starts on the mailbox does not open it, and a slow press does', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(fingers);
+    const opened = await page.evaluate(async () => {
+      const { groundY } = await import('./engine/stage.js'), box = Lumi.scene().parts.mail, t = Lumi.things().find(t => t.sheet === box), x = t.x, y = groundY(t.z) - 130 * t.k, out = [], panel = document.getElementById('s');
+      press(x, y); wait(2); for (let i = 1; i < 8; i++) { slide(x - i * 30, y); wait(1); } lift(x - 210, y); out.push(panel.open);
+      press(x, y); wait(60); lift(x, y); out.push(panel.open);
+      return out;
+    });
+    assert.deepEqual(opened, [false, true]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+  test('a new candle beside a full lantern still takes snow', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(fingers);
+    const packed = await page.evaluate(async () => {
+      const { groundY } = await import('./engine/stage.js'), { surf } = await import('./engine/snowfield.js'), [c] = Lumi.candles(), x = c.x - 110, z = c.z, next = { x, z, y: surf(x, z), glow: 0.4 };
+      Lumi.candles().push(next); wait(5); tap(x + 10, groundY(z) - surf(x, z)); wait(40);
+      return Lumi.balls().filter(b => b.lan === next).length;
+    });
+    assert.equal(packed, 2);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+  test('a ball in your hand is saved when the page goes away', async () => {
+    const { page, faults, close } = await open();
+    await page.mouse.move(150, 610);
+    await page.mouse.down();
+    await page.evaluate(() => step(2));
+    await page.mouse.move(230, 620);
+    await page.evaluate(() => step(4));
+    await page.reload();
+    await page.evaluate(() => step(2));
+    assert.equal(await loose(page), 1);
+    assert.deepEqual(faults, []);
+    await close();
+  });
   test('a full snow lantern takes no more snow', async () => {
     const { page, faults, close } = await open();
     await page.evaluate(fingers);

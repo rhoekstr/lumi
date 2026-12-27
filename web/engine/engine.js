@@ -6,11 +6,11 @@ import { SNOW, calm, cv, gl, mix, openStage, rnd } from './stage.js';
 import { fire, surprises } from './surprises.js';
 import { gather, mk, step } from './balls.js';
 import { openFrame, render, view } from './frame.js';
-import { openSnowfield, settle, smooth } from './snowfield.js';
+import { openSnowfield, settle } from './snowfield.js';
 import { openShaders } from './shaders.js';
 import { Sheet, oval } from './sheet.js';
 import { fresh, load, save } from './keep.js';
-import { onCancel, onDown, onLeave, onMove, onUp } from './hands.js';
+import { look, onCancel, onDown, onLeave, onMove, onUp, putDown } from './hands.js';
 import { runLater } from './later.js';
 
 let raf = 0,
@@ -18,6 +18,7 @@ let raf = 0,
   slow = 0,
   cnt = 0,
   patience = 600, // frames of easy going before the picture gets sharper again
+  sharpened = false, // whether the last change was for the sharper
   healT = 0,
   unsettled = 0; // seconds until the ground follows a change of shape
 function tick(dt) {
@@ -31,6 +32,7 @@ function tick(dt) {
   runLater(dt);
   if ((healT += dt) > 0.5) {
     healT = 0;
+    look();
     world.things.forEach(t => t.heal());
   }
   const n = Math.ceil(dt / 0.012);
@@ -56,9 +58,13 @@ function loop(t) {
     slow = mix(slow, t - tp, 0.05);
     cnt++;
     if (cnt > 80 && slow > 36 && !world.still && world.res > 0.5) {
-      if (cnt < 900) patience *= 2; // that was too sharp for this device, so try less often
+      if (sharpened && cnt < 900) patience *= 2; // that was too sharp for this device, so try less often
+      sharpened = false;
       sharpness(world.res * 0.82);
-    } else if (cnt > patience && slow < 20 && world.res < 1) sharpness(world.res / 0.82);
+    } else if (cnt > patience && slow < 20 && world.res < 1) {
+      sharpened = true;
+      sharpness(world.res / 0.82);
+    }
   }
   tp = t;
   if (world.needView) reshape();
@@ -87,7 +93,7 @@ export function start(canvas, place, { still = false } = {}) {
   world.lamps = place.lamps;
   world.blocks = world.things.filter(t => t.block);
   view();
-  smooth();
+  settle();
   (!still && load()) || fresh();
   gather();
   cv.addEventListener('pointerdown', onDown);
@@ -96,11 +102,11 @@ export function start(canvas, place, { still = false } = {}) {
   cv.addEventListener('pointercancel', onCancel);
   cv.addEventListener('pointerleave', onLeave);
   addEventListener('resize', () => (world.needView = true));
-  addEventListener('pagehide', save);
+  addEventListener('pagehide', putDown); // which saves
   cv.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     cancelAnimationFrame(raf);
-    save();
+    putDown();
   });
   cv.addEventListener('webglcontextrestored', () => {
     // start again in the same place, with what was built there
@@ -129,6 +135,7 @@ export const api = {
   balls: () => world.balls,
   candles: () => world.candles,
   fresh: () => {
+    putDown();
     fresh();
     save();
   },
