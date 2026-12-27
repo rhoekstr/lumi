@@ -62,6 +62,7 @@ In this order, because each one changes how the next looks.
 - [x] Notes and sources for Inari in `docs/places/inari.md`, with care around Sámi culture
 - [x] The scene matches the notes: pines, a plain sleigh and harness, plain winter coats, the right mailbox
 - [x] The map board, mailbox and candle box have depth. Robert found the first two too flat.
+- [ ] Say in the About panel that Inari is a center of Sámi culture, with links to Siida and the Sámi Parliament
 - [ ] Save the approved pictures in `reference/approved/`
 
 ## Step 2. Xuexiang

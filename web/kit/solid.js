@@ -5,12 +5,12 @@ import { path, poly } from '../engine/sheet.js';
 import { lip } from './snow.js';
 
 // How far the back of a box is from its front on the sheet: across, up along the top, and up along the foot.
-// The foot rises more, because we look down on it from higher.
-const back = deep => [deep * 0.75, deep * 0.16, deep * 0.3];
+// The foot rises more, because we look down on it from higher. A low box shows more of its top: `above` is how much more.
+const back = (deep, above = 1) => [deep * 0.75, deep * 0.16 * above, deep * (0.14 + 0.16 * above)];
 
 // x and y are the front's top left corner
-export function block(sheet, x, y, wide, high, deep, color, z = 0) {
-  const [across, top, foot] = back(deep),
+export function block(sheet, x, y, wide, high, deep, color, z = 0, above = 1) {
+  const [across, top, foot] = back(deep, above),
     X = x + wide,
     side = poly([X, y], [X + across, y - top], [X + across, y + high - foot], [X, y + high]);
   sheet.fill(poly([x, y], [x + across, y - top], [X + across, y - top], [X, y]), color, z - deep / 2, 0, 0.8);

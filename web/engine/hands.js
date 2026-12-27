@@ -20,7 +20,7 @@ function near(x, y) {
   for (const b of world.balls) if (Math.hypot(b.x - x, sy(b) - y) < Rad(b) * 1.03 + 4 && (!bb || b.z > bb.z)) bb = b;
   for (const t of order()) {
     if (bb && bb.z >= t.z) break;
-    if (t.snowAt(x, y)) return { snow: t };
+    if (!t.tray && t.snowAt(x, y)) return { snow: t }; // a box of candles gives candles, whatever lies on it
     if (t.solidAt(x, y)) {
       const k = t.touch && t.touch(x, y);
       if (k || t.block || t.solid || t.bend) return { thing: t, act: k || (t.bend ? () => t.shake(x, y) : null) };

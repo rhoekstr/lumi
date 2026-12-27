@@ -62,33 +62,30 @@ function tuft(sheet, x, y, wide, side, load, roll) {
 }
 
 // A Scots pine: a bare trunk that turns orange higher up, and an open crown of snowy tufts.
-//   bare: how much of the height is trunk alone      load: how many tufts carry snow      lean: to the right, in widths
-export function pine(wide, high, seed, { bare = 0.42, load = 0.85, lean = 0.04 } = {}) {
+// `bare` is how much of the height is trunk alone.
+export function pine(wide, high, seed, { bare = 0.42 } = {}) {
   const sheet = new Sheet(wide, high, { ss: 1.3, snow: 1 }),
     roll = dice(seed),
     thick = 5 + high * 0.018,
     bend = roll(-0.05, 0.05) * wide;
   // u is 0 at the foot and 1 at the top
   const at = u => [
-    wide / 2 + (lean * u + Math.sin(u * 3) * 0.02) * wide + Math.sin(u * 5) * bend,
+    wide / 2 + (0.04 * u + Math.sin(u * 3) * 0.02) * wide + Math.sin(u * 5) * bend,
     high * (1 - 0.94 * u)
   ];
-  const trunk = (from, to, color) => {
-    const steps = 9;
-    for (let i = 0; i < steps; i++) {
-      const [ax, ay] = at(mix(from, to, i / steps)),
-        [bx, by] = at(mix(from, to, (i + 1.15) / steps));
-      sheet.line(
-        path(`M${ax} ${ay}L${bx} ${by}`),
-        thick * (1 - 0.72 * mix(from, to, i / steps)),
-        color(i / steps),
-        0,
-        0.1,
-        0.05
-      );
-    }
-  };
-  trunk(0, 0.94, t => (t < 0.35 ? '#5a4640' : t < 0.6 ? '#84533a' : '#a5653d'));
+  for (let i = 0; i < 9; i++) {
+    const t = i / 9,
+      [ax, ay] = at(0.94 * t),
+      [bx, by] = at((0.94 * (i + 1.15)) / 9);
+    sheet.line(
+      path(`M${ax} ${ay}L${bx} ${by}`),
+      thick * (1 - 0.68 * t),
+      t < 0.35 ? '#5a4640' : t < 0.6 ? '#84533a' : '#a5653d',
+      0,
+      0.1,
+      0.05
+    );
+  }
   for (let i = 0; i < high / 9; i++) {
     const u = roll(0, 0.8),
       [x, y] = at(u),
@@ -103,7 +100,7 @@ export function pine(wide, high, seed, { bare = 0.42, load = 0.85, lean = 0.04 }
   }
   const tufts = [],
     boughs = Math.round(7 + high / 60),
-    room = wide * 0.5 - 20; // keep every needle on the sheet
+    room = wide * 0.5 - 28; // keep every needle on the sheet
   for (let i = 0; i < boughs; i++) {
     const c = (i + roll(0, 0.7)) / boughs, // 0 at the bottom of the crown, 1 at the top
       [x, y] = at(mix(bare, 0.92, c)),
@@ -133,7 +130,7 @@ export function pine(wide, high, seed, { bare = 0.42, load = 0.85, lean = 0.04 }
   const [tx, ty] = at(0.95);
   for (let i = -1; i < 2; i++) tufts.push([tx + i * wide * 0.08, ty + Math.abs(i) * wide * 0.07, wide * 0.17, i * 0.6]);
   tufts.sort((a, b) => a[1] - b[1]);
-  for (const [x, y, size, side] of tufts) tuft(sheet, x, y, size, side, load, roll);
+  for (const [x, y, size, side] of tufts) tuft(sheet, x, y, size, side, 0.85, roll);
   return sheet;
 }
 
