@@ -1,14 +1,14 @@
-// The old paper map. Add a place by adding a line; set ready:1 once its scene file exists.
+// The old paper map. Add a place by adding a line.
 "use strict";
 window.LumiMap = (() => {
 // name, where, longitude, latitude, picture x, y, lit by, who passes through
 const P = [
-  ['inari', 'Inari', 'Finnish Lapland', 27, 68.9, 668, -6, 'Candles inside snow lanterns, cabin windows, the northern lights', 'A reindeer sleigh, a fox, neighbours popping next door'],
+  ['inari', 'Inari', 'Finnish Lapland', 27, 68.9, 668, -6, 'Candles inside snow lanterns, cabin windows, the northern lights', 'A reindeer sleigh, a fox, neighbors popping next door'],
   ['reine', 'Reine', 'Lofoten, Norway', 13.1, 67.9, 556, 14, 'Oil lamps on red fishing cabins, doubled in the water', 'A rowing boat coming in late'],
   ['york', 'York', 'England', -1.1, 54, 474, 76, 'Gas lamps', 'The lamplighter, and a horse-drawn cab'],
   ['rothenburg', 'Rothenburg', 'Germany', 10.2, 49.4, 508, 152, 'Candles in half-timbered windows', 'The night watchman with his horn and lantern'],
-  ['wengen', 'Wengen', 'Switzerland', 7.9, 46.6, 452, 214, 'Chalets lit up the mountainside', 'Skiers winding down by torchlight'],
-  ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 716, 152, 'Flaming torches', 'A bell-hung sleigh ride'],
+  ['wengen', 'Wengen', 'Switzerland', 7.9, 46.6, 438, 214, 'Chalets lit up the mountainside', 'Skiers winding down by torchlight'],
+  ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 734, 138, 'Flaming torches', 'A bell-hung sleigh ride'],
   ['suzdal', 'Suzdal', 'Russia', 40.4, 56.4, 772, 66, 'Lamps behind carved wooden windows', 'A troika, three horses abreast'],
   ['goreme', 'Göreme', 'Cappadocia, Turkey', 34.8, 38.6, 716, 240, 'Oil lamps in cave houses', 'A donkey loaded with firewood'],
   ['imlil', 'Imlil', 'High Atlas, Morocco', -7.9, 31.1, 470, 294, 'Pierced brass lanterns', 'A mule and its driver'],
@@ -22,7 +22,7 @@ const P = [
   ['ilulissat', 'Ilulissat', 'Greenland', -51.1, 69.2, 430, -4, 'Paper stars in the windows of bright houses', 'A dog sled'],
   ['quebec', 'Québec City', 'Canada', -71.2, 46.8, 246, 92, 'Iron street lanterns', 'A toboggan, going too fast'],
   ['woodstock', 'Woodstock', 'Vermont, USA', -72.5, 43.6, 244, 200, 'Kerosene lanterns', 'A horse-drawn carriage through the covered bridge'],
-  ['ushuaia', 'Ushuaia', 'Argentina', -68.3, -54.8, 432, 540, 'Harbour lights at the end of the world', 'A little steam train']
+  ['ushuaia', 'Ushuaia', 'Argentina', -68.3, -54.8, 432, 540, 'Harbor lights at the end of the world', 'A little steam train']
 ];
 const X = l => (l + 170) / 360 * 1200, Y = a => (82 - a) / 140 * 600;
 /* small pictures: 60 across, centre 0,0, ground at 12 */
@@ -63,9 +63,9 @@ function svg(cur) {
   return `<svg viewBox="0 -62 1200 712" role="group" aria-label="World map with 20 places"><defs><clipPath id="r"><circle r="28"/></clipPath><linearGradient id="n" x2="0" y2="1"><stop offset="0" stop-color="#0b1730"/><stop offset="1" stop-color="#31507a"/></linearGradient><clipPath id="fr"><rect x="16" y="-46" width="1168" height="680"/></clipPath></defs>
 <g clip-path="url(#fr)"><path d="${rh}" stroke="${INK}" stroke-width=".5" opacity=".26"/><g fill="none" stroke="#7d6a4a" stroke-linejoin="round"><path d="${L}" stroke-width="15" opacity=".10"/><path d="${L}" stroke-width="9" opacity=".13"/><path d="${L}" stroke-width="4.500" opacity=".2"/></g><path d="${L}" fill="#eddcb2" stroke="${INK}" stroke-width="1.300" stroke-linejoin="round"/></g>
 <g fill="none" stroke="${INK}"><rect x="16" y="-46" width="1168" height="680" stroke-width="1.200"/><rect x="9" y="-53" width="1182" height="694" stroke-width="3"/><path d="M12.500 -53V641M1187.500 -53V641" stroke-width="5" stroke-dasharray="34 34" opacity=".55"/><path d="M9 -49.500H1191M9 637.500H1191" stroke-width="5" stroke-dasharray="40 40" opacity=".55"/></g>
-<g fill="${INK}" class="fell">${rose(112, 470, 44)}<g transform="translate(1000 560)"><path d="M-34 0q34 14 70 0l-8 15h-52z" fill="${INK}"/><path d="M-14 -2v-42M12 -2v-48" stroke="${INK}" stroke-width="2"/><path d="M-13 -42q20 12 1 34q-14 -2 -18 2q4 -20 17 -36zM13 -48q24 14 2 40q-14 -2 -17 2q3 -24 15 -42z" fill="#ead6a8" stroke="${INK}"/><path d="M-60 19q8 -6 16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="${INK}"/></g><text x="735" y="596" text-anchor="middle" font-size="30" font-style="italic">Lumi, twenty snowy nights</text></g>
+<g fill="${INK}">${rose(112, 470, 44)}<g transform="translate(1000 560)"><path d="M-34 0q34 14 70 0l-8 15h-52z" fill="${INK}"/><path d="M-14 -2v-42M12 -2v-48" stroke="${INK}" stroke-width="2"/><path d="M-13 -42q20 12 1 34q-14 -2 -18 2q4 -20 17 -36zM13 -48q24 14 2 40q-14 -2 -17 2q3 -24 15 -42z" fill="#ead6a8" stroke="${INK}"/><path d="M-60 19q8 -6 16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="${INK}"/></g><text x="735" y="596" text-anchor="middle" font-size="30" font-style="italic">Lumi, twenty snowy nights</text></g>
 ${P.map(p => `<path d="M${X(p[3]).toFixed(1)} ${Y(p[4]).toFixed(1)}L${p[5]} ${p[6]}" stroke="#a5342a" stroke-width="1.100" stroke-dasharray="4 3"/><circle cx="${X(p[3]).toFixed(1)}" cy="${Y(p[4]).toFixed(1)}" r="3.400" fill="#a5342a" stroke="#f3e6c4"/>`).join('')}
-${P.map(p => { const here = p[0] === cur, k = here ? 1.16 : 1; return `<g class="pl" data-id="${p[0]}" role="button" tabindex="0" aria-label="${p[1]}, ${p[2]}" transform="translate(${p[5]} ${p[6]})"><circle class="ring" r="${33 * k}"/><g transform="scale(${k})"><g clip-path="url(#r)"><rect x="-30" y="-30" width="60" height="60" fill="url(#n)"/><g fill="#dfe8f6"><circle cx="-17" cy="-20" r=".8"/><circle cx="6" cy="-23" r=".7"/><circle cx="20" cy="-15" r=".9"/><circle cx="-6" cy="-14" r=".6"/></g><path d="M-30 11Q-10 7 8 11T30 10V30H-30z" fill="#c9d6e8"/>${PIC[p[0]]}<path d="M-30 19Q-8 13 10 18T30 16V30H-30z" fill="#eef3fa"/></g><circle r="28" fill="none" stroke="${here ? '#a5342a' : INK}" stroke-width="${here ? 3 : 2}"/></g><text y="${28 * k + 16}" text-anchor="middle" font-size="15.500" class="fell nm">${p[1]}</text></g>`; }).join('')}</svg>`;
+${P.map(p => { const here = p[0] === cur, k = here ? 1.16 : 1; return `<g class="pl" data-id="${p[0]}" role="button" tabindex="0" aria-label="${p[1]}, ${p[2]}" transform="translate(${p[5]} ${p[6]})"><circle class="ring" r="${33 * k}"/><g transform="scale(${k})"><g clip-path="url(#r)"><rect x="-30" y="-30" width="60" height="60" fill="url(#n)"/><g fill="#dfe8f6"><circle cx="-17" cy="-20" r=".8"/><circle cx="6" cy="-23" r=".7"/><circle cx="20" cy="-15" r=".9"/><circle cx="-6" cy="-14" r=".6"/></g><path d="M-30 11Q-10 7 8 11T30 10V30H-30z" fill="#c9d6e8"/>${PIC[p[0]]}<path d="M-30 19Q-8 13 10 18T30 16V30H-30z" fill="#eef3fa"/></g><circle r="28" fill="none" stroke="${here ? '#a5342a' : INK}" stroke-width="${here ? 3 : 2}"/></g><text y="${28 * k + 16}" text-anchor="middle" font-size="15.500" class="nm">${p[1]}</text></g>`; }).join('')}</svg>`;
 }
 return { P, svg };
 })();

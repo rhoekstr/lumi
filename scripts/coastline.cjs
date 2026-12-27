@@ -2,7 +2,7 @@
 // Needs: npm install --no-save world-atlas topojson-client. Run it from the project folder.
 const t=require('topojson-client'),w=require('world-atlas/land-110m.json');
 const f=t.feature(w,w.objects.land);
-// 1200 wide, lon -170..190, lat 80..-58
+// 1200 wide, lon -170..190, lat 82..-58
 const X=l=>((l+170)/360*1200), Y=a=>((82-a)/140*600);
 let d='';const polys=[];
 for(const g of f.features){const gs=g.geometry.type=='Polygon'?[g.geometry.coordinates]:g.geometry.coordinates;for(const p of gs)polys.push(p)}

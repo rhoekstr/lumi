@@ -181,7 +181,7 @@ function prog(name, vs, fs) {
 
 /* ---------- Light ---------- */
 let lights = [], casters = [], frame = 0, nCast = 0; const Lp = new Float32Array(NL * 4), Lc = new Float32Array(NL * 4), Bb = new Float32Array(NB * 4);
-const flick = (s, a = .08) => 1 + a * (Math.sin(time * 9.1 + s * 5) * .4 + Math.sin(time * 5.3 + s * 11) * .35 + Math.sin(time * 14.7 + s * 3) * .25);
+const flick = (s, a = .08) => calm ? 1 : 1 + a * (Math.sin(time * 9.1 + s * 5) * .4 + Math.sin(time * 5.3 + s * 11) * .35 + Math.sin(time * 14.7 + s * 3) * .25);
 let mood = { amb: [.02, .03, .06], moon: [.03, .04, .07], aur: [0, 0, 0], fog: [.02, .04, .07], s0: [.004, .009, .025], s1: [.02, .05, .08], aurora: 1 };
 // x, height above the ground, depth, reach, colour; half-width makes it a window; cast makes everything standing throw a shadow
 const light = (x, y, z, r, c, hw = 0, cast = 0) => lights.push({ p: [x, y, z, r], c: [...c, hw], cast, w: (c[0] + c[1]) * r });
@@ -213,7 +213,7 @@ const footprint = (x, z, r = 5) => dent(x, z, Math.max(r * scaleAt(z) * 1.5, 7),
 let balls = [], candles = [], held = null, tray = null, bid = 1; const ptr = { x: 960, y: 500, vx: 0, vy: 0, down: false };
 const LR = 15, SLOTS = []; [[8, 39, 0], [6, 28.5, 1], [4, 17, 2], [1, 0, 3]].forEach(([n, r, l]) => { for (let i = 0; i < n; i++) { const a = (i + l * .5) / n * Math.PI * 2 + .3; SLOTS.push([Math.cos(a) * r, 11 + l * 21, Math.sin(a) * r * 1.35]); } });
 const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1], mul = (a, b) => { const o = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) o.push(a[r] * b[c * 3] + a[r + 3] * b[c * 3 + 1] + a[r + 6] * b[c * 3 + 2]); return o; };
-function roll(b, dx, dz) { const R = Rad(b), a = dx / R, c = dz * .8 / R, s1 = Math.sin(a), k1 = Math.cos(a), s2 = Math.sin(c), k2 = Math.cos(c); b.m = mul(b.m, [k1, s1, 0, -s1, k1, 0, 0, 0, 1]); b.m = mul(b.m, [1, 0, 0, 0, k2, -s2, 0, s2, k2]); if ((b.n = (b.n || 0) + 1) > 300) { b.n = 0; } }
+function roll(b, dx, dz) { const R = Rad(b), a = dx / R, c = dz * .8 / R, s1 = Math.sin(a), k1 = Math.cos(a), s2 = Math.sin(c), k2 = Math.cos(c); b.m = mul(b.m, [k1, s1, 0, -s1, k1, 0, 0, 0, 1]); b.m = mul(b.m, [1, 0, 0, 0, k2, -s2, 0, s2, k2]); }
 const Rad = b => b.r * scaleAt(b.z), mk = (x, z, r, o = {}) => { const b = { id: bid++, x, z, y: 0, vx: 0, vy: 0, vz: 0, r, m: I3, seed: rnd(20), on: null, lan: null, dress: 0, hat: Math.random() * 3 | 0, ...o }; if (o.y === undefined) b.y = surf(x, z) + Rad(b) * .8; balls.push(b); return b; };
 const sy = b => groundY(b.z) - b.y, above = b => balls.find(o => o.on === b), foot = b => { while (b.on) b = b.on; return b; }, tower = b => { const s = []; for (let c = foot(b); c; c = above(c)) s.push(c); return s; };
 const freeSlot = c => { for (let i = 0; i < SLOTS.length; i++) if (!balls.some(b => b.lan === c && b.slot === i)) return i; return -1; };
@@ -290,25 +290,25 @@ function render() {
   if (hDirty) { hDirty = false; gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, hTex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, NX, NZ, 0, gl.RED, gl.FLOAT, h); }
   gl.bindVertexArray(vao); const list = things.concat(...acts.map(a => a.things ? a.things() : [])); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, null); shadows(list); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, shFb.t);
   bind(fb.scene); gl.disable(gl.BLEND); quad('sky', V.x, V.y, V.w, V.h, u => { gl.uniform1f(u.uAu, mood.aurora); gl.uniform3fv(u.uS0, mood.s0); gl.uniform3fv(u.uS1, mood.s1); }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  scene.backdrop(); gl.disable(gl.BLEND); { const u = use('ground'); gl.uniform1f(u.uPar, par); gl.uniform2f(u.uZr, -905, zAt(V.y + V.h) + 170); gl.enable(gl.DEPTH_TEST); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.TRIANGLES, 0, GRID[0] * GRID[1] * 6); } gl.enable(gl.BLEND);
+  scene.backdrop(); gl.disable(gl.BLEND); { const u = use('ground'); gl.uniform1f(u.uPar, par); gl.uniform2f(u.uZr, -905, zAt(V.y + V.h) + 170); gl.drawArrays(gl.TRIANGLES, 0, GRID[0] * GRID[1] * 6); } gl.enable(gl.BLEND);
   const items = list.map(t => ({ z: t.z, draw: () => t.draw() }));
   for (const l of lamps) items.push({ z: l.z + .5, draw: () => l.t.draw() }); for (const s of splats) items.push({ z: s.z, draw: () => draw(api.splat, s.x, s.y, { px: .5, py: .5, k: s.r / 30, rot: s.a, z: s.z, al: clamp((45 - s.t) / 12, 0, 1), fog: 0 }) });
   for (const c of candles) items.push({ z: c.z, draw: () => draw(scene.parts.candle, c.x, groundY(c.z) - c.y + 4, { z: c.z, em: 5 * flick(c.x, .15), fog: 0, k: .8 * scaleAt(c.z) }) });
   for (const b of balls) items.push({ z: b.z + (b === held && b.y > surf(b.x, b.z) + Rad(b) ? 3 : 0), draw: () => one(b) }); for (const b of balls) if (b.on && !above(b) && b !== held) { const t = tower(b); items.push({ z: b.z + .4, draw: () => dress(t) }); }
   if (held && held.r && held.r < 34 && !held.lan) for (const c of candles) { const s = freeSlot(c), k = scaleAt(c.z); if (s >= 0 && Math.hypot(held.x - c.x, (held.z - c.z) * .6) < 170) items.push({ z: c.z + 90, draw: () => draw(scene.parts.ghost, c.x + SLOTS[s][0] * k, groundY(c.z + SLOTS[s][2] * k) - c.y - SLOTS[s][1] * k, { py: .5, z: c.z, fog: 0, k: k * LR / 19, al: .5 + .3 * Math.sin(time * 5) }) }); }
-  items.sort((a, b) => a.z - b.z).forEach(i => i.draw()); scene.front && scene.front(V);
+  items.sort((a, b) => a.z - b.z).forEach(i => i.draw());
   gl.disable(gl.BLEND); const bl = (a, b, dx, dy, th) => full('blur', b, [a.t], u => { gl.uniform2f(u.uD, dx, dy); gl.uniform1f(u.uTh, th); });
   bl(fb.scene, fb.b1, 1.6 / fb.b1.w, 0, .34); bl(fb.b1, fb.b2, 0, 1.6 / fb.b1.h, 0); bl(fb.b2, fb.b3, 1.4 / fb.b3.w, 0, 0); bl(fb.b3, fb.b4, 0, 1.4 / fb.b3.h, 0);
   full('tone', fb.tone, [fb.scene.t, fb.b2.t, fb.b4.t]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fb.tone.t); gl.generateMipmap(gl.TEXTURE_2D);
   full('flow', fb.j1, [fb.tone.t], u => gl.uniform2f(u.uD, 4 / fw, 4 / fh)); bl(fb.j1, fb.j2, 1.2 / fb.j1.w, 0, 0); bl(fb.j2, fb.j1, 0, 1.2 / fb.j1.h, 0);
   const S = Math.max(3., 6 * cssK * (V.w < 1000 ? .8 : 1) * Math.min(1, fw / cssK / 1100 + .35)); full('paint', fb.paint, [fb.tone.t, fb.j1.t], u => { gl.uniform2f(u.uD, fw, fh); gl.uniform1f(u.uS, S * api.stroke); gl.uniform2f(u.uMix, ...api.blend); });
   full('varnish', null, [fb.paint.t], u => { gl.uniform2f(u.uD, fw, fh); gl.uniform1f(u.uS, S / 7 * 2.2); });
-  gl.enable(gl.BLEND); flakes(420, 3, 3, 44, -420, .55, 9); points(bits, p => [p.x + shift(p.z), groundY(p.z) - p.y, p.s, p.z, .95, .97, 1, (1 - p.t / p.l) * (p.up ? .35 : .9)]); flakes(300, 11, 4.4, 70, -60, .7, 14); flakes(90, 23, 8, 112, 260, .42, 26); flakes(12, 31, 26, 165, 400, .10, 40);
+  gl.enable(gl.BLEND); flakes(420, 3, 3, calm ? 16 : 44, -420, .55, calm ? 0 : 9); points(bits, p => [p.x + shift(p.z), groundY(p.z) - p.y, p.s, p.z, .95, .97, 1, (1 - p.t / p.l) * (p.up ? .35 : .9)]); if (!calm) { flakes(300, 11, 4.4, 70, -60, .7, 14); flakes(90, 23, 8, 112, 260, .42, 26); flakes(12, 31, 26, 165, 400, .10, 40); }
 }
 function one(b) { const i = casters.indexOf(b), R0 = Rad(b), R = R0 * 1.08, u = use('ball'), y = sy(b); gl.uniform4f(u.uR, b.x - R, y - R, R * 2, R * 2); gl.uniform4f(u.uQ, 0, 0, 0, shift(b.z)); gl.uniform4f(u.uC, b.x, b.y, b.z, R0); gl.uniform4f(u.uP, 0, b.lan ? .55 : 0, b.seed, b.on ? 1 : 0); gl.uniformMatrix3fv(u.uRo, false, b.m); gl.uniform1i(u.uI, i < 0 ? 99 : i); tri(); }
 function dress(t) { // a stack becomes a snowman
   const p = scene.parts, hd = t[t.length - 1], bd = t[t.length - 2], hr = Rad(hd), br = Rad(bd), hy = sy(hd), by = sy(bd); hd.dress = Math.min(1, (hd.dress || 0) + 1 / 40); hd.wob = Math.max(0, (hd.wob || 0) - .012); const q = hd.dress, pop = q < 1 ? 1 + Math.sin(q * Math.PI) * .25 : 1, k = hr / 60 * pop, X = hd.x, wb = Math.sin(time * 16) * hd.wob * .16;
-  const lx = clamp((ptr.x - X) / 500, -1, 1) * hr * .16, ly = clamp((ptr.y - hy) / 500, -1, 1) * hr * .1, z = hd.z + hr * 1.1, wave = Math.sin(time * 7) * .35 * Math.max(0, 1 - Math.abs(time % 19 - 1.2)) + wb, D = (s, x, y, o) => draw(s, x, y, { fog: 0, sz: hd.z, z, ...o });
+  const lx = clamp((ptr.x - X) / 500, -1, 1) * hr * .16, ly = clamp((ptr.y - hy) / 500, -1, 1) * hr * .1, z = hd.z + hr * 1.1, wave = (calm ? 0 : 1) * Math.sin(time * 7) * .35 * Math.max(0, 1 - Math.abs(time % 19 - 1.2)) + wb, D = (s, x, y, o) => draw(s, x, y, { fog: 0, sz: hd.z, z, ...o });
   D(p.arm, bd.x - br * .82, by - br * .25, { px: 1, py: .8, z: bd.z + br * .4, k: br / 62 * q, rot: .1 + wave * .4 }); D(p.arm, bd.x + br * .82, by - br * .25, { px: 1, py: .8, z: bd.z + br * .4, k: br / 62 * q, flip: 1, rot: -.15 - wave });
   if (t.length > 2) D(p.buttons, bd.x + lx * .6, by, { py: .5, k: br / 60 * pop }); D(p.scarf, (X + bd.x) / 2, hy + hr * .78, { py: .28, k: k * 1.02 }); D(p.face, X + lx, hy + ly, { py: .5, k, rot: wb }); D(p.nose, X + lx * 1.5, hy + ly * 1.4 + hr * .06, { px: .1, py: .5, k, rot: .08 + ly * .01 }); D(p.hats[hd.hat], X, hy - hr * .62, { py: .82, k, rot: -.07 + wb });
 }
@@ -346,23 +346,27 @@ function onUp() {
   if (tap && k.act) typeof k.act === 'function' ? k.act() : fire(k.act); save(); downAt = null;
 }
 
+function onCancel() { downAt = null; ptr.vx = ptr.vy = 0; onUp(); } // the phone took the touch away: put the ball down, neither a tap nor a throw
+
 /* ---------- Keeping your snowman ---------- */
 const KEY = () => 'lumi2:' + scene.id;
 function save() { try { localStorage.setItem(KEY(), JSON.stringify({ b: balls.filter(b => b !== held).map(b => [b.id, b.x | 0, b.z | 0, +b.r.toFixed(1), +b.seed.toFixed(2), b.on ? b.on.id : 0, b.lan ? candles.indexOf(b.lan) + 1 : 0, b.slot ?? 0, b.hat]), c: candles.map(c => [c.x | 0, c.z | 0]) })); } catch { } }
-function load() { try { const d = JSON.parse(localStorage.getItem(KEY())); if (!d || !Array.isArray(d.b)) return false; candles = d.c.map(([x, z]) => ({ x, z, y: surf(x, z), glow: 0 })); const m = {}; balls = []; for (const [id, x, z, r, seed, on, lan, slot, hat] of d.b) { m[id] = mk(x, z, r, { seed, hat }); Object.assign(m[id], { _on: on, _l: lan, slot }); } for (const b of balls) { b.on = m[b._on] || null; if (b._l && candles[b._l - 1]) { b.lan = candles[b._l - 1]; b.fly = 1; } if (b.on) b.dress = 1; } return true; } catch { balls = []; candles = []; return false; } }
+// a saved ball this version can draw: every value a number, with a real place in its lantern and a real hat
+const sound = r => r.length === 9 && r.every(Number.isFinite) && (!r[6] || SLOTS[r[7]]) && scene.parts.hats[r[8]];
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY())); if (!d || !d.b.every(sound)) return false; candles = d.c.map(([x, z]) => ({ x, z, y: surf(x, z), glow: 0 })); const m = {}; balls = []; for (const [id, x, z, r, seed, on, lan, slot, hat] of d.b) { m[id] = mk(x, z, r, { seed, hat }); Object.assign(m[id], { _on: on, _l: lan, slot }); } for (const b of balls) { b.on = m[b._on] || null; if (b._l && candles[b._l - 1]) { b.lan = candles[b._l - 1]; b.fly = 1; } if (b.on) b.dress = 1; } return true; } catch { return false; } }
 function smooth() { for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) h0[j * NX + i] = scene.ground((i + .5) * CX, (j + .5) * CZ + Z0); h.set(h0); hDirty = true; for (const t of things) if (t.mask) { t.mask.d.fill(255); t.mask.dirty = t.mask.full = true; } }
 function fresh() { balls = []; candles = []; splats = []; smooth(); const [x, z] = scene.lanternAt(V), c = { x, z, y: surf(x, z), glow: 1.3, done: 1 }; candles.push(c); SLOTS.forEach((s, i) => mk(x, z, LR, { lan: c, slot: i, fly: 1 })); }
 let raf = 0, tp = 0, slow = 0, cnt = 0;
 function tick(dt) { time += dt; par = mix(par, parT, Math.min(1, dt * 3)); scene.mood && scene.mood(mood, time, dt, api); surprises(dt); if ((healT += dt) > .5) { healT = 0; things.forEach(t => t.heal()); } const n = Math.ceil(dt / .012); for (let i = 0; i < n; i++) step(dt / n); }
-function loop(t) { raf = requestAnimationFrame(loop); const dt = Math.min(.05, (t - tp) / 1000 || .016); if (tp) { slow = mix(slow, t - tp, .05); if (++cnt > 80 && slow > 26 && res > .5) { res *= .82; needView = true; cnt = 0; } } tp = t; if (needView) view(); tick(dt); render(); }
+function loop(t) { raf = requestAnimationFrame(loop); const dt = Math.min(.05, (t - tp) / 1000 || .016); if (tp) { slow = mix(slow, t - tp, .05); if (++cnt > 80 && slow > 36 && res > .5) { res *= .82; needView = true; cnt = 0; } } tp = t; if (needView) view(); tick(dt); render(); }
 function start(canvas, opt = {}) {
   cv = canvas; gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) throw Error('no-webgl'); half = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
   vao = gl.createVertexArray(); bitVao = gl.createVertexArray(); bitBuf = gl.createBuffer(); gl.bindVertexArray(bitVao); gl.bindBuffer(gl.ARRAY_BUFFER, bitBuf); for (const i of [0, 1]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16); } gl.bindVertexArray(vao);
   hTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, hTex); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
   for (const k in FS) if (!['dot', 'ground', 'shadow'].includes(k)) prog(k, QUAD, FS[k]); prog('ground', GROUND, FS.ground); prog('shadow', SHADOW, FS.shadow); prog('flake', FLAKE, FS.dot); prog('bit', BIT, FS.dot); gl.activeTexture(gl.TEXTURE4); shFb = target(1024, 512);
   { const s = api.splat = new Sheet(80, 80, { ss: 1 }); s.fill(oval(40, 40, 20, 18), SNOW, 0, 0, .3); for (let i = 0; i < 26; i++) { const a = rnd(7), d = rnd(14, 34), r = rnd(1.5, 7) * (1.2 - d / 40); s.fill(oval(40 + Math.cos(a) * d, 40 + Math.sin(a) * d, r), SNOW, 0, 0, .3); } }
-  scene.build(api); things = scene.things; lamps = scene.lamps; blocks = things.filter(t => t.block); view(); fresh(); load();
-  cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp); addEventListener('resize', () => needView = true); addEventListener('pagehide', save);
+  scene.build(api); things = scene.things; lamps = scene.lamps; blocks = things.filter(t => t.block); view(); smooth(); load() || fresh();
+  cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onCancel); addEventListener('resize', () => needView = true); addEventListener('pagehide', save);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); }); cv.addEventListener('webglcontextrestored', () => location.reload()); document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); tp = 0; if (!document.hidden && !opt.manual) raf = requestAnimationFrame(loop); }); if (!opt.manual) raf = requestAnimationFrame(loop);
 }
 const api = { Sheet, Thing, Lamp, SNOW, poly, path, oval, box, rnd, clamp, mix, ease, groundY, zAt, scaleAt, shift, draw, quad, gl: () => gl, puff, footprint, dent, fire, start, flick, calm, stroke: 1, blend: [.46, .15], view: () => V, place: s => { scene = s; }, scene: () => scene, fresh: () => { fresh(); save(); }, frame: dt => { if (needView) view(); tick(dt); render(); }, balls: () => balls, candles: () => candles, lamps: () => lamps, things: () => things, mk, surf, now: () => time, quiet: () => nextAct = 1e9 };

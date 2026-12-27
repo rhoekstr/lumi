@@ -38,13 +38,13 @@ Robert's notes and the drawing faults are in the PRD. These are in the code.
 - A second finger replaces the first, because presses are not tracked by pointer.
 - Snow shaken from a tree lands through `setTimeout`. It still arrives after Fresh snow is pressed, and it ignores a paused page. Use the game clock.
 - Everything under the pointer is worked out again on every mouse move.
+- Sharpness drops when a device is slow and never comes back.
 - After a turn or resize, balls and candles can end up off screen.
 - A lost graphics context reloads the page. The code should rebuild instead.
 - `Fresh snow` clears everything at once, with no way back.
-- `roll()` never corrects small errors in a ball's rotation. The counter in it does nothing.
-- `render()` switches the depth test on and off again for no effect, and looks for a `scene.front` that no place has.
+- `roll()` never corrects small errors in a ball's rotation.
 - With the brushwork off, bright snow shows a fine checkered pattern. It comes from the shadow sampling.
-- The brushwork repaints every pixel in four sizes of stroke and takes more than half of each frame.
+- The brushwork repaints every pixel in four sizes of stroke and takes about half of each frame.
 - The ground is redrawn from 414,000 corner points every frame. Sharing points between neighbors would need about 70,000.
 
 ## What was tested

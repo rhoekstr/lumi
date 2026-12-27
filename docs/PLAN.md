@@ -6,7 +6,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 ## What could sink it
 
-1. **Speed on phones.** The brushwork takes more than half of every frame, and a fast laptop has little to spare. Nobody has tried a phone. Step 0 measures, and Step 1 fixes it before more places depend on it.
+1. **Speed on phones.** The brushwork takes about half of each frame, and a fast laptop has little to spare. Nobody has tried a phone. Step 0 measures, and Step 1 fixes it before more places depend on it.
 2. **The cost of a place.** Inari is 62 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
 3. **Taking paint off shows flat drawing underneath.** Do light, snow and materials first, then lower the paint, and compare pictures at each stage.
 

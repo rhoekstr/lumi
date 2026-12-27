@@ -58,9 +58,26 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('damaged saved data does not stop it', async () => {
-    const { page, faults, close } = await open('{"b":[[1,2');
-    assert.equal(await page.locator('#fail').isHidden(), true);
+  const damaged = {
+    'cut short': '{"b":[[1,2',
+    'missing its candles': '{"b":[]}',
+    'with a ball in no real place': '{"b":[[1,900,200,15,1,0,1,99,0]],"c":[[900,200]]}'
+  };
+  for (const [how, saved] of Object.entries(damaged)) test(`saved data ${how} gives a fresh scene`, async () => {
+    const { page, faults, close } = await open(saved);
+    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [19, 1]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a touch the phone takes away puts the ball down', async () => {
+    const { page, faults, close } = await open();
+    const thrown = await page.evaluate(() => {
+      const touch = (type, clientX, clientY) => document.getElementById('c').dispatchEvent(new PointerEvent(type, { clientX, clientY, pointerType: 'touch', button: 0 }));
+      touch('pointerdown', 150, 610); step(1); touch('pointermove', 200, 480); touch('pointermove', 240, 350); touch('pointercancel', 240, 350);
+      return Lumi.balls().filter(b => !b.lan).map(b => !!b.thrown);
+    });
+    assert.deepEqual(thrown, [false]);
     assert.deepEqual(faults, []);
     await close();
   });

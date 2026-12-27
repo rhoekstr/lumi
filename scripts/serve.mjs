@@ -10,8 +10,8 @@ const TYPE = {
 
 export async function serve(folder) {
   const server = createServer(async (request, response) => {
-    const path = normalize(decodeURIComponent(new URL(request.url, 'http://x').pathname));
     try {
+      const path = normalize(decodeURIComponent(new URL(request.url, 'http://x').pathname));
       const body = await readFile(join(folder, path === '/' ? 'index.html' : path));
       response.writeHead(200, { 'content-type': TYPE[extname(path)] || 'text/html' }).end(body);
     } catch {

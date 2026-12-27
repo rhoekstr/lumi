@@ -23,13 +23,13 @@ header{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:6px 22p
 header h1{margin:0;font-weight:400;font-size:36px;line-height:1.2}
 header p{margin:0;font-size:17px;line-height:1.2}
 header small{display:block;font-size:14px;font-style:italic;opacity:.85}
-header button,header a{pointer-events:auto}
+header button{pointer-events:auto}
 nav{display:flex;gap:8px;margin-left:4px}
 nav button{min-height:44px;padding:0 17px;border-radius:22px;border:1px solid rgba(241,245,251,.42);background:rgba(12,22,46,.55);white-space:nowrap}
 nav button:hover{background:rgba(30,50,90,.85)}
 #logo{margin-left:auto;min-height:44px;padding:0 4px;border:0;background:none;font:17px/1 "Alegreya Sans",system-ui,sans-serif}
-.mark i{font-style:italic;font-weight:400;opacity:.85}.mark b{font-weight:700}
-#hint{position:fixed;left:50%;bottom:clamp(26px,5vh,48px);transform:translateX(-50%);margin:0;width:max-content;max-width:min(88vw,30em);text-align:center;font-size:20px;font-style:italic;pointer-events:none;text-shadow:0 1px 10px rgba(6,14,30,.9),0 0 3px rgba(6,14,30,.8);transition:opacity .9s}
+.mark i{opacity:.85}
+#hint{text-wrap:balance;position:fixed;left:50%;bottom:clamp(26px,5vh,48px);transform:translateX(-50%);margin:0;width:max-content;max-width:min(88vw,30em);text-align:center;font-size:20px;font-style:italic;pointer-events:none;text-shadow:0 1px 10px rgba(6,14,30,.9),0 0 3px rgba(6,14,30,.8);transition:opacity .9s}
 #hint.off{opacity:0}
 dialog{border:0;padding:0;background:none;color:var(--ink);width:min(1240px,96vw);max-width:none;max-height:96dvh;overflow:visible}
 dialog::backdrop{background:rgba(5,10,22,.72)}
@@ -39,7 +39,6 @@ dialog[open]{animation:open .45s cubic-bezier(.2,.8,.3,1)}
 .paper::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 24.8%,rgba(90,58,22,.20) 25%,rgba(255,244,214,.28) 25.25%,transparent 26%,transparent 49.8%,rgba(90,58,22,.20) 50%,rgba(255,244,214,.28) 50.25%,transparent 51%,transparent 74.8%,rgba(90,58,22,.20) 75%,rgba(255,244,214,.28) 75.25%,transparent 76%),linear-gradient(transparent 49.7%,rgba(90,58,22,.18) 50%,rgba(255,244,214,.25) 50.4%,transparent 51.2%)}
 .wrap{overflow:auto;padding:12px 12px 0;overscroll-behavior:contain}
 .wrap svg{display:block;width:100%;height:auto;min-width:940px;max-height:calc(96dvh - 128px)}
-.fell{font-family:"IM Fell English",Georgia,serif}
 .nm{fill:#3f2a14;paint-order:stroke;stroke:#ead6a8;stroke-width:4px;stroke-linejoin:round}
 .pl{cursor:pointer;outline:none}
 .pl .ring{fill:#f3e6c4;stroke:none;opacity:.75}
@@ -47,18 +46,21 @@ dialog[open]{animation:open .45s cubic-bezier(.2,.8,.3,1)}
 .card{position:relative;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:10px 24px 16px;min-height:108px}
 .card h2{margin:0;font-weight:400;font-size:25px;line-height:1.15}
 .card p{margin:3px 0 0;line-height:1.35}
-.card button{flex:none;min-height:46px;padding:0 20px;border-radius:23px;border:0;background:var(--red);color:#fff4dc}
-.card button:hover{background:#8a2820}
+.card button{flex:none}
+.card button,.two button{min-height:46px;padding:0 20px;border-radius:23px}
+.card button,.two .main{border:0;background:var(--red);color:#fff4dc}
+.card button:hover,.two .main:hover{background:#8a2820}
 #s,#about{width:min(460px,94vw);max-height:94dvh;margin:auto}
 .post{background:#e8d6aa radial-gradient(120% 110% at 40% 30%,#f3e6c4,#e3cd98 70%,#cfae72);border-radius:8px;padding:18px 24px 24px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.6);max-height:94dvh;overflow:auto}
 .post h2{margin:0;font-weight:400;font-size:28px;line-height:1.15}.post p{margin:6px 0 16px}
 #pic svg{display:block;width:min(100%,46dvh);height:auto;margin:10px auto 6px;transform:rotate(-4deg);filter:drop-shadow(0 6px 8px rgba(70,40,10,.4))}
-.two{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.two button{min-height:46px;padding:0 20px;border-radius:23px;border:1px solid rgba(74,50,26,.5);background:none}.two .main{border:0;background:var(--red);color:#fff4dc}.two .main:hover{background:#8a2820}
+.two{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.two button:not(.main){border:1px solid rgba(74,50,26,.5);background:none}
 #about .post{background:#101d3a;color:var(--snow);text-align:left;font-family:"Alegreya Sans",system-ui,sans-serif;border:1px solid rgba(241,245,251,.18);border-radius:20px}
-#about a{color:inherit}#about .home{display:flex;align-items:center;gap:10px;font-size:32px;text-decoration:none}#about .home svg{width:48px;height:48px}#about ul{list-style:none;margin:0 0 18px;padding:0 16px;border-radius:14px;background:rgba(241,245,251,.08)}#about li+li{border-top:1px solid rgba(241,245,251,.15)}#about li a{display:flex;align-items:center;min-height:50px;text-decoration:none}#about li a:hover{text-decoration:underline}#about .two button{border-color:rgba(241,245,251,.4)}
-#fail{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:30px;font-size:21px}
+#about a{color:inherit}#about .home{margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:32px;text-decoration:none}#about .home svg{width:48px;height:48px}#about ul{list-style:none;margin:0 0 18px;padding:0 16px;border-radius:14px;background:rgba(241,245,251,.08)}#about li+li{border-top:1px solid rgba(241,245,251,.15)}#about li a{display:flex;align-items:center;min-height:50px;text-decoration:none}#about li a:hover{text-decoration:underline}#about .two button{border-color:rgba(241,245,251,.4)}
+#fail{pointer-events:none;position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:30px;font-size:21px}
 [hidden]{display:none!important}
 @media(max-width:700px){header{padding-inline:16px;padding-bottom:20px}header h1{font-size:32px}header p{font-size:15px}nav{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));margin:0;justify-content:center}.card{flex-direction:column;align-items:stretch;gap:10px;padding:10px 18px 16px}.wrap svg{min-width:0;width:1000px;max-height:none}#hint{font-size:18px;bottom:76px}}
+@media(max-height:500px){.wrap svg{max-height:none}#about{width:min(640px,94vw)}#about .post{padding-block:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -80,9 +82,9 @@ const $ = i => document.getElementById(i), HERE = 'inari', hint = $('hint');
 const say = (t, ms) => { hint.textContent = t; hint.classList.remove('off'); clearTimeout(say.t); if (ms) say.t = setTimeout(() => hint.classList.add('off'), ms); };
 function pick(id) { const p = LumiMap.P.find(q => q[0] === id); $('t').textContent = p[1] + ', ' + p[2]; $('l').textContent = 'Lit by: ' + p[7]; $('v').textContent = 'Passing through: ' + p[8] + (id === HERE ? '' : '. Not built yet.'); $('w').querySelectorAll('.pl').forEach(g => g.classList.toggle('on', g.dataset.id === id)); }
 function openMap() { if (!$('w').firstChild) { $('w').innerHTML = LumiMap.svg(HERE); $('w').addEventListener('click', e => { const g = e.target.closest('.pl'); if (g) pick(g.dataset.id); }); $('w').addEventListener('keydown', e => { const g = e.target.closest('.pl'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.id); } }); } pick(HERE); $('d').showModal(); const w = $('w'), s = w.scrollWidth; w.scrollLeft = s * 668 / 1200 - w.clientWidth / 2; }
-$('map').onclick = openMap; $('go').onclick = () => $('d').close(); $('d').addEventListener('click', e => { if (e.target === $('d')) $('d').close(); });
+$('map').onclick = openMap; $('go').onclick = () => $('d').close();
 $('clear').onclick = () => { Lumi.fresh(); say('A clean blanket of snow', 2600); };
-const shutOn = d => d.addEventListener('click', e => { if (e.target === d) d.close(); }); shutOn($('s')); shutOn($('about')); $('logo').onclick = () => $('about').showModal(); $('ax').onclick = () => $('about').close(); $('sx').onclick = () => $('s').close();
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); }); $('logo').onclick = () => $('about').showModal(); $('ax').onclick = () => $('about').close(); $('sx').onclick = () => $('s').close();
 $('where').textContent = Lumi.scene().name;
 function mail() { $('pic').innerHTML = Lumi.scene().sticker(); $('sm').textContent = 'A sticker for your suitcase.'; $('s').showModal(); }
 Lumi.onmail = $('mailb').onclick = mail;

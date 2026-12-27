@@ -1,6 +1,6 @@
 ---
 name: review-push
-description: Review by agents before a push: one for documents alone, five for anything else. Use before every git push in this project, however small the change.
+description: Review by agents before a push, one for documents alone, five for anything else. Use before every git push in this project, however small the change.
 ---
 
 # Review before pushing
@@ -16,6 +16,6 @@ description: Review by agents before a push: one for documents alone, five for a
    ```
    d="$(git rev-parse --git-common-dir)/reviewed" && mkdir -p "$d" && touch "$d/$(git rev-parse HEAD)"
    ```
-7. **Push,** then tell Robert in a few lines what was found, what was fixed and what was left.
+7. **Push,** then tell Robert in a few lines what was found, what was fixed and what was left. Tell the awrylabs session too, as `CLAUDE.md` says.
 
 If a reviewer could not do its job, for example because the pictures failed, the review is not finished. Say so and do not record it.

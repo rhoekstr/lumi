@@ -9,12 +9,12 @@ No account, no ads, no tracking. What you build stays on your device.
 ## Run it
 
 ```
-npm start
+python3 -m http.server 8000 -d web
 ```
 
-Then open http://localhost:8000. There is nothing to build. It needs Python 3, which only serves the files.
+Then open http://localhost:8000. There is nothing to build.
 
-To change it, also run this once:
+To change it, install Node and run this once:
 
 ```
 git config core.hooksPath .githooks

@@ -128,7 +128,7 @@ These are targets. **Nobody has measured it on a real phone yet.** On Robert's M
 | Phone, 780 × 1,688 pixels drawn | 11 ms | 15 ms | 6 ms |
 | Desktop, 1,549 × 968 pixels drawn | 14 ms | 18 ms | 8 ms |
 
-60 frames a second leaves 16.7 ms, so a fast laptop has little to spare, and a phone is likely to miss it. **The brushwork is more than half of every frame.** Less paint is both the look Robert wants and the way to make it fast.
+60 frames a second leaves 16.7 ms, so a fast laptop has little to spare, and a phone is likely to miss it. **The brushwork is more than half of a quiet frame,** and the largest cost in a busy one. Less paint is both the look Robert wants and the way to make it fast.
 
 - 60 frames a second on a current iPhone and on a laptop without a separate graphics card. Never below 30.
 - If it runs slowly, simplify the brushwork first, then lower the sharpness, then thin the falling snow. Never slow the game itself.
@@ -214,15 +214,7 @@ Stop at the end of each step and show Robert. The tasks for each step are in `do
 
 ## Review every push
 
-**Every push is reviewed before it leaves the machine.** Run `/review-push`. A push that changes only documents gets the documentation reviewer. Anything else gets all five at once:
-
-1. **Errors.** Bugs, wrong logic, broken cases.
-2. **Robustness.** What happens when things fail, resize, disappear or arrive twice.
-3. **Documentation.** Clear, true and current. Nothing left over from an earlier version.
-4. **Conciseness.** Less code for the same result. No dead code, no needless layers.
-5. **Visual.** Opens the rendered page at every size and state and looks for misalignment, overlap, gaps, floating objects, light that disagrees with its shadow, and places where the style changes.
-
-Fix what they find, then run the reviewers again on the fixes. A push without a finished review is stopped by a Git hook.
+**Every push is reviewed before it leaves the machine.** Documents alone get the documentation reviewer. Anything else gets five: errors, robustness, documentation, conciseness and the rendered page. The steps are in `.claude/skills/review-push/`, and a Git hook stops a push that skipped them.
 
 ## Launch
 
