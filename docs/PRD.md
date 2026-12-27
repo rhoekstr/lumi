@@ -42,7 +42,7 @@ The engine uses `blend: [.30, .08]`, down from `[.46, .15]` in the prototype. Co
 - **Stack** two or more and they become a snowman with a face, a scarf and a hat. Tap the head to change the hat.
 - **Throw** by flicking. A ball splats on walls, knocks snow off trees and can put out a lantern.
 - **Build a snow lantern,** in Inari only: place a candle and pack snowballs around it. It is hollow, with a way in at the front, gaps between the balls and an open top, so the candle has air and the heat gets out. It glows from inside.
-- **Everything you can build or light belongs to the place.** Each place gets something of its own, or nothing.
+- **Apart from snowmen, everything you can build or light belongs to the place.** Each place gets something of its own, or nothing.
 - **Snowmen stay.** What you build in a place is there when you come back on the same device. Because visits start somewhere random, the map marks the places where you have built something, so you can find it again.
 
 ## Things to touch
@@ -60,6 +60,7 @@ Everything here changes the light and the shadows, not just the picture.
 | The sky | Something small, such as a shooting star |
 | The map | The paper map opens |
 | The mailbox, or its local equivalent | The travel sticker |
+| The notice board | The slips pinned to it, to read |
 
 Open fires are not decided. Suggestion: a tap sends up sparks and the fire flares for a moment.
 
@@ -103,6 +104,15 @@ An old paper map of the world with a small picture for each place, joined to its
 - On a phone it scrolls sideways and opens on where you are.
 - The random start never repeats the last place you saw.
 
+## Notice boards
+
+Each place has a notice board, so that people can learn something about it.
+
+- **The slips look like real ones,** in the style of the place: a meeting notice, a ruled card, a letter, a scrap, a poster with tear-off strips.
+- **Some teach.** A few plain sentences about something in the scene and the local custom behind it, each with a source in `docs/places/`.
+- **Some are only for fun:** a lost mitten, a note to a snowman.
+- **You can tell which is which.** Round pins hold true things and tape holds the rest. The made-up ones are never about a people or their culture.
+
 ## Travel stickers
 
 Each place has a mailbox, poster board or similar in the local style. It holds a sticker in the style of an old luggage label. The Inari one in the prototype is the model: a round label, a ribbon with the name, one strong scene and five or six flat colors.
@@ -114,21 +124,14 @@ Each place has a mailbox, poster board or similar in the local style. It holds a
 
 ## The page
 
-- **Header:** Lumi and the place name on the left, then Map, Mailbox and Fresh snow, and *awry***Labs** at the far right. It opens an About panel, like Thallo and Asteria.
-- **On a phone** the three buttons sit at the bottom.
+- **Header:** Lumi and the place name on the left, then Map, Mailbox, Notices and Fresh snow, and *awry***Labs** at the far right. It opens an About panel, like Thallo and Asteria.
+- **On a phone** the four buttons sit at the bottom.
 - **Each place needs its own phone layout,** not a crop. In picture 4, the mailbox and the map board cover the cabins, and the big lantern washes out the snow lantern.
 - **Nothing loads from anyone else.** The fonts are in the project, and a test fails if the page asks another site for anything.
 
 ## How it has to run
 
-These are targets. **Nobody has measured it on a real phone yet.** On Robert's Mac (Apple M4, Chrome without a window, December 26, 2026), one frame takes:
-
-| Size | A quiet scene | With 22 loose snowballs | The brush strokes alone |
-| --- | --- | --- | --- |
-| Phone, 780 × 1,688 pixels drawn | 5 ms | 8 ms | under 1 ms |
-| Desktop, 1,549 × 968 pixels drawn | 7 ms | 10 ms | under 1 ms |
-
-60 frames a second leaves 16.7 ms. The prototype took about twice as long as this, because it worked out 36 possible strokes for every pixel. Now each stroke is drawn once.
+These are targets. **Nobody has measured it on a real phone yet.** On Robert's Mac, a frame of a quiet scene takes about 5 ms, and 60 frames a second leaves 16.7 ms. `docs/SPEED.md` has the measurements and what could be done next.
 
 - 60 frames a second on a current iPhone and on a laptop without a separate graphics card. Never below 30.
 - If it runs slowly, lower the sharpness first, then thin the falling snow. Never slow the game itself.
@@ -161,7 +164,7 @@ A place is one file plus its sticker. The engine never mentions a place by name.
 3. **Light** that belongs to the place, with at least one lamp you can touch.
 4. **Snow** you can scoop from at least five kinds of thing.
 5. **Four surprises** or more.
-6. **A map object, a mailbox object and a sticker.**
+6. **A map object, a mailbox object, a notice board and a sticker.**
 7. **Two layouts,** wide and phone.
 8. **It passes the review,** including the visual check at every size.
 

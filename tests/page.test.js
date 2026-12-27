@@ -78,7 +78,7 @@ describe('the page', { concurrency: 4 }, () => {
   };
   for (const [how, saved] of Object.entries(damaged)) test(`saved data ${how} gives a fresh scene`, async () => {
     const { page, faults, close } = await open(saved);
-    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [18, 1]);
+    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [17, 1]);
     assert.deepEqual(faults, []);
     await close();
   });
@@ -86,7 +86,7 @@ describe('the page', { concurrency: 4 }, () => {
   test('a snow lantern saved with more balls than fit now keeps those that do', async () => {
     const lantern = JSON.stringify({ b: [...Array(19).keys()].map(i => [i + 1, 900, 200, 15, 1, 0, 1, i, 0]), c: [[900, 200]] });
     const { page, faults, close } = await open(lantern);
-    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [18, 1]);
+    assert.deepEqual(await page.evaluate(() => [Lumi.balls().length, Lumi.candles().length]), [17, 1]);
     assert.deepEqual(faults, []);
     await close();
   });
@@ -150,6 +150,24 @@ describe('the page', { concurrency: 4 }, () => {
     });
     assert.ok(wide > 1000, 'the view should have widened');
     assert.ok(off < 0.1, `the ground is up to ${off} out of place`);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('lanterns and snowmen brought back after a turn stand side by side', async () => {
+    const { page, faults, close } = await open();
+    const close2 = await page.evaluate(async () => {
+      const { gather } = await import('./engine/balls.js'), { world } = await import('./engine/world.js'), { x, w } = Lumi.view(), out = [];
+      for (let round = 0; round < 60; round++) {
+        const at = () => ({ x: x - 400 + Math.random() * (w + 800), z: 120 + Math.random() * 250 });
+        world.candles = [1, 2, 3].map(() => ({ ...at(), y: 0, glow: 1 })); world.balls = [];
+        const seen = o => o.x > x + 80 && o.x < x + w - 80;
+        const before = world.candles.map(seen); gather();
+        world.candles.forEach((a, i) => world.candles.forEach((b, j) => { if (j < i && !(before[i] && before[j])) out.push(Math.hypot(a.x - b.x, a.z - b.z)); }));
+      }
+      return Math.min(...out);
+    });
+    assert.ok(close2 > 100, `two lanterns ended ${close2} apart`);
     assert.deepEqual(faults, []);
     await close();
   });
@@ -257,6 +275,35 @@ describe('the page', { concurrency: 4 }, () => {
     assert.deepEqual(faults, []);
     await close();
   });
+  test('snow beside the map board is snow, and a mouse that dragged warms what it is over now', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(fingers);
+    const opened = await page.evaluate(async () => {
+      const { groundY } = await import('./engine/stage.js'), t = Lumi.things().find(t => t.sheet === Lumi.scene().parts.sign), [, , w] = t.outline();
+      tap(t.x - (w / 2) * t.k - 15, groundY(t.z) - 20);
+      return document.getElementById('d').open;
+    });
+    assert.equal(opened, false);
+    const cursor = () => page.evaluate(() => { step(30); return document.getElementById('c').style.cursor; });
+    const [x, y] = await page.evaluate(async () => { const { groundY } = await import('./engine/stage.js'), v = Lumi.view(), m = Lumi.things().find(t => t.sheet === Lumi.scene().parts.mail), c = document.getElementById('c'); return [((m.x - v.x) / v.w) * c.clientWidth, ((groundY(m.z) - 130 * m.k - v.y) / v.h) * c.clientHeight]; });
+    await page.mouse.move(x, y); assert.equal(await cursor(), 'pointer');
+    await page.mouse.down(); await page.mouse.move(150, 610); await page.mouse.up();
+    assert.equal(await cursor(), 'grab');
+    assert.deepEqual(faults, []);
+    await close();
+  });
+  test('a tap on the notice board opens it, with every slip', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(fingers);
+    const seen = await page.evaluate(async () => {
+      const { groundY } = await import('./engine/stage.js'), board = Lumi.things().find(t => t.sheet === Lumi.scene().parts.board);
+      tap(board.x - 60, groundY(board.z) - board.up - 50);
+      return [document.getElementById('board').open, document.querySelectorAll('.slip').length === Lumi.scene().notices.length];
+    });
+    assert.deepEqual(seen, [true, true]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
   test('a full snow lantern takes no more snow', async () => {
     const { page, faults, close } = await open();
     await page.evaluate(fingers);
@@ -297,7 +344,7 @@ describe('the page', { concurrency: 4 }, () => {
 
   test('the map, the mailbox and the About panel open and close', async () => {
     const { page, faults, close } = await open();
-    for (const [button, panel, shut] of [['#map', '#d', '#go'], ['#mailb', '#s', '#sx'], ['#logo', '#about', '#ax']]) {
+    for (const [button, panel, shut] of [['#map', '#d', '#go'], ['#mailb', '#s', '#sx'], ['#noticeb', '#board', '#nx'], ['#logo', '#about', '#ax']]) {
       await page.evaluate(id => document.querySelector(id).click(), button);
       assert.equal(await page.locator(panel).evaluate(d => d.open), true, `${panel} should open`);
       await page.evaluate(id => document.querySelector(id).click(), shut);

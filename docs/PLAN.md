@@ -2,7 +2,7 @@
 
 The PRD says what Lumi should be. This says what to do next, in order. Tick things off here as they land, and stop at the end of each step to show Robert.
 
-**Now: Step 0.**
+**Now: finishing Inari (Step 1), then Xuexiang (Step 2).** What is left of Step 0 needs Robert.
 
 **Overnight, December 26 to 27, 2026.** Robert asked for the work to go on through the night: build a piece, review it, push it if the review is clean, tell the awrylabs session, take the next. After Inari, go on with the next places. For this one night the stops at the end of each step do not hold the work up. They wait for him in the list below.
 
@@ -14,7 +14,8 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - What is the sleigh ride? Suggested: a ride from a nearby reindeer farm, which is true today.
   - Should the map card show the Sámi names too: Aanaar, Anár, Aanar? They need checking with a Sámi source first.
   - Should someone in Inari, such as the Sámi Parliament, be asked to look before launch? Nobody has been contacted.
-- [ ] Speed: the choices in `docs/SPEED.md`. Suggested: measure your iPhone first, and no Rust.
+- [ ] The notice board: read the slips in Inari. Are the jokes yours, and is anything missing?
+- [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
 ## What could sink it
@@ -31,7 +32,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 - [x] Split `web/` into small modules, one job each, with no change on screen. All 55 pictures matched before and after.
 - [x] A link that opens one place, `?place=inari`, and a still version, `&still`, with fixed snowfall and no surprises. The studio site needs both for its pictures.
 - [x] A small speed readout behind `?speed`: frames a second, slowest frame, sharpness and graphics card
-- [ ] Robert opens it on his iPhone. Write the numbers in the PRD.
+- [ ] Robert opens it on his iPhone. Write the numbers in `docs/SPEED.md`.
 
 Where the modules go:
 
@@ -59,8 +60,9 @@ In this order, because each one changes how the next looks.
 - [x] Hints up in the sky, clear of the snow they talk about
 - [x] A full snow lantern ignores further taps close by
 - [x] Falling snow on the game clock, not timers
-- [x] A hollow snow lantern. Robert found the candle under a solid pile strange: it would go out, or melt it.
+- [x] A hollow snow lantern, with nothing over the flame. Robert found the candle under a solid pile strange: it would go out, or melt it.
 - [x] Faster frames and loading (`docs/SPEED.md`)
+- [x] A notice board, Robert's idea: slips of paper about the local customs behind the scene, mixed with some that are only for fun
 - [x] A phone layout of its own
 - [x] Start again in the same place after the graphics are interrupted, with what was built. Keep everything on screen after a turn.
 - [x] Sharpness comes back when a device has caught up
@@ -76,15 +78,16 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 
 - [ ] Research, with sources
 - [ ] The scene, from the kit. Add to the kit what the next place will also need.
+- [ ] A place can leave out the snow lantern, its candle box and the hint about them
 - [ ] Swinging lanterns, with light and shadows that follow
-- [ ] Its map object, mailbox object, sticker, and both layouts
+- [ ] Its map object, mailbox object, notice board, sticker, and both layouts
 - [ ] The map moves between places. Only the current place is loaded. The random start works.
 - [ ] The map marks where you have built something
 - [ ] Write down what this place cost in code and effort, and revisit the plan for the other 17
 
 ## Step 3. York, then launch
 
-- [ ] York: research, scene, sticker, both layouts
+- [ ] York: research, scene, notice board, sticker, both layouts
 - [ ] Keyboard play, and a pass with a screen reader
 - [ ] Try it in Safari and Firefox, and on an older iPhone and an Android phone
 - [ ] Ten minutes of steady play without slowing down

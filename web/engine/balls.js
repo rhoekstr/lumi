@@ -9,14 +9,15 @@ export const ptr = { x: 960, y: 500, vx: 0, vy: 0 };
 export const LR = 16.5,
   SLOTS = []; // where the snowballs of a snow lantern go
 // It is hollow: rings with gaps between the balls, a way in at the front two balls high, and open at the top
-// so the heat gets out and the candle has air. Each ring: how many places, how wide, how high, how many are filled.
+// so the heat gets out and the candle has air. Each ring: how many places, how wide, how high,
+// how many are filled, and how far it is turned. The top ring rests on both sides of the way in, clear of the flame.
 [
-  [8, 46, 12, 7],
-  [7, 36, 35, 6],
-  [5, 22, 57, 5]
-].forEach(([n, r, y, filled]) => {
+  [8, 46, 12, 7, 0],
+  [7, 36, 35, 6, 0],
+  [4, 22, 57, 4, 0.5]
+].forEach(([n, r, y, filled, turn]) => {
   for (let i = 1; i <= filled; i++) {
-    const a = Math.PI / 2 + (i / n) * Math.PI * 2; // the first place would be straight in front
+    const a = Math.PI / 2 + ((i + turn) / n) * Math.PI * 2; // straight in front is left out
     SLOTS.push([Math.cos(a) * r, y, Math.sin(a) * r * 1.35]);
   }
 });
@@ -72,6 +73,11 @@ export const sy = b => groundY(b.z) - b.y,
     for (let c = foot(b); c; c = above(c)) s.push(c);
     return s;
   };
+// Where a ball of a lantern sits, from its candle. The ring at the bottom follows the ground, and each higher ring less.
+export function seat(c, [x, y, z]) {
+  const k = scaleAt(c.z);
+  return [x * k, y * k + (surf(c.x + x * k, c.z + z * k) - c.y) * Math.max(0, 1 - y / 70), z * k];
+}
 export const freeSlot = c => {
   for (let i = 0; i < SLOTS.length; i++) if (!world.balls.some(b => b.lan === c && b.slot === i)) return i;
   return -1;
@@ -86,35 +92,38 @@ export function drop(b) {
     drop(k);
   }
 }
-// After a turn, or on a smaller screen than last time, whatever would be out of sight comes back to the edge
+// After a turn, or on a smaller screen than last time, whatever would be out of sight comes back in,
+// to the clear spot nearest its edge. What is in view already keeps its place.
 export function gather() {
   const v = world.view,
-    placed = [],
-    into = (o, room) => {
-      const z = Math.min(o.z, zMax()),
-        inward = o.x < v.x + v.w / 2 ? 1 : -1;
-      let x = clamp(o.x, v.x + room, v.x + v.w - room);
-      const moved = x !== o.x || z !== o.z;
-      // side by side at the edge, not one inside the other
-      if (moved)
-        for (const p of placed.sort((a, b) => (a.x - b.x) * inward))
-          if (Math.abs(p.z - z) < p.room + room && Math.abs(p.x - x) < p.room + room)
-            x = clamp(p.x + inward * (p.room + room), v.x + room, v.x + v.w - room);
-      placed.push({ x, z, room });
-      return moved ? [x, z] : null;
+    front = zMax(),
+    // [how far it reaches, how much of that has to be in view]. Balls may rest half over the edge.
+    size = o => (o.r ? [Rad(o), 0.5] : [68 * scaleAt(o.z), 1]),
+    all = [...world.candles, ...world.balls.filter(b => !b.on && !b.lan && b !== world.held)],
+    inView = o => {
+      const [r, part] = size(o);
+      return o.x >= v.x + r * part && o.x <= v.x + v.w - r * part && o.z <= front;
+    },
+    placed = all.filter(inView).map(o => ({ x: o.x, z: o.z, r: size(o)[0] })),
+    spot = o => {
+      const [r] = size(o),
+        z0 = Math.min(o.z, front),
+        x0 = clamp(o.x, v.x + r, v.x + v.w - r),
+        inward = x0 < v.x + v.w / 2 ? 1 : -1,
+        clear = (x, z) => placed.every(p => Math.hypot(p.x - x, (p.z - z) / 1.35) >= p.r + r); // lanterns are deeper than wide
+      for (const off of [0, -50, 50, -100, 100, -150, 150, -200, -250])
+        for (let d = 0; d < v.w - 2 * r; d += 12)
+          if (z0 + off <= front && z0 + off > -300 && clear(x0 + d * inward, z0 + off))
+            return [x0 + d * inward, z0 + off];
+      return [x0, z0]; // no room left anywhere
     };
-  // what is already in view keeps its place, so it goes first
-  const inView = o => o.x > v.x + 60 && o.x < v.x + v.w - 60 && o.z <= zMax(),
-    settled = (a, b) => inView(b) - inView(a);
-  for (const c of [...world.candles].sort(settled)) {
-    const to = into(c, 60);
-    if (to) Object.assign(c, { x: to[0], z: to[1], y: surf(...to) });
-  }
-  for (const b of [...world.balls].sort(settled)) {
-    const to = !b.on && !b.lan && b !== world.held && into(b, Rad(b) + 6);
-    if (!to) continue;
-    const [dx, dz, dy] = [to[0] - b.x, to[1] - b.z, surf(...to) - surf(b.x, b.z)];
-    for (const o of tower(b)) Object.assign(o, { x: o.x + dx, y: o.y + dy, z: o.z + dz });
+  for (const o of all) {
+    if (inView(o)) continue;
+    const [x, z] = spot(o),
+      by = [x - o.x, z - o.z, surf(x, z) - surf(o.x, o.z)];
+    placed.push({ x, z, r: size(o)[0] });
+    if (o.r) for (const b of tower(o)) Object.assign(b, { x: b.x + by[0], y: b.y + by[2], z: b.z + by[1] });
+    else Object.assign(o, { x, z, y: surf(x, z) });
   }
 }
 export function toLantern(b, reach = 170) {
@@ -254,14 +263,14 @@ export function step(dt) {
         b.vy = 0;
         continue;
       }
-      const q = SLOTS[b.slot],
-        c = b.lan,
-        k = scaleAt(c.z);
+      const c = b.lan,
+        q = SLOTS[b.slot],
+        [dx, dy, dz] = seat(c, q);
       b.fly = Math.min(1, b.fly + dt * 3);
       const t = ease(b.fly),
-        tx = c.x + q[0] * k,
-        tz = c.z + q[2] * k,
-        ty = c.y + q[1] * k;
+        tx = c.x + dx,
+        tz = c.z + dz,
+        ty = c.y + dy;
       if (b.fly < 1) {
         b.x = mix(b.f[0], tx, t);
         b.z = mix(b.f[2], tz, t);

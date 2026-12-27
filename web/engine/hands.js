@@ -50,12 +50,8 @@ function near(x, y, least) {
     if (hit) return { thing, ...hit, ...(thing.tray && { trick: tapTray }), beside: k };
   }
   if (k.thing) return k;
-  const [ball] = world.balls
-    .filter(b => !b.lan)
-    .map(b => [b, Math.hypot(b.x - x, sy(b) - y)])
-    .filter(([, far]) => far < least)
-    .sort((a, b) => a[1] - b[1])
-    .map(([b]) => b);
+  const far = b => Math.hypot(b.x - x, sy(b) - y),
+    [ball] = world.balls.filter(b => !b.lan && far(b) < least).sort((a, b) => far(a) - far(b));
   return ball ? { ball, trick: () => tapBall(ball) } : k;
 }
 
@@ -110,12 +106,14 @@ function newCandle(x, z, y) {
 }
 function tapTray() {
   // somewhere in the open, away from the other candles
-  let x, z;
-  for (let i = 0; i < 20; i++) {
-    x = world.view.x + world.view.w * rnd(0.36, 0.7);
-    z = rnd(120, Math.min(330, zMax()));
-    if (world.candles.every(c => Math.hypot(c.x - x, (c.z - z) * 0.6) > 150)) break;
+  let best = [];
+  for (let i = 0; i < 60 && !(best[2] > 150); i++) {
+    const x = world.view.x + world.view.w * rnd(0.2, 0.8),
+      z = rnd(70, Math.min(330, zMax())),
+      room = Math.min(...world.candles.map(c => Math.hypot(c.x - x, (c.z - z) * 0.6)));
+    if (!(room <= best[2])) best = [x, z, room];
   }
+  const [x, z] = best;
   newCandle(x, z, surf(x, z) + 50);
 }
 
@@ -200,11 +198,11 @@ function up(calledOff) {
 
 /* ---------- The mouse, the pen and the finger ---------- */
 let finger = null, // the one that is playing. Any other is ignored until it lifts
-  mouse = null; // where it rests
-const at = e => {
+  mouse = null; // where it was last seen on the page
+const at = ({ clientX, clientY }) => {
     const r = cv.getBoundingClientRect(),
       v = world.view;
-    return [v.x + ((e.clientX - r.left) / r.width) * v.w, v.y + ((e.clientY - r.top) / r.height) * v.h];
+    return [v.x + ((clientX - r.left) / r.width) * v.w, v.y + ((clientY - r.top) / r.height) * v.h];
   },
   points = n => (n * world.view.w) / cv.clientWidth;
 export function onDown(e) {
@@ -217,18 +215,17 @@ export function onDown(e) {
   cv.style.cursor = 'grabbing';
 }
 export function onMove(e) {
+  if (e.pointerType === 'mouse') mouse = { clientX: e.clientX, clientY: e.clientY };
   if (finger !== null) {
     if (e.pointerId === finger) move(...at(e), points(MOVED), points(PULL));
     return;
   }
-  if (e.pointerType !== 'mouse') return;
-  mouse = at(e);
   look();
 }
 // What the mouse rests on. Figures walk past under it, so the engine asks again now and then.
 export function look() {
   if (finger !== null || !mouse) return;
-  const k = (world.warm = under(...mouse));
+  const k = (world.warm = under(...at(mouse)));
   cv.style.cursor = k.trick ? 'pointer' : k.snow || k.ground !== undefined ? 'grab' : 'default';
 }
 const lift = (e, calledOff) => {

@@ -3,7 +3,7 @@ import { world } from './world.js';
 import { Bb, Lc, Lp, draw, flick, light, maskTex, mood, quad, tex, tri, use } from './draw.js';
 import { GRID, NB, NL, progs } from './shaders.js';
 import { acts } from './surprises.js';
-import { LR, Rad, SLOTS, above, freeSlot, ptr, sy, tower } from './balls.js';
+import { LR, Rad, SLOTS, above, freeSlot, ptr, sy, tower, seat } from './balls.js';
 import { NX, NZ, h, hTex, surf } from './snowfield.js';
 import { api } from './engine.js';
 
@@ -272,17 +272,20 @@ export function render() {
     for (const c of world.candles) {
       const s = freeSlot(c),
         k = scaleAt(c.z);
-      if (s >= 0 && Math.hypot(world.held.x - c.x, (world.held.z - c.z) * 0.6) < 170)
+      if (s >= 0 && Math.hypot(world.held.x - c.x, (world.held.z - c.z) * 0.6) < 170) {
+        const [dx, dy, dz] = seat(c, SLOTS[s]);
         items.push({
           z: c.z + 90,
           draw: () =>
-            draw(
-              world.scene.parts.ghost,
-              c.x + SLOTS[s][0] * k,
-              groundY(c.z + SLOTS[s][2] * k) - c.y - SLOTS[s][1] * k,
-              { py: 0.5, z: c.z, fog: 0, k: (k * LR) / 19, al: 0.5 + 0.3 * Math.sin(world.time * 5) }
-            )
+            draw(world.scene.parts.ghost, c.x + dx, groundY(c.z + dz) - c.y - dy, {
+              py: 0.5,
+              z: c.z,
+              fog: 0,
+              k: (k * LR) / 19,
+              al: 0.5 + 0.3 * Math.sin(world.time * 5)
+            })
         });
+      }
     }
   items.sort((a, b) => a.z - b.z).forEach(i => i.draw());
   gl.disable(gl.BLEND);
@@ -328,7 +331,7 @@ function one(b) {
   gl.uniform4f(u.uR, b.x - R, y - R, R * 2, R * 2);
   gl.uniform4f(u.uQ, 0, 0, 0, 0);
   gl.uniform4f(u.uC, b.x, b.y, b.z, R0);
-  gl.uniform4f(u.uP, 0, (b.lan ? 0.26 : 0) + (world.warm && world.warm.ball === b ? 0.4 : 0), b.seed, b.on ? 1 : 0);
+  gl.uniform4f(u.uP, 0, (b.lan ? 0.26 : 0) + (world.warm && world.warm.ball === b ? 0.85 : 0), b.seed, b.on ? 1 : 0);
   gl.uniformMatrix3fv(u.uRo, false, b.m);
   gl.uniform1i(u.uI, i < 0 ? 99 : i);
   tri();

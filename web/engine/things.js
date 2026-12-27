@@ -66,7 +66,9 @@ export class Thing {
       return spot && { trick: spot.act, spot };
     }
     if (!this.touch && !this.tray) return null;
-    return this.inBox(this.outline(), x, y, least) && { trick: this.touch };
+    const box = this.outline();
+    if (Math.min(box[2], box[3]) * this.k > least * 2) return null; // large enough to hit as it is drawn
+    return this.inBox(box, x, y, least) && { trick: this.touch };
   }
   // The box around the drawn part of the sheet. A moving figure is drawn afresh, so it says its own size.
   outline() {
@@ -166,7 +168,7 @@ export class Thing {
     this.heat = mix(this.heat || 0, mine || this.hover ? 1 : 0, 0.25);
     if (w && w.thing === this) this.hot = w.spot;
     const o = {
-      heat: this.heat,
+      heat: this.heat * (this.hot ? 2.4 : 1), // a window or a door is small, and lit already
       tone: this.tone,
       hot: this.hot && this.hot.box,
       px: this.px,

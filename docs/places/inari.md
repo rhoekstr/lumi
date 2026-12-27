@@ -171,6 +171,24 @@ These are shops, not institutions, so treat this as good but not strong evidence
 - No contrasting bands at the hem or front, on any neighbor.
 - The lanterns are part of the story. A headlamp on one neighbor would be a true, small joke.
 
+## Notice board
+
+**The scene shows** a plank board with a snowy ledge, nailed to the lamp post. Tapping it opens the slips of paper pinned to it.
+
+The board itself is made up, like the lamp post. The slips held by a round pin are true, and the panel says so. Each rests on this:
+
+| Slip | Where the facts come from |
+| --- | --- |
+| How to build a snow lantern | "Snow lanterns" above |
+| The sun | "Polar night" above |
+| Why is that shed on legs? | "Raised storehouse" above |
+| Seven lights in the window | "Window candle arches" above. Shops, not institutions |
+| Northern lights | "Northern lights" above. The figure is for Saariselkä, in the same municipality |
+| Reindeer, then and now | "Reindeer sleigh" above |
+| Four languages, one village | "Name and place" below. The link is to Siida |
+
+The taped slips are only for fun: the village meeting, the mittens, the big pine, the sled partner and the hat. None of them is about Sámi people or culture, and `npm test` checks that.
+
 ## Name and place
 
 - Finnish: **Inari**. Northern Sámi: **Anár**. Inari Sámi: **Aanaar**. Skolt Sámi: **Aanar**. Swedish: Enare ([Wikivoyage](https://en.wikivoyage.org/wiki/Inari)). Check the Sámi spellings with a Sámi source before they go on screen.

@@ -4,6 +4,7 @@
 //   &speed        shows how fast it runs
 import { api, start } from './engine/engine.js';
 import { P as MAP, svg as mapPicture } from './map/map.js';
+import { board } from './notices.js';
 import { savePicture } from './save-picture.js';
 import { showSpeed } from './speed.js';
 import inari from './places/inari.js';
@@ -78,6 +79,13 @@ $('keep').onclick = async () => {
   }
 };
 
+/* ---------- The notice board ---------- */
+api.onnotices = $('noticeb').onclick = () => {
+  if (!$('slips').firstChild) $('slips').innerHTML = board(place.notices);
+  $('board').showModal();
+  $('slips').scrollTop = 0;
+};
+
 /* ---------- Everything else ---------- */
 $('where').textContent = place.name;
 $('place').innerHTML =
@@ -94,6 +102,7 @@ $('logo').onclick = () => $('about').showModal();
 for (const [button, panel] of [
   ['go', 'd'],
   ['sx', 's'],
+  ['nx', 'board'],
   ['ax', 'about']
 ])
   $(button).onclick = () => $(panel).close();

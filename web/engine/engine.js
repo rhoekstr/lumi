@@ -51,6 +51,11 @@ function reshape() {
     gather();
   }
 }
+// Outlines are only needed for touch. One is worked out in each frame after the scene appears,
+// so neither the first picture nor the first touch waits for all of them.
+function outline() {
+  for (const { sheet } of world.things) for (const s of [sheet, sheet.over]) if (s && !s.cov) return s.cover();
+}
 function loop(t) {
   raf = requestAnimationFrame(loop);
   const dt = Math.min(0.05, (t - tp) / 1000 || 0.016);
@@ -70,6 +75,7 @@ function loop(t) {
   if (world.needView) reshape();
   tick(dt);
   render();
+  outline();
 }
 export function start(canvas, place, { still = false } = {}) {
   world.scene = place;
