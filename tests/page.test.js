@@ -346,6 +346,18 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('shaken snow flies even from a thing whose foot is drawn below the snow', async () => {
+    const { page, faults, close } = await open(null, null, '?place=quebec', false, { width: 1440, height: 900 });
+    const flakes = await page.evaluate(async () => {
+      const { world } = await import('./engine/world.js'), fence = Lumi.things().find(t => t.sheet === Lumi.scene().parts.fence[0]);
+      world.bits = []; fence.shake(fence.x, fence.y - 20); step(3);
+      return world.bits.length;
+    });
+    assert.ok(flakes > 9, `${flakes} left after a tenth of a second`);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('in Québec City a tap on the slide sends a toboggan down, and its lights go out and on again', async () => {
     const { page, faults, close } = await open(null, null, '?place=quebec', false, { width: 1440, height: 900 });
     const did = await page.evaluate(async () => {
@@ -357,9 +369,10 @@ describe('the page', { concurrency: 4 }, () => {
       out.dark = dark.size; step(120); out.lit = hoops.every(h => h.lit > 0.95);
       // the riders are still in view, so no other toboggan can start, but the lights answer
       ramp.trickAt(ramp.x, ramp.y - 100).trick(); step(25); out.again = [visitors.acts.some(a => a.n === 'ride'), hoops.every(h => h.lit < 0.3)];
+      out.fences = parts.fence.every(s => Lumi.things().find(t => t.sheet === s).touch === ramp.touch); // they are the sides of the slide
       return out;
     });
-    assert.deepEqual(did, { ride: true, dark: 3, lit: true, again: [true, true] });
+    assert.deepEqual(did, { ride: true, dark: 3, lit: true, again: [true, true], fences: true });
     assert.deepEqual(faults, []);
     await close();
   });
@@ -1047,7 +1060,7 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('a screen reader is told what only the eye would see: the sticker, which notices are true, and which places are not built yet', async () => {
+  test('a screen reader is told what only the eye would see: the sticker, and which notices are true', async () => {
     const { page, faults, close } = await open(null, null, '?place=ilulissat');
     const mute = await page.evaluate(async places => {
       const all = await Promise.all(places.map(async id => [id, (await import(`./places/${id}.js`)).default.stickerSays]));
@@ -1055,16 +1068,26 @@ describe('the page', { concurrency: 4 }, () => {
     }, PLACES);
     assert.deepEqual(mute, [], 'every sticker has its words');
     const told = await page.evaluate(() => {
-      const $ = id => document.getElementById(id), label = id => document.querySelector(`.pl[data-id=${id}]`).getAttribute('aria-label');
+      const $ = id => document.getElementById(id);
       $('mailb').click(); const sticker = $('pic').getAttribute('aria-label'), one = $('pic').matches('[role=img]') && $('pic').firstElementChild.getAttribute('aria-hidden') === 'true'; $('s').close();
       $('noticeb').click(); const slips = [...document.querySelectorAll('.slip')].every(s => s.querySelector('h3').textContent.startsWith(s.classList.contains('pinned') ? 'True: ' : 'For fun: ')), unseen = [...document.querySelectorAll('.unseen')].every(e => e.offsetWidth <= 1); $('board').close();
       $('map').click();
-      return { sticker, one, slips, unseen, card: $('t').closest('[role=status]') !== null, here: [...document.querySelectorAll('.pl[aria-current]')].map(p => p.dataset.id), later: label('suzdal'), built: label('york') };
+      return { sticker, one, slips, unseen, card: $('t').closest('[role=status]') !== null, here: [...document.querySelectorAll('.pl[aria-current]')].map(p => p.dataset.id), york: document.querySelector('.pl[data-id=york]').getAttribute('aria-label') };
     });
     assert.match(told.sticker, /^A sticker .+ Ilulissat: .+\.$/);
-    assert.deepEqual({ ...told, sticker: 0 }, { sticker: 0, one: true, slips: true, unseen: true, card: true, here: ['ilulissat'], later: 'Suzdal, Russia. Not built yet', built: 'York, England' });
+    assert.deepEqual({ ...told, sticker: 0 }, { sticker: 0, one: true, slips: true, unseen: true, card: true, here: ['ilulissat'], york: 'York, England' });
     assert.deepEqual(faults, []);
     await close();
+  });
+
+  test('the map opens on where you are, on a phone held either way', async () => {
+    for (const [width, height] of [[390, 844], [844, 390]]) for (const place of ['ushuaia', 'inari', 'xuexiang']) {
+      const { page, close } = await open(null, null, `?place=${place}`, false, { width, height });
+      await page.locator('#map').click();
+      const box = await page.locator('.pl[aria-current]').boundingBox();
+      assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height, `${place} at ${width}: ${JSON.stringify(box)}`);
+      await close();
+    }
   });
 
   test('the map takes you to another place, and marks where you built something', async () => {
@@ -1073,7 +1096,7 @@ describe('the page', { concurrency: 4 }, () => {
     assert.deepEqual(await marks(), []);
     await page.evaluate(() => { document.getElementById('d').close(); const v = Lumi.view(); Lumi.mk(v.x + v.w / 2, 250, 30); });
     await page.locator('#map').click();
-    await page.locator('.pl[data-id=rothenburg]').click(); // not built yet, so there is no way there
+    assert.deepEqual(await page.locator('.pl').evaluateAll(all => all.map(p => p.dataset.id).sort()), [...PLACES].sort(), 'only places you can go to');
     assert.equal(await page.locator('#go').textContent(), 'Back to the snow');
     await page.locator('.pl[data-id=xuexiang]').click();
     assert.equal(await page.locator('#go').textContent(), 'Go to Xuexiang');
@@ -1125,6 +1148,18 @@ describe('the page', { concurrency: 4 }, () => {
     await page.locator('#map').click();
     assert.equal(await page.locator('#d').evaluate(d => d.open), true);
     await close();
+  });
+
+  test('with no JavaScript, or a part of the game missing, the page says so and offers nothing that is dead', async () => {
+    for (const [message, javaScriptEnabled] of [['noscript', false], ['#fail', true]]) {
+      const context = await browser.newContext({ javaScriptEnabled }), page = await context.newPage();
+      if (javaScriptEnabled) await page.route('**/engine/water.js', r => r.abort());
+      await page.goto(site.url);
+      await page.locator(message).waitFor({ timeout: 9000 });
+      assert.equal(await page.locator('#fail:visible, noscript:visible').count(), 1);
+      assert.equal(await page.locator('button:visible, #hint:visible').count(), 0);
+      await context.close();
+    }
   });
 
   test('the speed readout shows when asked for', async () => {

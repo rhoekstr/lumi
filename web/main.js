@@ -77,13 +77,12 @@ api.onhand = () => {
 const pictureOf = event => event.target.closest('.pl');
 let chosen;
 function choose(to) {
-  const [, name, where, , , , , lit, passing] = MAP.find(p => p[0] === to),
-    built = BUILT.includes(to);
-  chosen = built ? to : id;
+  const [, name, where, , , , , lit, passing] = MAP.find(p => p[0] === to);
+  chosen = to;
   $('t').textContent = `${name}, ${where}`;
   $('l').textContent = `Lit by: ${lit}`;
-  $('v').textContent = `Passing through: ${passing}${built ? '' : '. Not built yet.'}`;
-  $('go').textContent = chosen === id ? 'Back to the snow' : `Go to ${name}`;
+  $('v').textContent = `Passing through: ${passing}`;
+  $('go').textContent = to === id ? 'Back to the snow' : `Go to ${name}`;
   for (const picture of $('w').querySelectorAll('.pl')) picture.classList.toggle('on', picture.dataset.id === to);
 }
 function openMap() {
@@ -92,8 +91,9 @@ function openMap() {
   choose(id);
   $('d').showModal();
   sheet.parentNode.scrollTop = 0; // the button has the focus, and on a small screen it pulls the panel down
-  const here = MAP.find(p => p[0] === id)[5] / 1200;
-  sheet.scrollLeft = sheet.scrollWidth * here - sheet.clientWidth / 2;
+  const here = sheet.querySelector('[aria-current]').getBoundingClientRect(),
+    seen = sheet.getBoundingClientRect();
+  sheet.scrollBy(here.x + here.width / 2 - seen.x - seen.width / 2, here.y + here.height / 2 - seen.y - seen.height / 2);
 }
 $('w').addEventListener('click', e => {
   const picture = pictureOf(e);

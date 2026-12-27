@@ -121,8 +121,8 @@ export class Thing {
     return n * 9 * this.k * this.k;
   }
   shake(x, y, f = 1) {
-    // snow lets go in clumps, and a thing that bends sways
-    puff(x, groundY(this.z) - y, this.z + 14, 6, 40, 7);
+    // snow lets go in clumps, and a thing that bends sways. Anything else has only the puff to answer with
+    puff(x, groundY(this.z) - y, this.z + 14, ...(this.mask || this.bend ? [6, 40, 7] : [14, 110, 13]));
     if (this.bend) this.bv = (this.bv || 0) + (Math.random() < 0.5 ? -1 : 1) * this.bend * f * 9;
     const s = this.sheet,
       m = this.mask;

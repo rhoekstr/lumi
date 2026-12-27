@@ -48,6 +48,7 @@ export function puff(x, y, z, n, sp = 90, sz = 6, wind = 0) {
       vx: Math.cos(a) * v + wind,
       vy: rnd(0.2, 1) * sp,
       vz: Math.sin(a) * v * 0.8,
+      from: y, // a thing's foot can be drawn lower than the snow there, so flakes may start under it
       s: rnd(0.5, 1.3) * sz * scaleAt(z),
       l: rnd(0.5, 1.1),
       t: 0

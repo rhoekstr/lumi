@@ -1,6 +1,6 @@
 # How the prototype works
 
-The code in `web/` is still the prototype, split into modules. It was written quickly to find the look and the feel. Keep the ideas and the numbers. Rewrite the files freely. The names inside are short and the functions are long. The drawing has run on one real graphics card, an Apple M4, and the PRD has the numbers.
+The code in `web/` grew out of the prototype, and it is now the game people play at lumi.awrylabs.com. The prototype was written quickly to find the look and the feel. Keep the ideas and the numbers. The names inside are short and the functions are long. The drawing has been measured on one real graphics card, an Apple M4, and the PRD has the numbers.
 
 Run it with `npm start`, then open http://localhost:8000.
 
@@ -62,4 +62,4 @@ All of it used simulated input. `npm test` repeats part of it. The names of the 
 - **With the keyboard:** rolling, lifting and throwing with Shift, putting a ball down with Escape, and opening the mailbox.
 - **The first version only,** before the snow and touch code was rewritten: stacking three.
 
-**Not tested:** real phones, Safari, Firefox, a screen reader, real touch input, and long sessions.
+**Not tested:** Safari on a computer, Firefox, a screen reader, older phones, and long sessions. Robert has played it on his iPhone and saw no problem, but nothing was measured there.

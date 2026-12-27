@@ -127,12 +127,6 @@ header p {
   font-size: 17px;
   line-height: 1.2;
 }
-header small {
-  display: block;
-  font-size: 14px;
-  font-style: italic;
-  opacity: 0.85;
-}
 header button {
   pointer-events: auto;
 }
@@ -282,10 +276,6 @@ dialog[open] {
   cursor: pointer;
   outline: none;
 }
-/* Not built yet */
-.pl.later > g {
-  opacity: 0.5;
-}
 .pl .ring {
   fill: #f3e6c4;
   stroke: none;
@@ -422,7 +412,11 @@ dialog[open] {
 #about .two button {
   border-color: rgba(241, 245, 251, 0.4);
 }
-#fail {
+.broken :is(#hint, header button) {
+  display: none;
+}
+#fail,
+noscript {
   pointer-events: none;
   position: fixed;
   inset: 0;

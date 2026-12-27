@@ -6,7 +6,7 @@ Lumi means snow in Finnish and Estonian, and it sounds like light. It is a small
 
 There is no score, no timer and no way to lose. It should feel cozy and quaint.
 
-Robert has played the Lapland prototype and loves the scene, the northern lights and the small surprises. This document says what to keep, what to fix and how to get from one place to 20. `docs/PLAN.md` breaks the work into tasks.
+Lumi began as a prototype of Lapland. Robert loved the scene, the northern lights and the small surprises. This document says what to keep, what to fix and how to get to 20 places. `docs/PLAN.md` breaks the work into tasks.
 
 ## What is decided
 
@@ -15,8 +15,7 @@ Robert has played the Lapland prototype and loves the scene, the northern lights
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place.
-- **It was to launch with three places:** Inari, Xuexiang and York. Eleven are done, so `docs/PLAN.md` asks again.
-- **Until launch, the address shows an early draft,** marked as one and hidden from search engines.
+- **It launched with eleven places** on December 27, 2026. The other nine follow as they are done.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
@@ -68,7 +67,7 @@ Everything here changes the light and the shadows, not just the picture.
 | A door, or the wall around it | Someone comes out and walks to another door |
 | A roof | Its snow slides off |
 | A lamp post | Its lamp goes out, or its lanterns swing |
-| Anything else that stands in the scene | It drops its snow. Dry grass, and scenery beyond the snow, let a tap through |
+| Anything else that stands in the scene | It drops its snow, or gives a puff of snow if it holds none. Dry grass, and scenery beyond the snow, let a tap through |
 | A passer-by | They notice you |
 | The sky | Something small, such as a shooting star, where you touched it |
 | Still water | A ring spreads and breaks up the reflections |
@@ -115,8 +114,8 @@ Robert singled out the roofs. Picture 3 shows the prototype's faults, first with
 An old paper map of the world with a small picture for each place, joined to its spot by a dotted line. It shows what lights each place and who passes through. Choose a place, and the button takes you there. Your current place is marked, and so is every place where you have built something.
 
 - In every scene the map is a real object that fits: a signboard, a globe, a compass, a chart on a wall.
-- Places that are not built yet are left off at launch. The early draft shows them as "Not built yet".
-- On a phone it scrolls sideways and opens on where you are.
+- Places that are not built yet are left off.
+- On a phone it scrolls, and opens on where you are.
 - The random start never repeats the last place you saw.
 
 ## Notice boards
@@ -156,6 +155,7 @@ These are targets. **Nobody has measured it on a real phone yet.** On Robert's M
 
 ## When things go wrong
 
+- **The game does not load, or JavaScript is off:** say so, and show no button that would do nothing.
 - **No WebGL 2:** say so plainly and suggest a browser.
 - **The graphics are interrupted,** as phones do: rebuild the scene and keep what the person made.
 - **Storage is blocked or full:** the game works and just does not remember.
@@ -185,7 +185,7 @@ A place is two files: one for the scene and its sticker, and one for its notices
 
 ### The places
 
-This is Claude's proposal. Robert may swap any of them. The five in bold come from his own first description, and the first three of those are the launch.
+This is Claude's proposal. Robert may swap any of them. The five in bold come from his own first description.
 
 | Place | Lit by | Passing through |
 | --- | --- | --- |
@@ -235,6 +235,8 @@ Stop at the end of each step and show Robert. The tasks for each step are in `do
 **Every push is reviewed before it leaves the machine.** Documents alone get the documentation reviewer. Anything else gets five: errors, robustness, documentation, conciseness and the rendered page. The steps are in `.claude/skills/review-push/`, and a Git hook stops a push that skipped them.
 
 ## Launch
+
+Done on December 27, 2026, with eleven places.
 
 - Take off the early draft label, let search engines in, and leave unbuilt places off the map.
 - Privacy page and project page on awrylabs.com, handled by the session that looks after that site.

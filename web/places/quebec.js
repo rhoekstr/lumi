@@ -582,8 +582,8 @@ function build() {
   O(parts.rail, 384, -612, { k: 1, sink: 16, fog: 0.15, shadow: false, solid: 1 });
   O(parts.bank, 1600, -618, { k: 1, sink: 16, fog: 0.15, shadow: false });
   // the riders pass in front of one fence and behind the other
-  set(parts.fence[0], 850, 690, FOOT - 11, { fog: 0.2, solid: 1 });
-  set(parts.fence[1], 980, 690, END, { fog: 0.2, solid: 1 });
+  set(parts.fence[0], 850, 690, FOOT - 11, { fog: 0.2, solid: 1, touch: send });
+  set(parts.fence[1], 980, 690, END, { fog: 0.2, solid: 1, touch: send });
   kiosk = O(parts.kiosk, 632, -470, { k: 0.95 * scaleAt(-470), sink: 6, solid: 1 });
   kiosk.touch = () => {
     putOut(kiosk);

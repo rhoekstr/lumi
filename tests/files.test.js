@@ -38,12 +38,13 @@ test('the icon and the sharing picture are there, in the sizes the page gives', 
   assert.ok(jpg.length < 300_000, 'some apps show no picture over 300 KB');
 });
 
-test('search engines are kept out until launch', () => {
-  assert.ok(read('index.html').includes('<meta name="robots" content="noindex">')); // the launch list takes this out
+test('search engines are let in, and find every place at one address', () => {
+  const page = read('index.html');
+  assert.ok(!page.includes('noindex') && page.includes('<link rel="canonical" href="https://lumi.awrylabs.com/">'));
 });
 
 test('the engine never names a place, and never imports one', () => {
-  assert.equal(MAP.length, 20, 'the map should list 20 places');
+  assert.equal(MAP.length, 20, 'map.js should list all 20 places, built or not');
   const engine = files.filter(f => f.startsWith('engine/'));
   assert.ok(engine.length > 5, 'the engine should be in web/engine/');
   for (const file of engine) {

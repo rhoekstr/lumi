@@ -490,7 +490,7 @@ export function step(dt) {
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     p.z += p.vz * dt;
-    if (!p.up && p.y < surf(p.x, p.z) - 2) p.t = 9;
+    if (!p.up && p.y < Math.min(surf(p.x, p.z), p.from) - 2) p.t = 9;
   }
   world.bits = world.bits.filter(p => p.t < p.l);
   for (const s of world.splats) s.t += dt;

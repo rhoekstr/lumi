@@ -2,7 +2,7 @@
 
 The PRD says what Lumi should be. This says what to do next, in order. Tick things off here as they land, and stop at the end of each step to show Robert.
 
-**Now: the rest of Step 3, before launch.** What is left of Steps 0, 1 and 2 needs Robert.
+**Now: Step 4, the last nine places.** Lumi launched on December 27, 2026 with eleven. A few checks are left over from the earlier steps.
 
 ## Waiting for Robert
 
@@ -16,14 +16,14 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 - [ ] Northern lights only in Inari, or in Reine and Ilulissat too, where they are just as true? Suggested: all three.
 - [ ] Should the map say "Kashmir" for Srinagar, with no country? Suggested: yes.
 - [ ] Should people be able to save a picture of their snowman, now that the snow covers it? Suggested: yes.
-- [ ] Should Lumi work with no connection, once it has been opened? Suggested: yes, before launch.
+- [ ] Should Lumi work with no connection, once it has been opened? Suggested: yes.
 - [ ] It snows while the page is closed too, so a snowman is gone when you come back the next day. Right? Suggested: yes.
-- [ ] Launch with the eleven places that are done, or wait for all 20? Suggested: launch, and add the rest as they come. The draft label and the block on search engines stay until Robert says here that they can go. The awrylabs session says he told it on December 27 to mark Lumi as live, and the studio site does.
 - [ ] Read the slips on the notice boards. Are the jokes yours, and is anything missing?
 - [ ] The icon, a lantern in the snow, and the sharing picture, Inari with a snowman (`web/icon.svg`, `web/share.jpg`). Are they right?
 
 ### Settled on December 27, 2026
 
+- Launch with the eleven places that are done, and add the rest as they come.
 - It runs well on Robert's phone. He has no numbers.
 - The direction in the PRD, under "What Lumi is for". With it, the older questions about single places are closed: go with the suggestion in `docs/places/`, unless the older and warmer choice is a different one. Nobody local has to be asked first, and a note that says to wait no longer holds.
 - All nine places that are left get drawn, Suzdal, Srinagar, Semonkong and Namche Bazaar too. This is how we read his direction, so he can say if one should go.
@@ -128,7 +128,7 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [ ] Try it in Safari and Firefox, and on an older iPhone and an Android phone
 - [ ] Ten minutes of steady play without slowing down
 - [x] Icon, sharing picture and page description
-- [ ] The launch list in the PRD
+- [x] The launch list in the PRD
 
 ## Step 4. The other 17
 
@@ -140,6 +140,7 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [x] Zakopane: research, scene, notice board, sticker, both layouts
 - [x] Ilulissat: research, scene, notice board, sticker, both layouts
 - [x] Ushuaia: research, scene, notice board, sticker, both layouts
+- [ ] Say so when a part of the game arrives but does not fit the rest, as can happen for ten minutes after a push. A part that is missing already gets a message. Needed before a push that renames what one file takes from another
 - [ ] The other 9, three to five at a time
 
 ## Step 5. Music and sound
