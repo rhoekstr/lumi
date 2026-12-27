@@ -104,6 +104,13 @@ export class Sheet {
     c.globalCompositeOperation = 'source-over';
     return this;
   }
+  through(matrix, draw) {
+    // everything drawn inside is moved, turned or mirrored by the matrix. Facing left or right is not
+    const layers = [this, this.over].filter(Boolean).flatMap(s => [s.a, s.g, s.e]);
+    for (const c of layers) (c.save(), c.transform(...matrix));
+    draw();
+    for (const c of layers) c.restore();
+  }
   cover() {
     // small copy of the outline, for touch
     if (this.cov) return this.cov;

@@ -15,7 +15,7 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/hands.js` | Touch and mouse |
 | `engine/surprises.js`, `keep.js` | Visitors, and saving |
 | `places/inari.js` | Everything about Lapland, including its sticker |
-| `kit/roof.js`, `kit/snow.js` | Parts any place can use: roofs from measurements, snow on edges and against walls |
+| `kit/roof.js`, `kit/snow.js`, `kit/solid.js`, `kit/trees.js` | Parts any place can use: roofs from measurements, snow on edges and against walls, boxes with depth, pines |
 | `map/map.js` | The paper map, the 20 places and their small pictures |
 | `map/land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
 | `main.js` | The page: buttons, panels and hints |

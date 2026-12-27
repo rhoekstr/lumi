@@ -8,6 +8,7 @@ A sticker you save from the game is yours to keep and share, as long as you do n
 
 **Art, all rights reserved**
 - Every place, including its scene and its sticker: `web/places/`
+- The trees that places share: `web/kit/trees.js`
 - The paper map and its small pictures: `web/map/map.js`
 - Pictures of the game: `reference/`
 - The name Lumi and the awryLabs name and mark

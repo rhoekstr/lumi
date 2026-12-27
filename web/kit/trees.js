@@ -1,0 +1,178 @@
+// Trees any place can plant. Each gives back a sheet with its snow on a layer of its own.
+import { Sheet, oval, path } from '../engine/sheet.js';
+import { SNOW, mix } from '../engine/stage.js';
+import { dice } from './snow.js';
+
+const NEEDLES = ['#1b3a36', '#22463c', '#16302f', '#2c5344', '#1e3d42', '#38604a'];
+
+// A tuft of long needles with snow lying on it. `side` is how far it faces right.
+function tuft(sheet, x, y, wide, side, load, roll) {
+  const high = wide * 0.56,
+    color = () => NEEDLES[Math.floor(roll(0, NEEDLES.length))];
+  const spray = (count, from, to, long) => {
+    for (let i = 0; i < count; i++) {
+      const a = roll(from, to),
+        reach = roll(0.45, 0.95),
+        ax = x + Math.cos(a) * wide * 0.5 * reach,
+        ay = y + Math.sin(a) * high * 0.5 * reach,
+        l = long * roll(0.7, 1.2);
+      sheet.line(
+        path(
+          `M${ax} ${ay}q${Math.cos(a) * l * 0.5} ${Math.sin(a) * l * 0.4} ${Math.cos(a) * l} ${Math.sin(a) * l * 0.8 + 2}`
+        ),
+        roll(1.6, 2.8),
+        color(),
+        0,
+        side * 0.6 + Math.cos(a) * 0.25,
+        0.15 - Math.sin(a) * 0.3
+      );
+    }
+  };
+  for (let i = 0; i < 6; i++)
+    sheet.fill(
+      oval(x + roll(-0.3, 0.3) * wide, y + roll(-0.18, 0.2) * high, wide * roll(0.2, 0.32), high * roll(0.3, 0.44)),
+      color(),
+      0,
+      side * 0.6,
+      0.1
+    );
+  const long = Math.min(17, 6 + wide * 0.12);
+  spray(Math.round(18 + wide * 0.3), 0, Math.PI * 2, long);
+  if (roll(0, 1) < load) {
+    const lumps = 4;
+    for (let i = 0; i < lumps; i++) {
+      const t = (i + 0.5) / lumps - 0.5;
+      sheet.fill(
+        oval(
+          x + t * wide * 0.82 + roll(-2, 2),
+          y - high * (0.36 - 0.5 * t * t) + roll(-2, 1),
+          wide * roll(0.13, 0.21),
+          high * roll(0.13, 0.22)
+        ),
+        SNOW,
+        0,
+        side * 0.5 + t * 0.5,
+        0.68
+      );
+    }
+    sheet.tint(oval(x, y + high * 0.12, wide * 0.6, high * 0.3), 'rgba(92,118,172,.3)');
+  }
+  // needles in front of the snow break up its lower edge
+  spray(Math.round(8 + wide * 0.16), 0.15, Math.PI - 0.15, long);
+}
+
+// A Scots pine: a bare trunk that turns orange higher up, and an open crown of snowy tufts.
+//   bare: how much of the height is trunk alone      load: how many tufts carry snow      lean: to the right, in widths
+export function pine(wide, high, seed, { bare = 0.42, load = 0.85, lean = 0.04 } = {}) {
+  const sheet = new Sheet(wide, high, { ss: 1.3, snow: 1 }),
+    roll = dice(seed),
+    thick = 5 + high * 0.018,
+    bend = roll(-0.05, 0.05) * wide;
+  // u is 0 at the foot and 1 at the top
+  const at = u => [
+    wide / 2 + (lean * u + Math.sin(u * 3) * 0.02) * wide + Math.sin(u * 5) * bend,
+    high * (1 - 0.94 * u)
+  ];
+  const trunk = (from, to, color) => {
+    const steps = 9;
+    for (let i = 0; i < steps; i++) {
+      const [ax, ay] = at(mix(from, to, i / steps)),
+        [bx, by] = at(mix(from, to, (i + 1.15) / steps));
+      sheet.line(
+        path(`M${ax} ${ay}L${bx} ${by}`),
+        thick * (1 - 0.72 * mix(from, to, i / steps)),
+        color(i / steps),
+        0,
+        0.1,
+        0.05
+      );
+    }
+  };
+  trunk(0, 0.94, t => (t < 0.35 ? '#5a4640' : t < 0.6 ? '#84533a' : '#a5653d'));
+  for (let i = 0; i < high / 9; i++) {
+    const u = roll(0, 0.8),
+      [x, y] = at(u),
+      w = thick * (1 - 0.72 * u) * 0.4;
+    sheet.ink(path(`M${x + roll(-w, w)} ${y}q${roll(-1, 1)} 5 0 ${roll(6, 14)}`), 1.2, 'rgba(24,12,14,.4)');
+  }
+  // dead stubs on the bare part, then boughs from the bottom of the crown up
+  for (let i = 0; i < 3; i++) {
+    const [x, y] = at(roll(bare * 0.55, bare * 0.95)),
+      d = roll(0, 1) < 0.5 ? -1 : 1;
+    sheet.line(path(`M${x} ${y}l${d * roll(8, 20)} ${roll(-5, 4)}`), 2, '#4a3a36');
+  }
+  const tufts = [],
+    boughs = Math.round(7 + high / 60),
+    room = wide * 0.5 - 20; // keep every needle on the sheet
+  for (let i = 0; i < boughs; i++) {
+    const c = (i + roll(0, 0.7)) / boughs, // 0 at the bottom of the crown, 1 at the top
+      [x, y] = at(mix(bare, 0.92, c)),
+      d = i % 2 ? 1 : -1,
+      size = wide * roll(0.17, 0.25) * (1 - 0.25 * c),
+      round = Math.sqrt(Math.max(0.05, 1 - (c * 1.25 - 0.35) ** 2)), // widest a third of the way up
+      reach = Math.min(wide * 0.36 * round * roll(0.7, 1.1), room - size * 0.6),
+      ex = x + d * reach,
+      ey = y - reach * roll(0.15, 0.55);
+    sheet.line(
+      path(`M${x} ${y}Q${mix(x, ex, 0.6)} ${mix(y, ey, 0.25)} ${ex} ${ey}`),
+      2 + thick * 0.24 * (1 - c),
+      '#7a4d38'
+    );
+    // each bough splits into a loose cloud of tufts
+    const cloud = Math.round(roll(2.5, 4.4));
+    for (let k = 0; k < cloud; k++) {
+      const t = 1 - k * roll(0.2, 0.3);
+      tufts.push([
+        mix(x, ex, t) + roll(-0.1, 0.1) * size,
+        mix(y, ey, t ** 1.5) + roll(-0.45, 0.3) * size,
+        size * roll(0.7, 1.05),
+        d * t * 0.8
+      ]);
+    }
+  }
+  const [tx, ty] = at(0.95);
+  for (let i = -1; i < 2; i++) tufts.push([tx + i * wide * 0.08, ty + Math.abs(i) * wide * 0.07, wide * 0.17, i * 0.6]);
+  tufts.sort((a, b) => a[1] - b[1]);
+  for (const [x, y, size, side] of tufts) tuft(sheet, x, y, size, side, load, roll);
+  return sheet;
+}
+
+// Boughs reaching into the picture from its edge. Each is [x, y, tip x, tip y, thickness].
+export function boughs(wide, high, seed, branches) {
+  const sheet = new Sheet(wide, high, { ss: 1.2, snow: 1 }),
+    roll = dice(seed),
+    tufts = [];
+  for (const [x0, y0, x1, y1, thick] of branches) {
+    const at = t => [mix(x0, x1, t), mix(y0, y1, t) - 48 * t * (1 - t)];
+    for (let i = 0; i < 12; i++) {
+      const [ax, ay] = at(i / 12),
+        [bx, by] = at((i + 1.1) / 12);
+      sheet.line(path(`M${ax} ${ay}L${bx} ${by}`), thick * (1 - (0.7 * i) / 12), i < 5 ? '#4a332c' : '#6b4636');
+    }
+    for (let i = 0; i < 9; i++) {
+      const t = (i + roll(0.3, 0.9)) / 9,
+        [x, y] = at(t),
+        a = Math.atan2(y1 - y0, x1 - x0) + (i % 2 ? 1 : -1) * roll(0.4, 0.9),
+        reach = roll(24, 62) * (1.15 - 0.6 * t),
+        ex = x + Math.cos(a) * reach,
+        ey = y + Math.sin(a) * reach;
+      sheet.line(path(`M${x} ${y}L${ex} ${ey}`), 3, '#4a332c');
+      tufts.push([ex, ey, roll(58, 84) * (1.1 - 0.35 * t)]);
+    }
+    tufts.push([x1, y1, 62]);
+  }
+  tufts.sort((a, b) => a[1] - b[1]);
+  for (const [x, y, size] of tufts) tuft(sheet, x, y, size, 0.1, 0.8, roll);
+  return sheet;
+}
+
+// The outline of a far-off pine, for a tree line on the horizon
+export function farPine(x, foot, high, roll) {
+  const top = foot - high,
+    w = high * roll(0.2, 0.3);
+  return path(
+    `M${x - 0.8} ${foot}V${foot - high * 0.45}Q${x - w * 1.2} ${foot - high * 0.42} ${x - w} ${foot - high * 0.66}` +
+      `Q${x - w * 0.9} ${top + high * 0.08} ${x} ${top}Q${x + w * 0.8} ${top + high * 0.06} ${x + w * 0.9} ${foot - high * 0.6}` +
+      `Q${x + w * 1.1} ${foot - high * 0.42} ${x + 0.8} ${foot - high * 0.45}V${foot}Z`
+  );
+}

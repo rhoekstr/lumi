@@ -4,18 +4,22 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 **Now: Step 0.**
 
-**Overnight, December 26 to 27, 2026.** Robert asked for the work to go on through the night: build a piece, review it, push it if the review is clean, tell the awrylabs session, take the next. For this one night the stops at the end of each step do not hold the work up. They wait for him in the list below.
+**Overnight, December 26 to 27, 2026.** Robert asked for the work to go on through the night: build a piece, review it, push it if the review is clean, tell the awrylabs session, take the next. After Inari, go on with the next places. For this one night the stops at the end of each step do not hold the work up. They wait for him in the list below.
 
 ## Waiting for Robert
 
 - [ ] Open lumi.awrylabs.com/?speed on your iPhone, play for a minute, and send a screenshot of the numbers. Does it feel smooth, and does the picture stay sharp?
 - [ ] The questions at the end of the PRD
+- [ ] Inari, after checking it against sources (`docs/places/inari.md`):
+  - What is the sleigh ride? Suggested: a ride from a nearby reindeer farm, which is true today.
+  - Should the map card show the Sámi names too: Aanaar, Anár, Aanar? They need checking with a Sámi source first.
+  - Should someone in Inari, such as the Sámi Parliament, be asked to look before launch? Nobody has been contacted.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
 ## What could sink it
 
 1. **Speed on phones.** A frame now takes 5 to 10 ms on a fast laptop, but nobody has tried a phone. It has to hold up there before more places depend on it.
-2. **The cost of a place.** Inari is 70 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
+2. **The cost of a place.** Inari is 69 KB of drawing code. If every place costs that much, 20 will not happen. Step 1 moves roofs, windows, trees, fences and people into a shared kit, and Step 2 finds out what a second place really costs.
 3. **Taking paint off shows flat drawing underneath.** Do light, snow and materials first, then lower the paint, and compare pictures at each stage.
 
 ## Step 0. Set up
@@ -33,7 +37,7 @@ Where the modules go:
 | Folder | Holds |
 | --- | --- |
 | `web/engine/` | Stage, sheets, snow, lamps, balls, touch, surprises, saving, and the drawing passes |
-| `web/kit/` | Things many places share: roofs, windows, fences, trees, people |
+| `web/kit/` | Things many places share: roofs, snow, solid boxes and trees so far. Windows, fences and people next |
 | `web/places/` | One file for each place, with its sticker |
 | `web/map/` | The paper map and coastlines |
 
@@ -55,7 +59,9 @@ In this order, because each one changes how the next looks.
 - [ ] Falling snow on the game clock, not timers
 - [ ] A phone layout of its own
 - [ ] Rebuild after the graphics are interrupted. Keep everything on screen after a turn.
-- [ ] Notes and sources for Inari in `docs/places/inari.md`, with care around Sámi culture
+- [x] Notes and sources for Inari in `docs/places/inari.md`, with care around Sámi culture
+- [x] The scene matches the notes: pines, a plain sleigh and harness, plain winter coats, the right mailbox
+- [x] The map board, mailbox and candle box have depth. Robert found the first two too flat.
 - [ ] Save the approved pictures in `reference/approved/`
 
 ## Step 2. Xuexiang
