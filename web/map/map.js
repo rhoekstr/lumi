@@ -58,7 +58,7 @@ export const P = [
     'Chalet windows up the mountainside, and a fir full of lights',
     'The cog train, a snow groomer and a sledge'
   ],
-  ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 786, 148, 'Flaming torches', 'A bell-hung sleigh ride'],
+  ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 786, 148, 'Warm windows, and the lights of a town far below', 'A horse-drawn sleigh with torches, and a deer'],
   [
     'suzdal',
     'Suzdal',
@@ -238,9 +238,7 @@ const PIC = {
   zakopane:
     tree(-21, 12, 20) +
     tree(21, 12, 24) +
-    hut(-11, 12, 23, 6, 17, '#6b4327', win(-2, -7, 4, 4)) +
-    glow(-15, 8, 8, '#ff7a2a') +
-    glow(17, 10, 8, '#ff7a2a'),
+    hut(-11, 12, 23, 6, 17, '#6b4327', win(-2, -7, 4, 4)),
   suzdal:
     `<path d="M8 12v-16h12v16z" fill="#dfe3ea"/><path d="M14 -24q9 9 6 14q-2 5 -6 6q-4 -1 -6 -6q-3 -5 6 -14z" fill="#2f5a9a"/><path d="M14 -24v-5M12 -27h4" stroke="#e0b84a" stroke-width="1.400"/>` +
     hut(

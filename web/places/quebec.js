@@ -301,27 +301,25 @@ function slide() {
   });
   ragged(lane, 124, R);
   // a wooden fence on both sides of it
-  // the left one stands in more light, so its wood is darker
+  // The left one stands in more light, so its wood is darker. The right one is seen nearly end on, so it needs fewer posts
   parts.fence = [-1, 1].map(side => {
     const f = new Sheet(120, 190, { ss: 1.8 }),
-      left = side < 0 ? 850 : 980;
+      left = side < 0 ? 850 : 980,
+      [board, stake, top, n, wide, snow] = side < 0 ? ['#8d6238', '#74502f', '#9a7046', 7, 8, 3] : ['#c08a55', '#a87545', '#cf9c62', 4, 5, 1.8]; // prettier-ignore
     f.through([1, 0, 0, 1, -left, -500], () => {
       const at = (u, up) => {
         const { x, z, half } = laneAt(u);
         return [x + side * half * 1.12, groundY(z) + 4 - up * scaleAt(z)];
       };
-      for (const up of [18, 36]) f.fill(poly(at(0, up), at(0, up + 9), at(1, up + 9), at(1, up)), side < 0 ? '#8d6238' : '#c08a55', 0, side * -0.5, 0.1); // prettier-ignore
-      // the far side is seen nearly end on, so it needs fewer posts
-      const n = side < 0 ? 7 : 4,
-        wide = side < 0 ? 8 : 5;
+      for (const up of [18, 36]) f.fill(poly(at(0, up), at(0, up + 9), at(1, up + 9), at(1, up)), board, 0, side * -0.5, 0.1); // prettier-ignore
       for (let i = 0; i <= n; i++) {
         const u = i / n,
           [x, y] = at(u, 0),
           k = scaleAt(laneAt(u).z);
-        f.fill(box(x - (wide / 2) * k, y - 60 * k, wide * k, 64 * k), side < 0 ? '#74502f' : '#a87545', 2, 0, 0.1);
+        f.fill(box(x - (wide / 2) * k, y - 60 * k, wide * k, 64 * k), stake, 2, 0, 0.1);
       }
-      f.fill(poly(at(0, 56), at(0, 62), at(1, 62), at(1, 56)), side < 0 ? '#9a7046' : '#cf9c62', 3, 0, 0.6);
-      f.line(poly(at(0, 61), at(1, 61)), 3, SNOW, 5, 0, 0.8);
+      f.fill(poly(at(0, 56), at(0, 62), at(1, 62), at(1, 56)), top, 3, 0, 0.6);
+      f.line(poly(at(0, 61), at(1, 61)), snow, SNOW, 5, 0, 0.8);
     });
     return f;
   });
@@ -414,7 +412,7 @@ function buildParts() {
     let d = 'M0 110V70';
     const iron = '#2b5648';
     for (let x = 8; x < 1062; x += 11.5) {
-      s.ink(path(`M${x} 90V34`), 1.5, iron);
+      s.ink(path(`M${x} ${x > 1000 ? 66 : 90}V34`), 1.5, iron); // the last ones stand clear of the snow
       s.ink(oval(x + 5.7, 42, 4.2), 1.2, iron);
       s.ink(path(`M${x} 62q5.700 -9 11.500 0`), 1.1, iron);
     }
@@ -694,9 +692,11 @@ function ride() {
           for (const d of [-1, 1]) s.wash(oval(d * 5, 17, 1.6), '#20150f');
           s.ink(path('M-5 23Q0 28 5 23'), 1.7, '#5a2418');
         });
-    rider(behind, 72, 12, 0.95, up);
-    s.fill(box(49, 74 + j, 46, 44, 8), behind.trouser, 0, 0, 0.1); // legs, on both sides of the child
-    rider(front, 63, 66, 0.78, up && !side);
+    rider(behind, 66, 12, 0.95, up);
+    // legs, on both sides of the child, and the coat between them
+    s.fill(box(54, 70 + j, 24, 44), behind.coat, 0, 0, 0.1);
+    for (const d of [-1, 1]) s.fill(path(`M${66 + d * 8} ${74 + j}Q${66 + d * 30} ${76 + j} ${66 + d * 31} ${116 + j}H${66 + d * 10}Z`), '#454c6e', 0, d * 0.4, 0.2); // prettier-ignore
+    rider(front, 65, 66, 0.78, up && !side);
     // knees, and the curl of the boards in front of them
     for (const d of [-1, 1]) s.fill(oval(64 + d * 17, 116 + j, 13, 11), front.trouser, 6, d * 0.3, 0.3);
     s.fill(path('M30 147Q26 118 34 113H94Q102 118 98 147Q64 152 30 147Z'), '#c08a50', 8, 0, 0.3);
@@ -785,7 +785,7 @@ ${[[170, 590, 44], [250, 602, 60], [340, 588, 40], [400, 606, 52], [190, 624, 70
 ${[...Array(10).keys()].map(hoop).join('')}
 <path d="M518 650V622q0 -18 20 -20h36q20 2 20 20v28Z" fill="${B}"/><circle cx="556" cy="584" r="17" fill="#e3ab86"/><path d="M538 582C536 556 576 556 574 582Q556 574 538 582Z" fill="${G}"/><circle cx="556" cy="560" r="7" fill="${C}"/><path d="M510 662Q506 628 516 624H596Q606 628 602 662Z" fill="#c08a50"/><path d="M534 626v34M556 626v34M578 626v34" stroke="#7a4f28" stroke-width="3"/></g>
 <path d="M138 660H862V828H138Z" fill="${N}"/><path d="M150 672H850V816H150Z" fill="none" stroke="#c99a5e" stroke-width="4"/>
-<path d="${WORD}" fill="${C}" transform="translate(0 -3)"/>
+<path d="${WORD}" fill="${C}" transform="translate(0 -4)"/>
 ${roof}${frill}<path d="M484 110Q440 236 330 312Q392 292 420 318Q452 280 482 316Q512 276 546 314Q576 284 604 312Q640 292 676 314Q560 236 516 110Q500 88 484 110Z" fill="#fbfcfd"/><path d="M66 392Q58 360 92 358Q180 330 260 344Q330 330 400 350Q480 332 560 350Q640 330 720 346Q820 330 908 358Q942 360 934 392Q880 398 830 386Q760 402 690 386Q600 402 520 386Q430 402 350 386Q260 402 180 386Q120 398 66 392Z" fill="#fbfcfd"/>
 <path d="M500 92V66" stroke="${G}" stroke-width="10"/><circle cx="500" cy="62" r="12" fill="${G}"/></svg>`; // prettier-ignore
 };

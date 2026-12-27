@@ -3,7 +3,6 @@ import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, clamp, groundY, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { surf } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
@@ -11,8 +10,9 @@ import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
 import { House, boarded, shutters, slideOff } from '../kit/house.js';
-import { Actor, crossing, live, person, visit } from '../kit/people.js';
+import { Actor, crossing, live, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
+import { byHeadTorch, sledge } from '../kit/sledge.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip, ragged } from '../kit/snow.js';
 import { cap } from '../kit/solid.js';
@@ -412,10 +412,6 @@ const LOOKS = [
   { coat: '#27406a', coatD: '#1c2f50', mitten: '#5a2a22', scarf: '#c23b30', hat: '#d8d2c0', trouser: '#2a2c36' },
   { coat: '#3a3d44', coatD: '#2a2c33', mitten: '#7a2f28', scarf: '#4f7a5c', hat: '#a8392f', trouser: '#23252b' }
 ];
-// A lamp on the forehead
-function headTorch(x, y, s) {
-  s.fill(oval(x - 19, y - 71, 3.6), '#ffffff', 12, 0, 0, '#e6f0ff');
-}
 // The machine that combs the snow flat. Its white light sweeps over the barn and the trees, and it leaves the snow ribbed
 function groomer() {
   const s = live('groomer', 300, 130),
@@ -472,62 +468,6 @@ function train() {
       return dir > 0 ? me.x < now.x + now.w + 130 : me.x > now.x - 130;
     },
     things: () => [me]
-  };
-}
-// Somebody pulls a tired child home on a wooden sledge
-function sledge() {
-  const s = live('sledge', 280, 146),
-    [grown, child] = [LOOKS[0], LOOKS[1]],
-    paint = t => {
-      // the sledge: two runners that curl up in front, and slats
-      s.line(path('M8 139H92Q108 138 108 122'), 5, '#b98a55', 2, 0, 0.3);
-      for (const x of [24, 54, 84]) s.line(path(`M${x} 138V122`), 4, '#a57845', 1, 0, 0.1);
-      s.fill(box(10, 116, 90, 7, 2), '#c79a62', 3, 0, 0.5);
-      // the child, wrapped up, legs out in front
-      const n = Math.sin(t * 2.2) * 1.2;
-      s.line(path('M52 110Q72 104 88 112'), 12, child.trouser, 4, 0, 0.1);
-      s.fill(path('M86 106h10q5 6 1 11h-12z'), '#4a3426', 5, 0, 0.2);
-      s.fill(path(`M34 116Q32 ${84 + n} 50 ${80 + n}Q66 ${82 + n} 64 116Z`), child.coat, 5, 0, 0.1);
-      s.line(path(`M54 ${92 + n}Q66 102 76 104`), 8, child.coatD, 7, 0.2);
-      s.fill(oval(51, 71 + n, 10.5, 11), '#d9a17c', 6, 0.2, 0, '#2a180e');
-      s.fill(path(`M60 ${70 + n}q4 2.500 0 5z`), '#d9a17c', 6, 0.4, 0, '#2a180e');
-      s.wash(oval(57, 69 + n, 1.4), '#20150f');
-      s.fill(
-        path(`M39 ${70 + n}C38 ${54 + n} 62 ${52 + n} 63 ${67 + n}Q51 ${63 + n} 39 ${70 + n}Z`),
-        child.hat,
-        8,
-        0,
-        0.4
-      );
-      s.fill(oval(50, 55 + n, 4.6), child.scarf, 9, 0, 0.5);
-      s.fill(
-        path(`M40 ${80 + n}Q52 ${87 + n} 63 ${79 + n}V${86 + n}Q52 ${92 + n} 40 ${87 + n}Z`),
-        child.scarf,
-        9,
-        0,
-        0.1
-      );
-      s.ink(path(`M106 126Q150 116 ${201 + Math.sin(t * 5.6) * 14} 91`), 1.6, '#cbbd9c'); // the rope, to the hand that swings
-    };
-  const walker = live('person', 150, 146),
-    trip = crossing({ sheet: s, paint, z: -150, k: 0.9, speed: 52, hitW: 110, hitH: 110, tracks: [9, -9], steps: [[62, 0.9]], tone: 0.6 }), // prettier-ignore
-    [sled] = trip.things(),
-    ahead = new Actor({ sheet: walker, z: -150, k: 0.9, x: sled.x + (sled.flip ? -62 : 62), hitW: 26, hitH: 128, px: 66 / 150, py: 140 / 146, tone: 0.6, flip: sled.flip }); // prettier-ignore
-  ahead.paint = t => {
-    walker.clear();
-    person(walker, t * 0.8, grown, headTorch);
-  };
-  ahead.touch = ahead.onhit = sled.touch;
-  return {
-    ...trip,
-    step(t, dt) {
-      const more = trip.step(t, dt);
-      ahead.x = sled.x + (sled.flip ? -1 : 1) * 62;
-      ahead.up = surf(ahead.x, ahead.z) * 0.6;
-      return more;
-    },
-    lights: add => add(ahead.x + (sled.flip ? -70 : 70), 70, ahead.z + 20, 260, [0.62, 0.7, 0.85].map(c => c * trip.near())), // prettier-ignore
-    things: () => [sled, ahead]
   };
 }
 // Cloud drifts up from the valley, hides the mountain, and clears again
@@ -636,11 +576,11 @@ export default {
   events: {
     walk: {
       odds: 5,
-      start: from => visit(houses, LOOKS, from, { carry: headTorch, glow: [0.45, 0.52, 0.64], high: 70 })
+      start: from => visit(houses, LOOKS, from, byHeadTorch)
     },
     groomer: { odds: 2.6, start: groomer },
     train: { odds: 3, start: train },
-    sledge: { odds: 2.6, start: sledge },
+    sledge: { odds: 2.6, start: () => sledge(LOOKS[0], LOOKS[1]) },
     fox: { odds: 1.8, start: () => fox(-370, [0.2, 0.42]) },
     cloud: { odds: 1.5, start: drift },
     shed: { odds: 1.8, start: () => (Math.random() < 0.5 ? slideOff(houses) : sift(things)) },

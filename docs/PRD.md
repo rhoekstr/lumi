@@ -183,7 +183,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Reine, Norway | Warm windows doubled in the water, and a paper star | A small fishing boat, an otter, a neighbor |
 | Rothenburg, Germany | Candlelit windows | The night watchman |
 | Wengen, Switzerland | Chalet windows up the mountainside, a fir full of lights | The cog train, a snow groomer, a sledge |
-| Zakopane, Poland | Torches | A sleigh with bells |
+| Zakopane, Poland | Warm windows, and the lights of a town far below | A sleigh with bells and torches, a sledge, a deer |
 | Suzdal, Russia | Lamps behind carved windows | A troika |
 | Göreme, Turkey | Oil lamps in cave houses | A donkey with firewood |
 | Imlil, Morocco | Pierced brass lanterns | A mule and driver |

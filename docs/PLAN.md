@@ -57,6 +57,14 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - Snow is not certain. On December 24, 2026, it was 12.6 °C there with 1 cm on the ground. Should a notice say so?
   - Should a slip name the Huron-Wendat Nation, whose home is there? Only in words the Nation has checked.
   - A French speaker from there should read the page and the slips. Nobody has been contacted.
+- [ ] Zakopane, after checking it against sources (`docs/places/zakopane.md`):
+  - The sleigh has two working horses. They walk, with a light load, and nothing can hurry them. Local cruelty cases are real, so is it right to show horses at all?
+  - Torches come only with the sleigh. Should there be a small bonfire too?
+  - Real sleighs have red lamps behind. We kept one small one. Keep it?
+  - The view is from the ridge. The other choice was a clearing under the forest, with a bigger Giewont and almost no houses. All right?
+  - The game's fonts have no Polish letters but ó, so the slips avoid them and the ridge has no name. Should we add them?
+  - Nothing found so far to build belongs only to this place, so there are only snowmen. Is that all right?
+  - A Polish speaker should read the slips, and someone who knows harness should look at the bells. Nobody has been contacted.
 - [ ] Rothenburg, before it is drawn. The research is done (`docs/places/rothenburg.md`), and it changes the idea:
   - The old hospital courtyard, the Spitalhof, in place of the famous Plönlein, which has no open ground. A care home stands in the courtyard today. The castle garden is out, because Jewish people were massacred there in 1298. Is the courtyard all right?
   - No source shows candles in the windows there. Light it with wall lanterns and a fir in warm white instead?
@@ -71,7 +79,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - An inn lent a guest an umbrella with many ribs in 2017. No source says it was paper. Draw that one, or a plain one?
   - Everyone calls the lamps gas lamps, but no source says what they burn. Say "gas lamps"?
   - One email to the tourist office there could settle the lamps, the sign, the board and the pine at the doors. A local should read the dialect. Nobody has been contacted.
-- [ ] The notice boards: read the slips in all eight places. Are the jokes yours, and is anything missing?
+- [ ] The notice boards: read the slips in all nine places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
@@ -153,12 +161,13 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Woodstock | 25 KB | 12 KB | 3 KB |
 | Khövsgöl | 29 KB | 15 KB | 3 KB |
 | Reine | 21 KB | 13 KB | 3 KB |
-| Wengen | 28 KB | 14 KB | 2 KB |
+| Wengen | 25 KB | 14 KB | 2 KB |
 | Québec City | 36 KB | 8 KB | 3 KB |
+| Zakopane | 26 KB | 8 KB | 3 KB |
 
-- The kit is 79 KB, and every place uses most of it.
+- The kit is 82 KB, and every place uses most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train, the groomer and the sledge. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the groomer. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So the plan for the rest holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
@@ -178,7 +187,8 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [x] Reine: research, scene, notice board, sticker, both layouts, and water that doubles what stands behind it
 - [x] Wengen: research, scene, notice board, sticker, both layouts
 - [x] Québec City: research, scene, notice board, sticker, both layouts
-- [ ] The other 12, three to five at a time
+- [x] Zakopane: research, scene, notice board, sticker, both layouts
+- [ ] The other 11, three to five at a time
 
 ## Step 5. Music and sound
 

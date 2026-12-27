@@ -350,8 +350,8 @@ export function step(dt) {
           break;
         }
       if (b.dead) continue;
-      // nearest first, so that a lantern on a wall is hit before the wall
-      const list = world.things.concat(...acts.map(a => (a.things ? a.things() : []))).sort((a, b) => b.z - a.z);
+      // nearest first, so that a lantern on a wall is hit before the wall. What has `missed` can be tapped, but never hit
+      const list = world.things.concat(...acts.map(a => (a.things ? a.things() : []))).filter(t => !t.missed).sort((a, b) => b.z - a.z); // prettier-ignore
       for (const t of list)
         if (t.z <= pz && t.z > b.z - 4 && t.solidAt && t.z > -900 && (t.solidAt(b.x, sy(b)) || t.snowAt(b.x, sy(b)))) {
           b.z = t.z + 4;

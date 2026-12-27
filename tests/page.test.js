@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -446,6 +446,30 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { whole: true, deer: true, owl: true, dark: true, landed: true, back: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Zakopane a tap lifts the torches and dims a part of the town, and a snowball never hits the horses', async () => {
+    const { page, faults, close } = await open(null, null, '?place=zakopane', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, v = Lumi.view(), { parts } = Lumi.scene();
+      const town = Lumi.things().filter(t => parts.town.includes(t.sheet)), balls = () => Lumi.balls().length, before = balls();
+      for (const t of town) { const [l, r] = [t.x - t.sheet.w / 2, t.x + t.sheet.w / 2]; for (const u of [0.85, 0.45, 0.25]) if (!t.out) tap(l + (r - l) * u, 506); }
+      out.dark = town.filter(t => t.out > 0).length;
+      out.sleigh = Lumi.fire('sleigh');
+      const [me] = visitors.acts.at(-1).things(), real = me.touch;
+      let taps = 0; me.touch = () => { taps++; real(); };
+      for (let i = 0; i < 3000 && Math.abs(me.x - v.x - v.w / 2) > 20; i++) wait(1);
+      for (const [x, y] of [[-120, 90], [0, 60], [100, 80]]) tap(me.x + x * me.k, me.y - y * me.k);
+      out.taps = taps; out.dropped = balls() - before;
+      const ball = Lumi.mk(me.x, me.z + 60, 14, { y: 60, thrown: 1, vz: -700, vy: 60 });
+      for (let i = 0; i < 60 && !ball.dead && ball.z > me.z - 30; i++) wait(1);
+      out.past = ball.z <= me.z - 30;
+      return out;
+    });
+    assert.deepEqual(did, { dark: 4, sleigh: true, taps: 3, dropped: 0, past: true });
     assert.deepEqual(faults, []);
     await close();
   });
