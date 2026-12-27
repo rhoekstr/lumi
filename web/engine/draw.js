@@ -101,6 +101,10 @@ export function draw(s, x, y, o = {}) {
   gl.uniform1f(u.uAl, o.al ?? 1);
   gl.uniform1f(u.uFx, o.flip ? -1 : 1);
   gl.uniform1f(u.uSway, calm ? 0 : o.sway || 0);
+  gl.uniform1f(u.uHeat, o.heat || 0);
+  gl.uniform1f(u.uTone, o.tone ?? 1);
+  const [a, b, w, h] = o.hot || [0, 0, s.w, s.h];
+  gl.uniform4f(u.uHot, a / s.w, b / s.h, (a + w) / s.w, (b + h) / s.h);
   tri();
 }
 export function quad(name, x, y, w, h, set) {

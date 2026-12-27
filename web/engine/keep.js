@@ -1,6 +1,7 @@
 import { world } from './world.js';
 import { LR, SLOTS, mk } from './balls.js';
 import { smooth, surf } from './snowfield.js';
+import { forget } from './later.js';
 
 /* ---------- Keeping your snowman ---------- */
 const KEY = () => 'lumi2:' + world.scene.id;
@@ -55,6 +56,7 @@ export function load() {
   }
 }
 export function fresh() {
+  forget(); // snow still on its way down
   world.balls = [];
   world.candles = [];
   world.splats = [];

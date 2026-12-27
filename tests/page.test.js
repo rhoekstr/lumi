@@ -20,7 +20,8 @@ describe('the page', { concurrency: 4 }, () => {
   });
 
   // Frames only advance when a test asks, so a slow machine gives the same answer as a fast one.
-  async function open(saved, before, link = '') {
+  // Drawing is slow without a graphics card, so it is left out unless a test looks at the picture.
+  async function open(saved, before, link = '', drawn = false) {
     const context = await browser.newContext({ viewport: { width: 390, height: 700 } });
     context.setDefaultTimeout(90_000); // GitHub's machine has no graphics card, and draws slowly
     const page = await context.newPage(), faults = [];
@@ -33,6 +34,7 @@ describe('the page', { concurrency: 4 }, () => {
       window.cancelAnimationFrame = () => { waiting = []; };
       window.step = n => { while (n--) { now += 33; const due = waiting; waiting = []; due.forEach(f => f(now)); } };
     });
+    if (!drawn) await page.addInitScript(() => { const gl = WebGL2RenderingContext.prototype; gl.drawArrays = gl.drawElements = gl.drawArraysInstanced = () => {}; });
     if (saved) await page.addInitScript(text => localStorage.setItem('lumi2:inari', text), saved);
     if (before) await page.addInitScript(before);
     await page.goto(site.url + link);
@@ -42,7 +44,7 @@ describe('the page', { concurrency: 4 }, () => {
   const loose = page => page.evaluate(() => Lumi.balls().filter(b => !b.lan).length);
 
   test('it starts, uses its own fonts and asks nobody else for anything', async () => {
-    const { page, faults, close } = await open();
+    const { page, faults, close } = await open(null, null, '', true);
     assert.equal(await page.locator('#fail').isHidden(), true);
     assert.equal(await page.locator('#speed').count(), 0);
     const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('"', '')));
@@ -106,7 +108,7 @@ describe('the page', { concurrency: 4 }, () => {
   test('with reduced motion, only the snow falls until something is touched', async () => {
     const { page, faults, close } = await open(null, () => {
       const real = window.matchMedia; window.matchMedia = q => q.includes('reduced-motion') ? { matches: true } : real.call(window, q);
-    });
+    }, '', true);
     await page.evaluate(() => {
       const gl = Lumi.gl(), draw = gl.drawArrays; // leave the snow out of the picture
       gl.drawArrays = function (kind, ...rest) { if (kind !== gl.POINTS) draw.call(gl, kind, ...rest); };
@@ -118,7 +120,7 @@ describe('the page', { concurrency: 4 }, () => {
 
   test('a still link holds the whole picture, and leaves saved snowmen alone', async () => {
     const saved = '{"b":[[1,900,200,40,1,0,0,0,0]],"c":[]}';
-    const { page, faults, close } = await open(saved, null, '?place=inari&still');
+    const { page, faults, close } = await open(saved, null, '?place=inari&still', true);
     assert.equal(await holdsStill(page), true);
     assert.equal(await page.evaluate(() => Lumi.balls().some(b => !b.lan)), false);
     await page.locator('#clear').click();
@@ -144,13 +146,104 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  // Touches that arrive as a finger's would, at places in the scene
+  const fingers = () => {
+    let clock = 0;
+    performance.now = () => clock;
+    window.wait = n => { while (n--) { clock += 33; step(1); } };
+    const canvas = document.getElementById('c');
+    const send = (type, x, y, id = 1) => {
+      const v = Lumi.view();
+      canvas.dispatchEvent(new PointerEvent(type, { clientX: (x - v.x) / v.w * innerWidth, clientY: (y - v.y) / v.h * innerHeight, pointerType: 'touch', pointerId: id, button: 0 }));
+    };
+    window.press = (x, y, id) => send('pointerdown', x, y, id);
+    window.slide = (x, y, id) => send('pointermove', x, y, id);
+    window.lift = (x, y, id) => send('pointerup', x, y, id);
+    window.tap = (x, y) => { press(x, y); wait(2); lift(x, y); wait(2); };
+    window.loose = () => Lumi.balls().filter(b => !b.lan);
+    // where a point on a thing's sheet is in the scene
+    window.onSheet = (t, x, y) => [t.x + (t.flip ? -1 : 1) * (x - t.px * t.sheet.w) * t.k, t.y + (y - t.py * t.sheet.h) * t.k];
+    window.middle = (t, [x, y, w, h]) => onSheet(t, x + w / 2, y + h / 2);
+  };
+
+  test('a tap does a trick, and does not also make a snowball', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(fingers);
+    const did = await page.evaluate(() => {
+      const things = Lumi.things(), cabin = things.find(t => t.spots), tree = things.find(t => t.bend && t.z > 0 && t.z < 400), box = things.find(t => t.tray);
+      const [door, front, , side] = cabin.spots, out = {};
+      tap(...middle(cabin, front.box)); out.front = cabin.dark > 0; cabin.dark = 0;
+      tap(...middle(cabin, side.box)); out.side = cabin.dark > 0; cabin.dark = 0;
+      const other = things.filter(t => t.spots)[1]; // high on its front wall, away from the door and the window
+      tap(...onSheet(other, other.ox + 215, other.oy - 120)); wait(4); out.bareWall = other.dark > 0 || other.open > 0;
+      tap(...onSheet(tree, tree.sheet.w * .5, tree.sheet.h * .3)); out.tree = !!tree.br;
+      tap(...onSheet(box, box.sheet.w * .45, box.sheet.h * .55)); out.candles = Lumi.candles().length;
+      out.balls = loose().length;
+      tap(...middle(cabin, door.box)); wait(20); out.door = cabin.open > 0;
+      return out;
+    });
+    assert.deepEqual(did, { front: true, side: true, bareWall: false, tree: true, candles: 2, balls: 0, door: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('one finger plays, a quick pull lifts, and a carried ball does not grow', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(fingers);
+    const did = await page.evaluate(() => {
+      const v = Lumi.view(), x = v.x + v.w * .35, y = v.y + v.h * .88, out = {};
+      press(x, y); wait(12); press(x + 150, y, 2); wait(12); slide(x + 220, y, 2); lift(x + 220, y, 2); wait(2);
+      out.balls = loose().length;
+      const [ball] = loose(), start = ball.r;
+      for (let i = 1; i < 25; i++) { slide(x + i * 8, y - i * 2); wait(1); }
+      out.rolling = ball.r > start && ball.lift === undefined;
+      for (let i = 1; i < 6; i++) { slide(x + 192, y - 48 - i * 60); wait(1); }
+      out.lifted = ball.lift !== undefined;
+      const carried = ball.r;
+      for (let i = 1; i < 20; i++) { slide(x + 192 - i * 6, y - 348); wait(1); }
+      out.grew = ball.r - carried;
+      wait(8); lift(x + 78, y - 348); wait(60);
+      out.landed = loose().length;
+      return out;
+    });
+    assert.deepEqual(did, { balls: 1, rolling: true, lifted: true, grew: 0, landed: 1 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a full snow lantern takes no more snow', async () => {
+    const { page, faults, close } = await open();
+    await page.evaluate(fingers);
+    const more = await page.evaluate(async () => {
+      const { groundY } = await import('./engine/stage.js'), { surf } = await import('./engine/snowfield.js');
+      const [c] = Lumi.candles(), x = c.x + 75, z = c.z + 60, before = Lumi.balls().length;
+      wait(40); tap(x, groundY(z) - surf(x, z)); wait(30);
+      return Lumi.balls().length - before;
+    });
+    assert.equal(more, 0);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('what you built stays in view after a turn, and is kept when the graphics are lost', async () => {
+    const { page, faults, close } = await open();
+    await page.setViewportSize({ width: 900, height: 400 });
+    await page.evaluate(() => { dispatchEvent(new Event('resize')); step(12); const v = Lumi.view(); Lumi.mk(v.x + v.w - 40, 200, 30); step(2); });
+    await page.setViewportSize({ width: 390, height: 700 });
+    const inView = await page.evaluate(() => { dispatchEvent(new Event('resize')); step(12); const v = Lumi.view(); return Lumi.balls().filter(b => !b.lan).map(b => b.x > v.x && b.x < v.x + v.w); });
+    assert.deepEqual(inView, [true]);
+    const again = page.waitForEvent('load');
+    await page.evaluate(() => { const lose = Lumi.gl().getExtension('WEBGL_lose_context'); lose.loseContext(); setTimeout(() => lose.restoreContext(), 100); });
+    await again;
+    await page.evaluate(() => step(2));
+    assert.equal(await loose(page), 1);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('the speed readout shows when asked for', async () => {
     const { page, faults, close } = await open(null, null, '?speed');
-    await page.evaluate(() => {
-      const gl = Lumi.gl(); // it only has to count these frames, not draw them
-      gl.drawArrays = gl.drawElements = gl.drawArraysInstanced = () => {};
-      step(62);
-    });
+    await page.evaluate(() => step(62));
     assert.match(await page.locator('#speed').textContent(), /^\d+ frames a second/);
     assert.deepEqual(faults, []);
     await close();

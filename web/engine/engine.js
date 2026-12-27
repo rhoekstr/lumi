@@ -4,18 +4,20 @@ import { world } from './world.js';
 import { mood } from './draw.js';
 import { SNOW, calm, cv, gl, mix, openStage, rnd } from './stage.js';
 import { fire, surprises } from './surprises.js';
-import { mk, step } from './balls.js';
+import { gather, mk, step } from './balls.js';
 import { openFrame, render, view } from './frame.js';
 import { openSnowfield, settle, smooth } from './snowfield.js';
 import { openShaders } from './shaders.js';
 import { Sheet, oval } from './sheet.js';
 import { fresh, load, save } from './keep.js';
-import { onCancel, onDown, onMove, onUp } from './hands.js';
+import { onCancel, onDown, onLeave, onMove, onUp } from './hands.js';
+import { runLater } from './later.js';
 
 let raf = 0,
   tp = 0,
   slow = 0,
   cnt = 0,
+  patience = 600, // frames of easy going before the picture gets sharper again
   healT = 0,
   unsettled = 0; // seconds until the ground follows a change of shape
 function tick(dt) {
@@ -26,6 +28,7 @@ function tick(dt) {
   }
   world.scene.mood(mood, calm ? 0 : world.time, dt);
   surprises(dt);
+  runLater(dt);
   if ((healT += dt) > 0.5) {
     healT = 0;
     world.things.forEach(t => t.heal());
@@ -33,21 +36,29 @@ function tick(dt) {
   const n = Math.ceil(dt / 0.012);
   for (let i = 0; i < n; i++) step(dt / n);
 }
+function sharpness(res) {
+  world.res = Math.min(1, res);
+  world.needView = true;
+  cnt = 0;
+}
 function reshape() {
   const { x, w } = world.view;
   view();
-  if (world.view.x !== x || world.view.w !== w) unsettled = 0.2; // moving the ground takes a while, so wait for the last change
+  if (world.view.x !== x || world.view.w !== w) {
+    unsettled = 0.2; // moving the ground takes a while, so wait for the last change
+    gather();
+  }
 }
 function loop(t) {
   raf = requestAnimationFrame(loop);
   const dt = Math.min(0.05, (t - tp) / 1000 || 0.016);
   if (tp) {
     slow = mix(slow, t - tp, 0.05);
-    if (++cnt > 80 && slow > 36 && !world.still && world.res > 0.5) {
-      world.res *= 0.82;
-      world.needView = true;
-      cnt = 0;
-    }
+    cnt++;
+    if (cnt > 80 && slow > 36 && !world.still && world.res > 0.5) {
+      if (cnt < 900) patience *= 2; // that was too sharp for this device, so try less often
+      sharpness(world.res * 0.82);
+    } else if (cnt > patience && slow < 20 && world.res < 1) sharpness(world.res / 0.82);
   }
   tp = t;
   if (world.needView) reshape();
@@ -78,17 +89,25 @@ export function start(canvas, place, { still = false } = {}) {
   view();
   smooth();
   (!still && load()) || fresh();
+  gather();
   cv.addEventListener('pointerdown', onDown);
   cv.addEventListener('pointermove', onMove);
   cv.addEventListener('pointerup', onUp);
   cv.addEventListener('pointercancel', onCancel);
+  cv.addEventListener('pointerleave', onLeave);
   addEventListener('resize', () => (world.needView = true));
   addEventListener('pagehide', save);
   cv.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     cancelAnimationFrame(raf);
+    save();
   });
-  cv.addEventListener('webglcontextrestored', () => location.reload());
+  cv.addEventListener('webglcontextrestored', () => {
+    // start again in the same place, with what was built there
+    const here = new URL(location);
+    here.searchParams.set('place', place.id);
+    location.replace(here);
+  });
   document.addEventListener('visibilitychange', () => {
     cancelAnimationFrame(raf);
     tp = 0;

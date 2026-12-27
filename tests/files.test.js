@@ -8,8 +8,8 @@ const web = new URL('../web/', import.meta.url);
 const files = readdirSync(web, { recursive: true }).filter(f => /\.(js|css|html)$/.test(f));
 const read = file => readFileSync(new URL(file, web), 'utf8');
 
-test('the page mentions no outside address except the studio and the SVG namespace', () => {
-  const allowed = new Set(['awrylabs.com', 'www.w3.org']);
+test('the page mentions no outside address except the studio, the SVG namespace and a place\'s own links', () => {
+  const allowed = new Set(['awrylabs.com', 'www.w3.org', 'siida.fi', 'samediggi.fi']); // the last two are links in the About panel
   for (const file of files)
     for (const [, host] of read(file).matchAll(/https?:\/\/([^/"'\s)`]+)/g))
       assert.ok(allowed.has(host), `${file} mentions ${host}`);

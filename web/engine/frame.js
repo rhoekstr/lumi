@@ -328,7 +328,7 @@ function one(b) {
   gl.uniform4f(u.uR, b.x - R, y - R, R * 2, R * 2);
   gl.uniform4f(u.uQ, 0, 0, 0, 0);
   gl.uniform4f(u.uC, b.x, b.y, b.z, R0);
-  gl.uniform4f(u.uP, 0, b.lan ? 0.55 : 0, b.seed, b.on ? 1 : 0);
+  gl.uniform4f(u.uP, 0, (b.lan ? 0.55 : 0) + (world.warm && world.warm.ball === b ? 0.12 : 0), b.seed, b.on ? 1 : 0);
   gl.uniformMatrix3fv(u.uRo, false, b.m);
   gl.uniform1i(u.uI, i < 0 ? 99 : i);
   tri();

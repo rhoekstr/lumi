@@ -171,6 +171,7 @@ class Cabin extends Thing {
       doorDrawn: -1,
       doorS: new Sheet(60, 116, { ss: 1.4, live: 1 })
     });
+    this.spots = this.spotsToTouch();
     this.body();
     this.roof();
     this.sheet.over.cover();
@@ -235,7 +236,7 @@ class Cabin extends Thing {
           s.fill(oval(...P(u, v), 6.4), C.end, fz + 4, 0, 0.1);
           s.ink(oval(...P(u, v), 3.4), 0.8, 'rgba(20,10,5,.5)');
         }
-    for (const q of this.sideWin || []) this.sideWindow(s, q, sd, hh, eb);
+    for (const q of this.sideWin || []) this.sideWindow(s, q);
     for (const q of this.win) this.window(s, q, fz);
     this.shape = roofShape(P, { width: w, side: sd, wall: hh, gable: g });
     const d = this.door;
@@ -296,12 +297,38 @@ class Cabin extends Thing {
       0.8
     );
   }
-  sideWindow(s, [a, v, len, wh], sd, hh, eb) {
-    const Q = (t, q) => {
-        const b = sd * 0.2 * t,
-          e = hh + sd * 0.1 * t;
-        return this.pt(this.w + sd * t, b + ((e - b) * q) / hh);
+  onSide(t, up) {
+    // a point on the side wall: how far along it, and how high
+    const { side, hh } = this,
+      low = side * 0.2 * t,
+      high = hh + side * 0.1 * t;
+    return this.pt(this.w + side * t, low + ((high - low) * up) / hh);
+  }
+  spotsToTouch() {
+    const [x, y] = this.pt(this.door - 5, 101),
+      around = (...points) => {
+        const xs = points.map(p => p[0]),
+          ys = points.map(p => p[1]),
+          left = Math.min(...xs) - 5,
+          top = Math.min(...ys) - 5;
+        return [left, top, Math.max(...xs) + 5 - left, Math.max(...ys) + 5 - top];
       },
+      dark = () => (this.dark = this.dark > 0 ? 0 : 20);
+    return [
+      { box: [x, y, 56, 111], act: () => this.knock() },
+      ...this.win.map(([u, v, w, h]) => ({ box: around(this.pt(u, v), this.pt(u + w, v + h)), act: dark })),
+      ...(this.sideWin || []).map(([a, v, len, h]) => ({
+        box: around(this.onSide(a, v), this.onSide(a + len, v), this.onSide(a, v + h), this.onSide(a + len, v + h)),
+        act: dark
+      }))
+    ];
+  }
+  knock() {
+    // someone comes out, or looks out if a neighbor is already on the way
+    if (!fire('walk', cabins.indexOf(this)) && !this.open) this.peek = 1.6;
+  }
+  sideWindow(s, [a, v, len, wh]) {
+    const Q = (t, up) => this.onSide(t, up),
       b = a + len;
     s.fill(
       poly(Q(a - 0.03, v - 5), Q(b + 0.03, v - 5), Q(b + 0.03, v + wh + 5), Q(a - 0.03, v + wh + 5)),
@@ -354,6 +381,10 @@ class Cabin extends Thing {
     drift(w - 4, w + side + 16, 24, z - 10, 0.3);
   }
   tick(dt) {
+    if (this.peek > 0) {
+      this.peek -= dt;
+      this.open = this.peek > 0 ? ease(Math.min(1, 1.6 - this.peek, this.peek) * 1.4) * 0.6 : 0;
+    }
     if (this.dark > 0) {
       this.dark -= dt;
       this.lit = Math.max(0.03, this.lit - dt * 5);
@@ -452,19 +483,6 @@ class Cabin extends Thing {
         [3 * this.open, 1.5 * this.open, 0.55 * this.open],
         24 * this.k
       );
-  }
-  touch(x, y) {
-    const u = ((x - this.x) / this.k) * (this.flip ? -1 : 1),
-      v = (this.y - y) / this.k;
-    if (u > this.door - 6 && u < this.door + 52 && v > -10 && v < 104) return () => fire('walk', cabins.indexOf(this));
-    if (
-      v < this.hh + this.gable * 0.7 &&
-      (this.win.some(q => u > q[0] - 5 && u < q[0] + q[2] + 5 && v > q[1] - 5 && v < q[1] + q[3] + 5) || u > this.w)
-    )
-      return () => {
-        this.dark = this.dark > 0 ? 0 : 20;
-      };
-    return null;
   }
 }
 
@@ -790,7 +808,7 @@ function build() {
     fog: 0,
     flip: 1,
     px: 150 / 326, // the middle of the board. The sheet runs on to the right for the eave
-    touch: () => () => api.onmap && api.onmap()
+    touch: () => api.onmap && api.onmap()
   });
   crate = O(parts.crate, 350, 170, { k: 1.1, sink: 12, solid: 1, fog: 0, tray: 1 });
   mail = O(parts.mail, 1380, 170, {
@@ -800,14 +818,10 @@ function build() {
     fog: 0,
     flip: 1,
     bend: 0,
-    touch: () => () => {
-      mail.peek = 1;
+    touch: () => {
       api.onmail && api.onmail();
     }
   });
-  mail.onhit = () => {
-    mail.hitv = 1;
-  };
   bouL = O(parts.bough, 0, 420, { k: 1, px: 0, py: 0, clip: 0, sway: 0.003, bend: 0.035, fog: 0, shadow: false });
   bouR = O(parts.bough, 0, 430, {
     k: 0.9,
@@ -1100,7 +1114,7 @@ const tmp = {},
   sheet = (n, w, h) => (tmp[n] ||= new Sheet(w, h, { ss: 1.6, live: 1 }));
 class Actor extends Thing {
   constructor(o) {
-    super({ flat: 1, clip: 1, sink: 2, fog: 0.5, hop: 0, ...o });
+    super({ flat: 1, clip: 1, sink: 2, fog: 0.5, hop: 0, tone: 0.45, ...o }); // dark enough to stand out against a lit window
   }
   solidAt(x, y) {
     const w = this.hitW * this.k,
@@ -1204,7 +1218,7 @@ function walker(from) {
     hitH: 128
   });
   me.paint = t => person(me.sheet, stop > 0 ? 0 : t, look);
-  me.touch = () => () => {
+  me.touch = () => {
     stop = 1.4;
     me.hop = 1;
   };
@@ -1419,7 +1433,7 @@ function sleigh() {
   };
   me.paint = paint;
   let boost = 0;
-  me.touch = () => () => {
+  me.touch = () => {
     boost = 1;
   };
   me.onhit = () => {
@@ -1470,7 +1484,7 @@ function fox() {
     wait = 0;
     waited = 1;
   };
-  me.touch = () => bolt;
+  me.touch = bolt;
   me.onhit = bolt;
   me.paint = () => {
     s.clear();
@@ -1576,6 +1590,13 @@ const sticker = () => {
 export default {
   id: 'inari',
   name: 'Inari, Finnish Lapland',
+  about: {
+    text: 'Inari village is the center of Sámi culture in Finland. To learn about it from Sámi people, start here:',
+    links: [
+      ['Siida, the Sámi museum', 'https://siida.fi/'],
+      ['The Sámi Parliament in Finland', 'https://samediggi.fi/']
+    ]
+  },
   sticker,
   focus: 905,
   parts,

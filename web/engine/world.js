@@ -21,5 +21,6 @@ export const world = {
   balls: [],
   candles: [],
   held: null,
-  tray: null
+  tray: null,
+  warm: null // what a tap or a drag would reach right now
 };

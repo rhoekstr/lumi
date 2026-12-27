@@ -33,10 +33,10 @@ const QUAD =
 void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vu=c;vec2 l=(c-uQ.xy)*uR.zw;float s=sin(uQ.z),k=cos(uQ.z);vec2 w=uR.xy+vec2(l.x*k-l.y*s,l.x*s+l.y*k);vw=w;gl_Position=vec4((w.x-uV.x)/uV.z*2.-1.,1.-(w.y-uV.y)/uV.w*2.,0,1);}`;
 export const GRID = [300, 230];
 const FS = {
-  sheet: `in vec2 vu,vw;out vec4 o;uniform sampler2D uA,uG,uE,uM;uniform float uZ,uEm,uFog,uAl,uFx,uSway,uZc,uClip,uMk;uniform vec3 uFc;uniform vec2 uMs;
+  sheet: `in vec2 vu,vw;out vec4 o;uniform sampler2D uA,uG,uE,uM;uniform float uZ,uEm,uFog,uAl,uFx,uSway,uZc,uClip,uMk,uHeat,uTone;uniform vec4 uHot;uniform vec3 uFc;uniform vec2 uMs;
 float snowAt(vec2 u,float n){return texture(uA,u).a*smoothstep(.42,.56,texture(uM,u).r+n);}
 void main(){float hole=0.,cutf=0.;vec2 u=vu;u.x+=uSway*(1.-u.y)*sin(uT*.8+u.y*3.);if(uFx<0.)u.x=1.-u.x;vec4 a=texture(uA,u),g=texture(uG,u);if(a.a<.004)discard;vec3 e=texture(uE,u).rgb;g.rgb/=max(g.a,.01);
-vec3 al=lin(a.rgb/a.a);float z=uZ>-9000.?uZ:g.r*1060.-1000.;vec3 N=vec3(g.gb*2.-1.,0);float al2=a.a;
+vec3 al=lin(a.rgb/a.a)*uTone;float z=uZ>-9000.?uZ:g.r*1060.-1000.;vec3 N=vec3(g.gb*2.-1.,0);float al2=a.a;
 if(uMk>.5){vec2 p=1.5/uMs;float m=texture(uM,u).r;float n=(fb2(vw/7.)-.5)*.4;al2*=smoothstep(.42,.56,m+n);
   // a scooped hole shows the cut face of the snow above it, then the shadow that snow casts
   hole=a.a-al2;if(hole>.01){float t=7./(3.*uMs.y);cutf=hole*max(snowAt(u-vec2(0,t*.5),n),snowAt(u-vec2(0,t),n));hole=(hole-cutf)*max(snowAt(u-vec2(t*.5,t*2.),n),.6*snowAt(u-vec2(t,t*3.2),n))*.6;al2+=cutf;}if(al2+hole<.01)discard;
@@ -46,7 +46,9 @@ float nl=length(N.xy);if(nl>.96)N.xy*=.96/nl;N.x*=uFx;N.z=sqrt(max(.04,1.-dot(N.
 vec3 P=vec3(vw.x,${G0}.+uZc*${GK}-vw.y,z);if(uClip>.5){float cl=smoothstep(-2.5,3.5,P.y-ht(vec2(vw.x,uZc)));al2*=cl;hole*=cl;}
 if(cutf>.01)N=normalize(mix(N,vec3(0,.1,1),cutf));vec2 np=vw/(uMk>.5?30.:13.);float b1=fbm(np);N=normalize(N+vec3(b1-fbm(np+vec2(.35,0)),fbm(np+vec2(0,.35))-b1,0)*(uMk>.5?.22:.45));
 al*=(.8+.4*fbm(vw/vec2(26.,11.)))*(1.-.3*cutf);al=mix(al,al*vec3(1.16,.97,.86),fbm(vw/34.+9.));
-vec3 c=al*lit(P,N,uMk>.5?.1:0.,0,-1)+lin(e)*uEm;c=mix(c,uFc,uFog*smoothstep(-200.,-1000.,uZc));o=vec4(c*al2,al2+hole*(1.-al2))*uAl;}`,
+vec3 c=al*lit(P,N,uMk>.5?.1:0.,0,-1)+lin(e)*uEm;
+if(uHeat>.01){vec2 s=smoothstep(uHot.xy-.02,uHot.xy+.01,u)*(1.-smoothstep(uHot.zw-.01,uHot.zw+.02,u));c+=(al*vec3(.16,.12,.07)+c*.35+vec3(.02,.013,.006))*uHeat*s.x*s.y*step(.5,al2);} // what a tap will reach warms up
+c=mix(c,uFc,uFog*smoothstep(-200.,-1000.,uZc));o=vec4(c*al2,al2+hole*(1.-al2))*uAl;}`,
   sky: `in vec2 vu,vw;out vec4 o;uniform float uAu;uniform vec3 uS0,uS1;
 float cur(vec2 p,float s){float w=fbm(vec2(p.x*1.2+s*7.3,uT*.022+s));float b=.2+.13*sin(p.x*2.1+s*2.4+w*5.)+.1*s;float y=p.y-b-w*.16;float ray=.35+.65*ns(vec2(p.x*46.+w*42.,uT*.2+s*9.));float fine=.75+.25*ns(vec2(p.x*160.+w*90.,uT*.35));
  float m=smoothstep(.22,.72,ns(vec2(p.x*1.25-uT*.017+s*4.,s*3.7+uT*.01)));return smoothstep(-.012,.05,y)*exp(-max(y,0.)*(5.5-s))*ray*fine*m;}

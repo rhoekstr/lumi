@@ -140,7 +140,7 @@ nav button:hover {
   text-wrap: balance;
   position: fixed;
   left: 50%;
-  bottom: clamp(26px, 5vh, 48px);
+  top: clamp(66px, 11vh, 96px); /* in the sky, so it never covers the snow it talks about */
   transform: translateX(-50%);
   margin: 0;
   width: max-content;
@@ -434,7 +434,6 @@ dialog[open] {
   }
   #hint {
     font-size: 18px;
-    bottom: 76px;
   }
 }
 @media (max-height: 500px) {

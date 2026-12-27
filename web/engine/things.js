@@ -1,8 +1,9 @@
-import { calm, clamp, groundY, rnd, scaleAt } from './stage.js';
+import { calm, clamp, groundY, mix, rnd, scaleAt } from './stage.js';
 import { dent, puff } from './snowfield.js';
 import { draw, flick, light } from './draw.js';
 import { world } from './world.js';
 import { ptr } from './balls.js';
+import { later } from './later.js';
 
 /* ---------- Things: a sheet standing in the scene. The snow on it can be scooped and grows back ---------- */
 export class Thing {
@@ -42,6 +43,50 @@ export class Thing {
     const [u, v] = this.local(x, y),
       m = this.mask;
     return this.at(this.sheet.over.cover(), u, v) > 90 && m.d[((v * m.h) | 0) * m.w + ((u * m.w) | 0)] > 120;
+  }
+  // What a tap here does. `spots` are parts of the sheet with a trick of their own, each { box: [x, y, wide, high], act },
+  // `touch` is a trick for the whole thing, and anything that bends can be shaken.
+  trickAt(x, y) {
+    const spot = this.spots && this.spots.find(s => this.inBox(s.box, x, y));
+    if (spot) return { trick: spot.act, spot };
+    if (this.touch) return { trick: this.touch };
+    return this.bend ? { trick: () => this.shake(x, y) } : null;
+  }
+  // Whether a point is in a box on the sheet, once the box is at least `least` to each side of its middle
+  inBox([a, b, w, h], x, y, least = 0) {
+    const [u, v] = this.local(x, y),
+      { w: W, h: H } = this.sheet,
+      by = least / this.k;
+    return Math.abs(u * W - a - w / 2) < Math.max(w / 2, by) && Math.abs(v * H - b - h / 2) < Math.max(h / 2, by);
+  }
+  // The trick a fingertip reaches from just outside a small thing
+  trickNear(x, y, least) {
+    if (this.spots) {
+      const spot = this.spots.find(s => this.inBox(s.box, x, y, least));
+      return spot && { trick: spot.act, spot };
+    }
+    if (!this.touch && !this.tray) return null;
+    return this.inBox(this.outline(), x, y, least) && { trick: this.touch };
+  }
+  // The box around the drawn part of the sheet. A moving figure is drawn afresh, so it says its own size.
+  outline() {
+    if (this.hitW) {
+      const { w, h } = this.sheet;
+      return [this.px * w - this.hitW, this.py * h - this.hitH, this.hitW * 2, this.hitH];
+    }
+    if (this.edges) return this.edges;
+    const c = this.sheet.cover(),
+      { w, h } = this.sheet;
+    let [l, t, r, b] = [1, 1, 0, 0];
+    for (let j = 0; j < c.h; j++)
+      for (let i = 0; i < c.w; i++)
+        if (c.a[j * c.w + i] > 110) {
+          l = Math.min(l, i / c.w);
+          r = Math.max(r, (i + 1) / c.w);
+          t = Math.min(t, j / c.h);
+          b = Math.max(b, (j + 1) / c.h);
+        }
+    return (this.edges = [l * w, t * h, (r - l) * w, (b - t) * h]);
   }
   carve(x, y, r, add) {
     // take snow off (or put it back); returns how much moved
@@ -90,8 +135,8 @@ export class Thing {
         Y = this.y + (v - this.py) * s.h * this.k,
         q = this.carve(X, Y, rnd(0.05, 0.1) * s.w * this.k);
       got += q;
-      setTimeout(() => puff(X, groundY(this.z) - Y, this.z + 14, 9, 34, 9), i * 45);
-      if (groundY(this.z) - Y < 900) setTimeout(() => dent(X, this.z + 26, 26 * scaleAt(this.z), -4, 0), 500 + i * 45);
+      later(i * 0.045, () => puff(X, groundY(this.z) - Y, this.z + 14, 9, 34, 9));
+      if (groundY(this.z) - Y < 900) later(0.5 + i * 0.045, () => dent(X, this.z + 26, 26 * scaleAt(this.z), -4, 0));
     }
   }
   spring(dt) {
@@ -116,7 +161,13 @@ export class Thing {
     m.dirty = true;
   }
   draw() {
+    const w = world.warm;
+    this.heat = mix(this.heat || 0, w && w.thing === this && (w.trick || this.tray) ? 1 : 0, 0.25);
+    if (w && w.thing === this) this.hot = w.spot;
     const o = {
+      heat: this.heat,
+      tone: this.tone,
+      hot: this.hot && this.hot.box,
       px: this.px,
       py: this.py,
       k: this.k,
@@ -157,7 +208,7 @@ export class Lamp {
     this.t.x = x;
     this.t.up = y;
     this.t.rot = this.a;
-    this.t.em = 3.4 * this.lit;
+    this.t.em = 3.4 * this.lit + (world.warm && world.warm.lamp === this ? 0.8 : 0);
   }
   step(dt) {
     if (world.held === this) {
@@ -205,9 +256,9 @@ export class Lamp {
     const [x, y] = this.at();
     return [x - Math.sin(this.a) * this.len, y - Math.cos(this.a) * this.len];
   }
-  hit(x, y) {
+  hit(x, y, least = 0) {
     const [a, b] = this.pos();
-    return Math.hypot(x - a, y - (groundY(this.z) - b)) < this.grab;
+    return Math.hypot(x - a, y - (groundY(this.z) - b)) < Math.max(this.grab, least);
   }
   light() {
     const [x, y] = this.pos(),

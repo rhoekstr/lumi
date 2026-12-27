@@ -85,6 +85,25 @@ export function drop(b) {
     drop(k);
   }
 }
+// After a turn, or on a smaller screen than last time, whatever would be out of sight comes back to the edge
+export function gather() {
+  const v = world.view,
+    into = (o, room) => {
+      const x = clamp(o.x, v.x + room, v.x + v.w - room),
+        z = Math.min(o.z, zMax());
+      return x === o.x && z === o.z ? null : [x, z];
+    };
+  for (const c of world.candles) {
+    const to = into(c, 60);
+    if (to) Object.assign(c, { x: to[0], z: to[1], y: surf(...to) });
+  }
+  for (const b of world.balls) {
+    const to = !b.on && !b.lan && b !== world.held && into(b, Rad(b) + 6);
+    if (!to) continue;
+    const [dx, dz, dy] = [to[0] - b.x, to[1] - b.z, surf(...to) - surf(b.x, b.z)];
+    for (const o of tower(b)) Object.assign(o, { x: o.x + dx, y: o.y + dy, z: o.z + dz });
+  }
+}
 export function toLantern(b, reach = 170) {
   if (b.r > 34) return false;
   let best = null,
@@ -101,7 +120,7 @@ export function toLantern(b, reach = 170) {
   b.on = null;
   return true;
 }
-export function stackOn(b, o) {
+function stackOn(b, o) {
   const t = tower(o);
   if (t.length >= 4) {
     for (const q of t) {
@@ -140,17 +159,15 @@ function aim(b) {
   const x = clamp(ptr.x, world.view.x + 10, world.view.x + world.view.w - 10),
     o = topFor(x, ptr.y, b);
   if (o) return { x: o.x, z: o.z + 2, y: o.y + (Rad(o) + b.r * scaleAt(o.z)) * 0.84 + 10, o };
-  let z = zAt(ptr.y + b.r * 0.8);
-  z = clamp(zAt(ptr.y + b.r * 0.8 * scaleAt(clamp(z, Z0, Z1))), Z0, zMax());
-  for (const t of world.blocks)
-    if (z < t.z + 14 && t.solidAt(ptr.x, ptr.y)) {
-      const q = t.z + 26 + b.r;
-      return { x, z: q, y: Math.max(groundY(q) - ptr.y, surf(x, q) + b.r * 0.8) };
-    }
-  if (z < -600) {
-    const q = -600;
-    return { x, z: q, y: Math.max(groundY(q) - ptr.y, 0) };
+  if (b.lift !== undefined) {
+    // in the air: it follows the hand at one distance from us, until the hand brings it down to the snow
+    const y = groundY(b.lift) - ptr.y;
+    if (y > surf(x, b.lift) + b.r * scaleAt(b.lift) * 0.8) return { x, z: b.lift, y };
+    b.lift = undefined;
   }
+  let z = zAt(ptr.y + b.r * 0.8);
+  z = clamp(zAt(ptr.y + b.r * 0.8 * scaleAt(clamp(z, Z0, Z1))), -600, zMax());
+  for (const t of world.blocks) if (z < t.z + 14 && t.solidAt(ptr.x, ptr.y)) z = t.z + 26 + b.r; // it stops at a wall
   return { x, z, ground: 1 };
 }
 export const zMax = () => Math.min(Z1 - 20, zAt(world.view.y + world.view.h) - 30);
@@ -165,6 +182,25 @@ function burst(b, t) {
     if (world.splats.length > 14) world.splats.shift();
     t.bend && t.shake(b.x, Y, 0.8);
     t.onhit && t.onhit(b);
+  }
+}
+// The hand opens: the ball is thrown, stacked, packed onto a lantern or set down
+export function letGo(b) {
+  const o = b.over,
+    speed = Math.hypot(ptr.vx, ptr.vy);
+  b.src = b.over = null;
+  b.lift = undefined;
+  if (speed > 700) {
+    const up = clamp(-ptr.vy, -900, 2200);
+    Object.assign(b, {
+      thrown: 1,
+      vx: clamp(ptr.vx * 0.55, -1100, 1100),
+      vz: -up * 0.62,
+      vy: Math.max(90, up * 0.3 + 170)
+    });
+  } else {
+    b.vx = b.vz = b.vy = 0;
+    if (!toLantern(b, 110) && o) stackOn(b, o);
   }
 }
 let healRow = 0; // the row of snow that fills in next
@@ -248,7 +284,7 @@ export function step(dt) {
       b.vy = mix(b.vy, (b.y - oy) / dt, 0.3);
       if (m > 0.15 && b.y < G + 5) {
         roll(b, dx, dz);
-        const w = Math.min(m, 50) / s;
+        const w = (Math.min(m, 50) / s) * clamp((1500 - m / dt / s) / 900, 0, 1); // only slow rolling gathers snow
         if (b.r < 82)
           b.r +=
             w *

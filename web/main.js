@@ -16,7 +16,7 @@ const place = PLACES.find(p => p.id === asked.get('place')) || PLACES[Math.floor
 
 /* ---------- Hints, one at a time ---------- */
 const HINTS = {
-  1: ['Let go on top of another ball to stack them', 6000],
+  1: ['Let go on top of another ball to stack them. A quick pull upward lifts it.', 7000],
   3: ['Tap a tree, a lantern or a door', 7000],
   6: ['Tap the candle box, then tap the snow near the new candle to build a lantern around it', 8000]
 };
@@ -80,6 +80,23 @@ $('keep').onclick = async () => {
 
 /* ---------- Everything else ---------- */
 $('where').textContent = place.name;
+if (place.about) {
+  const links = place.about.links.map(([name, href]) => {
+    const link = Object.assign(document.createElement('a'), {
+        textContent: name,
+        href,
+        target: '_blank',
+        rel: 'noopener'
+      }),
+      row = document.createElement('li');
+    row.append(link);
+    return row;
+  });
+  const text = Object.assign(document.createElement('p'), { textContent: place.about.text }),
+    list = document.createElement('ul');
+  list.append(...links);
+  $('place').append(text, list);
+}
 $('clear').onclick = () => {
   api.fresh();
   say('A clean blanket of snow', 2600);

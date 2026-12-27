@@ -52,17 +52,19 @@ In this order, because each one changes how the next looks.
 - [x] Roofs from a few measurements: width, depth, pitch, overhang. Snow wraps the edge, sags and shades the wall.
 - [x] Snow banked against walls, posts and fences. Nothing floats.
 - [ ] Tune the paint with Robert. It is at `[.30, .08]` now.
-- [ ] Clean touch: each finger tracked by itself, tap and drag kept apart, touch areas that follow the shape, a clear way to lift
-- [ ] Every row of "Things to touch" in the PRD
-- [ ] Hints that stay clear of the snow they talk about. The candle hint covers it on a wide window.
-- [ ] A full snow lantern ignores further taps close by. Today they leave a loose ball or a tiny snowman against it.
-- [ ] Falling snow on the game clock, not timers
-- [ ] A phone layout of its own
-- [ ] Rebuild after the graphics are interrupted. Keep everything on screen after a turn.
+- [x] Clean touch: one finger plays, tap and drag kept apart, touch areas that follow the shape, a quick pull upward to lift
+- [ ] Try the lift with people who have not seen it
+- [x] Every row of "Things to touch" in the PRD
+- [x] Hints up in the sky, clear of the snow they talk about
+- [x] A full snow lantern ignores further taps close by
+- [x] Falling snow on the game clock, not timers
+- [x] A phone layout of its own
+- [x] Start again in the same place after the graphics are interrupted, with what was built. Keep everything on screen after a turn.
+- [x] Sharpness comes back when a device has caught up
 - [x] Notes and sources for Inari in `docs/places/inari.md`, with care around Sámi culture
 - [x] The scene matches the notes: pines, a plain sleigh and harness, plain winter coats, the right mailbox
 - [x] The map board, mailbox and candle box have depth. Robert found the first two too flat.
-- [ ] Say in the About panel that Inari is a center of Sámi culture, with links to Siida and the Sámi Parliament
+- [x] Say in the About panel that Inari is a center of Sámi culture, with links to Siida and the Sámi Parliament
 - [ ] Save the approved pictures in `reference/approved/`
 
 ## Step 2. Xuexiang

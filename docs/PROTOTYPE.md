@@ -12,8 +12,8 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/sheet.js`, `things.js` | Painted objects, the snow on them, and lamps |
 | `engine/snowfield.js`, `balls.js` | The ground, snowballs, snowmen and snow lanterns |
 | `engine/draw.js`, `shaders.js`, `frame.js` | Light, and how a picture is made |
-| `engine/hands.js` | Touch and mouse |
-| `engine/surprises.js`, `keep.js` | Visitors, and saving |
+| `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
+| `engine/surprises.js`, `later.js`, `keep.js` | Visitors, things that happen a moment from now, and saving |
 | `places/inari.js` | Everything about Lapland, including its sticker |
 | `kit/roof.js`, `kit/snow.js`, `kit/solid.js`, `kit/trees.js` | Parts any place can use: roofs from measurements, snow on edges and against walls, boxes with depth, pines |
 | `map/map.js` | The paper map, the 20 places and their small pictures |
@@ -37,24 +37,20 @@ Shadows, sky, far hills, ground, everything standing (far to near), glow, tone, 
 
 ## What a place provides
 
-`id`, `name`, `focus` (what to keep in view on a narrow screen), `build`, `ground(x, z)`, `things`, `lamps`, `parts`, `layout(view)`, `backdrop`, `lights`, `mood`, `sky`, `lanternAt`, `events` and `sticker`.
+`id`, `name`, `focus` (what to keep in view on a narrow screen), `build`, `ground(x, z)`, `things`, `lamps`, `parts`, `layout(view)`, `backdrop`, `lights`, `mood`, `sky`, `lanternAt`, `events`, `about` (a few words and links for the About panel) and `sticker`.
 
 ## Known faults
 
 Robert's notes and the drawing faults are in the PRD. These are in the code.
 
-- A second finger replaces the first, because presses are not tracked by pointer.
-- Snow shaken from a tree lands through `setTimeout`. It still arrives after Fresh snow is pressed, and it ignores a paused page. Use the game clock.
 - Everything under the pointer is worked out again on every mouse move.
-- Sharpness drops when a device is slow and never comes back.
-- After a turn or resize, balls and candles can end up off screen.
-- A lost graphics context reloads the page. The code should rebuild instead.
+- A lost graphics context reloads the page, in the same place and with what was built. Loose snow and visitors start over.
 - `Fresh snow` clears everything at once, with no way back.
 - `roll()` never corrects small errors in a ball's rotation.
 
 ## What was tested
 
-All of it used simulated mouse and touch input. `npm test` now repeats part of it: starting, rolling a ball, keeping it after a reload, surviving damaged saved data, putting the ball down when a touch is cancelled, explaining itself without WebGL 2, keeping still with reduced motion, holding a `&still` picture, moving the ground with things after a turn, the `?speed` readout, and opening each panel.
+All of it used simulated mouse and touch input. `npm test` now repeats part of it: starting, rolling a ball, keeping it after a reload, surviving damaged saved data, putting the ball down when a touch is cancelled, tapping windows, a door, a tree and the candle box, one finger at a time, lifting, a full snow lantern, coming back after lost graphics, explaining itself without WebGL 2, keeping still with reduced motion, holding a `&still` picture, moving the ground with things after a turn, the `?speed` readout, and opening each panel.
 
 - **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the mailbox, saving the sticker in Chrome, and building a snow lantern by hand.
 - **The first version only,** before the snow and touch code was rewritten: stacking three.
