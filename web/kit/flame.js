@@ -29,3 +29,11 @@ export class Flame extends Thing {
     );
   }
 }
+// Drawings with their own light, such as windows far off. Put out, they come back after a while
+export function relight(dt, all) {
+  for (const [t, em] of all) {
+    if (t.out > 0) t.out = Math.max(0, t.out - dt);
+    t.em = clamp((t.em ?? em) + (t.out ? -dt * 9 : dt * 2), 0.05, em);
+    t.lit = t.em / em;
+  }
+}

@@ -1,6 +1,6 @@
 // Hills far behind a place
-import { oval, path } from '../engine/sheet.js';
-import { mix } from '../engine/stage.js';
+import { box, oval, path, poly } from '../engine/sheet.js';
+import { clamp, mix } from '../engine/stage.js';
 
 // A range of hills on the horizon, through the points given. `side` is how far it faces right.
 // Gives back how high it is at any x, for the trees on it.
@@ -39,4 +39,48 @@ export function ridge(far, y0, pts, col, side, R) {
     }
     return mix(from, to, lo * lo * (3 - 2 * lo));
   };
+}
+
+// A bare rocky mountain through the points given, down to the foot of the sheet, with snow on its ledges.
+// The moon stands to the left. `snow` is the color of the snow, as three numbers. Gives back how high it is at any x
+export function crag(far, pts, rock, snow, R) {
+  const base = far.h,
+    [x0] = pts[0],
+    [x1] = pts.at(-1),
+    height = x => {
+      const i = Math.max(
+          1,
+          pts.findIndex(p => p[0] >= x)
+        ),
+        [[ax, ay], [bx, by]] = [pts[i - 1], pts[i]];
+      return ay + ((by - ay) * (x - ax)) / (bx - ax);
+    },
+    line = [];
+  for (let x = x0; x <= x1; x += 7) line.push([x, height(x) + R(-5, 5)]);
+  const all = poly([x0, base], ...line, [x1, base]);
+  far.fill(all, rock, -1000, 0.1, 0.4);
+  far.ink(poly(...line), 5, `rgba(${snow},.17)`); // the ridge stays clear of a dark sky
+  far.within(all, () => {
+    // the rock falls in ribs, pale on the left and dark on the right
+    for (let x = x0; x < x1; x += R(9, 24)) {
+      let y = height(x) + R(-4, 30),
+        X = x,
+        side = [[X, y]];
+      const drift = (x - (x0 + x1) / 2) / (x1 - x0);
+      while (y < base) side.push([(X += drift * 26 + R(-9, 9)), (y += R(14, 34))]);
+      const wide = R(5, 17);
+      far.wash(poly(...side, ...side.map(([a, b]) => [a - wide * (0.5 + (b - side[0][1]) / 260), b]).reverse()), `rgba(${snow},${R(0.12, 0.42)})`); // prettier-ignore
+      far.ink(path('M' + side.join('L')), R(2, 6), `rgba(10,14,32,${R(0.18, 0.42)})`);
+    }
+    // snow held on the ledges, and lying deep near the foot
+    for (let i = 0; i < 330; i++) {
+      const X = R(x0, x1),
+        Y = height(X) + R() ** 0.7 * (base - height(X)),
+        w = R(5, 19) * (0.5 + Y / 400),
+        tilt = clamp((height(Math.min(x1, X + 9)) - height(Math.max(x0, X - 9))) / 18, -0.9, 0.9) * w * 0.42; // ledges follow the slope
+      far.wash(path(`M${X - w} ${Y - tilt + R(-3, 3)}Q${X} ${Y - R(2, 7)} ${X + w} ${Y + tilt + R(-3, 6)}Q${X} ${Y + R(1, 6)} ${X - w} ${Y - tilt}Z`), `rgba(${snow},${R(0.14, 0.5)})`); // prettier-ignore
+    }
+    for (let i = 0; i < 8; i++) far.wash(box(x0, base - 24 - i * 15, x1 - x0, 24 + i * 15), `rgba(${snow},.07)`);
+  });
+  return height;
 }

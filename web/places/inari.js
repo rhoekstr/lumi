@@ -7,7 +7,8 @@ import { drifts, level, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
-import { crossing, live, passer, visit } from '../kit/people.js';
+import { fox } from '../kit/fox.js';
+import { crossing, live, visit } from '../kit/people.js';
 import { candleBox, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, gable, heap, lip } from '../kit/snow.js';
@@ -550,49 +551,6 @@ function sleigh() {
   };
   return crossing({ sheet: s, paint, z: -108, k: 0.92, speed: 112, hitW: 200, hitH: 120, lamp: [198, 74] });
 }
-function paintFox(s, still, ph) {
-  const y = 58,
-    c = '#b8572a',
-    up = still ? -9 : 0,
-    leg = (a, p, d) => {
-      const q = still ? 0 : Math.sin(ph + p) * 8;
-      s.line(path(`M${a} ${y - 18}L${a + q} ${y - 1}`), 3.6, d ? '#4d2415' : '#35190f', 0);
-    };
-  leg(42, 0);
-  leg(70, 3.1);
-  s.fill(
-    path(`M36 ${y - 22}Q14 ${y - 34 + (still ? 14 : Math.sin(ph * 0.5) * 3)} 3 ${y - 16}Q18 ${y - 6} 38 ${y - 16}Z`),
-    c,
-    0,
-    -0.2,
-    0.3
-  );
-  s.fill(oval(6, y - 16, 5, 4), '#efe6d8', 1);
-  s.fill(
-    path(
-      `M34 ${y - 22}Q54 ${y - 32} 76 ${y - 27}L84 ${y - 34 + up}L88 ${y - 24}Q80 ${y - 12} 66 ${y - 13}Q46 ${y - 10} 34 ${y - 14}Z`
-    ),
-    c,
-    1,
-    0,
-    0.35
-  );
-  s.fill(
-    path(
-      `M78 ${y - 36 + up}L80 ${y - 47 + up}L86 ${y - 39 + up}L92 ${y - 47 + up}L94 ${y - 36 + up}L108 ${y - 28 + up}Q98 ${y - 22 + up} 84 ${y - 24 + up}Z`
-    ),
-    c,
-    2,
-    0.1,
-    0.3
-  );
-  s.wash(path(`M92 ${y - 27 + up}L107 ${y - 28 + up}Q98 ${y - 22 + up} 86 ${y - 24 + up}Z`), '#efe6d8');
-  s.wash(oval(107, y - 28 + up, 1.8), '#1a0f0a');
-  s.wash(oval(94, y - 32 + up, 1.3), '#1a0f0a');
-  leg(48, 3.1, 1);
-  leg(76, 0, 1);
-}
-const fox = () => passer({ sheet: live('fox', 120, 64), paint: paintFox, z: -410, k: 0.78, hitW: 50, hitH: 52 });
 let swell = 0;
 
 /* ---------- The sticker, in the style of an old luggage label ---------- */
@@ -697,7 +655,7 @@ export default {
   events: {
     walk: { odds: 5, start: from => visit(cabins, LOOKS, from) },
     sleigh: { odds: 3, start: sleigh },
-    fox: { odds: 2.4, start: fox },
+    fox: { odds: 2.4, start: () => fox(-410) },
     shed: {
       odds: 2,
       start: () => slideOff(cabins)

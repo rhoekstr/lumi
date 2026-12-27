@@ -7,8 +7,10 @@ import { puff } from '../engine/snowfield.js';
 import { ring } from '../engine/water.js';
 import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
+import { relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
-import { House, endWall, slideOff } from '../kit/house.js';
+import { crag } from '../kit/hills.js';
+import { House, boarded, endWall, slideOff } from '../kit/house.js';
 import { Actor, live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
@@ -37,53 +39,13 @@ const PATHS = [
 const ground = (x, z) => open(PATHS, x, z) * 0.7 + drifts(houses, x, z) * 0.8 + mounds(feet, x, z) * 0.8;
 
 /* ---------- Far away ---------- */
-// Olstinden, a steep gray horn that stands almost in the sea, and the jagged tops to its left. The moon is on their right
+// Olstinden, a steep gray horn that stands almost in the sea, and the jagged tops to its left. The moon is on their left
 function mountains() {
   const R = dice(11);
   far = new Sheet(2080, 430, { ss: 1.1 });
-  const top = (pts, rock, snow) => {
-    const base = 430,
-      [x0] = pts[0],
-      [x1] = pts.at(-1),
-      height = x => {
-        const i = Math.max(
-            1,
-            pts.findIndex(p => p[0] >= x)
-          ),
-          [[ax, ay], [bx, by]] = [pts[i - 1], pts[i]];
-        return ay + ((by - ay) * (x - ax)) / (bx - ax);
-      },
-      line = [];
-    for (let x = x0; x <= x1; x += 7) line.push([x, height(x) + R(-5, 5)]);
-    const all = poly([x0, base], ...line, [x1, base]);
-    far.fill(all, rock, -1000, 0.1, 0.4);
-    far.ink(poly(...line), 5, `rgba(${snow},.17)`); // the ridge stays clear of a dark sky
-    far.within(all, () => {
-      // the rock falls in ribs. The moon stands to the right, so the right side of each rib is pale and the left is dark
-      for (let x = x0; x < x1; x += R(9, 24)) {
-        let y = height(x) + R(-4, 30),
-          X = x,
-          side = [[X, y]];
-        const drift = (x - (x0 + x1) / 2) / (x1 - x0);
-        while (y < base) side.push([(X += drift * 26 + R(-9, 9)), (y += R(14, 34))]);
-        const wide = R(5, 17);
-        far.wash(poly(...side, ...side.map(([a, b]) => [a + wide * (0.5 + (b - side[0][1]) / 260), b]).reverse()), `rgba(${snow},${R(0.12, 0.42)})`); // prettier-ignore
-        far.ink(path('M' + side.join('L')), R(2, 6), `rgba(10,14,32,${R(0.18, 0.42)})`);
-      }
-      // snow held on the ledges, and lying deep near the foot
-      for (let i = 0; i < 330; i++) {
-        const X = R(x0, x1),
-          Y = height(X) + R() ** 0.7 * (base - height(X)),
-          w = R(5, 19) * (0.5 + Y / 400),
-          tilt = clamp((height(Math.min(x1, X + 9)) - height(Math.max(x0, X - 9))) / 18, -0.9, 0.9) * w * 0.42;
-        far.wash(path(`M${X - w} ${Y - tilt + R(-3, 3)}Q${X} ${Y - R(2, 7)} ${X + w} ${Y + tilt + R(-3, 6)}Q${X} ${Y + R(1, 6)} ${X - w} ${Y - tilt}Z`), `rgba(${snow},${R(0.14, 0.5)})`); // prettier-ignore
-      }
-      for (let i = 0; i < 8; i++) far.wash(box(x0, base - 24 - i * 15, x1 - x0, 24 + i * 15), `rgba(${snow},.07)`);
-    });
-  };
-  top([[-20, 210], [70, 130], [130, 172], [200, 96], [262, 150], [330, 118], [420, 220], [520, 290], [640, 372]], '#56648a', '176,194,232'); // prettier-ignore
-  top([[1130, 392], [1330, 300], [1460, 262], [1560, 288], [1700, 226], [1820, 262], [1960, 190], [2100, 240]], '#4f5c80', '166,184,224'); // prettier-ignore
-  top([[400, 428], [480, 380], [560, 323], [620, 275], [672, 224], [716, 170], [752, 132], [784, 117], [812, 134], [846, 186], [902, 243], [962, 301], [1050, 344], [1150, 382], [1290, 425]], '#5d6b92', '206,220,250'); // prettier-ignore
+  crag(far, [[-20, 210], [70, 130], [130, 172], [200, 96], [262, 150], [330, 118], [420, 220], [520, 290], [640, 372]], '#56648a', '176,194,232', R); // prettier-ignore
+  crag(far, [[1130, 392], [1330, 300], [1460, 262], [1560, 288], [1700, 226], [1820, 262], [1960, 190], [2100, 240]], '#4f5c80', '166,184,224', R); // prettier-ignore
+  crag(far, [[400, 428], [480, 380], [560, 323], [620, 275], [672, 224], [716, 170], [752, 132], [784, 117], [812, 134], [846, 186], [902, 243], [962, 301], [1050, 344], [1150, 382], [1290, 425]], '#5d6b92', '206,220,250', R); // prettier-ignore
 }
 // The village on its low hill across the inlet: houses in many colors, street lamps, and red cabins on poles in the water
 function buildVillage() {
@@ -181,16 +143,6 @@ function fishingBoat(s, side) {
   s.fill(oval(158, 37, 2.8), side, 3, 0, 0, side);
   for (const x of [40, 72, 170]) s.fill(oval(x, 66, 6, 7), '#e8722a', 4, 0, 0.2);
   s.line(path('M18 54V42H92V58'), 1.8, '#a9aeb8', 1, 0, 0.3);
-}
-function gableBoards(house, s, R) {
-  const { w, side, hh, gable, z, col } = house,
-    P = (u, v) => house.pt(u, v),
-    roofAt = u => hh + gable - (Math.abs(u - w / 2) * gable * 2) / w;
-  s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72);
-  s.fill(poly(P(0, -10), P(0, hh), P(w / 2, hh + gable), P(w, hh), P(w, -10)), col.front, z, 0, 0.05);
-  for (let u = 5; u < w; u += R(9, 13)) s.ink(poly(P(u, -10), P(u, roofAt(u))), 1.2, 'rgba(30,6,8,.5)');
-  for (let t = 0.05; t < 1; t += 0.08) s.ink(poly(P(w + side * t, side * 0.2 * t - 8), P(w + side * t, hh + side * 0.1 * t)), 1, 'rgba(30,6,8,.45)'); // prettier-ignore
-  for (const u of [0, w - 8]) s.fill(box(...P(u, hh + 4), 8, hh + 12), col.trim, z + 4, 0, 0.1);
 }
 function buildParts() {
   const R = dice(41);
@@ -327,9 +279,16 @@ function build() {
     snow: 15,
     sag: 0.4,
     banked: 0.8,
-    walls: gableBoards,
+    walls: boarded,
     chimney() {},
-    col: { front: '#8f2f27', side: '#742620', trim: '#e6e4dc', door: '#5b3a30', roof: '#3a3b40' }
+    col: {
+      front: '#8f2f27',
+      side: '#742620',
+      trim: '#e6e4dc',
+      door: '#5b3a30',
+      roof: '#3a3b40',
+      gap: 'rgba(30,6,8,.5)'
+    }
   });
   houses = [cabin, boathouse];
   const O = standIn(things);
@@ -544,9 +503,7 @@ export default {
   },
   mood(m, t, dt) {
     for (const h of houses) h.tick(dt);
-    const street = things.find(t => t.sheet === parts.village);
-    if (street.out > 0) street.out = Math.max(0, street.out - dt);
-    street.em = clamp((street.em ?? 2.4) + (street.out ? -dt * 9 : dt * 2), 0.12, 2.4);
+    relight(dt, [[things.find(t => t.sheet === parts.village), 2.4]]);
     m.aurora = 0;
     m.aur = [0, 0, 0];
     m.amb = [0.028, 0.036, 0.074];

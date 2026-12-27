@@ -203,8 +203,10 @@ function burst(b, t) {
   const Y = sy(b);
   if (t) {
     t.carve && t.mask && t.carve(b.x, Y, Rad(b) * 2.6, 1);
-    // no mark on a visitor, who will move on, or in an opening
-    if (!t.hitW && !(t.hollow && t.hollow(b.x, Y)))
+    // no mark on a visitor, who will move on, in an opening, or on a thin pole, where it would hang in the air
+    const r = Rad(b) * 0.9,
+      broad = [[r, 0], [-r, 0], [0, r], [0, -r]].filter(([x, y]) => t.solidAt && t.solidAt(b.x + x, Y + y)).length > 2; // prettier-ignore
+    if (broad && !t.hitW && !(t.hollow && t.hollow(b.x, Y)))
       world.splats.push({ x: b.x, y: Y, z: t.z + 1.5, r: Rad(b) * 1.5, t: 0, a: rnd(6) });
     if (world.splats.length > 14) world.splats.shift();
     t.bend && t.shake(b.x, Y, 0.8);

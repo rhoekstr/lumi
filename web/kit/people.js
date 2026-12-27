@@ -81,7 +81,8 @@ export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
 
 // Someone steps out of one house, crosses the snow and goes in at another.
 //   from   the house to start at, or its number. Any house if left out
-export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
+//   glow, high   the color of the light they carry, or 0 for none, and how high it is
+export function visit(houses, looks, from, { carry, glow = [1.2, 0.6, 0.21], high = 36 } = {}) {
   const A = houses[from] || from || any(houses),
     B = any(houses.filter(h => h !== A));
   if (A.open || B.open) return;
@@ -179,13 +180,13 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
       }
     },
     lights(add) {
-      if (al > 0.1)
+      if (glow && al > 0.1)
         add(
           me.x + dir * 26 * me.k,
-          36 * me.k + me.up,
+          high * me.k + me.up,
           me.z + 4,
           150 * me.k,
-          [1.2, 0.6, 0.21].map(c => c * al * glow)
+          glow.map(c => c * al)
         );
     },
     things: () => (al > 0.05 ? [me] : [])
@@ -195,8 +196,8 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
 // Someone crosses from one side to the other, and hurries on if they are touched.
 //   paint(time)   draws them on the sheet, facing right with the ground at its foot
 //   lamp          where their light is, if they have one: how far along the sheet, and how high
-//   glow          the color of that light
-//   tracks        how far to each side the runners or wheels leave a line
+//   glow, reach   the color of that light, and how far it goes
+//   tracks        how far to each side the runners or wheels leave a line, and `every` how close together its marks are
 //   steps         whoever walks leaves footprints. Each is [how far ahead of the middle, size]
 //   tone          how light it is, if not as dark as the other figures. 1 is as painted
 export function crossing({
@@ -209,7 +210,9 @@ export function crossing({
   hitH,
   lamp,
   glow = [1.5, 0.75, 0.26],
+  reach = 250,
   tracks = [12, -16],
+  every = 14,
   steps = [],
   tone
 }) {
@@ -237,12 +240,17 @@ export function crossing({
   me.touch = me.onhit = () => {
     hurry = 1;
   };
+  // from 0 to 1 as they come into view, so that their light fades in and out at the edges
+  const near = () => {
+    const now = world.view;
+    return clamp(Math.min(me.x - now.x + away, now.x + now.w + away - me.x) / 180, 0, 1);
+  };
   return {
     step(t, dt) {
       hurry = Math.max(0, hurry - dt * 0.35);
       me.x += dir * speed * (1 + 1.16 * hurry) * dt;
       me.up = surf(me.x, z) * 0.6 + 3;
-      if (Math.abs(me.x - last) > 14) {
+      if (Math.abs(me.x - last) > every) {
         last = me.x;
         const X = me.x - dir * sheet.w * 0.28;
         for (const side of tracks) dent(X, z + side, 8, 4, 0.4, 14);
@@ -254,8 +262,9 @@ export function crossing({
       return dir > 0 ? me.x < now.x + now.w + away + 20 : me.x > now.x - away - 20;
     },
     lights(add) {
-      if (lamp) add(me.x + dir * (lamp[0] - sheet.w / 2) * k, lamp[1] * k, z + 4, 250, glow);
+      if (lamp) add(me.x + dir * (lamp[0] - sheet.w / 2) * k, lamp[1] * k, z + 4, reach, glow.map(c => c * near())); // prettier-ignore
     },
+    near,
     things: () => [me]
   };
 }
@@ -263,10 +272,11 @@ export function crossing({
 // A shy animal crosses, stops once to look around, and runs if it is touched.
 //   paint(sheet, still, stride)   draws it facing right
 //   tone   how light it is, if not as dark as the other figures. 1 is as painted
-export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74, tone }) {
+//   stops  between which parts of the view it stops, from 0 to 1
+export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74, tone, stops = [0.3, 0.7] }) {
   const dir = Math.random() < 0.5 ? 1 : -1,
     v = world.view;
-  let stop = rnd(0.3, 0.7) * v.w + v.x,
+  let stop = rnd(...stops) * v.w + v.x,
     wait = 0,
     waited = 0,
     ph = 0,

@@ -8,7 +8,7 @@ import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
-import { House, slideOff } from '../kit/house.js';
+import { House, boarded, slideOff } from '../kit/house.js';
 import { crossing, live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
@@ -238,19 +238,6 @@ class Ger extends House {
 }
 
 /* ---------- The shop and the log house ---------- */
-function planks(house, s, R) {
-  const { w, side, hh, gable, z, col } = house,
-    P = (u, v) => house.pt(u, v),
-    roofAt = u => hh + gable - (Math.abs(u - w / 2) * gable * 2) / w;
-  s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72);
-  s.fill(poly(P(0, -10), P(0, hh), P(w / 2, hh + gable), P(w, hh), P(w, -10)), col.front, z, 0, 0.05);
-  for (let u = 6; u < w; u += R(10, 15)) {
-    s.ink(poly(P(u, -10), P(u, roofAt(u))), 1.2, 'rgba(16,20,26,.42)');
-    if (R() < 0.7) s.wash(poly(P(u, R(0, 40)), P(u, roofAt(u)), P(u + 9, roofAt(u + 9)), P(u + 9, R(0, 40))), R() < 0.5 ? 'rgba(236,230,206,.10)' : 'rgba(40,30,24,.16)'); // prettier-ignore
-  }
-  for (let t = 0.05; t < 1; t += R(0.06, 0.1)) s.ink(poly(P(w + side * t, side * 0.2 * t - 8), P(w + side * t, hh + side * 0.1 * t)), 1, 'rgba(16,20,26,.4)'); // prettier-ignore
-  for (const u of [0, w - 9]) s.fill(box(...P(u, hh + 4), 9, hh + 12), col.trim, z + 4, 0, 0.1);
-}
 function buildHouses() {
   const near = new Ger({ x: 570, z: -250 }),
     second = new Ger({ x: 90, z: -440, w: 300 });
@@ -266,7 +253,7 @@ function buildHouses() {
     snow: 13,
     sag: 0.4,
     banked: 0.6,
-    walls: planks,
+    walls: boarded,
     col: { front: '#67806a', side: '#5c735f', trim: '#8fb0c4', door: '#6d4a33', roof: '#4a4240' }
   });
   const log = new House({

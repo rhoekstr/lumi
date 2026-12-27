@@ -45,8 +45,8 @@ export const P = [
     46.6,
     438,
     214,
-    'Chalets lit up the mountainside',
-    'Skiers winding down by torchlight'
+    'Chalet windows up the mountainside, and a fir full of lights',
+    'The cog train, a snow groomer and a sledge'
   ],
   ['zakopane', 'Zakopane', 'Poland', 20, 49.3, 786, 148, 'Flaming torches', 'A bell-hung sleigh ride'],
   [
@@ -213,7 +213,7 @@ const PIC = {
     `<path d="M-5 12v-24h11v24z" fill="#8a7a68"/><path d="M-7 -12L.5 -27L8 -12z" fill="#8c3426"/><circle cx=".5" cy="-7" r="2.600" fill="${W}"/>`,
   wengen:
     mt('M-30 12L-10 -26L4 -6L14 -20L30 8V12z') +
-    `<path d="M-10 -26L-16 -14L-10 -17L-5 -12z" fill="${S}"/><path d="M16 -10Q2 -4 12 2T2 13" fill="none" stroke="#ffb347" stroke-width="1.800" stroke-dasharray=".5 4" stroke-linecap="round"/>` +
+    `<path d="M-10 -26L-16 -14L-10 -17L-5 -12z" fill="${S}"/><path d="M-2 4L26 -3" stroke="#ffcf7a" stroke-width="2.600" stroke-dasharray="2.200 1.800"/>` +
     hut(-22, 14, 18, 8, 6, '#6b4327'),
   zakopane:
     tree(-21, 12, 20) +

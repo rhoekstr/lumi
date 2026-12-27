@@ -1,6 +1,7 @@
 // Trees any place can plant. Each gives back a sheet with its snow on a layer of its own.
 import { Sheet, box, oval, path } from '../engine/sheet.js';
 import { SNOW, clamp, mix } from '../engine/stage.js';
+import { world } from '../engine/world.js';
 import { dice } from './snow.js';
 
 const NEEDLES = ['#1b3a36', '#22463c', '#16302f', '#2c5344', '#1e3d42', '#38604a'];
@@ -293,9 +294,24 @@ export function farPine(x, foot, high, roll) {
   );
 }
 
+// The outline of a far-off spruce: a narrow spire with ragged edges
+export function farSpruce(x, foot, high, roll) {
+  const w = high * roll(0.15, 0.22);
+  let left = '',
+    right = '';
+  for (const t of [0.3, 0.52, 0.74, 0.95]) {
+    left = `L${x - w * t * 0.62} ${foot - high * (1 - t)}L${x - w * t} ${foot - high * (0.96 - t) + 1}` + left;
+    right += `L${x + w * t} ${foot - high * (0.96 - t) + 1}L${x + w * t * 0.62} ${foot - high * (1 - t)}`;
+  }
+  return path(`M${x} ${foot - high}${right}L${x} ${foot}${left}Z`);
+}
+
 // Snow comes down off one of the trees
 export function sift(things) {
-  const trees = things.filter(t => t.bend && t.z < 0),
+  const { x, w } = world.view,
+    all = things.filter(t => t.bend && t.z < 0),
+    seen = all.filter(t => t.x > x && t.x < x + w),
+    trees = seen.length ? seen : all,
     t = trees[(Math.random() * trees.length) | 0];
   t.shake(t.x, t.y - t.sheet.h * t.k * 0.6, 0.7);
   return { step: t => t < 1 };

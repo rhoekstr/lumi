@@ -44,17 +44,18 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - Snow is not certain there in December, and the sea is seldom this still. Should a notice say so?
   - Traces of the Sámi have been found at Reine. It is true and little known. Should a notice say it, once someone Sámi has read the words?
   - One email to the tourist office there could settle the post box, the stars in the windows and the map board. Nobody has been contacted.
+- [ ] Wengen, after checking it against sources (`docs/places/wengen.md`):
+  - No source was found for a torchlit ski run, though one on New Year's Eve cannot be ruled out. So a neighbor with a sledge, the cog train and a lit snow groomer pass by instead. Is that all right, and may someone ask the ski school?
+  - The view is south, to the Jungfrau. The Eiger cannot be seen from the meadow. More chalets climb the slope than really do on that side, and the fullest slope is to the north. Keep it so?
+  - The ice rink, the practice slope and the big hotels are left out. Too much tidied away?
+  - The meadow lies in an avalanche zone, and people have died in the village. One plain notice is about the snow fences, and nothing ever slides off the mountain. Is the place all right?
 - [ ] Rothenburg, before it is drawn. The research is done, and it changes the idea:
   - The old hospital courtyard, the Spitalhof, in place of the famous Plönlein, which has no open ground. A care home stands in the courtyard today. The castle garden is out, because Jewish people were massacred there in 1298. Is the courtyard all right?
   - The night watchman is a tour guide today, and no tour is shown to pass the courtyard. May he walk home through it, or should someone else lead?
   - No snow was measured there from December 24 to 31 since 2020. Should the page say that snow is now rare?
   - Should the page say anything about 1298 and 1938, or only stay away from those spots?
   - What happened under the Nazis to the people in the hospital's care could not be found out. May someone ask the town archive?
-- [ ] Wengen, before it is drawn. The research is done, and it changes the idea:
-  - No source was found for a torchlit ski run, though one on New Year's Eve cannot be ruled out. May someone ask the ski school? If there is none, would a neighbor with a sledge, the cog train and a lit snow groomer do instead?
-  - The full slope of lit chalets is to the north, and the Jungfrau is to the south. Which way should we look? The Eiger cannot be seen from there.
-  - The meadow in the village, where we would stand, lies in an avalanche zone, and people have died in the village. Suggested: one plain notice, and nothing ever slides off the mountain. Is the place all right?
-- [ ] The notice boards: read the slips in all six places. Are the jokes yours, and is anything missing?
+- [ ] The notice boards: read the slips in all seven places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
@@ -130,16 +131,17 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | | Scene | Sticker | Notices |
 | --- | --- | --- | --- |
 | Inari, before the shared kit | 57 KB | 14 KB | 3 KB |
-| Inari now | 21 KB | 14 KB | 3 KB |
+| Inari now | 20 KB | 14 KB | 3 KB |
 | Xuexiang | 25 KB | 17 KB | 3 KB |
 | York | 30 KB | 10 KB | 3 KB |
 | Woodstock | 28 KB | 12 KB | 3 KB |
-| Khövsgöl | 30 KB | 15 KB | 3 KB |
-| Reine | 24 KB | 13 KB | 3 KB |
+| Khövsgöl | 29 KB | 15 KB | 3 KB |
+| Reine | 21 KB | 13 KB | 3 KB |
+| Wengen | 28 KB | 14 KB | 2 KB |
 
-- The kit is 69 KB, and every place uses most of it.
+- The kit is 76 KB, and every place uses most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox, the board and the owl. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox, the board and the owl. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train, the groomer and the sledge.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So the plan for the rest holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
@@ -157,7 +159,8 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [x] Woodstock: research, scene, notice board, sticker, both layouts
 - [x] Khövsgöl: research, scene, notice board, sticker, both layouts
 - [x] Reine: research, scene, notice board, sticker, both layouts, and water that doubles what stands behind it
-- [ ] The other 14, three to five at a time
+- [x] Wengen: research, scene, notice board, sticker, both layouts
+- [ ] The other 13, three to five at a time
 
 ## Step 5. Music and sound
 

@@ -69,6 +69,31 @@ export function endWall(house, s) {
     ];
   s.fill(poly(...ends.map(at => house.pt(...at))), col.side, z - 30, 0.72, 0);
 }
+// Shutters beside the windows, with slats
+export function shutters(s, at, z, windows, color, slat) {
+  for (const [u, v, w, h] of windows)
+    for (const x of [u - 18, u + w + 5]) {
+      const [a, b] = at(x, v + h + 2);
+      s.fill(box(a, b, 13, h + 4), color, z + 6, 0, 0.1);
+      for (let y = b + 5; y < b + h; y += 5) s.ink(path(`M${a + 2} ${y}h9`), 1, slat);
+    }
+}
+// Upright boards, with the gable toward us. `gap` is the color between them
+export function boarded(house, s, R) {
+  const { w, side, hh, gable, z, col } = house,
+    gap = col.gap || 'rgba(16,20,26,.42)',
+    P = (u, v) => house.pt(u, v),
+    roofAt = u => hh + gable - (Math.abs(u - w / 2) * gable * 2) / w;
+  s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72);
+  s.fill(poly(P(0, -10), P(0, hh), P(w / 2, hh + gable), P(w, hh), P(w, -10)), col.front, z, 0, 0.05);
+  for (let u = 6; u < w; u += R(10, 15)) {
+    s.ink(poly(P(u, -10), P(u, roofAt(u))), 1.2, gap);
+    if (R() < 0.7) s.wash(poly(P(u, R(0, 40)), P(u, roofAt(u)), P(u + 9, roofAt(u + 9)), P(u + 9, R(0, 40))), R() < 0.5 ? 'rgba(236,230,206,.10)' : 'rgba(40,30,24,.16)'); // prettier-ignore
+  }
+  for (let t = 0.05; t < 1; t += R(0.06, 0.1)) s.ink(poly(P(w + side * t, side * 0.2 * t - 8), P(w + side * t, hh + side * 0.1 * t)), 1, gap); // prettier-ignore
+  for (const u of [0, w - 9]) s.fill(box(...P(u, hh + 4), 9, hh + 12), col.trim, z + 4, 0, 0.1);
+}
+
 // Smooth plaster over a stone foot, with the long side toward us
 export function plaster(house, s, R) {
   const { w, side, hh, z, col } = house,
@@ -155,12 +180,24 @@ function lattice(s, x, y, w, h, color, z) {
 //   walls                what draws them. Logs, if left out
 //   lattice, arch        square bars in the windows instead of curtains, or a Finnish Christmas arch of candles between them
 //   adorn(sheet, at, z)  draws what hangs on or leans against the front
-//   chimney() {}         leaves the chimney out
+//   flue                 how far the chimney stands above the ridge. `chimney() {}` leaves it out
 //   snow, sag            how thick it lies on the roof, and how far it hangs over the eave
 //   banked               how high it has drifted against the walls
 export class House extends Thing {
   constructor(o) {
-    const c = { w: 210, side: 170, hh: 122, gable: 92, snow: 20, sag: 0.5, banked: 1, walls: logs, sideWin: [], ...o },
+    const c = {
+        w: 210,
+        side: 170,
+        hh: 122,
+        gable: 92,
+        snow: 20,
+        sag: 0.5,
+        banked: 1,
+        walls: logs,
+        sideWin: [],
+        flue: 30,
+        ...o
+      },
       ox = 42 + Math.max(0, c.snow - 20) * 0.7, // room for the eaves, and more under thick snow
       cw = c.w + c.side + 2 * ox + 6,
       ch = c.hh + c.gable + 90;
@@ -222,10 +259,10 @@ export class House extends Thing {
   chimney(s) {
     const { w, side, hh, gable } = this,
       P = (u, v) => this.pt(u, v),
-      flue = w * 0.72 + side * 0.3,
-      [low, high] = [hh + gable * 0.62, hh + gable + 30];
-    s.fill(poly(P(flue, low), P(flue + 26, low), P(flue + 26, high), P(flue, high)), '#6b5a55', this.z - 40, 0.2);
-    this.ch0 = [flue + 13, high + 4];
+      at = w * 0.72 + side * 0.3,
+      [low, high] = [hh + gable * 0.62, hh + gable + this.flue];
+    s.fill(poly(P(at, low), P(at + 26, low), P(at + 26, high), P(at, high)), '#6b5a55', this.z - 40, 0.2);
+    this.ch0 = [at + 13, high + 4];
   }
   window(s, [u, v, ww, wh], z) {
     const [x, y] = this.pt(u, v + wh),
@@ -364,7 +401,7 @@ export class House extends Thing {
       }
       // the last of it goes with the rest, so no crumbs are left on that slope
       if (this.slide <= 0)
-        for (const [p, q, up] of [
+        this.crumbs = [
           ...(this.long ? [0, 0.6, 1.2].map(up => [...this.shape.edges[1].slice(1), up]) : []), // the slope behind
           [c, er, 0.4],
           [c, er, -0.8], // the icicles
@@ -373,13 +410,17 @@ export class House extends Thing {
           [br, er, 0.3],
           [b, c, 0.3],
           ...[0.2, 0.4, 0.6, 0.8].map(v => [b.map((n, i) => mix(n, c[i], v)), br.map((n, i) => mix(n, er[i], v)), 0.2])
-        ])
-          for (let t = 0; t <= 1; t += Math.min(0.07, 12 / this.w))
-            this.carve(
-              this.wx(mix(p[0], q[0], t) - this.ox),
-              this.y - (this.oy - mix(p[1], q[1], t) + this.snow * up) * this.k,
-              this.snow * 1.9 * this.k
-            );
+        ];
+    }
+    const row = this.crumbs?.pop(); // one row at a time, since a large roof takes a while
+    if (row) {
+      const [p, q, up] = row;
+      for (let t = 0; t <= 1; t += Math.min(0.07, 12 / this.w))
+        this.carve(
+          this.wx(mix(p[0], q[0], t) - this.ox),
+          this.y - (this.oy - mix(p[1], q[1], t) + this.snow * up) * this.k,
+          this.snow * 1.9 * this.k
+        );
     }
   }
   shed() {

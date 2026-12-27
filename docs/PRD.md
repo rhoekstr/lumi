@@ -182,7 +182,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | **Khövsgöl, Mongolia** | Lamps in felt gers, a shop's bulb and the stars | A rider, a big dog, a neighbor with firewood |
 | Reine, Norway | Warm windows doubled in the water, and a paper star | A small fishing boat, an otter, a neighbor |
 | Rothenburg, Germany | Candlelit windows | The night watchman |
-| Wengen, Switzerland | Chalets up the mountainside | Skiers with torches |
+| Wengen, Switzerland | Chalet windows up the mountainside, a fir full of lights | The cog train, a snow groomer, a sledge |
 | Zakopane, Poland | Torches | A sleigh with bells |
 | Suzdal, Russia | Lamps behind carved windows | A troika |
 | Göreme, Turkey | Oil lamps in cave houses | A donkey with firewood |

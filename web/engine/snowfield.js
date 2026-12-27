@@ -86,5 +86,6 @@ export function smooth() {
     if (t.mask) {
       t.mask.d.fill(255);
       t.mask.dirty = t.mask.full = true;
+      Object.assign(t, { slide: 0, crumbs: null }); // a roof that was still sliding keeps its new snow
     }
 }

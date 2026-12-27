@@ -10,7 +10,7 @@ import { deer } from '../kit/deer.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
-import { House, brick, endWall, slideOff } from '../kit/house.js';
+import { House, brick, endWall, shutters, slideOff } from '../kit/house.js';
 import { Actor, live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
@@ -255,16 +255,8 @@ function painted(house, s, R) {
       s.fill(box(...P(u, v + 20), v % 44 ? 12 : 18, 20, 1), '#f3eee0', z + 2, 0, 0.1);
   s.fill(box(...P(-4, 12), w + 6, 22), col.foot, z + 3, 0, 0.1);
 }
-// Shutters beside the windows, near-black as they are here
-function shutters(s, at, z, windows) {
-  for (const [u, v, w, h] of windows)
-    for (const x of [u - 18, u + w + 5]) {
-      const [a, b] = at(x, v + h + 2);
-      s.fill(box(a, b, 13, h + 4), '#1d2226', z + 6, 0, 0.1);
-      for (let y = b + 5; y < b + h; y += 5) s.ink(path(`M${a + 2} ${y}h9`), 1, 'rgba(150,165,180,.22)');
-    }
-}
-const TALL = [28, 92, 232, 296],
+const BLACK = ['#1d2226', 'rgba(150,165,180,.22)'], // the shutters, as they are here
+  TALL = [28, 92, 232, 296],
   CREAM = [...TALL.map(u => [u, 36, 30, 66]), ...[28, 92, 162, 232, 296].map(u => [u, 134, 30, 54, 0])],
   RED = [
     [26, 34, 32, 58],
@@ -291,7 +283,7 @@ function buildHouses() {
     sag: 0.4,
     banked: 0.5,
     adorn: (s, at, z) => {
-      shutters(s, at, z, CREAM);
+      shutters(s, at, z, CREAM, ...BLACK);
       for (const [u, v, w, h] of CREAM) s.fill(box(...at(u - 6, v + h + 12), w + 12, 8, 2), '#f6f2e6', z + 8, 0, 0.4); // the hoods
       for (let u = 6; u < 350; u += 23) s.fill(box(...at(u, 212), 6, 15, 1), '#f6f2e6', z + 12, 0, 0.1); // brackets under the eaves
       // the porch
@@ -318,7 +310,7 @@ function buildHouses() {
     sag: 0.4,
     banked: 0.5,
     adorn: (s, at, z) => {
-      shutters(s, at, z, RED);
+      shutters(s, at, z, RED, ...BLACK);
       // the shallow arches across the front
       for (const u of [14, 76, 138, 196])
         s.ink(path(`M${at(u, 96)}Q${at(u + 28, 116)} ${at(u + 56, 96)}`), 4, 'rgba(60,26,18,.5)');
