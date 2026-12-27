@@ -8,7 +8,7 @@ import { ridge } from '../kit/hills.js';
 import { House, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { crossing, live, passer, visit } from '../kit/people.js';
-import { boardLamp, candleBox, mapBoard, noticeBoard } from '../kit/props.js';
+import { candleBox, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, gable, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -291,15 +291,7 @@ function build() {
     fog: 0,
     touch: () => api.onnotices && api.onnotices()
   });
-  sign = O(parts.sign, 1660, 80, {
-    k: 1.08,
-    sink: 30,
-    solid: 1,
-    fog: 0,
-    flip: 1,
-    px: 150 / 326, // the middle of the board. The sheet runs on to the right for the eave
-    touch: () => api.onmap && api.onmap()
-  });
+  sign = standMap(O, parts.sign, 1660, { k: 1.08 });
   crate = O(parts.crate, 350, 170, { k: 1.1, sink: 12, solid: 1, fog: 0, tray: 1 });
   mail = O(parts.mail, 1380, 170, {
     k: 1.15,
@@ -334,7 +326,7 @@ function build() {
   });
   things.push(...cabins);
   // the two big pines stand in a thin drift
-  feet = [[post, -19], [sign, -61], [sign, 63], [mail, 8], ...trees.map(t => [t, 0, t.z > 0 ? 0.4 : 1])];
+  feet = [[post, -19], ...mapFeet(sign), [mail, 8], ...trees.map(t => [t, 0, t.z > 0 ? 0.4 : 1])];
   lamps = [
     new Lamp({
       sheet: parts.lamp,
@@ -347,19 +339,14 @@ function build() {
       color: [3.1, 1.5, 0.48],
       at: () => [post.x + 41 * post.k, 310 * post.k - 22]
     }),
-    new Lamp({
+    mapLamp(sign, {
       sheet: parts.lamp,
-      cast: 0,
       z: 84,
       k: 0.86,
       py: 12 / 104,
       len: 41,
-      grab: 34,
       range: 190,
-      color: [2.3, 1.1, 0.36],
-      at() {
-        return boardLamp(sign, this.z);
-      }
+      color: [2.3, 1.1, 0.36]
     })
   ];
 }

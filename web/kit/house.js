@@ -147,6 +147,7 @@ function lattice(s, x, y, w, h, color, z) {
 // x is where its left wall meets the ground. The side runs off to the right, or to the left when it is flipped.
 //   w, side, hh, gable   how wide, how deep, how high the walls are, and the roof above them
 //   long                 the long side faces us, and the roof slopes down over the door
+//   peak                 how far along the front the ridge is, if not in the middle
 //   door                 how far along the front it is
 //   win, sideWin         windows on the front [along, up, wide, high], and on the side with along as a share of it.
 //                        A 0 at the end of a front one keeps its light off the snow
@@ -206,20 +207,23 @@ export class House extends Thing {
     this.walls(this, s, dice((5 + this.x) | 0));
     for (const q of this.sideWin) this.sideWindow(s, q);
     for (const q of this.win) this.window(s, q, fz);
-    this.shape = (this.long ? longShape : roofShape)(P, { width: w, side: sd, wall: hh, gable: g });
-    const d = this.door;
-    s.fill(box(...P(d - 5, 101), 56, 111, 2), C.trim || '#5a4636', fz + 3);
-    this.leaf(s, ...P(d, 96), 46, 104, 0);
+    this.shape = (this.long ? longShape : roofShape)(P, { width: w, side: sd, wall: hh, gable: g, peak: this.peak });
+    this.doorway(s);
     this.adorn && this.adorn(s, P, fz);
-    const flue = w * 0.72 + sd * 0.3;
-    s.fill(
-      poly(P(flue, hh + g * 0.62), P(flue + 26, hh + g * 0.62), P(flue + 26, hh + g + 30), P(flue, hh + g + 30)),
-      '#6b5a55',
-      fz - 40,
-      0.2
-    );
+    this.chimney(s);
     roofShade(s, this.shape);
-    this.ch0 = [flue + 13, hh + g + 34];
+  }
+  doorway(s) {
+    s.fill(box(...this.pt(this.door - 5, 101), 56, 111, 2), this.col.trim || '#5a4636', this.z + 3);
+    this.leaf(s, ...this.pt(this.door, 96), 46, 104, 0);
+  }
+  chimney(s) {
+    const { w, side, hh, gable } = this,
+      P = (u, v) => this.pt(u, v),
+      flue = w * 0.72 + side * 0.3,
+      [low, high] = [hh + gable * 0.62, hh + gable + 30];
+    s.fill(poly(P(flue, low), P(flue + 26, low), P(flue + 26, high), P(flue, high)), '#6b5a55', this.z - 40, 0.2);
+    this.ch0 = [flue + 13, high + 4];
   }
   window(s, [u, v, ww, wh], z) {
     const [x, y] = this.pt(u, v + wh),
@@ -258,7 +262,7 @@ export class House extends Thing {
           top = Math.min(...ys) - 5;
         return [left, top, Math.max(...xs) + 5 - left, Math.max(...ys) + 5 - top];
       },
-      dark = () => (this.dark = this.dark > 0 ? 0 : 20);
+      dark = () => this.darken();
     return [
       { box: [x, y, 56, 111], act: () => this.knock() },
       ...this.win.map(([u, v, w, h]) => ({ box: around(this.pt(u, v), this.pt(u + w, v + h)), act: dark })),
@@ -267,6 +271,9 @@ export class House extends Thing {
         act: dark
       }))
     ];
+  }
+  darken() {
+    this.dark = this.dark > 0 ? 0 : 20;
   }
   knock() {
     // someone comes out, or looks out if a neighbor is already on the way
@@ -309,15 +316,17 @@ export class House extends Thing {
     const { sheet, z, snow, w, side } = this,
       roll = dice(99 + (this.x | 0));
     roof(sheet, this.shape, { z, snow, sag: this.sag, trim: this.col.trim, boards: this.col.roof }, roll);
-    const [x, y] = this.pt(this.ch0[0], this.ch0[1] - 4);
-    const cap = 7 + snow * 0.3;
-    sheet.fill(
-      path(`M${x - 16} ${y + 1}q-3 -${cap * 0.8} 6 -${cap}q10 -5 20 0q9 ${cap * 0.2} 6 ${cap}q-16 5 -32 0z`),
-      SNOW,
-      z - 38,
-      0,
-      0.7
-    );
+    if (this.ch0) {
+      const [x, y] = this.pt(this.ch0[0], this.ch0[1] - 4);
+      const cap = 7 + snow * 0.3;
+      sheet.fill(
+        path(`M${x - 16} ${y + 1}q-3 -${cap * 0.8} 6 -${cap}q10 -5 20 0q9 ${cap * 0.2} 6 ${cap}q-16 5 -32 0z`),
+        SNOW,
+        z - 38,
+        0,
+        0.7
+      );
+    }
     // drifts against the walls, with the door left clear
     const foot = 13 + 4 / this.k; // farther cabins stand deeper
     const drift = (a, b, high, z, side) =>
@@ -338,11 +347,12 @@ export class House extends Thing {
       this.slide -= dt;
       const [b, br, c, er] = this.shape.slope,
         k = 1 - this.slide / 1.1;
-      for (let i = 0; i < Math.max(4, this.w / 55); i++) {
+      const area = Math.hypot(br[0] - b[0], br[1] - b[1]) * Math.hypot(c[0] - b[0], c[1] - b[1]); // a larger roof needs more to clear it
+      for (let i = 0; i < Math.max(4, area / 7000); i++) {
         const q = Math.random(),
           v = clamp(1 - k + rnd(-0.25, 0.1), 0, 1),
           X = mix(mix(b[0], br[0], q), mix(c[0], er[0], q), v) - this.ox,
-          Y = this.oy - mix(b[1], er[1], v),
+          Y = this.oy - mix(mix(b[1], br[1], q), mix(c[1], er[1], q), v),
           x = this.wx(X),
           ex = this.wx(mix(c[0], er[0], q) - this.ox),
           ey = (this.oy - mix(c[1], er[1], q)) * this.k;

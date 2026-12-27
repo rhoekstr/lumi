@@ -5,11 +5,12 @@ import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
 import { Flame } from '../kit/flame.js';
+import { deer } from '../kit/deer.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, passer, person, visit } from '../kit/people.js';
-import { boardLamp, mapBoard, noticeBoard } from '../kit/props.js';
+import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -555,14 +556,7 @@ function build() {
     fog: 0,
     touch: () => api.onnotices && api.onnotices()
   });
-  sign = O(parts.sign, 1560, 80, {
-    sink: 30,
-    solid: 1,
-    fog: 0,
-    flip: 1,
-    px: 150 / 326,
-    touch: () => api.onmap && api.onmap()
-  });
+  sign = standMap(O, parts.sign, 1560);
   mail = O(parts.mail, 1360, 60, { sink: 14, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   ice = [iceLantern(600, 40, 0.95), iceLantern(676, 96, 0.75), iceLantern(1130, 60, 0.9)];
   things.push(...ice);
@@ -580,8 +574,7 @@ function build() {
   things.push(...houses);
   feet = [
     [pole, 0],
-    [sign, -61],
-    [sign, 63],
+    ...mapFeet(sign),
     [mail, -28],
     [mail, 28],
     ...ice.map(i => [i, 0, 0.6]),
@@ -636,18 +629,14 @@ function build() {
       color: [2, 1.05, 0.4],
       at: () => [stall.x + (stall.flip ? 28 : -28) * stall.k, 206 * stall.k]
     })),
-    (signLamp = new Lamp({
+    (signLamp = mapLamp(sign, {
       sheet: parts.shade,
-      cast: 0,
       k: 0.8,
       py: 0,
       len: 38,
       grab: 32,
       range: 190,
-      color: [1.6, 0.85, 0.34],
-      at() {
-        return boardLamp(sign, this.z);
-      }
+      color: [1.6, 0.85, 0.34]
     }))
   ];
 }
@@ -733,60 +722,11 @@ const child = () =>
     s.fill(oval(76, y - 71, 5), '#f0e6d2', 6, 0, 0.5);
     s.fill(path(`M60 ${y - 43}Q76 ${y - 34} 90 ${y - 43}V${y - 37}Q76 ${y - 28} 60 ${y - 37}Z`), '#3f6a7a', 6, 0, 0.2);
   });
-// A roe deer in its gray winter coat. The bucks have no antlers in December
-function roe(s, still, ph) {
-  const y = 104,
-    c = '#8a7a6a',
-    up = still ? -7 : 0,
-    leg = (x, p, z) => {
-      const a = still ? 0 : Math.sin(ph + p) * 11;
-      s.line(path(`M${x} ${y - 40}Q${x + a * 0.2} ${y - 22} ${x + a} ${y - 2}`), 4, z ? '#6a5a4c' : '#4c4038', z);
-    };
-  leg(46, 0, 0);
-  leg(80, 2.6, 0);
-  s.fill(
-    path(
-      `M34 ${y - 56}Q56 ${y - 66} 84 ${y - 60}L92 ${y - 50}Q88 ${y - 34} 72 ${y - 34}Q50 ${y - 30} 36 ${y - 38}Q30 ${y - 46} 34 ${y - 56}Z`
-    ),
-    c,
-    1,
-    0,
-    0.3
-  );
-  s.fill(oval(36, y - 48, 6, 9), '#efe9dc', 2, -0.5, 0.2);
-  s.fill(
-    path(`M78 ${y - 60}Q90 ${y - 78 + up} 92 ${y - 86 + up}L102 ${y - 82 + up}Q100 ${y - 62} 90 ${y - 46}Z`),
-    c,
-    2,
-    0.2,
-    0.2
-  );
-  s.fill(
-    path(
-      `M90 ${y - 90 + up}Q100 ${y - 94 + up} 108 ${y - 86 + up}L116 ${y - 80 + up}Q114 ${y - 75 + up} 104 ${y - 76 + up}Q94 ${y - 77 + up} 90 ${y - 84 + up}Z`
-    ),
-    c,
-    3,
-    0.2,
-    0.3
-  );
-  for (const x of [91, 98])
-    s.fill(
-      path(
-        `M${x} ${y - 89 + up}Q${x - 6} ${y - 100 + up} ${x - 3} ${y - 105 + up}Q${x + 4} ${y - 98 + up} ${x + 4} ${y - 90 + up}Z`
-      ),
-      '#75665a',
-      3,
-      0,
-      0.3
-    );
-  s.wash(oval(115, y - 79 + up, 2.2), '#15100d');
-  s.wash(oval(103, y - 85 + up, 1.5), '#15100d');
-  leg(42, 2.6, 3);
-  leg(84, 0, 3);
-}
-const deer = () =>
-  passer({ sheet: live('roe', 130, 110), paint: roe, z: -440, k: 0.76, hitW: 56, hitH: 90, speed: 62 });
+// A roe deer in its gray winter coat
+const roe = (s, still, stride) =>
+  deer(s, still, stride, { coat: '#8a7a6a', near: '#6a5a4c', far: '#4c4038', ear: '#75665a', rump: 9 });
+const roeDeer = () =>
+  passer({ sheet: live('roe', 130, 122), paint: roe, z: -440, k: 0.76, hitW: 56, hitH: 90, speed: 62 });
 
 /* ---------- The sticker, a luggage label in the shape of a lantern ---------- */
 const sticker = () => {
@@ -891,7 +831,7 @@ export default {
     walk: { odds: 5, start: from => visit(houses, LOOKS, from, { carry: pears, glow: 0 }) },
     seller: { odds: 3, start: seller },
     child: { odds: 3, start: child },
-    deer: { odds: 2, start: deer },
+    deer: { odds: 2, start: roeDeer },
     shed: { odds: 2.4, start: () => slideOff(houses) },
     tree: { odds: 1.6, start: () => sift(things) },
     star: { odds: 1.2, start: shootingStar }

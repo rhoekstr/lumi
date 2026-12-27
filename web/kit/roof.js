@@ -8,13 +8,14 @@ import { gable, lip } from './snow.js';
 //   width, side   the front wall, and how far the side wall runs off to the right
 //   wall, gable   height of the walls, and of the gable above them
 //   overhang      how far the roof reaches past the walls
-export function roofShape(at, { width, side, wall, gable, overhang = 24 }) {
-  const drop = overhang * (gable / (width / 2)),
-    low = wall - drop;
-  const left = at(-overhang, low),
-    top = at(width / 2, wall + gable),
+//   peak          how far along the front the ridge is. Off the middle, both slopes stay as steep and one reaches lower
+export function roofShape(at, { width, side, wall, gable, overhang = 24, peak = width / 2 }) {
+  const steep = gable / peak,
+    low = wall + gable - (width - peak + overhang) * steep;
+  const left = at(-overhang, wall - overhang * steep),
+    top = at(peak, wall + gable),
     right = at(width + overhang, low),
-    backTop = at(width / 2 + side * 0.92, wall + gable + 2),
+    backTop = at(peak + side * 0.92, wall + gable + 2),
     backRight = at(width + overhang + side, low + side * 0.13);
   return {
     slope: [top, backTop, right, backRight],

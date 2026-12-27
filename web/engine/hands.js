@@ -171,9 +171,19 @@ function move(x, y, slack, pull) {
   if (!press.took && Math.hypot(x - press.x, y - press.y) > slack) take(true);
   const b = world.held;
   if (world.tray) {
-    const z = clamp(zAt(y + 20), -560, zMax()),
-      edge = lanternRoom(z), // one may grow around it
+    let z = clamp(zAt(y + 20), -560, zMax()),
+      X;
+    // a lantern may grow around it, so it keeps clear of the edges of the view
+    const within = () => {
+      const edge = lanternRoom(z);
       X = clamp(x, world.view.x + edge, world.view.x + world.view.w - edge);
+    };
+    within();
+    for (const t of world.blocks)
+      if (z < t.z + 14 && (t.solidAt(x, y) || t.solidAt(X, y))) {
+        z = t.z + lanternRoom(t.z); // it stops at a wall
+        within();
+      }
     Object.assign(world.tray, { x: X, z, y: surf(X, z) + 16 });
   } else if (b && b.src && b.src.snowAt(x, y)) {
     const n = b.src.carve(x, y, 26 * Math.max(0.6, b.src.k));

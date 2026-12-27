@@ -215,8 +215,9 @@ export function spruce(w, h, seed, load) {
   return s;
 }
 
-// A bare tree in winter. It is a birch, white with frost, unless it gets another `bark`. `thick` is its trunk
-export function birch(w, h, seed, { bark = '#b9b2ab', twig = '#5d4c49', thick = 9 } = {}) {
+// A bare tree in winter. It is a birch, white with frost, unless it gets another `bark`. `thick` is its trunk,
+// and `tall` its size when the sheet has room to spare above it
+export function birch(w, h, seed, { bark = '#b9b2ab', twig = '#5d4c49', thick = 9, tall = h } = {}) {
   const R = dice(seed),
     s = new Sheet(w, h, { ss: 1.4, snow: 1 });
   const go = (x, y, a, l, t) => {
@@ -243,7 +244,7 @@ export function birch(w, h, seed, { bark = '#b9b2ab', twig = '#5d4c49', thick = 
     for (let i = 0; i < n; i++) go(x1, y1, a + R(-0.62, 0.62), l * R(0.62, 0.86), t * 0.66);
     if (t > 3) go(mix(x, x1, 0.6), mix(y, y1, 0.6), a + (R() < 0.5 ? -1 : 1) * R(0.6, 1), l * 0.6, t * 0.5);
   };
-  go(w / 2, h, -1.5708, h * 0.24, thick);
+  go(w / 2, h, -1.5708, tall * 0.24, thick);
   return s;
 }
 

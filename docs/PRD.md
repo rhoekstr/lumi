@@ -177,7 +177,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | **Inari, Finnish Lapland** | Snow lanterns, windows, northern lights | Reindeer sleigh, fox, neighbors |
 | **Xuexiang, China** | Strings of red lanterns | A candied hawthorn seller |
 | **York, England** | Old gas lanterns by the Minster | A cyclist, someone walking a dog |
-| **Woodstock, Vermont** | Kerosene lanterns | A horse-drawn carriage through the covered bridge |
+| **Woodstock, Vermont** | A covered bridge, village lamps and a star on the hill | A neighbor crossing the bridge, a deer |
 | **Khövsgöl, Mongolia** | Open fires between felt tents | Horsemen |
 | Reine, Norway | Oil lamps on red fishing cabins | A rowing boat |
 | Rothenburg, Germany | Candlelit windows | The night watchman |

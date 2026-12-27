@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -419,10 +419,31 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  for (const place of PLACES) test(`nobody walks through a house in ${place}`, async () => {
+  test('in Woodstock the lamps, the star and the bridge go dark at a tap, and an owl lands in the snow on the roof', async () => {
+    const { page, faults, close } = await open(null, null, '?place=woodstock');
+    await page.evaluate(fingers);
+    const did = await page.evaluate(() => {
+      const all = Lumi.things(), bridge = all.filter(t => t.shed)[1], [star, post] = all.filter(t => 'out' in t), out = {};
+      delete Lumi.scene().events.shed; // or that roof could slide by itself just before the owl comes
+      tap(...middle(bridge, bridge.spots[0].box)); // before a visitor can stand in front of anything
+      out.whole = star.solidAt(...onSheet(star, star.sheet.w / 2, star.sheet.h / 2)); // between its bulbs too
+      for (const lamp of [star, post]) tap(...onSheet(lamp, lamp.sheet.w / 2, lamp.sheet.h * 0.55));
+      out.deer = Lumi.fire('deer'); out.owl = Lumi.fire('owl');
+      wait(20); out.dark = [bridge, star, post].every(t => t.lit < 0.2);
+      wait(110); const whole = bridge.mask.full; wait(70); out.landed = whole && !bridge.mask.full;
+      wait(700); out.back = [star, post, bridge].every(t => t.lit > 0.9);
+      return out;
+    });
+    assert.deepEqual(did, { whole: true, deer: true, owl: true, dark: true, landed: true, back: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  for (const place of PLACES) test(`nobody walks through a house or a fence in ${place}`, async () => {
     const { page, faults, close } = await open(null, null, `?place=${place}`);
     const seen = await page.evaluate(() => {
-      const homes = Lumi.things().filter(t => t.shed), through = [];
+      const homes = Lumi.things().filter(t => t.shed), { picket, fence, wall } = Lumi.scene().parts, through = [];
+      const fences = Lumi.things().filter(t => t.sheet && [picket, fence, wall].includes(t.sheet)).map(t => ({ z: t.z, ends: [-1, 1].map(d => t.x + d * t.sheet.w * t.k * 0.48) }));
       let walks = 0;
       for (let i = 0; i < homes.length * 3; i++) {
         const walk = Lumi.scene().events.walk.start(homes[i % homes.length]);
@@ -431,7 +452,7 @@ describe('the page', { concurrency: 4 }, () => {
         let was = null;
         for (let t = 0; t < 120; t += 0.05) {
           const on = walk.step(t, 0.05), [me] = walk.things();
-          if (me && was) for (const h of homes) if ((was.z - h.z) * (me.z - h.z) < 0 && me.x > h.ends[0] && me.x < h.ends[1]) through.push([i, me.x | 0, h.z]);
+          if (me && was) for (const h of [...homes, ...fences]) if ((was.z - h.z) * (me.z - h.z) < 0 && me.x > h.ends[0] && me.x < h.ends[1]) through.push([i, me.x | 0, h.z]);
           was = me && { z: me.z };
           if (on === false) break;
         }
@@ -488,6 +509,42 @@ describe('the page', { concurrency: 4 }, () => {
         const [a, b] = h.ends, ball = Lumi.mk((a + b) / 2, h.z + 60, 20, { vz: -300 });
         wait(60);
         if (ball.z < h.z && ball.z > h.z - 130 && ball.x > a && ball.x < b) within.push(h.z);
+      }
+      return within;
+    });
+    assert.deepEqual(inside, []);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a candle dragged onto a cabin stands in front of it', async () => {
+    const { page, faults, close } = await open(null, null, '?place=inari', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const inside = await page.evaluate(() => {
+      const homes = Lumi.things().filter(t => t.shed), box = Lumi.things().find(t => t.tray), within = [];
+      for (const h of homes) {
+        const before = Lumi.candles().length, to = middle(h, h.spots[1].box);
+        press(...onSheet(box, box.sheet.w / 2, box.sheet.h * 0.6)); wait(2); slide(...to); wait(2); slide(to[0] + 1, to[1]); wait(2); lift(...to); wait(2);
+        const candle = Lumi.candles().at(-1);
+        if (Lumi.candles().length === before || candle.z < h.z) within.push([h.z, candle && candle.z]);
+      }
+      return within;
+    });
+    assert.deepEqual(inside, []);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a candle moved in from the edge of a phone does not end up in a cabin', async () => {
+    const { page, faults, close } = await open(null, null, '?place=inari', false, { width: 390, height: 844 });
+    await page.evaluate(fingers);
+    const inside = await page.evaluate(() => {
+      const homes = Lumi.things().filter(t => t.shed), box = Lumi.things().find(t => t.tray), v = Lumi.view(), within = [];
+      for (const up of [40, 80, 120, 160]) for (const h of homes) {
+        const to = [v.x + 12, h.y - up * h.k];
+        press(...onSheet(box, box.sheet.w / 2, box.sheet.h * 0.6)); wait(2); slide(...to); wait(2); slide(to[0] + 1, to[1]); wait(2); lift(...to); wait(2);
+        const { x, z } = Lumi.candles().at(-1);
+        for (const home of homes) if (z < home.z && home.solidAt(x, to[1])) within.push([x | 0, z | 0, home.z]);
       }
       return within;
     });
@@ -559,7 +616,7 @@ describe('the page', { concurrency: 4 }, () => {
     assert.deepEqual(await marks(), []);
     await page.evaluate(() => { document.getElementById('d').close(); const v = Lumi.view(); Lumi.mk(v.x + v.w / 2, 250, 30); });
     await page.locator('#map').click();
-    await page.locator('.pl[data-id=woodstock]').click(); // not built yet, so there is no way there
+    await page.locator('.pl[data-id=reine]').click(); // not built yet, so there is no way there
     assert.equal(await page.locator('#go').textContent(), 'Back to the snow');
     await page.locator('.pl[data-id=xuexiang]').click();
     assert.equal(await page.locator('#go').textContent(), 'Go to Xuexiang');

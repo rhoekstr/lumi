@@ -1,6 +1,8 @@
 // Things to use: the board that opens the map, the notice board, and a box of candles.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
+import { api } from '../engine/engine.js';
 import { SNOW, groundY } from '../engine/stage.js';
+import { Lamp } from '../engine/things.js';
 import { roof, roofShade, roofShape } from './roof.js';
 import { dice, lip } from './snow.js';
 import { block, cap } from './solid.js';
@@ -51,8 +53,34 @@ export function mapBoard({ post, wood, snow, sag = 0.5 }) {
   return s;
 }
 
-// Where the lantern on the map board's arm hangs. It stands a little in front of the board, at `z`, to light the map
-export const boardLamp = (sign, z) => [sign.x - 118 * sign.k, 169 * sign.k - 32 + groundY(z) - groundY(sign.z)];
+// Stands the map board in a place. `O` is the place's own way to stand things (see standIn)
+export const standMap = (O, sheet, x, o) =>
+  O(sheet, x, 80, {
+    sink: 30,
+    solid: 1,
+    fog: 0,
+    flip: 1,
+    px: 150 / 326, // the middle of the board. The sheet runs on to the right for the eave
+    touch: () => api.onmap && api.onmap(),
+    ...o
+  });
+// Where its two feet are, for the mounds
+export const mapFeet = sign => [
+  [sign, -61],
+  [sign, 63]
+];
+// The lantern on its arm. It hangs a little in front of the board, to light the map
+export const mapLamp = (sign, o) =>
+  new Lamp({
+    cast: 0,
+    len: 50,
+    grab: 34,
+    range: 210,
+    ...o,
+    at() {
+      return [sign.x - 118 * sign.k, 169 * sign.k - 32 + groundY(this.z) - groundY(sign.z)];
+    }
+  });
 
 // An open box of candles to take from
 export function candleBox() {

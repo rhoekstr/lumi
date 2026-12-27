@@ -24,7 +24,7 @@ const STATES = {
   map: `document.getElementById('map').click()`, sticker: `document.getElementById('mailb').click()`, notices: `document.getElementById('noticeb').click()`, about: `document.getElementById('logo').click()`
 };
 // Whoever crosses only one of the places, caught halfway
-const VISITORS = { inari: { sleigh: 190, fox: 170 }, xuexiang: { seller: 330, child: 330, deer: 480 }, york: { cyclist: 170, dog: 330 } };
+const VISITORS = { inari: { sleigh: 190, fox: 170 }, xuexiang: { seller: 330, child: 330, deer: 480 }, york: { cyclist: 170, dog: 330 }, woodstock: { deer: 330, owl: 260 } };
 for (const [who, steps] of Object.entries(VISITORS[place] || {})) STATES[who] = `Lumi.fire('${who}'); __step(${steps})`;
 const pick = (all, want) => want ? want.split(',').map(k => { if (!all[k]&&all[k]!=='') throw Error(`No such choice: ${k}. Choose from ${Object.keys(all).join(', ')}`); return k; }) : Object.keys(all);
 const site = await serve(dir);

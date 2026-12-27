@@ -202,7 +202,9 @@ function burst(b, t) {
   const Y = sy(b);
   if (t) {
     t.carve && t.mask && t.carve(b.x, Y, Rad(b) * 2.6, 1);
-    world.splats.push({ x: b.x, y: Y, z: t.z + 1.5, r: Rad(b) * 1.5, t: 0, a: rnd(6) });
+    // no mark on a visitor, who will move on, or in an opening
+    if (!t.hitW && !(t.hollow && t.hollow(b.x, Y)))
+      world.splats.push({ x: b.x, y: Y, z: t.z + 1.5, r: Rad(b) * 1.5, t: 0, a: rnd(6) });
     if (world.splats.length > 14) world.splats.shift();
     t.bend && t.shake(b.x, Y, 0.8);
     t.onhit && t.onhit(b);
@@ -402,15 +404,9 @@ export function step(dt) {
       b.z = -610;
       b.vz = Math.abs(b.vz) * 0.2;
     }
+    if (b.thrown) continue; // it has already met any wall, above
     for (const t of world.blocks)
-      if (
-        !b.thrown &&
-        b.z < t.z + R * 0.9 &&
-        b.z > t.z - 130 &&
-        b.y < 150 * t.k &&
-        b.x > t.ends[0] &&
-        b.x < t.ends[1]
-      ) {
+      if (b.z < t.z + R * 0.9 && b.z > t.z - 130 && b.y < 150 * t.k && b.x > t.ends[0] && b.x < t.ends[1]) {
         b.z = t.z + R * 0.9;
         b.vz = Math.abs(b.vz) * 0.25;
       }

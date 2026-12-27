@@ -1,14 +1,14 @@
 // College Green in York, looking west to the Minster. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, clamp, mix, scaleAt } from '../engine/stage.js';
-import { Lamp, standIn } from '../engine/things.js';
+import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { House, brick, endWall, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, person, visit } from '../kit/people.js';
-import { boardLamp, mapBoard, noticeBoard } from '../kit/props.js';
+import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, heap } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -603,14 +603,7 @@ function build() {
     shadow: false,
     touch: () => api.onnotices && api.onnotices()
   });
-  sign = O(parts.sign, 1560, 80, {
-    sink: 30,
-    solid: 1,
-    fog: 0,
-    flip: 1,
-    px: 150 / 326,
-    touch: () => api.onmap && api.onmap()
-  });
+  sign = standMap(O, parts.sign, 1560);
   post = O(parts.post, 1300, 20, { sink: 18, solid: 1, fog: 0 });
   const PALE = [1.5, 0.97, 0.45];
   flames = [
@@ -652,25 +645,17 @@ function build() {
     })
   ];
   lamps = [
-    (signLamp = new Lamp({
+    (signLamp = mapLamp(sign, {
       sheet: parts.hung,
-      cast: 0,
       k: 0.72,
       py: 6 / 104,
-      len: 50,
-      grab: 34,
-      range: 210,
-      color: [1.2, 0.77, 0.36],
-      at() {
-        return boardLamp(sign, this.z);
-      }
+      color: [1.2, 0.77, 0.36]
     }))
   ];
   things.push(...flames, ...houses);
   feet = [
     [post, 0],
-    [sign, -61],
-    [sign, 63],
+    ...mapFeet(sign),
     [dial, 0],
     ...[-150, 0, 150].map(d => [wall, d]),
     ...[-185, 185].map(d => [bench, d]),

@@ -10,7 +10,7 @@ const tmp = {};
 // A sheet for something drawn afresh every frame
 export const live = (n, w, h) => (tmp[n] ||= new Sheet(w, h, { ss: 1.6, live: 1 }));
 // A figure that moves through the scene
-class Actor extends Thing {
+export class Actor extends Thing {
   constructor(o) {
     super({ flat: 1, clip: 1, sink: 2, fog: 0.5, hop: 0, tone: 0.14, ...o }); // dark enough to stand out against a lit window
   }
@@ -260,7 +260,8 @@ export function crossing({
 
 // A shy animal crosses, stops once to look around, and runs if it is touched.
 //   paint(sheet, still, stride)   draws it facing right
-export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74 }) {
+//   tone   how light it is, if not as dark as the other figures. 1 is as painted
+export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74, tone }) {
   const dir = Math.random() < 0.5 ? 1 : -1,
     v = world.view;
   let stop = rnd(0.3, 0.7) * v.w + v.x,
@@ -275,6 +276,7 @@ export function passer({ sheet, paint, z, k, hitW, hitH, speed = 74 }) {
     k,
     hitW,
     hitH,
+    ...(tone && { tone }),
     flip: dir < 0 ? 1 : 0
   });
   const bolt = () => {

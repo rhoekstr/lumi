@@ -149,8 +149,8 @@ export const P = [
     43.6,
     244,
     200,
-    'Kerosene lanterns',
-    'A horse-drawn carriage through the covered bridge'
+    'A covered bridge, village lamps and a star on the hill',
+    'A neighbor crossing the bridge, a deer'
   ],
   [
     'ushuaia',
@@ -364,7 +364,7 @@ const PIC = {
   woodstock:
     tree(-22, 10, 20) +
     tree(24, 9, 17) +
-    `<path d="M-13 13v-15l13 -10l13 10v15h-6v-10h-14v10z" fill="#9c3324"/><path d="M-16 -1L0 -13L16 -1" fill="none" stroke="${S}" stroke-width="4" stroke-linejoin="round"/><rect x="-7" y="3" width="14" height="10" fill="#1c1210"/>` +
+    `<path d="M-13 13v-15l13 -10l13 10v15h-6v-10h-14v10z" fill="#7a4a2c"/><path d="M-16 -1L0 -13L16 -1" fill="none" stroke="${S}" stroke-width="4" stroke-linejoin="round"/><rect x="-7" y="3" width="14" height="10" fill="#1c1210"/>` +
     glow(0, 5, 8),
   ushuaia:
     mt('M-30 2L-18 -20L-8 -6L4 -24L16 -6L24 -16L30 0V10H-30z') +
