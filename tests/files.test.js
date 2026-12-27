@@ -18,10 +18,26 @@ const files = readdirSync(web, { recursive: true }).filter(f => /\.(js|css|html)
 const read = file => readFileSync(new URL(file, web), 'utf8');
 
 test('the page mentions no outside address except the studio, the SVG namespace and a place\'s own links', () => {
-  const allowed = new Set(['awrylabs.com', 'www.w3.org', 'siida.fi', 'samediggi.fi', 'commons.wikimedia.org', 'www.woodstockhistorycenter.org', 'ich.unesco.org', 'jungfraualetsch.ch', 'www.ville.quebec.qc.ca', 'tpn.gov.pl']); // the last eight are links in the About panel and on the notice boards
+  const allowed = new Set(['awrylabs.com', 'lumi.awrylabs.com', 'www.w3.org', 'siida.fi', 'samediggi.fi', 'commons.wikimedia.org', 'www.woodstockhistorycenter.org', 'ich.unesco.org', 'jungfraualetsch.ch', 'www.ville.quebec.qc.ca', 'tpn.gov.pl']); // the last eight are links in the About panel and on the notice boards
   for (const file of files)
     for (const [, host] of read(file).matchAll(/https?:\/\/([^/"'\s)`]+)/g))
       assert.ok(allowed.has(host), `${file} mentions ${host}`);
+});
+
+test('the icon and the sharing picture are there, in the sizes the page gives', () => {
+  const page = read('index.html');
+  const png = readFileSync(new URL('icon.png', web)), jpg = readFileSync(new URL('share.jpg', web));
+  assert.ok(page.includes('href="icon.svg"') && page.includes('href="icon.png"') && page.includes('https://lumi.awrylabs.com/share.jpg'));
+  assert.ok(page.includes('og:image:width" content="1200"') && page.includes('og:image:height" content="630"'));
+  assert.ok(read('icon.svg').startsWith('<svg'));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [180, 180]);
+  const size = jpg.indexOf(Buffer.from([0xff, 0xc0])); // where a JPEG keeps its height and width
+  assert.deepEqual([jpg.readUInt16BE(size + 7), jpg.readUInt16BE(size + 5)], [1200, 630]);
+  assert.ok(jpg.length < 300_000, 'some apps show no picture over 300 KB');
+});
+
+test('search engines are kept out until launch', () => {
+  assert.ok(read('index.html').includes('<meta name="robots" content="noindex">')); // the launch list takes this out
 });
 
 test('the engine never names a place, and never imports one', () => {

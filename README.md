@@ -21,7 +21,7 @@ git config core.hooksPath .githooks
 npm install && npx playwright install chromium
 ```
 
-`npm test` checks it. `npm run shots` takes the same pictures every time, into `shots/`.
+`npm test` checks it. `npm run shots` takes the same pictures every time, into `shots/`. `npm run share` makes the icon for phones and the sharing picture again.
 
 ## Where things are
 

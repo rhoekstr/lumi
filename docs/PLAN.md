@@ -79,8 +79,16 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - An inn lent a guest an umbrella with many ribs in 2017. No source says it was paper. Draw that one, or a plain one?
   - Everyone calls the lamps gas lamps, but no source says what they burn. Say "gas lamps"?
   - One email to the tourist office there could settle the lamps, the sign, the board and the pine at the doors. A local should read the dialect. Nobody has been contacted.
+- [ ] Göreme, before it is drawn. The research is done (`docs/places/goreme.md`):
+  - On October 29, 2026 a rock chimney fell at the entrance of the museum, about 1.5 km from the town center. Three people died. Should Göreme wait for a later batch? Suggested: yes, and never the museum.
+  - Oil lamps and a working donkey belong to the past there. Set it tonight, with a lantern by a door, windows cut in the rock and a neighbor who fetches firewood? Suggested: yes.
+  - At the nearest weather station, 11 of 12 years had 3 cm of snow or less on December 26, or none reported. The most was 12 cm. Is ankle deep enough to play with, and all right to show?
+  - Most old houses there are hotels now. Should a slip say so?
+  - The game's fonts have no ğ, ş or İ. Should we add them?
+  - Someone from Göreme should check the lane, the roofs in snow and the slips. Nobody has been contacted.
 - [ ] The notice boards: read the slips in all nine places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
+- [ ] The icon, a lantern in the snow, and the sharing picture, Inari with a snowman (`web/icon.svg`, `web/share.jpg`). Are they right?
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
 ## What could sink it
@@ -178,7 +186,7 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 - [ ] A pass with a screen reader
 - [ ] Try it in Safari and Firefox, and on an older iPhone and an Android phone
 - [ ] Ten minutes of steady play without slowing down
-- [ ] Icon, sharing picture and page description
+- [x] Icon, sharing picture and page description
 - [ ] The launch list in the PRD
 
 ## Step 4. The other 17
