@@ -36,7 +36,12 @@ describe('the page', { concurrency: 4 }, () => {
       window.cancelAnimationFrame = () => { waiting = []; };
       window.step = n => { while (n--) { now += 33; const due = waiting; waiting = []; due.forEach(f => f(now)); } };
     });
-    if (!drawn) await page.addInitScript(() => { const gl = WebGL2RenderingContext.prototype; gl.drawArrays = gl.drawElements = gl.drawArraysInstanced = () => {}; });
+    // A test that looks at the picture can turn drawing off while it waits. One page's drawing holds up every other page
+    await page.addInitScript(drawn => {
+      window.drawing = drawn;
+      const gl = WebGL2RenderingContext.prototype;
+      for (const f of ['drawArrays', 'drawElements', 'drawArraysInstanced']) { const real = gl[f]; gl[f] = function (...a) { if (drawing) real.apply(this, a); }; }
+    }, drawn);
     if (saved) await page.addInitScript(text => localStorage.setItem('lumi2:inari', text), saved);
     if (before) await page.addInitScript(before);
     await page.goto(site.url + link);
@@ -577,7 +582,7 @@ describe('the page', { concurrency: 4 }, () => {
       const v = Lumi.view(), gl = Lumi.gl(), { y, to } = Lumi.scene().water;
       // how many bright, warm points there are in a band across the picture
       const warm = (top, bottom) => {
-        Lumi.frame(0.001);
+        drawing = true; Lumi.frame(0.001); drawing = false;
         const at = q => Math.round(gl.drawingBufferHeight * (1 - (q - v.y) / v.h)), low = at(bottom), high = at(top), w = gl.drawingBufferWidth;
         const px = new Uint8Array(w * (high - low) * 4);
         gl.readPixels(0, low, w, high - low, gl.RGBA, gl.UNSIGNED_BYTE, px);
@@ -585,7 +590,7 @@ describe('the page', { concurrency: 4 }, () => {
         for (let i = 0; i < px.length; i += 4) if (px[i] > 170 && px[i] > px[i + 2] + 50) n++;
         return n;
       };
-      wait(2);
+      drawing = false; wait(2);
       const out = { lit: warm(y + 8, y + 70) };
       const village = Lumi.things().find(t => t.sheet === Lumi.scene().parts.village);
       tap(560, 395); wait(12);
@@ -618,7 +623,7 @@ describe('the page', { concurrency: 4 }, () => {
         }
         return at.reduce((a, b) => a + b) / at.length;
       };
-      wait(4);
+      drawing = true;
       document.getElementById('c').style.width = '700px';
       dispatchEvent(new Event('resize'));
       return [house(), house()];
