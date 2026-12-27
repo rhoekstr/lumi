@@ -37,7 +37,7 @@ export function dent(x, z, r, amt, ring = 0, max = 34) {
   world.hDirty = true;
 }
 
-export function puff(x, y, z, n, sp = 90, sz = 6) {
+export function puff(x, y, z, n, sp = 90, sz = 6, wind = 0) {
   for (let i = 0; i < n && world.bits.length < 420; i++) {
     const a = rnd(Math.PI * 2),
       v = rnd(0.2, 1) * sp;
@@ -45,7 +45,7 @@ export function puff(x, y, z, n, sp = 90, sz = 6) {
       x,
       y,
       z,
-      vx: Math.cos(a) * v,
+      vx: Math.cos(a) * v + wind,
       vy: rnd(0.2, 1) * sp,
       vz: Math.sin(a) * v * 0.8,
       s: rnd(0.5, 1.3) * sz * scaleAt(z),

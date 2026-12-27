@@ -82,6 +82,17 @@ export const mapLamp = (sign, o) =>
     }
   });
 
+// A bulb under an enamel shade, on a short cord. It hangs from the top of its sheet
+export function shade(color) {
+  const s = new Sheet(70, 78, { ss: 2.2 });
+  s.line(path('M35 0V26'), 2, '#2c2a2e', 0);
+  s.fill(oval(35, 50, 9, 11), '#8a5a20', 2, 0, 0, '#fff0c4');
+  s.fill(path('M10 48Q12 28 28 25H42Q58 28 60 48Z'), color, 4, 0, 0.4);
+  s.line(path('M10 48H60'), 3, '#d7d2c2', 5, 0, 0.2, '#ffb45a');
+  s.fill(path('M17 32Q35 12 53 32Q35 26 17 32Z'), SNOW, 6, 0, 0.8);
+  return s;
+}
+
 // An open box of candles to take from
 export function candleBox() {
   const s = new Sheet(130, 92, { ss: 1.8, snow: 1 });

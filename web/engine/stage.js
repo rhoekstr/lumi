@@ -12,6 +12,7 @@ export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v),
   mix = (a, b, t) => a + (b - a) * t,
   ease = t => ((t = clamp(t, 0, 1)), t * t * (3 - 2 * t));
 export const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
+export const any = list => list[(Math.random() * list.length) | 0];
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const SNOW = '#dfe8f4',
   SNOWS = new Set([SNOW, '#b9c8dd', '#cfe4f4']); // the last is ice, which hangs from the snow and goes with it

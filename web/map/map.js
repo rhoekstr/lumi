@@ -87,12 +87,12 @@ export const P = [
     'khovsgol',
     'Khövsgöl',
     'Mongolia',
-    100.5,
-    51,
+    100.2,
+    50.4,
     872,
     62,
-    'Open fires between the felt tents',
-    'Horsemen, and someone ducking out of a tent'
+    'Lamps in felt gers, under a sky full of stars',
+    'A rider, and a very large dog'
   ],
   [
     'xuexiang',
@@ -269,7 +269,7 @@ const PIC = {
     win(9, 6, 5, 7) +
     glow(-0.5, 14, 6, '#ff7a2a'),
   khovsgol:
-    mt('M-30 2L-8 -12L12 -2L30 -10V12H-30z', '#6f86a8') +
+    `<path d="M-30 -1Q-16 -8 0 -4T30 -6V4H-30z" fill="#4d6289"/><path d="M-30 0H30V8H-30z" fill="#86a6bd"/>` +
     [
       [-25, 19],
       [5, 21]
@@ -279,8 +279,9 @@ const PIC = {
           `<path d="M${x} 13v-8q${w / 2} -11 ${w} 0v8z" fill="#e8e3d6"/><path d="M${x} 6q${w / 2} -10 ${w} 0" fill="none" stroke="#b3552f" stroke-width="1.500"/>`
       )
       .join('') +
-    `<rect x="-18" y="6" width="5" height="7" fill="#c8642c"/><rect x="13" y="6" width="5" height="7" fill="#c8642c"/><path d="M-3 16q-4 -6 1 -13q0 5 3 6q2 4 0 7z" fill="#ff9a35"/>` +
-    glow(-1, 12, 11, '#ff8a2a'),
+    `<rect x="-18" y="6" width="5" height="7" fill="#c8642c"/><rect x="13" y="6" width="5" height="7" fill="#c8642c"/><path d="M-16 0h3M13.500 -1h4" stroke="#ffc45e" stroke-width="2.500"/>` +
+    glow(-15.5, 11, 6) +
+    glow(15.5, 11, 6),
   xuexiang:
     `<path d="M-30 13v-14h22v14zM6 13v-17h24v17z" fill="#5d3b28"/><path d="M-32 1q2 -13 13 -13t13 12zM3 -2q3 -15 15 -15t15 14z" fill="${S}"/>` +
     win(-23, 4) +

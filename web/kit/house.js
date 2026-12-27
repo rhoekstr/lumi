@@ -10,12 +10,13 @@ import { longShape, roof, roofShade, roofShape } from './roof.js';
 import { bank, dice } from './snow.js';
 
 /* ---------- Walls ---------- */
-// Round logs, with the gable toward us
+// Round logs. The gable is toward us, or at the end of a long house
 function logs(house, s, R) {
   const { w, side: sd, hh, gable: g, z: fz, col: C } = house,
     P = (u, v) => house.pt(u, v),
     eb = hh + sd * 0.1;
-  s.fill(poly(P(w, -10), P(w + sd, sd * 0.2 - 10), P(w + sd, eb), P(w, hh)), C.side, fz - 30, 0.72, 0);
+  if (house.long) endWall(house, s);
+  else s.fill(poly(P(w, -10), P(w + sd, sd * 0.2 - 10), P(w + sd, eb), P(w, hh)), C.side, fz - 30, 0.72, 0);
   for (let v = 8; v < hh; v += 12)
     s.ink(poly(P(w, v), P(w + sd, sd * 0.2 + (v * (eb - sd * 0.2)) / hh)), 2, 'rgba(8,8,16,.45)');
   s.fill(poly(P(0, -10), P(w, -10), P(w, hh), P(w / 2, hh + g), P(0, hh)), C.front, fz, 0, 0);

@@ -178,7 +178,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | **Xuexiang, China** | Strings of red lanterns | A candied hawthorn seller |
 | **York, England** | Old gas lanterns by the Minster | A cyclist, someone walking a dog |
 | **Woodstock, Vermont** | A covered bridge, village lamps and a star on the hill | A neighbor crossing the bridge, a deer |
-| **Khövsgöl, Mongolia** | Open fires between felt tents | Horsemen |
+| **Khövsgöl, Mongolia** | Lamps in felt gers, a shop's bulb and the stars | A rider, a big dog, a neighbor with firewood |
 | Reine, Norway | Oil lamps on red fishing cabins | A rowing boat |
 | Rothenburg, Germany | Candlelit windows | The night watchman |
 | Wengen, Switzerland | Chalets up the mountainside | Skiers with torches |
@@ -232,7 +232,7 @@ Music or sound, an app, playing together, accounts, daytime scenes, moving aroun
 
 ## Questions for Robert
 
-1. **Open fires.** Are sparks and a flare right? Needed before Khövsgöl.
+1. **Open fires.** Khövsgöl has none, because fire there belongs in the stove (`docs/places/khovsgol.md`). Are sparks and a flare right where fires are real, such as Semonkong's cooking fires?
 2. **A picture of your snowman.** Should people be able to save one? It is easy to add and easy to share, but he has not asked for it.
 3. **Playing offline.** Lumi asks nothing of the network once it has loaded, so it could work without one, as Thallo does. Worth adding before launch?
 4. **Suzdal.** Is a cozy scene in Russia right, given its war on Ukraine? A Ukrainian village in the Carpathians is one alternative. Needed before its batch in Step 4.

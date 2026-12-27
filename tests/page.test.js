@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -439,11 +439,12 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  for (const place of PLACES) test(`nobody walks through a house or a fence in ${place}`, async () => {
+  for (const place of PLACES) test(`nobody walks through a house, a fence or a woodpile in ${place}`, async () => {
     const { page, faults, close } = await open(null, null, `?place=${place}`);
     const seen = await page.evaluate(() => {
-      const homes = Lumi.things().filter(t => t.shed), { picket, fence, wall } = Lumi.scene().parts, through = [];
-      const fences = Lumi.things().filter(t => t.sheet && [picket, fence, wall].includes(t.sheet)).map(t => ({ z: t.z, ends: [-1, 1].map(d => t.x + d * t.sheet.w * t.k * 0.48) }));
+      const homes = Lumi.things().filter(t => t.shed), { parts } = Lumi.scene(), through = [];
+      const solid = ['picket', 'fence', 'wall', 'rails', 'boards', 'wood'].map(name => parts[name]);
+      const fences = Lumi.things().filter(t => t.sheet && solid.includes(t.sheet)).map(t => ({ z: t.z, ends: [-1, 1].map(d => t.x + d * t.sheet.w * t.k * 0.48) }));
       let walks = 0;
       for (let i = 0; i < homes.length * 3; i++) {
         const walk = Lumi.scene().events.walk.start(homes[i % homes.length]);
@@ -553,20 +554,48 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  for (const place of PLACES) test(`a snowball thrown at a house in ${place} bursts on the wall`, async () => {
+  for (const place of PLACES) test(`a snowball thrown at a house in ${place} bursts there`, async () => {
     const { page, faults, close } = await open(null, null, `?place=${place}`, false, { width: 1440, height: 900 });
     await page.evaluate(fingers);
     const missed = await page.evaluate(() => {
       const near = Lumi.things().filter(t => t.shed && t.z > -610); // a ball goes no farther back
       return near.filter(h => {
-        let hit = false;
-        h.onhit = () => (hit = true);
-        Lumi.mk(h.x + (h.flip ? -1 : 1) * (h.w / 2) * h.k, h.z + 90, 10, { y: 60, thrown: 1, vz: -700, vy: 40 });
+        const ball = Lumi.mk(h.x + (h.flip ? -1 : 1) * (h.w / 2) * h.k, h.z + 90, 10, { y: 60, thrown: 1, vz: -700, vy: 40 });
         wait(10);
-        return !hit;
+        return !ball.dead; // on the wall, or on whatever stands against it
       }).map(h => h.z);
     });
     assert.deepEqual(missed, []);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('grass is never in the way of the snow', async () => {
+    const { page, faults, close } = await open(null, null, '?place=khovsgol', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const seen = await page.evaluate(async () => {
+      const { world } = await import('./engine/world.js'), v = Lumi.view(), { parts } = Lumi.scene();
+      const grass = [0, 1, 2].map(i => parts['grass' + i]);
+      const tufts = Lumi.things().filter(t => grass.includes(t.sheet) && t.z > 0 && t.x > v.x + 90 && t.x < v.x + v.w - 90);
+      let tries = 0, onBlades = 0, rolled = 0, marks = 0;
+      for (const t of tufts) for (let i = 0; i < 9; i++) {
+        const [x, y] = onSheet(t, 35 + i * 5, 32), before = loose().length;
+        if (Lumi.things().some(o => o !== t && o.z > t.z && o.solidAt(x, y))) continue;
+        tries++;
+        if (t.solidAt(x, y)) onBlades++;
+        press(x, y); wait(1); slide(x + 30, y + 12); wait(2);
+        if (loose().length > before) rolled++;
+        lift(x + 30, y + 12); wait(2);
+        Lumi.mk(x, t.z + 60, 9, { y: 25, thrown: 1, vz: -500, vy: 10 }); wait(8);
+        marks += world.splats.filter(s => Math.abs(s.z - t.z - 1.5) < 0.1).length;
+        for (const b of loose()) b.dead = 1;
+        wait(1);
+      }
+      return { tries, onBlades, rolled, marks };
+    });
+    assert.ok(seen.onBlades > 20, 'the finger starts on the blades');
+    assert.equal(seen.rolled, seen.tries, 'a drag that starts on grass makes a snowball');
+    assert.equal(seen.marks, 0, 'no mark hangs on the blades');
     assert.deepEqual(faults, []);
     await close();
   });

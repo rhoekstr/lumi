@@ -1,6 +1,6 @@
 // Whoever passes through: neighbors on foot, and shy animals. A place says how they look.
 import { Sheet, oval, path } from '../engine/sheet.js';
-import { clamp, ease, mix, rnd, scaleAt } from '../engine/stage.js';
+import { any, clamp, ease, mix, rnd, scaleAt } from '../engine/stage.js';
 import { Thing } from '../engine/things.js';
 import { dent, footprint, puff, surf } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
@@ -82,8 +82,7 @@ export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
 // Someone steps out of one house, crosses the snow and goes in at another.
 //   from   the house to start at, or its number. Any house if left out
 export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
-  const any = list => list[(Math.random() * list.length) | 0],
-    A = houses[from] || from || any(houses),
+  const A = houses[from] || from || any(houses),
     B = any(houses.filter(h => h !== A));
   if (A.open || B.open) return;
   const look = any(looks);
@@ -199,6 +198,7 @@ export function visit(houses, looks, from, { carry, glow = 1 } = {}) {
 //   glow          the color of that light
 //   tracks        how far to each side the runners or wheels leave a line
 //   steps         whoever walks leaves footprints. Each is [how far ahead of the middle, size]
+//   tone          how light it is, if not as dark as the other figures. 1 is as painted
 export function crossing({
   sheet,
   paint,
@@ -210,7 +210,8 @@ export function crossing({
   lamp,
   glow = [1.5, 0.75, 0.26],
   tracks = [12, -16],
-  steps = []
+  steps = [],
+  tone
 }) {
   const dir = Math.random() < 0.5 ? 1 : -1,
     v = world.view,
@@ -223,6 +224,7 @@ export function crossing({
       em: 3,
       hitW,
       hitH,
+      ...(tone && { tone }),
       flip: dir < 0 ? 1 : 0
     });
   let last = 0,

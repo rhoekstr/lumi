@@ -31,7 +31,13 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
   - One plain notice says that this is Abenaki homeland. Is it right, and should someone Abenaki read it first? Who speaks for the Abenaki in Vermont is disputed.
   - The roofed notice board is real, but stands about a block away. Is moving it fine?
   - One email to the Woodstock History Center could settle most of what is unsure. Nobody has been contacted.
-- [ ] The notice boards: read the slips in Inari, Xuexiang, York and Woodstock. Are the jokes yours, and is anything missing?
+- [ ] Khövsgöl, after checking it against sources (`docs/places/khovsgol.md`):
+  - Your idea was open fires between the tents. No source shows them on an ordinary night: fire belongs in the stove, and is sacred. The gers glow only at the door and the roof ring. Are you happy to give the fires up?
+  - It is the edge of the village, with a shop and a log house. A herders' camp out in the open would be darker and emptier, but would have no honest place for a map or a notice board. Is the village right?
+  - The mailbox is a parcel on the shop's bench, because no street post box could be found there. Keep it?
+  - One rider crosses, not a band of horsemen. Most herders use motorcycles now. Should a gray van pass too?
+  - Someone who lives there, or a Mongolian reader, should look at it before launch, above all at the gers, the rider's clothes and "Nokhoi khor". Nobody has been contacted.
+- [ ] The notice boards: read the slips in all five places. Are the jokes yours, and is anything missing?
 - [ ] Speed: the choices in `docs/SPEED.md`, once the iPhone numbers are in. Suggested: no Rust.
 - [ ] awrylabs.com now has a page for Lumi, marked "Early" and hidden from search engines. Say if you would rather it waited for launch.
 
@@ -108,13 +114,14 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | --- | --- | --- | --- |
 | Inari, before the shared kit | 57 KB | 14 KB | 3 KB |
 | Inari now | 21 KB | 14 KB | 3 KB |
-| Xuexiang | 26 KB | 17 KB | 3 KB |
+| Xuexiang | 25 KB | 17 KB | 3 KB |
 | York | 30 KB | 10 KB | 3 KB |
 | Woodstock | 28 KB | 12 KB | 3 KB |
+| Khövsgöl | 30 KB | 15 KB | 3 KB |
 
 - The kit is 68 KB, and every place uses most of it.
 - You download only the place you are in, so 20 places load as fast as one.
-- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox, the board and the owl.
+- What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the bicycle and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox, the board and the owl. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So the plan for the rest holds: three to five at a time, with research done first for the whole batch. Places with the same kind of roof should go together.
 
@@ -130,7 +137,7 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 ## Step 4. The other 17
 
 - [x] Woodstock: research, scene, notice board, sticker, both layouts
-- [ ] Khövsgöl
+- [x] Khövsgöl: research, scene, notice board, sticker, both layouts
 - [ ] The other 15, three to five at a time
 
 ## Step 5. Music and sound

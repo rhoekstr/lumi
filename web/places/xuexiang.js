@@ -1,6 +1,6 @@
 // A forest village in northeast China. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, ease, groundY, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, any, ease, groundY, mix, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
@@ -10,7 +10,7 @@ import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, passer, person, visit } from '../kit/people.js';
-import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
+import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -327,15 +327,7 @@ function buildParts() {
   }
   parts.globe = new Sheet(92, 116, { ss: 2.2 });
   globe(parts.globe, 46, 3);
-  {
-    // An enamel shade over a bulb, for the stall
-    const s = (parts.shade = new Sheet(70, 78, { ss: 2.2 }));
-    s.line(path('M35 0V26'), 2, '#2c2a2e', 0);
-    s.fill(oval(35, 50, 9, 11), '#8a5a20', 2, 0, 0, '#fff0c4');
-    s.fill(path('M10 48Q12 28 28 25H42Q58 28 60 48Z'), '#4d6b5c', 4, 0, 0.4);
-    s.line(path('M10 48H60'), 3, '#d7d2c2', 5, 0, 0.2, '#ffb45a');
-    s.fill(path('M17 32Q35 12 53 32Q35 26 17 32Z'), SNOW, 6, 0, 0.8);
-  }
+  parts.shade = shade('#4d6b5c');
   {
     const s = (parts.stall = new Sheet(340, 290, { ss: 1.8, snow: 1, side: 14 }));
     for (const x of [62, 268]) block(s, x, 60, 11, 200, 11, '#5e4330', -30);
@@ -673,7 +665,6 @@ const LOOKS = [
   },
   { coat: '#3f5667', coatD: '#30434f', mitten: '#2a2a30', scarf: '#b98a4a', hat: '#2f3a44', trouser: '#24252b' }
 ];
-const any = list => list[(Math.random() * list.length) | 0];
 // A basket of frozen pears for the neighbors
 function pears(x, y, s) {
   s.line(path(`M${x - 13} ${y - 4}Q${x} ${y - 40} ${x + 13} ${y - 4}`), 2.4, '#7a5632', 7);

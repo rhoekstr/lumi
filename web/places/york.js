@@ -1,6 +1,6 @@
 // College Green in York, looking west to the Minster. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, any, clamp, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
@@ -689,7 +689,6 @@ const LOOKS = [
   },
   { coat: '#8c3b34', coatD: '#6e2d28', mitten: '#26262c', scarf: '#d3c9b4', hat: '#2c3340', trouser: '#2a2f3a' }
 ];
-const any = list => list[(Math.random() * list.length) | 0];
 // A shopping bag
 function bag(x, y, s) {
   s.line(path(`M${x - 6} ${y}Q${x} ${y - 14} ${x + 6} ${y}`), 2, '#5b4a36', 6);
