@@ -199,7 +199,7 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 
 - [x] York: research, scene, notice board, sticker, both layouts
 - [x] Keyboard play: arrow keys, the space bar, and Shift to lift or throw
-- [ ] A pass with a screen reader
+- [ ] A pass with a screen reader. The names and labels Chrome passes to a screen reader have been read through and mended. Nobody has listened to it yet
 - [ ] Try it in Safari and Firefox, and on an older iPhone and an Android phone
 - [ ] Ten minutes of steady play without slowing down
 - [x] Icon, sharing picture and page description

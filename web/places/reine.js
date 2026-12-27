@@ -455,6 +455,8 @@ export default {
     links: [['UNESCO on Nordic clinker boats', 'https://ich.unesco.org/en/RL/nordic-clinker-boat-traditions-01686']]
   },
   sticker,
+  stickerSays:
+    'A sticker like a cabin on poles that says Reine, Lofoten, Norway: a red cabin by the water, under a steep white mountain.',
   notices,
   board: { frame: '#e2e0d8', wood: '#7a4f2a', pin: '#b3261d' },
   focus: 1000,

@@ -520,6 +520,8 @@ export default {
     links: [['World Heritage Swiss Alps Jungfrau-Aletsch', 'https://jungfraualetsch.ch/en/']]
   },
   sticker,
+  stickerSays:
+    'A sticker under a snowy roof that says Wengen, Bernese Oberland: a chalet with red shutters, and a great white mountain behind it.',
   notices,
   board: { frame: '#7a5439', wood: '#6b4630', pin: '#b3261d' },
   focus: 960,

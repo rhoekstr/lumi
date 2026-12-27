@@ -511,6 +511,8 @@ export default {
     links: [['Tatra National Park', 'https://tpn.gov.pl/']]
   },
   sticker,
+  stickerSays:
+    'A sticker like a log house that says Zakopane: a horse-drawn sleigh with two torches, and mountains behind it.',
   notices,
   board: { frame: '#8a6440', wood: '#6b4c32', pin: '#c32a22' },
   focus: 960,

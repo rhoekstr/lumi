@@ -114,6 +114,8 @@ $('go').onclick = () => {
 /* ---------- The mailbox ---------- */
 api.onmail = $('mailb').onclick = () => {
   $('pic').innerHTML = place.sticker();
+  $('pic').firstElementChild.setAttribute('aria-hidden', 'true'); // the words below speak for it
+  $('pic').setAttribute('aria-label', place.stickerSays);
   $('sm').textContent = 'A sticker for your suitcase.';
   $('s').showModal();
 };

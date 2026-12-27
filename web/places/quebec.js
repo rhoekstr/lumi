@@ -806,6 +806,8 @@ export default {
     ]
   },
   sticker,
+  stickerSays:
+    'A sticker like a striped pavilion that says Québec: a toboggan coming down a lit slide beside an icy river.',
   notices,
   board: { frame: '#2f6352', wood: '#5b5348', pin: '#b3261d' },
   focus: 884,

@@ -863,6 +863,8 @@ export default {
     links: [['Photos of College Street', 'https://commons.wikimedia.org/wiki/Category:College_Street,_York']]
   },
   sticker,
+  stickerSays:
+    'An arched sticker that says York, England: the Minster at night, an old timbered building with its upper floor jutting out, and a lit gas lantern.',
   notices,
   board: { frame: '#1d2b27', wood: '#6a4d38', pin: '#b3201c' },
   focus: 900,

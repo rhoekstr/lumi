@@ -608,6 +608,8 @@ export default {
     links: [['Woodstock History Center', 'https://www.woodstockhistorycenter.org/middlebridgeexploration']]
   },
   sticker,
+  stickerSays:
+    'A sticker like the front of a covered bridge that says Woodstock, Vermont: lit wooden walls, and a star at the far end.',
   notices,
   board: { frame: '#e4dfd2', wood: '#26332c', pin: '#b3261d' },
   focus: 1110,

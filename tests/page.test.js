@@ -866,6 +866,26 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('a screen reader is told what only the eye would see: the sticker, which notices are true, and which places are not built yet', async () => {
+    const { page, faults, close } = await open(null, null, '?place=ilulissat');
+    const mute = await page.evaluate(async places => {
+      const all = await Promise.all(places.map(async id => [id, (await import(`./places/${id}.js`)).default.stickerSays]));
+      return all.filter(([, says]) => !/^A.* sticker .+\.$/.test(says)).map(([id]) => id);
+    }, PLACES);
+    assert.deepEqual(mute, [], 'every sticker has its words');
+    const told = await page.evaluate(() => {
+      const $ = id => document.getElementById(id), label = id => document.querySelector(`.pl[data-id=${id}]`).getAttribute('aria-label');
+      $('mailb').click(); const sticker = $('pic').getAttribute('aria-label'), one = $('pic').matches('[role=img]') && $('pic').firstElementChild.getAttribute('aria-hidden') === 'true'; $('s').close();
+      $('noticeb').click(); const slips = [...document.querySelectorAll('.slip')].every(s => s.querySelector('h3').textContent.startsWith(s.classList.contains('pinned') ? 'True: ' : 'For fun: ')), unseen = [...document.querySelectorAll('.unseen')].every(e => e.offsetWidth <= 1); $('board').close();
+      $('map').click();
+      return { sticker, one, slips, unseen, card: $('t').closest('[role=status]') !== null, here: [...document.querySelectorAll('.pl[aria-current]')].map(p => p.dataset.id), later: label('suzdal'), built: label('york') };
+    });
+    assert.match(told.sticker, /^A sticker .+ Ilulissat: .+\.$/);
+    assert.deepEqual({ ...told, sticker: 0 }, { sticker: 0, one: true, slips: true, unseen: true, card: true, here: ['ilulissat'], later: 'Suzdal, Russia. Not built yet', built: 'York, England' });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('the map takes you to another place, and marks where you built something', async () => {
     const { page, faults, close } = await open();
     const marks = () => page.evaluate(() => { document.getElementById('map').click(); return [...document.querySelectorAll('.pl')].filter(p => p.querySelector('.yours')).map(p => p.dataset.id); });

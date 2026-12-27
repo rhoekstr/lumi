@@ -765,6 +765,8 @@ export default {
     links: [['Photos of Xuexiang', 'https://commons.wikimedia.org/wiki/Category:Xuexiang']]
   },
   sticker,
+  stickerSays:
+    'A sticker like a red lantern that says Xuexiang, Heilongjiang, China: a yellow house under a thick cap of snow, with a red lantern beside it.',
   notices,
   board: { frame: '#2c4a3a', wood: '#5a4632', pin: '#c9962e' },
   focus: 820,

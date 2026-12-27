@@ -169,6 +169,17 @@ nav button:hover {
 .mark i {
   opacity: 0.85;
 }
+/* Said by a screen reader, and not drawn */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none; /* not copied along with a slip */
+}
 #hint {
   text-wrap: balance;
   position: fixed;

@@ -600,6 +600,8 @@ export default {
     ]
   },
   sticker,
+  stickerSays:
+    'A round sticker that says Inari, Finnish Lapland: a reindeer by a red cabin, with a lantern of snowballs and the northern lights.',
   notices,
   focus: 905,
   parts,

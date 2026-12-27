@@ -632,6 +632,7 @@ export default {
     links: [['UNESCO on the Ilulissat Icefjord', 'https://whc.unesco.org/en/list/1149']]
   },
   sticker,
+  stickerSays: 'A sticker like a window that says Ilulissat: an orange paper star, with an iceberg outside.',
   notices,
   board: { frame: '#8b7866', wood: '#5a4a3e', pin: '#e2621a' },
   focus: 960,

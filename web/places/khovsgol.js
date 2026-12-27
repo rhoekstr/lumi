@@ -697,6 +697,8 @@ export default {
     links: [['UNESCO on the Mongol ger', 'https://ich.unesco.org/en/RL/traditional-craftsmanship-of-the-mongol-ger-and-its-associated-customs-00872']] // prettier-ignore
   },
   sticker,
+  stickerSays:
+    'A sticker like a ger that says Khövsgöl, Mongolia: a white ger with an orange door by a frozen lake, under the Big Dipper.',
   notices,
   board: { frame: '#a9c3d2', wood: '#7a4f2a', pin: '#b3261d' },
   focus: 985,

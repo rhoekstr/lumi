@@ -41,7 +41,7 @@ Shadows, sky, far hills, ground, everything standing (far to near, with the wate
 
 ## What a place provides
 
-`id`, `name`, `focus` (what to keep in view on a narrow screen), `build`, `ground(x, z)`, `things`, `lamps`, `parts`, `layout(view)`, `backdrop`, `lights`, `mood`, `sky`, `events`, `picture` (a sentence for people who cannot see it), `about` (a few words and links for the About panel), `notices` (the slips on its notice board) and `sticker`.
+`id`, `name`, `focus` (what to keep in view on a narrow screen), `build`, `ground(x, z)`, `things`, `lamps`, `parts`, `layout(view)`, `backdrop`, `lights`, `mood`, `sky`, `events`, `picture` (a sentence for people who cannot see it), `stickerSays` (the same for the sticker), `about` (a few words and links for the About panel), `notices` (the slips on its notice board) and `sticker`.
 
 Three more are optional: `lanternAt`, where the first snow lantern stands in a place that has them; `board`, the colors of the notice board; and `water`, with its far edge, its near edge and its depth in the scene.
 
