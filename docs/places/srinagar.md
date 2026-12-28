@@ -9,6 +9,7 @@ Checked on December 27, 2026. Every linked page, book or photo was opened, some 
 - **Old Srinagar roofs were gardens.** Earth over birch bark, with tulips in spring. Tin came later.
 - **In winter the lattice windows were covered with paper.** So a lamp behind one is a soft, glowing sheet.
 - **A lantern on a shikara is our choice.** It is likely, but no source was found.
+- **Settled:** the bank about a hundred years ago, under a full moon. Where older advice below differs, on the houseboat's angle, the map, the notice board, the owl, the copper pot, the balcony or the stone wall, "What the scene shows" is what we did.
 - **Snow is likely, not certain.** In a weather model, about a third of the years had almost none on December 26.
 
 ## Which spot
@@ -131,7 +132,7 @@ Spare: shopkeepers here once wrote on birch bark and wrapped tea and sugar in it
 
 ## Name and place
 
-- **Card:** Kashmir. **Header:** Srinagar. **In text:** "Srinagar, in the Kashmir Valley". The valley is administered by India and the wider region is disputed ([Wikipedia](https://en.wikipedia.org/wiki/Kashmir_Valley)). Name no country, and draw no borders there. The line in `web/map/map.js` still names one, and changes when the place is drawn.
+- **Card:** Kashmir. **Header:** Srinagar. **In text:** "Srinagar, in the Kashmir Valley". The valley is administered by India and the wider region is disputed ([Wikipedia](https://en.wikipedia.org/wiki/Kashmir_Valley)). Name no country, and draw no borders there.
 - **Coordinates:** 34.09° N, 74.79° E for the city, 34.08° N, 74.83° E for the scene. About 1,585 m up.
 - **Spelling.** *Kangri* or *kanger*, *nov* or *nav sheen*: all are used. Pick one.
 
@@ -167,6 +168,41 @@ Spare: shopkeepers here once wrote on birch bark and wrapped tea and sugar in it
 7. The owl lands on a poplar and drops its snow.
 
 **Sticker.** The outline of a kangri: round wicker body, narrow neck, two arms meeting on top. Inside, a shikara with one lantern under white peaks. Papier mâché flowers around the rim. Night blue, snow white, walnut brown, ember orange, saffron, and a little leaf green. The name sits on the basket.
+
+## What the scene shows
+
+- **The boat.** The long side of a carved houseboat, with its porch at the right end so that it shows on a phone. A plank leads to the bank. Clear the snow from its roof and it rises a little, and its lamps with it. Behind it lies a doonga, whose windows go dark after a tap.
+- **The bank.** Two old houses with brick piers below, a braced frame above, papered windows and chilies hung to dry. Their roofs are earth, with last summer's stalks standing out of the snow. A mooring post with a lantern, an upturned boat, reeds, poplars, two chinars and a thin shelf of ice.
+- **Across the water.** A line of far boats, each of which goes dark after a tap, a dark hill with no name and nothing on it, and the white mountains. The boats and the far shore are doubled in the lake. A tap on the moon makes the snow shine for a while.
+- **Who passes.** A shikara, whose passenger waves after a tap. A grower's boat with turnips. Two mallards that tip up. A friend with an apple, who stops and shows the snow in it. Someone who comes up through the roof hatch and shovels, and lets the snow fall by the door. A neighbor with a lantern. A shooting star.
+- **Changed on purpose.** The old houses stood on the river and the canals, so they are brought here, and they are smaller than the real ones. The mountains are nearer. The lanterns on the boats, the post and in people's hands, the boards and the lamp by the door are ours. No kangri is drawn on anyone, since it would be hidden under the gown. No people are shown praying, and there is no shrine, flag or soldier.
+
+## About text
+
+The lake, the valley, the cedar and the doonga come from "In short" and "Boats". The text says that the houses were brought here. The link goes to photos of the lake on Wikimedia Commons.
+
+## Notices
+
+The slips pinned with a round pin are true. Their sources are in the sections named here:
+
+| Slip | Where it comes from |
+| --- | --- |
+| First snow! | "Eight true notice slips", 1 |
+| Please clear the roof | "Eight true notice slips", 4 |
+| Forty days | "Eight true notice slips", 2 |
+| Market at five | "Eight true notice slips", 5 |
+| Tea is pink, and salty | "Eight true notice slips", 6 |
+| There are tulips under this snow | "Eight true notice slips", 3 |
+| A stove to carry | "Light at night", under the table |
+| A garden that moves | "Eight true notice slips", 7 |
+| A word for tonight | "Winter customs", the last line |
+| It used to be deeper | "Eight true notice slips", 8 |
+
+The taped slips are only for fun: the lost paddle, the snowball rules, and the note to the ducks.
+
+## The sticker
+
+A kangri: a wicker basket with a clay rim, painted with flowers, and a tall handle. Under the handle are a shikara with a lantern, a full moon and white mountains. It says Srinagar and Kashmir, in the open font Marcellus.
 
 ## Not settled
 

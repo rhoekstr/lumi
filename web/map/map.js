@@ -147,7 +147,7 @@ export const P = [
     'Gas lamps along the river',
     'Guests in long coats, and a raccoon dog'
   ],
-  ['srinagar', 'Srinagar', 'Kashmir, India', 74.8, 34.1, 806, 300, 'Lamps on the houseboats', 'A shikara sliding past'],
+  ['srinagar', 'Srinagar', 'Kashmir', 74.8, 34.1, 786, 292, 'Lamps on the houseboats', 'A shikara, and a friend with an apple'],
   ['namche', 'Namche Bazaar', 'Nepal', 86.7, 27.8, 862, 352, 'A bowl of lit windows', 'A zopkyok with a bell, on its way home'],
   [
     'ilulissat',

@@ -93,7 +93,8 @@ function town() {
   }
   s.fill(path('M0 334Q300 322 620 330Q800 316 940 312Q1300 304 1640 314Q1780 322 2080 330V420H0Z'), '#a3b1da', -960, 0, 0.6); // prettier-ignore
   for (let i = 0; i < 60; i++) s.wash(oval(R(0, 2080), R(338, 400), R(30, 90), R(3, 8), R(-0.1, 0.1)), i % 2 ? 'rgba(76,92,156,.16)' : 'rgba(226,234,255,.16)'); // prettier-ignore
-  // each building says where its windows are and how far it stands `over` them, and their light is drawn on a sheet of its own
+  // each building says where its windows are and how far it stands `over` them, and their light is drawn on a sheet of its
+  // own
   const lit = (x, y, w, h, over, panes) => {
     const glow = new Sheet(w, h, { ss: 1.2 });
     for (const [a, b, c, d] of panes) {
@@ -368,12 +369,12 @@ function buildParts() {
 class Boot extends Actor {
   constructor() {
     super({ sheet: new Sheet(100, 80, { ss: 2, live: 1 }), x: 0, z: 0, py: 0.7, hitW: 34, hitH: 34, tone: 1, sink: 0 });
-    this.gone = 1;
     this.toe = 0; // which way it points, as an angle
   }
   toss() {
     const { x, z } = gate;
-    Object.assign(this, { gone: 0, shadow: true, t: 0, from: [x, z], to: [x + rnd(-20, 150), rnd(-220, -170)], high: 150, long: 1.5, end: rnd(0, 6.28), rest: 0 }); // prettier-ignore
+    if (!things.includes(this)) things.push(this); // it is only in the scene until it is gone again
+    Object.assign(this, { t: 0, from: [x, z], to: [x + rnd(-20, 150), rnd(-220, -170)], high: 150, long: 1.5, end: rnd(0, 6.28), rest: 0 }); // prettier-ignore
     return { step: () => this.t < this.long };
   }
   touch() {
@@ -382,14 +383,7 @@ class Boot extends Actor {
   onhit() {
     this.touch();
   }
-  solidAt(x, y) {
-    return !this.gone && super.solidAt(x, y);
-  }
-  trickNear(x, y, least) {
-    return !this.gone && super.trickNear(x, y, least);
-  }
   tick(dt) {
-    if (this.gone) return;
     const flying = this.t < this.long;
     this.t += dt;
     const q = Math.min(1, this.t / this.long);
@@ -406,23 +400,20 @@ class Boot extends Actor {
     // after a while the snow has it, or its owner does
     this.rest += dt;
     this.sink = 40 * ease(Math.max(0, this.rest - 40) / 4);
-    if (this.rest > 44) Object.assign(this, { gone: 1, shadow: false });
+    if (this.rest > 44) things.splice(things.indexOf(this), 1);
   }
   paint() {
     const s = this.sheet,
       [c, n] = [Math.cos(this.toe), Math.sin(this.toe)],
       low = mix(1, 0.5, this.flat), // seen from above, once it lies on the snow
-      side = Math.cos(this.end) < 0 ? -low : low; // it never comes to rest with its sole up
+      over = Math.cos(this.end) < 0 ? -1 : 1; // it never comes to rest with its sole up
     s.clear();
-    s.through([c, n * low, -n * Math.sign(side), c * side, 50, 48], () => {
+    s.through([c, n * low, -n * over, c * low * over, 50, 48], () => {
       s.fill(path('M-24 -30Q-14 -34 0 -31L1 -4Q18 -4 27 5Q32 14 24 20H-18Q-28 19 -26 6Z'), '#9b8d82', 2, 0, 0.4);
       s.fill(oval(-12, -31, 11.5, 3.6), '#3a302e', 3, 0, 0.2);
       s.ink(path('M-25 0Q-12 6 1 -4'), 1.6, 'rgba(40,30,30,.35)');
       s.fill(path('M-26 10Q0 14 29 9Q32 16 24 21H-18Q-27 20 -26 10Z'), '#2c2a30', 3, 0, 0.35); // a rubber galosh
     });
-  }
-  draw() {
-    if (!this.gone) super.draw();
   }
 }
 
@@ -594,7 +585,7 @@ function build() {
   gateLamp = new Lamp({ ...hang, k: 0.62, z: gate.z + 14, cast: 0, color: [1.1, 0.6, 0.23], at: () => [gate.x + 52 * gate.k, 118 * gate.k] }); // prettier-ignore
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.15, 0.64, 0.25] })), postLamp, gateLamp]; // prettier-ignore
   boot = new Boot();
-  things.push(...houses, boot);
+  things.push(...houses);
   feet = [
     [post, 0],
     [mail, 0],
@@ -692,7 +683,7 @@ export default {
   mood(m, t, dt) {
     for (const h of houses) h.tick(dt);
     relight(dt, windows.map(q => [q, 2.2])); // prettier-ignore
-    boot.tick(dt);
+    if (things.includes(boot)) boot.tick(dt);
     m.aurora = 0;
     m.aur = [0, 0, 0];
     m.amb = [0.03, 0.037, 0.074];

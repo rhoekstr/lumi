@@ -29,7 +29,8 @@ const BUILT = [
   'imlil',
   'semonkong',
   'namche',
-  'suzdal'
+  'suzdal',
+  'srinagar'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),

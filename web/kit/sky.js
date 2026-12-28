@@ -63,6 +63,10 @@ export function northernLights(strength = 1) {
     swells: { odds: 1.6, start: () => ((swell = 1), { step: t => t < 14 }) }
   };
 }
+// Something rises, stays a while and fades again, over `long` seconds. `set` is told how far it is, from 0 to 1
+export const comeAndGo = (long, set, power = 0.7) => ({
+  step: t => (set(Math.sin(clamp(t / long, 0, 1) * Math.PI) ** power), t < long)
+});
 // A soft round patch on one layer of a sheet. It fades from the middle out through the strengths given
 function blot(layer, x, y, r, rgb, ...strengths) {
   const g = layer.createRadialGradient(x, y, 0, x, y, r);
@@ -119,7 +123,7 @@ export function cloudBank(R) {
   }
   let up = 0; // from 0 to 1
   return {
-    drift: () => ({ step: t => ((up = Math.sin(clamp(t / 20, 0, 1) * Math.PI) ** 0.6), t < 20) }),
+    drift: () => comeAndGo(20, n => (up = n), 0.6),
     draw(x, y) {
       if (up > 0.01) draw(s, x - 60 * (1 - up), y - 60 * up, { py: 1, sz: -4000, al: up, k: 1.15, fog: 0.05, em: 0.5 });
     }

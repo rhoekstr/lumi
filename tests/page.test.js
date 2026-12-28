@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal', 'srinagar'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -1092,11 +1092,13 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(fingers);
     const did = await page.evaluate(async () => {
       const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
-      const gate = find(parts.gate), boot = Lumi.things().find(t => 'toe' in t);
-      out.first = boot.gone;
+      const gate = find(parts.gate), findBoot = () => Lumi.things().find(t => 'toe' in t);
+      out.first = !findBoot();
       tap(gate.x, gate.y - 60 * gate.k);
-      wait(20); out.flies = boot.up > 20;
-      wait(80); out.lands = !boot.gone && boot.up < 6 && boot.z > gate.z + 60;
+      wait(20);
+      const boot = findBoot();
+      out.flies = boot.up > 20;
+      wait(80); out.lands = !!findBoot() && boot.up < 6 && boot.z > gate.z + 60;
       const toe = boot.toe;
       tap(boot.x, boot.y - boot.up - 4);
       wait(60); out.turns = Math.abs(boot.toe - toe) > 0.5;
@@ -1109,11 +1111,46 @@ describe('the page', { concurrency: 4 }, () => {
       const trip = visitors.acts.at(-1), [me] = trip.things();
       wait(120);
       const x = me.x; me.touch(); wait(20); out.goes = Math.abs(me.x - x) > 20;
-      wait(1500); out.leaves = !visitors.acts.includes(trip); out.gone = boot.gone; out.back = panes();
+      wait(1500); out.leaves = !visitors.acts.includes(trip); out.gone = !findBoot(); out.back = panes();
       out.dropped = Lumi.balls().length - before;
       return out;
     });
-    assert.deepEqual(did, { first: 1, flies: true, lands: true, turns: true, dark: 1, high: 2, goes: true, leaves: true, gone: 1, back: 0, dropped: 0 });
+    assert.deepEqual(did, { first: true, flies: true, lands: true, turns: true, dark: 1, high: 2, goes: true, leaves: true, gone: true, back: 0, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Srinagar the houseboat rises when its roof is cleared, boats go dark, the moon brightens the snow, and the visitors go on when they are touched', async () => {
+    const { page, faults, close } = await open(null, null, '?place=srinagar', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, scene = Lumi.scene(), { parts } = scene, before = Lumi.balls().length;
+      const boat = Lumi.things().find(t => 'load' in t), doonga = Lumi.things().find(t => t.sheet === parts.doonga);
+      const lamp = scene.lamps.at(-1), [up, hung] = [boat.up, lamp.at()[1]];
+      for (let u = 0; u < 780; u += 25) for (const v of [112, 120, 128, 136, 144, 152]) boat.carve(boat.wx(u), boat.y - v * boat.k, 26);
+      wait(180); out.rises = boat.up - up > 5; out.lamps = lamp.at()[1] - hung > 5;
+      tap(1086, 478); wait(30); out.doonga = doonga.lit < 0.05;
+      const old = Lumi.things().find(t => t.w === 244), out0 = () => scene.lamps.filter(l => l.lit < 0.5).length;
+      tap(old.wx(153), old.y - 45 * old.k); wait(20); out.door = [out0(), visitors.acts.some(a => a.n === 'star')];
+      tap(1150, 572); wait(20); out.shore = visitors.acts.some(a => a.n === 'star');
+      const near = parts.row.find(q => q.x > 960);
+      tap(near.x + 20, near.y + 4); wait(30); out.far = parts.row.filter(q => q.lit < 0.05).length;
+      const shine = () => { const m = {}; scene.mood(m, 0, 0); return m.moon[2]; }, dim = shine();
+      tap(1370, 144); wait(180); out.moon = shine() > dim * 1.5;
+      for (const name of ['shikara', 'grower', 'ducks', 'friend']) {
+        Lumi.fire(name);
+        const trip = visitors.acts.at(-1), [me] = trip.things();
+        wait(90); const x = me.x; tap(x, me.y - 20 * me.k); wait(60);
+        me.touch(); wait(20); out[name] = Math.abs(me.x - x) > 1;
+        const gone = () => !visitors.acts.includes(trip);
+        for (let i = 0; i < 60 && !gone(); i++) wait(60);
+        out[name] &&= gone();
+      }
+      out.dark = parts.row.filter(q => q.lit < 0.05).length;
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { rises: true, lamps: true, doonga: true, door: [0, false], shore: false, far: 1, moon: true, shikara: true, grower: true, ducks: true, friend: true, dark: 0, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

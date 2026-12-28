@@ -492,7 +492,7 @@ export default {
   picture:
     'A village at night on the terraces of a snowy bowl, with hundreds of small lit windows below a stone wall, and a huge pale mountain across the valley.',
   about: {
-    text: 'Namche Bazaar is a village of the Sherpa people, about 3,440 meters up in the Khumbu, in the mountains of Nepal. Its houses stand on terraces around a bowl in the mountainside, and Kongde Ri fills the sky across the valley. The real village has a stupa and many prayer flags. They are holy, so we left them out of a snowball game. Snow this deep is rare. To see more of it, start here:', // prettier-ignore
+    text: 'Namche Bazaar is a village of the Sherpa people, about 3,440 meters up in the Khumbu, in the mountains of Nepal. Its houses stand on terraces around a bowl in the mountainside, and Kongde Ri fills the sky across the valley. The real village has a stupa and many prayer flags. They are holy, so we left them out of a snowball game. Snow this deep is rare. Look closer:', // prettier-ignore
     links: [['Photos of Namche Bazaar', 'https://commons.wikimedia.org/wiki/Category:Namche_Bazaar']]
   },
   sticker,

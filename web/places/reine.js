@@ -14,7 +14,7 @@ import { House, boarded, longWall, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
-import { drawStar, northernLights, shootingStar } from '../kit/sky.js';
+import { comeAndGo, drawStar, northernLights, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
 import { cap } from '../kit/solid.js';
 import { snowman } from '../kit/snowman.js';
@@ -402,7 +402,7 @@ const otter = () =>
 // A gust ruffles the inlet and blows dry snow off the cabin roof
 const gust = () => ruffle(0.6, () => puff(cabin.wx(rnd(20, 330)), 190 * cabin.k, cabin.z, 5, 70, 7, 120));
 // The clouds part, and the moon lights the whole face of the mountain
-const moon = () => ({ step: t => ((moonlight = Math.sin(clamp(t / 16, 0, 1) * Math.PI) ** 0.7), t < 16) });
+const moon = () => comeAndGo(16, n => (moonlight = n));
 
 /* ---------- The sticker, a luggage label in the shape of a cabin's end, on poles ---------- */
 const sticker = () => {

@@ -38,9 +38,9 @@ function under(x, y) {
   const z = zAt(y);
   if (z > -600) return { ground: clamp(z, Z0, zMax()) };
   const { water } = world.scene;
-  // a ring only where the water shows, not behind a rock or a boat. What stands beyond -900 is the far shore
-  if (water && y > water.y && !world.things.some(t => t.z > -900 && t.solidAt && t.solidAt(x, y)))
-    return { trick: () => ring(x, y) };
+  // a ring only where the water shows, and nothing on a rock, a boat or the bank. What stands beyond -900 is far away
+  if (water && y > water.y)
+    return world.things.some(t => t.z > -900 && t.solidAt && t.solidAt(x, y)) ? {} : { trick: () => ring(x, y) };
   const sky = world.scene.sky && world.scene.sky(x, y);
   return sky ? { sky, trick: () => fire(sky, { x, y }) } : {};
 }

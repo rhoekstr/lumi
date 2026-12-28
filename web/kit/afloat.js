@@ -9,17 +9,19 @@ export const afloat = (thing, y) =>
   Object.assign(thing, { afloat: 1, up: groundY(thing.z) - y, sink: 0, clip: 0, fog: 0, shadow: false });
 
 // A boat crosses from one side to the other. Its wake breaks up every light in the water, and slowly they come back
-// together. No snowball reaches it
+// together. Without a `touch`, nothing reaches it
 //   paint(time)   draws it on the sheet, facing right
 //   y             how far down the stage its foot is
 //   wake          every so many seconds, a ring this far behind its middle, and this big
-export function sail({ sheet, paint, y, k, speed, wake: [every, behind, size], ...how }) {
+//   touch         what a tap does, with `hitW` and `hitH` for how large it is to a finger
+//   tick(dt)      moves on whatever `paint` needs to know
+export function sail({ sheet, paint, y, k, speed, wake: [every, behind, size], tick, ...how }) {
   const dir = Math.random() < 0.5 ? 1 : -1,
     v = world.view,
     away = (sheet.w * k) / 2 + 20,
     me = new Actor({ sheet, z: world.scene.water.z + 0.2, k, x: dir > 0 ? v.x - away : v.x + v.w + away, flip: dir < 0 ? 1 : 0, tone: 0.9 }); // prettier-ignore
   Object.assign(afloat(me, y), how);
-  me.solidAt = me.snowAt = () => false;
+  if (!me.touch) me.solidAt = () => false;
   me.paint = t => {
     sheet.clear();
     paint(t);
@@ -27,6 +29,7 @@ export function sail({ sheet, paint, y, k, speed, wake: [every, behind, size], .
   let last = 0;
   return {
     step(t, dt) {
+      tick?.(dt);
       me.x += dir * speed * dt;
       me.up = groundY(me.z) - y + Math.sin(t * 2) * 1.2;
       me.rot = Math.sin(t * 1.45) * 0.013;
