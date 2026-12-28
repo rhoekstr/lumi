@@ -31,7 +31,8 @@ const BUILT = [
   'namche',
   'suzdal',
   'srinagar',
-  'capeevans'
+  'capeevans',
+  'naseby'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),

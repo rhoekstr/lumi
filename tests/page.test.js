@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal', 'srinagar', 'capeevans'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal', 'srinagar', 'capeevans', 'naseby'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -1155,6 +1155,58 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { unlit: 0, flare: true, small: true, once: 1, waits: true, home: true, spent: 0, pony: [true, true], dog: true, window: true, cups: true, box: true, steam: true, gust: true, party: [false, true], lookers: [false, true], dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Naseby a stone stops in the snow, reaches the rings once the lane is swept, and slides home, and the clock, the lamp and the works answer a tap', async () => {
+    const { page, faults, close } = await open(null, null, '?place=naseby', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), { groundY } = await import('./engine/stage.js'), { surf } = await import('./engine/snowfield.js'), out = {}, scene = Lumi.scene(), { parts } = scene, before = Lumi.balls().length;
+      const find = sheet => Lumi.things().find(t => t.sheet === sheet), on = name => visitors.acts.find(a => a.n === name);
+      const stone = find(parts.stone), { rink, home } = stone, lamp = find(parts.lamp), watch = Lumi.things().find(t => t.w === 100), works = Lumi.things().find(t => t.w === 156);
+      const send = () => { tap(stone.x, stone.y - 20); for (let i = 0; i < 40 && !stone.wait; i++) wait(10); return stone.z; };
+      out.short = send() > rink.tee + 120 && stone.z < home.z - 60;
+      wait(500); out.back = stone.z === home.z;
+      // a drag that starts on the stone itself sweeps as well
+      const deep = () => surf(stone.x, -180), was = deep(); // farther than the stone got
+      press(stone.x, stone.y - 20); wait(2);
+      for (let z = 180; z >= -240; z -= 60) { slide(stone.x, groundY(z)); wait(1); }
+      lift(stone.x, groundY(-240)); wait(2);
+      out.over = was - deep() > 5;
+      // four drags up the ice, as a finger would make them
+      for (const u of [-0.75, -0.25, 0.25, 0.75]) {
+        const at = z => [rink.x + u * rink.half(z), groundY(z)];
+        press(...at(180)); wait(2);
+        for (let z = 180; z > -300; z -= 60) { slide(...at(z)); wait(1); }
+        lift(...at(-300)); wait(2);
+      }
+      out.gathered = Lumi.balls().length - before;
+      out.rings = Math.abs(send() - rink.tee) < 58; wait(4);
+      const pair = on('curlers')?.things()[0], v = Lumi.view(); // they come by, and stand and wave where they can be seen
+      for (let i = 0, x; pair && i < 600 && x !== pair.x; i++) { x = pair.x; wait(3); }
+      out.told = pair?.x > v.x + 100 && pair.x < v.x + v.w - 100;
+      tap(watch.wx(50), watch.y - 148 * watch.k); wait(5); out.clock = watch.striking > 0;
+      tap(lamp.x, lamp.y - 206 * lamp.k); wait(30); out.lamp = lamp.lit < 0.05;
+      let opened = 0; Lumi.onnotices = () => opened++;
+      tap(works.wx(28), works.y - 60 * works.k); wait(5); out.works = opened;
+      for (const name of ['curlers', 'lamplighter', 'boxed', 'car']) {
+        if (name === 'lamplighter' && lamp.lit > 0.5) { tap(lamp.x, lamp.y - 206 * lamp.k); wait(30); } // it had come back by itself
+        Lumi.fire(name);
+        const trip = on(name), [me] = trip.things(), gone = () => !visitors.acts.includes(trip);
+        wait(60);
+        if (name === 'lamplighter') out.early = lamp.lit > 0.05; // he is still on his way to it
+        me.touch(); wait(20);
+        const x = me.x; wait(10); out[name] = Math.abs(me.x - x) > 1; // the lamplighter and the car hurry on, and the others stand and wave
+        for (let i = 0; i < 60 && !gone(); i++) wait(60);
+        out[name] = [out[name], gone()];
+      }
+      out.relit = lamp.lit > 0.9;
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { short: true, back: true, over: true, gathered: 0, rings: true, told: true, clock: true, lamp: true, works: 1, curlers: [false, true], early: false, lamplighter: [true, true], boxed: [false, true], car: [true, true], relit: true, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

@@ -26,6 +26,7 @@ export class Actor extends Thing {
 }
 // Someone walking to the right, with their feet at (70, 140). With `look.oneArm` they have no arm on this side, and the
 // place draws it. With `look.hood` the hood of the coat is up, in place of a hat.
+// With `look.hair`, a color, their head is bare.
 // `look.skin` is for a darker face than the usual one
 export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
   const st = Math.sin(t * 7),
@@ -79,7 +80,8 @@ export function person(s, t, look, carry = (x, y) => lantern(s, x, y, 0.5, 6)) {
     // up, and pointed at the back
     s.fill(path(`M50 ${64 + y}Q46 ${40 + y} 52 ${27 + y}Q51 ${20 + y} 47 ${15 + y}Q70 ${12 + y} 82 ${33 + y}Q71 ${29 + y} 68 ${40 + y}Q67 ${52 + y} 76 ${62 + y}Q62 ${70 + y} 50 ${64 + y}Z`), look.coat, 5, 0, 0.25); // prettier-ignore
     s.ink(path(`M82 ${33 + y}Q71 ${29 + y} 68 ${40 + y}Q67 ${52 + y} 76 ${62 + y}`), 2.2, 'rgba(0,0,0,.3)');
-  } else {
+  } else if (look.hair) s.fill(path(`M56 ${42 + y}Q53 ${26 + y} 68 ${26 + y}Q79 ${26 + y} 80 ${33 + y}Q70 ${31 + y} 64 ${34 + y}Q63 ${40 + y} 56 ${42 + y}Z`), look.hair, 4, 0, 0.3); // prettier-ignore
+  else {
     s.fill(path(`M54 ${36 + y}C54 ${18 + y} 80 ${16 + y} 82 ${35 + y}Q68 ${30 + y} 54 ${36 + y}Z`), look.hat, 4, 0, 0.4);
     s.ink(path(`M54 ${35 + y}Q68 ${29 + y} 82 ${34 + y}`), 5, 'rgba(0,0,0,.22)');
   }

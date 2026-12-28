@@ -1,6 +1,6 @@
 // The hut at Cape Evans in Antarctica, on Midwinter night of 1911. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, calm, clamp, ease, groundY, mix, rnd, scaleAt } from '../engine/stage.js';
+import { SNOW, calm, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.js';
 import { standIn, Thing } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { footprint, puff, surf } from '../engine/snowfield.js';
@@ -17,7 +17,7 @@ import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMa
 import { comeAndGo, drawStar, milkyWay, northernLights, shootingStar } from '../kit/sky.js';
 import { Sleeper } from '../kit/sleeper.js';
 import { block, cap } from '../kit/solid.js';
-import { meltAway } from '../kit/shore.js';
+import { brow, meltAway, standBrow } from '../kit/shore.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import notices from './capeevans-notices.js';
@@ -187,7 +187,7 @@ class Stable extends Thing {
   constructor(o) {
     super({ sheet: new Sheet(530, 250, { ss: 1.6, snow: 1 }), px: 500 / 530, py: 236 / 250, sink: 9, fog: 0.45, flat: 1, block: 1, door: 40, ajar: 0, look: 0, ...o }); // prettier-ignore
     this.hatch = new Sheet(110, 104, { ss: 1.8, live: 1 });
-    this.touch = () => (this.look = this.look > 0.6 ? 0.6 : 7.6);
+    this.touch = () => (this.look = this.look > 0.6 ? Math.min(0.6, 7.6 - this.look) : 7.6 - this.look);
     this.build();
   }
   get ends() {
@@ -332,17 +332,7 @@ function buildParts() {
     s.fill(path('M16 26Q20 10 30 12T44 26Q30 32 16 26Z'), '#b8a27a', 5, 0, 0.5);
     for (const [x, r] of [[20, 9], [40, 10], [30, 8]]) s.fill(oval(x, 114, r, 6), '#343850', 6, 0, 0.4);
   }
-  {
-    // the last low rise of snow before the ice, uneven along its top, which hides where the two meet
-    const s = (parts.edge = new Sheet(2080, 100, { ss: 1.1 }));
-    let line = 'M0 98V16';
-    for (let x = 0; x < 2080; ) {
-      const w = R(60, 230);
-      line += `Q${x + w / 2} ${R(0, 18)} ${(x += w)} ${R(13, 22)}`;
-    }
-    s.fill(path(line + 'V98Z'), SNOW, 6, 0, 0.9);
-    meltAway(s, 22, 92);
-  }
+  parts.brow = brow(R);
   {
     // dry snow in the wind, low over the ice
     const s = (parts.blown = new Sheet(1500, 70, { ss: 0.7 }));
@@ -469,7 +459,7 @@ function build() {
   buildHouses();
   buildParts();
   const O = standIn(things);
-  O(parts.edge, 960, -719, { k: 1, sink: 10, fog: 0.1, shadow: false, clip: 0 });
+  standBrow(O, parts.brow);
   // `spin` is how fast its wind cups turn, and `told` how long its thermometer box stays open, in seconds
   hill = O(parts.hill, 0, -440, { sink: 16, solid: 1, fog: 0.35, spin: 0, told: 0 });
   hill.spots = [

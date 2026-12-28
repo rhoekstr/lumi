@@ -204,6 +204,17 @@ export const P = [
     540,
     'A whole town of lights, doubled in the bay',
     'A whole house on sledges, and a night heron'
+  ],
+  [
+    'naseby',
+    'Naseby',
+    'Aotearoa New Zealand',
+    170.15,
+    -45.02,
+    1132,
+    426,
+    'One kerosene lamp, and a pointed window across the ice',
+    'Curlers with brooms on their shoulders, and a lamplighter'
   ]
 ];
 const X = l => ((l + 170) / 360) * 1200,
@@ -230,6 +241,11 @@ const glow = (x, y, r = 9, c = '#ffb347') =>
 const lamp = (x, y, h) =>
   `<path d="M${x} ${y}v-${h}" stroke="#14151b" stroke-width="1.8"/>${glow(x, y - h - 2, 10)}<path d="M${x - 3} ${y - h - 5}h6l-1 6h-4z" fill="#ffd98a" stroke="#14151b" stroke-width=".9"/>`;
 const PIC = {
+  naseby:
+    mt('M-30 -2Q-14 -10 0 -6T30 -9V12H-30z', '#a9b8dc') +
+    `<path d="M-24 14V-1h3v-3h4l4 -5l4 5h4v3h3v15z" fill="#b9b096"/>${win(-21, 4)}${win(-9, 4)}<path d="M-15 14V5h4v9z" fill="#3c3a44"/><path d="M-8 31L4 8H13L30 31z" fill="#22335a"/>` +
+    `<path d="M4 25q0 -5 5 -5h8q5 0 5 5t-5 5h-8q-5 0 -5 -5z" fill="#9aa0b2"/><path d="M13 20v-4h6" fill="none" stroke="#d8a748" stroke-width="2.200" stroke-linecap="round"/>` +
+    lamp(22, 13, 16),
   capeevans:
     `<path d="M-30 -8Q-14 -20 2 -13T30 -18V-26Q12 -22 0 -25T-30 -20z" fill="#5fc79a" opacity=".6"/>` +
     mt('M-30 6Q-12 0 -2 -11Q2 -14 6 -11Q14 -3 30 2V12H-30z') +

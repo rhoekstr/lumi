@@ -13,6 +13,22 @@ Checked on December 27, 2026. Nobody has been contacted.
 - **Snow is likely, not certain.** In a weather model, 9 of 45 years had under 1 cm on July 5. But on July 8, 1908 there were four feet of it.
 - **Paint colors before 1947 are unknown.** Every old photo is black and white.
 
+## What the scene shows
+
+The rest of this page is the research. Where it differs from this section, this section is what we drew.
+
+- **The street** has the hotel with its low wing, the watchmaker's and the printing works on the left, in their true order, and the reading room and the ice on the right. On a phone the hotel stands behind the shops, to fit.
+- **The ice is brought down** from the dam above the town, and is much shorter than a real rink. The rings are only scratched, with no colors.
+- **You sweep the lane.** A stone slides as far as the ice is clear, and stops in the snow. It comes back by itself after a while, which is ours.
+- **The lamp has one post** where the town had several. Turned down, it keeps a small blue bead of flame.
+- **The newspaper office** says only "Printing works", and has no name on its front. See "Care". Its window opens the notice board.
+- **The clock** shows the time where you are, and strikes when you tap it.
+- **The hotel** has gabled roofs, where the real one has a hipped roof. It has no name.
+- **Roofs and hills** carry more snow than a usual July 5. The model is July 1908.
+- **Clothing and the color of the car are our guess.** So are the mailbox and the hurricane lantern beside the ice.
+- **Left out:** the mud-brick shop, the sheepdog and the cart.
+- **The notice board has thirteen slips:** ten true and three made up.
+
 ## Which spot
 
 | Place | For | Against |
@@ -217,3 +233,22 @@ Spares: **Keep it dark.** In 2025 Naseby became the first town in New Zealand na
 - The first game: reported in July 1878 ([AA](https://aa.co.nz/travel/editorial/central-otago-good-curling-to-ye)) [read]. The 1907 article gives August 6, 1881, for the first match between two clubs. Both can be true.
 - The Curling Association says the big match has been at Oturehua since 1932, except in 2015. The papers and photos put it at Naseby in 1935 and 1937. **Trust the photos.**
 - Papers Past, Te Ara and New Zealand Geographic refused to open. Newspaper text came through the DigitalNZ service instead. No snowy night photo of the town was found.
+
+## Notices
+
+The slips pinned with a round pin are true. Their sources are in the section "Ten true notice slips", under the numbers given here:
+
+| Slip | Number |
+| --- | --- |
+| Sweep! | 1 |
+| Music on the ice | 2 |
+| Coffee is up | 3 |
+| The smallest shop | 4 |
+| Just enough | 5 |
+| Mind your heads | 6 |
+| Scots, please | 7. The slip says who wrote it |
+| The plain below | 8 |
+| Watch for Puaka | 9 |
+| Fancy goods, always on hand | 10 |
+
+The taped ones are made up: Lost, To whoever swept my path, and The watchmaker’s clock is right.

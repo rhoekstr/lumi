@@ -320,8 +320,9 @@ export function step(dt) {
       b.vy = mix(b.vy, (b.y - oy) / dt, 0.3);
       if (m > 0.15 && b.y < G + 5) {
         roll(b, dx, dz);
-        const w = (Math.min(m, 50) / s) * clamp((1500 - m / dt / s) / 900, 0, 1); // only slow rolling gathers snow
-        if (b.r < 82)
+        const swept = world.scene.sweep?.(b.x, b.z), // there a ball clears the snow, digs no deeper and does not grow
+          w = (Math.min(m, 50) / s) * clamp((1500 - m / dt / s) / 900, 0, 1); // only slow rolling gathers snow
+        if (b.r < 82 && !swept)
           b.r +=
             w *
             (b.r < 36 ? 0.046 : 0.027) *
@@ -329,7 +330,7 @@ export function step(dt) {
             h0[clamp(((b.z - Z0) / CZ) | 0, 0, NZ - 1) * NX + clamp((b.x / CX) | 0, 0, NX - 1)] - 22
               ? 1
               : 0.15);
-        dent(b.x, b.z, R * 0.8, Math.min(5, m * 0.12 + 0.3), 0.35, 9 + R * 0.22);
+        if (!swept) dent(b.x, b.z, R * 0.8, Math.min(5, m * 0.12 + 0.3), 0.35, 9 + R * 0.22);
         if (Math.random() < m * 0.03) puff(b.x - dx, b.y - R * 0.7, b.z, 1, 60);
       }
       continue;

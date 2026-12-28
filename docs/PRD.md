@@ -11,11 +11,11 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 ## What is decided
 
 - **Free web page.** No server, no account, no tracking. It runs in the browser on phones, tablets and computers.
-- **21 real places,** each a still picture. You do not move around inside it.
+- **22 real places,** each a still picture. You do not move around inside it.
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
-- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar and Cape Evans came the same day, which makes twenty-one.
+- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar, Cape Evans and Naseby came the same day, which makes twenty-two.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
@@ -206,6 +206,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Ginzan Onsen, Japan | Gas lamps along the river, and rows of paper windows | Guests in long lent coats, one under an umbrella, someone clearing the path, a raccoon dog |
 | Srinagar, Kashmir | Lamps on houseboats, papered windows, a full moon | A shikara, a grower's boat, ducks, a friend with an apple, and someone clearing a roof |
 | Cape Evans, Antarctica | A hut window and lanterns, the southern lights, and a flare on a hill | Someone on ski who answers the flare, four people with a tree and its candles, a pony on a halter, two sledge dogs asleep |
+| Naseby, New Zealand | A kerosene street lamp, a pointed window and a small clock, by a lane of dark ice | Two curlers who lift their bonnets, a lamplighter with a ladder, a child in a box on the ice, an early car, a little owl, a cat |
 | Namche Bazaar, Nepal | A bowl of electric windows, and bulbs under tin shades | A zopkyok with a bell, a neighbor with a head torch, and a dog asleep in the snow |
 | Ilulissat, Greenland | Orange paper stars in windows, northern lights | A raven, a small boat between the icebergs, an arctic fox |
 | Québec City, Canada | Golden hoops of lights over a toboggan slide, and globe lamps | A toboggan, people with hot drinks, an owl |

@@ -37,3 +37,16 @@ export function stones(R) {
   meltAway(s, 56, 74);
   return s;
 }
+// The last low rise of snow before what lies far off, uneven along its top. It hides where the two meet
+export function brow(R) {
+  const s = new Sheet(2080, 100, { ss: 1.1 });
+  let line = 'M0 98V16';
+  for (let x = 0; x < 2080; ) {
+    const w = R(60, 230);
+    line += `Q${x + w / 2} ${R(0, 18)} ${(x += w)} ${R(13, 22)}`;
+  }
+  s.fill(path(line + 'V98Z'), SNOW, 6, 0, 0.9);
+  meltAway(s, 22, 92);
+  return s;
+}
+export const standBrow = (O, sheet) => O(sheet, 960, -719, { k: 1, sink: 10, fog: 0.1, shadow: false, clip: 0 });
