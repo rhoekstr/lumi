@@ -200,6 +200,8 @@ export const standIn = things => (sheet, x, z, o) => {
   things.push(t);
   return t;
 };
+// Stands something there that is only to be looked at, and drawn its own way: no shadow, and nothing to touch or to hit
+export const scenery = (O, sheet, z, draw) => O(sheet, 0, z, { shadow: false, missed: 1, hollow: () => true, draw });
 
 // What flies up from a light as it goes out
 export function sparks(x, y, z) {

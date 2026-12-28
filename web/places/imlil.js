@@ -2,7 +2,7 @@
 // place lives here.
 import { Sheet, box, oval, path } from '../engine/sheet.js';
 import { SNOW, scaleAt } from '../engine/stage.js';
-import { standIn } from '../engine/things.js';
+import { scenery, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
 import { cat } from '../kit/cat.js';
@@ -282,14 +282,11 @@ function build() {
     oven
   ];
   post.touch = brass.touch;
-  // the spots of light lie flat on the snow, so they are drawn before whoever and whatever stands there. They fade with the lantern,
-  // and there is nothing to touch or to hit
-  O(parts.spots, 0, -250, {
-    shadow: false,
-    missed: 1,
-    hollow: () => true,
-    draw: () => draw(parts.spots, brass.x, brass.y + brass.up + 6, { py: 0.5, k: brass.k, al: brass.lit, sz: -250, z: brass.z, em: 0.7 * brass.lit, fog: 0 }) // prettier-ignore
-  });
+  // the spots of light lie flat on the snow, so they are drawn before whoever and whatever stands there. They fade with
+  // the lantern
+  scenery(O, parts.spots, -250, () =>
+    draw(parts.spots, brass.x, brass.y + brass.up + 6, { py: 0.5, k: brass.k, al: brass.lit, sz: -250, z: brass.z, em: 0.7 * brass.lit, fog: 0 }) // prettier-ignore
+  );
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.2, 0.68, 0.27] }))];
   things.push(...flames, ...houses);
   feet = [

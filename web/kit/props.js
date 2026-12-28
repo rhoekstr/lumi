@@ -3,6 +3,7 @@ import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { api } from '../engine/engine.js';
 import { SNOW, groundY } from '../engine/stage.js';
 import { Lamp } from '../engine/things.js';
+import { Flame } from './flame.js';
 import { roof, roofShade, roofShape } from './roof.js';
 import { dice, lip } from './snow.js';
 import { block, cap } from './solid.js';
@@ -181,4 +182,10 @@ export function lampPole(R) {
   for (const x of [24, 52]) s.fill(box(x - 3, 16, 6, 9, 2), '#d8d2c4', 5, 0, 0.3);
   s.line(path('M20 23H56'), 4, SNOW, 6, 0, 0.8);
   return s;
+}
+// Makes a light of it. It throws no shadow, since its bulb hangs right against its own shade
+export function poleLight(sheet, o) {
+  const light = new Flame({ sheet, x: 0, z: 0, px: 38 / 130, sink: 12, solid: 1, shadow: false, high: 252, right: 50, range: 430, cast: 1, ...o }); // prettier-ignore
+  light.spots = [{ box: [80, 60, 16, 18], act: () => light.touch() }]; // a fingertip may land a little beside the light
+  return light;
 }

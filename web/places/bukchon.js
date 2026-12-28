@@ -15,7 +15,7 @@ import { slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { lands } from '../kit/owl.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
-import { lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
+import { lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, poleLight, standBoard, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -265,7 +265,7 @@ function build() {
   // a small lamp under the eave, beside a door
   for (const h of [left, right]) flames.push(new Flame({ sheet: parts.hung, x: h.wx(222), z: h.z + 30, k: h.k * 0.62, up: 62 * h.k, high: 46, range: 380, color: [1.1, 0.66, 0.3], solid: 1, shadow: false })); // prettier-ignore
   stove = new Flame({ sheet: parts.stove, x: 0, z: 0, high: 34, range: 390, color: [1.6, 0.62, 0.16], cast: 1, solid: 1, sink: 10 }); // prettier-ignore
-  pole = new Flame({ sheet: parts.pole, x: 0, z: -260, k: scaleAt(-260), high: 254, range: 460, color: [1.15, 0.72, 0.32], solid: 1, sink: 14 }); // prettier-ignore
+  pole = poleLight(parts.pole, { z: -260, k: scaleAt(-260), range: 460, color: [1.15, 0.72, 0.32], cast: 0 });
   flames.push(stove, pole);
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.2, 0.72, 0.32] }))];
   things.push(...flames, ...houses);
@@ -485,7 +485,7 @@ export default {
     at(board.legs, n ? 0.61 : 0.66, n ? 90 : 0, n ? 0.84 : 0.95);
     board.hang();
     at(sign, n ? 0.86 : 0.89, n ? 60 : 90, n ? 0.86 : 1);
-    pole.x = n ? 850 : 680;
+    pole.x = n ? 828 : 658;
     signLamp.z = sign.z + 16;
   },
   backdrop() {

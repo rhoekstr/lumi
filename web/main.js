@@ -28,7 +28,8 @@ const BUILT = [
   'bukchon',
   'imlil',
   'semonkong',
-  'namche'
+  'namche',
+  'suzdal'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
@@ -236,7 +237,7 @@ if (place) {
     if (e instanceof TypeError) {
       await startAfresh(); // the names are all there, but one does not do what the other expects
       fail(e, 'This place didn’t load. Reload the page in a few minutes.');
-    } else fail(e, 'Lumi needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.');
+    } else fail(e, 'Lumi is a game about playing in the snow by lantern light. It needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.');
   }
 }
 window.Lumi = api; // for the picture tools, the tests and anyone curious, once the place is there

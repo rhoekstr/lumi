@@ -69,6 +69,17 @@ export function endWall(house, s) {
     ];
   s.fill(poly(...ends.map(at => house.pt(...at))), col.side, z - 30, 0.72, 0);
 }
+// The end of a house and its long front, in plain color. Brick, boards or stone are drawn over them
+export function longWall(house, s) {
+  const { w, hh, z, col } = house;
+  endWall(house, s);
+  s.fill(poly(...[[0, -10], [w, -10], [w, hh + 8], [0, hh + 8]].map(at => house.pt(...at))), col.front, z, 0, 0.05); // prettier-ignore
+}
+// A level line along the end of a house, from the height `v` of its front
+export function endLine(house, v) {
+  const { w, side, hh } = house;
+  return poly(house.pt(w, v), house.pt(w + side, side * 0.2 + (v * (hh - side * 0.1)) / hh));
+}
 // Shutters beside the windows, with slats
 export function shutters(s, at, z, windows, color, slat) {
   for (const [u, v, w, h] of windows)
@@ -98,10 +109,8 @@ export function boarded(house, s, R) {
 // Smooth plaster over a stone foot, with the long side toward us
 export function plaster(house, s, R) {
   const { w, side, hh, z, col } = house,
-    P = (u, v) => house.pt(u, v),
-    front = poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8));
-  endWall(house, s);
-  s.fill(front, col.front, z, 0, 0.05);
+    P = (u, v) => house.pt(u, v);
+  longWall(house, s);
   // where the trowel went, and where years of weather have
   for (let i = 0; i < 90; i++) {
     const [x, y] = P(R(14, w - 14), R(16, hh));
@@ -129,13 +138,12 @@ export function plaster(house, s, R) {
 
 // Old brick, with the long side toward us
 export function brick(house, s, R) {
-  const { w, side, hh, z, col } = house,
+  const { w, hh } = house,
     P = (u, v) => house.pt(u, v);
-  endWall(house, s);
-  s.fill(poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8)), col.front, z, 0, 0.05);
+  longWall(house, s);
   for (let v = 0, row = 0; v < hh; v += 6, row++) {
     s.ink(poly(P(0, v), P(w, v)), 0.8, 'rgba(255,226,196,.13)');
-    s.ink(poly(P(w, v), P(w + side, side * 0.2 + (v * (hh - side * 0.1)) / hh)), 0.8, 'rgba(255,226,196,.08)');
+    s.ink(endLine(house, v), 0.8, 'rgba(255,226,196,.08)');
     // no two bricks came out of the kiln the same
     for (let u = (row % 2) * 7; u < w - 14; u += 14)
       if (R() < 0.4)

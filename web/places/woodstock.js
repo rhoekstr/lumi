@@ -9,7 +9,7 @@ import { deer } from '../kit/deer.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
-import { House, brick, endWall, shutters, slideOff } from '../kit/house.js';
+import { House, brick, longWall, shutters, slideOff } from '../kit/house.js';
 import { live, passer, visit } from '../kit/people.js';
 import { owl } from '../kit/owl.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
@@ -246,8 +246,7 @@ const stain = R => (R() < 0.5 ? 'rgba(255,214,160,.09)' : 'rgba(30,14,10,.16)');
 function painted(house, s, R) {
   const { w, hh, z, col } = house,
     P = (u, v) => house.pt(u, v);
-  endWall(house, s);
-  s.fill(poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8)), col.front, z, 0, 0.05);
+  longWall(house, s);
   for (let v = 6; v < hh; v += 7) s.ink(poly(P(0, v), P(w, v)), 0.8, 'rgba(120,90,50,.16)');
   for (let i = 0; i < 50; i++) s.wash(box(...P(R(w - 20), R(8, hh)), R(8, 20), 6), 'rgba(255,250,226,.16)');
   for (let v = 0; v < hh; v += 22)

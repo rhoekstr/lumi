@@ -63,6 +63,13 @@ export function northernLights(strength = 1) {
     swells: { odds: 1.6, start: () => ((swell = 1), { step: t => t < 14 }) }
   };
 }
+// A soft round patch on one layer of a sheet. It fades from the middle out through the strengths given
+function blot(layer, x, y, r, rgb, ...strengths) {
+  const g = layer.createRadialGradient(x, y, 0, x, y, r);
+  strengths.forEach((a, i) => g.addColorStop(i / (strengths.length - 1), `rgba(${rgb},${a})`));
+  layer.fillStyle = g;
+  layer.fill(oval(x, y, r));
+}
 // The Milky Way, as a sheet for the backdrop: a pale band of light through the points of `line`, with a dark cleft along it
 // and more stars in it than beside it. `wide` is how far it spreads
 export function milkyWay(w, h, line, wide, R) {
@@ -79,14 +86,9 @@ export function milkyWay(w, h, line, wide, R) {
     // a soft round patch, bright or dark. The band fades out before the edge of the sheet, so no cut shows
     patch = ([x, y], r, [color, glow], strength) => {
       if (Math.min(x, y, w - x, h - y) < r) return;
-      for (const [q, rgb] of [[s.a, color], [s.e, glow]]) {
-        const g = q.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, `rgba(${rgb},${strength})`);
-        g.addColorStop(1, `rgba(${rgb},0)`);
-        q.fillStyle = g;
-        q.fill(oval(x, y, r, r));
-      }
-    }; // prettier-ignore
+      blot(s.a, x, y, r, color, strength, 0);
+      blot(s.e, x, y, r, glow, strength, 0);
+    };
   const N = 760;
   for (let i = 0; i < N; i++) patch(at(i / N, side(wide * 0.36)), R(30, 100), ['190,200,240', '128,146,214'], R(0.02, 0.055)); // prettier-ignore
   for (let i = 0; i < 140; i++) patch(at(i / 140, side(wide * 0.1) + wide * 0.05 * Math.sin(i / 9)), R(8, 34), ['12,15,40', '6,8,24'], R(0.12, 0.34)); // prettier-ignore
@@ -107,20 +109,13 @@ export function cloudBank(R) {
       y = 336 - rise * high,
       x = mid + along * wide + rise * 60, // it leans to the right
       r = R(26, 100) * (1.15 - rise * 0.6),
-      pale = R(0.8, 1.35) * (1.2 - y / 700);
-    for (const [c, color] of [[s.a, [196, 208, 240]], [s.e, [92, 104, 142]]]) {
-      const soft = c.createRadialGradient(0, 0, 0, 0, 0, r),
-        tint = color.map(n => (n * pale) | 0);
-      soft.addColorStop(0, `rgba(${tint},.4)`);
-      soft.addColorStop(0.5, `rgba(${tint},.16)`);
-      soft.addColorStop(1, `rgba(${tint},0)`);
-      c.save();
-      c.translate(x, y);
-      c.scale(1.5, 0.75); // drawn out sideways, as cloud lies
-      c.fillStyle = soft;
-      c.fill(oval(0, 0, r));
-      c.restore();
-    }
+      pale = R(0.8, 1.35) * (1.2 - y / 700),
+      tint = color => color.map(n => (n * pale) | 0);
+    // drawn out sideways, as cloud lies
+    s.through([1.5, 0, 0, 0.75, x, y], () => {
+      blot(s.a, 0, 0, r, tint([196, 208, 240]), 0.4, 0.16, 0);
+      blot(s.e, 0, 0, r, tint([92, 104, 142]), 0.4, 0.16, 0);
+    });
   }
   let up = 0; // from 0 to 1
   return {

@@ -1,5 +1,5 @@
 // A light that stands still. A tap or a snowball puts it out for a while, and then it comes back by itself.
-//   high    where its light is, measured up from its foot
+//   high    where its light is, measured up from its foot, and `right` how far to the right of it
 //   range   how far the light reaches, and `color` how strong it is
 //   bright  how bright the drawing of it glows
 import { clamp } from '../engine/stage.js';
@@ -10,10 +10,10 @@ export const putOut = t => (t.out = t.out > 0 ? 0 : 20);
 
 export class Flame extends Thing {
   constructor(o) {
-    super({ flat: 1, fog: 0, lit: 1, out: 0, bright: 1.5, cast: 0, ...o });
+    super({ flat: 1, fog: 0, lit: 1, out: 0, bright: 1.5, cast: 0, right: 0, ...o });
     this.touch = () => {
       if (!putOut(this)) return;
-      sparks(this.x, (this.up || 0) + this.high * this.k, this.z + 4);
+      sparks(this.x + this.right * this.k, (this.up || 0) + this.high * this.k, this.z + 4);
     };
     this.onhit = () => (this.out = 20);
   }
@@ -23,9 +23,10 @@ export class Flame extends Thing {
     this.em = this.bright * this.lit;
   }
   lights(add, fl) {
-    const f = fl(this.x, 0.05) * this.lit;
+    const x = this.x + this.right * this.k,
+      f = fl(x, 0.05) * this.lit;
     add(
-      this.x,
+      x,
       (this.up || 0) + this.high * this.k,
       this.z + 16,
       this.range * this.k,

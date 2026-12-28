@@ -10,7 +10,7 @@ import { afloat, ruffle, sail } from '../kit/afloat.js';
 import { putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
-import { House, boarded, endWall, slideOff } from '../kit/house.js';
+import { House, boarded, longWall, slideOff } from '../kit/house.js';
 import { lantern } from '../kit/lantern.js';
 import { live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
@@ -124,8 +124,7 @@ function buildVillage() {
 function boards(house, s, R) {
   const { w, side, hh, gable, z, col } = house,
     P = (u, v) => house.pt(u, v);
-  endWall(house, s);
-  s.fill(poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8)), col.front, z, 0, 0.05);
+  longWall(house, s);
   for (let u = 5; u < w; u += R(9, 13)) {
     s.ink(poly(P(u, -10), P(u, hh + 6)), 1.2, 'rgba(30,6,8,.5)');
     if (R() < 0.6) s.wash(box(...P(u, hh + 6), 9, hh + 14), R() < 0.5 ? 'rgba(255,190,160,.08)' : 'rgba(40,6,10,.16)');

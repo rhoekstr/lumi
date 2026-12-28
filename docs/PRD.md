@@ -15,7 +15,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
-- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong and Namche Bazaar came the same day, and the other two follow as they are done.
+- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar and Suzdal came the same day, and Srinagar follows when it is done.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
@@ -198,7 +198,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Rothenburg, Germany | Iron lanterns, and candles behind small panes | The night watchman with his horn, a child with a sledge, a cat |
 | Wengen, Switzerland | Chalet windows up the mountainside, a fir full of lights | Sledges with torches, the cog train, a child pulled home on a sledge |
 | Zakopane, Poland | Warm windows, and the lights of a town far below | A sleigh with bells and torches, a sledge, a deer |
-| Suzdal, Russia | Lamps behind carved windows | A troika |
+| Suzdal, Russia | Lamps behind carved windows, and lanterns at a gate | A troika, a neighbor with a lantern, a hare, and a boot over the gate |
 | Göreme, Turkey | Oil lamps in rooms cut from rock | A donkey with firewood, neighbors with firewood, a cat, a fox, a little owl |
 | Imlil, Morocco | A pierced brass lantern | A mule and its driver, a neighbor, a fox, a cat |
 | Semonkong, Lesotho | Electric windows that all go out at once, a paraffin lamp, a pot over embers | Friends on their way home from night school, a late rider, a neighbor |

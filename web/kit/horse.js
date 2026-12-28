@@ -43,7 +43,8 @@ export function horse(s, x0, Y, t, { far, hands, bells }) {
   }
   s.ink(path(`M${X(170)} ${y - 42 + nod}L${X(146)} ${y - 60 + nod}M${X(166)} ${y - 28 + nod}Q${X(60)} ${y - 44} ${hands}`), 2, '#5a3420'); // prettier-ignore
 }
-// Someone who sits and rides, seen from the side down to the knees. `arm` is where their hand is
+// Someone who sits and rides, seen from the side down to the knees. `arm` is where their hand is. With `look.plain` there
+// is no bobble on the hat
 export function sitter(s, x, y, look, t, arm) {
   const [skin, warm] = look.skin ? [look.skin, '#160c07'] : ['#d9a17c', '#2a180e'];
   s.through([1, 0, 0, 1, x, y + Math.sin(t * 4.6 + x) * 0.8], () => {
@@ -53,7 +54,7 @@ export function sitter(s, x, y, look, t, arm) {
     s.fill(path('M13 -21q4 2.500 0 5z'), skin, 3, 0.4, 0, warm);
     s.wash(oval(9, -21, 1.5), '#20150f');
     s.fill(path('M-10 -21C-11 -40 16 -40 15 -23Q2 -28 -10 -21Z'), look.hat, 5, 0, 0.4);
-    s.fill(oval(1, -38, 4.6), look.scarf, 6, 0, 0.5);
+    if (!look.plain) s.fill(oval(1, -38, 4.6), look.scarf, 6, 0, 0.5);
     s.line(path(`M2 4Q${arm[0] * 0.5} ${arm[1] * 0.5 + 12} ${arm[0]} ${arm[1]}`), 9, look.coatD, 8, 0.2, 0.2);
     s.fill(oval(arm[0], arm[1], 5), look.mitten, 15, 0, 0.2);
   });

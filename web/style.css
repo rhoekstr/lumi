@@ -408,7 +408,7 @@ dialog[open] {
 #about li a {
   display: flex;
   align-items: center;
-  min-height: 50px;
+  min-height: 44px;
   text-decoration: none;
 }
 #about li a:hover {

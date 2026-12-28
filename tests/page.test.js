@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -973,7 +973,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(fingers);
     const did = await page.evaluate(async () => {
       const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
-      for (const [name, x, y] of [['stove', 0, 40], ['pole', -27, 120], ['silk', 0, 50]]) {
+      for (const [name, x, y] of [['stove', 0, 40], ['pole', 0, 120], ['silk', 0, 50]]) {
         const lamp = find(parts[name]);
         tap(lamp.x + x * lamp.k, lamp.y - y * lamp.k);
         out[name] = lamp.out > 0;
@@ -1030,13 +1030,13 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(fingers);
     const did = await page.evaluate(async () => {
       const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
-      const bulb = find(parts.glow), lamp = find(parts.shelf), homes = Lumi.things().filter(t => t.shed);
-      tap(bulb.x, bulb.y);
+      const bulb = find(parts.pole), lamp = find(parts.shelf), homes = Lumi.things().filter(t => t.shed);
+      tap(bulb.x + 50 * bulb.k, bulb.y - 257 * bulb.k);
       wait(40);
       out.dark = homes.filter(h => h.lit < 0.05).length; out.bulb = bulb.lit < 0.05; out.lamp = lamp.lit > 0.9;
       tap(lamp.x, lamp.y - 54 * lamp.k);
       out.douses = lamp.out > 0;
-      find(parts.pole).touch(); wait(90); out.back = homes.every(h => h.lit > 0.9) && bulb.lit > 0.9;
+      bulb.touch(); wait(90); out.back = homes.every(h => h.lit > 0.9) && bulb.lit > 0.9;
       const hut = homes.find(h => h.straw && !h.win.length), [x, y] = hut.thatch(0.4, 0);
       tap(hut.wx(x - hut.ox), hut.y - (hut.oy - y) * hut.k);
       out.slides = hut.slide > 0;
@@ -1065,8 +1065,8 @@ describe('the page', { concurrency: 4 }, () => {
       out.dark = parts.terraces.filter(t => t.lit < 0.05).length; out.lit = parts.terraces.filter(t => t.lit > 0.9).length;
       for (const y of [300, 340, 380, 415, 455, 500]) { tap(960, y); wait(10); }
       wait(20); out.most = parts.terraces.filter(t => t.out > 0).length;
-      const bulb = find(parts.glow);
-      tap(bulb.x, bulb.y);
+      const bulb = find(parts.pole);
+      tap(bulb.x + 50 * bulb.k, bulb.y - 257 * bulb.k);
       wait(40); out.bulb = bulb.lit < 0.05;
       const dog = Lumi.things().find(t => t.awake);
       tap(dog.x, dog.y - 30 * dog.k);
@@ -1083,6 +1083,37 @@ describe('the page', { concurrency: 4 }, () => {
       return out;
     });
     assert.deepEqual(did, { dark: 1, lit: 5, most: 3, bulb: true, wakes: true, shakes: true, star: false, walks: true, stands: true, goes: true, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('in Suzdal a boot flies over the gate and turns when it is touched, one building across the river goes dark, and the troika goes on when it is touched', async () => {
+    const { page, faults, close } = await open(null, null, '?place=suzdal', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), find = s => Lumi.things().find(t => t.sheet === s), before = Lumi.balls().length;
+      const gate = find(parts.gate), boot = Lumi.things().find(t => 'toe' in t);
+      out.first = boot.gone;
+      tap(gate.x, gate.y - 60 * gate.k);
+      wait(20); out.flies = boot.up > 20;
+      wait(80); out.lands = !boot.gone && boot.up < 6 && boot.z > gate.z + 60;
+      const toe = boot.toe;
+      tap(boot.x, boot.y - boot.up - 4);
+      wait(60); out.turns = Math.abs(boot.toe - toe) > 0.5;
+      const panes = () => parts.across.filter(q => q.lit < 0.05).length;
+      tap(1060, 420);
+      wait(40); out.dark = panes();
+      tap(1450, 250); // the top of the bell tower
+      wait(40); out.high = panes();
+      Lumi.fire('troika');
+      const trip = visitors.acts.at(-1), [me] = trip.things();
+      wait(120);
+      const x = me.x; me.touch(); wait(20); out.goes = Math.abs(me.x - x) > 20;
+      wait(1500); out.leaves = !visitors.acts.includes(trip); out.gone = boot.gone; out.back = panes();
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { first: 1, flies: true, lands: true, turns: true, dark: 1, high: 2, goes: true, leaves: true, gone: 1, back: 0, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

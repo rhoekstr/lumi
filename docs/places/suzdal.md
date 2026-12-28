@@ -9,6 +9,7 @@ Checked on December 27, 2026. Every linked page, photo or record was opened, mos
 - **Best spot:** the east edge of the **Ilyinsky meadow**, on the bank of the frozen Kamenka river, looking east to the old Kremlin.
 - **A lucky find:** old Russian mailboxes had a painted envelope instead of words. Ours needs no Russian letters, which the game's fonts lack (checked). Write Russian words in Latin letters.
 - **Snow is likely.** The middle value for December 26 is 20 cm, at Vladimir, 34 km south.
+- **Settled:** a kerosene-lit evening in no particular year, seen from the meadow. See the end. Where older advice below differs, on the mailbox, the map, the notice board, the footbridge, the covered dish, the shutters, the child on a sledge or the partridges, "What the scene shows" is what we did.
 
 ## Which spot
 
@@ -59,7 +60,7 @@ Checked on December 27, 2026. Every linked page, photo or record was opened, mos
 | Kind | Frame | Wall |
 | --- | --- | --- |
 | **Bare wood, older** ([photo](https://commons.wikimedia.org/wiki/File:Susdal-Freilichtmuseum-20-Fenster-2012-gje.jpg)) | A small jutting cornice on top, a flat board with one round flower below it, shutters of three panels folded open on both sides, a sill board on two little feet | Gray and brown logs |
-| **Painted, town style** ([in snow, 2007](https://commons.wikimedia.org/wiki/File:Suzdal_winter_006.jpg), [green house](https://commons.wikimedia.org/wiki/File:Suzdal_-_Staraya_street_23.jpg), [white lace](https://commons.wikimedia.org/wiki/File:Russia-Suzdal-2.jpg)) | A curved or pointed crown, scrolls at the bottom corners. Dark red on blue, yellow on green, white on ochre | Flat boards over a white brick base |
+| **Painted, town style** ([in snow, 2007](https://commons.wikimedia.org/wiki/File:Suzdal_winter_006.jpg), [green house](https://commons.wikimedia.org/wiki/File:Suzdal_-_Staraya_street_23.jpg), [white lace](https://commons.wikimedia.org/wiki/File:Russia-Suzdal-2.jpg)) | A curved or pointed crown, scrolls at the bottom corners. Dark red on blue, yellow on green, white on ochre | Flat boards over a white brick base, as on [Lenin Street 46](https://commons.wikimedia.org/wiki/File:Suzdal_-_Lenina_-_46_-_p04.jpg) |
 
 - Each window has one bar across, above the middle, and one bar down below it. Lace curtains and potted geraniums behind it make a fine shadow.
 - Carved flowers must be plain, with six or eight straight petals. A wheel with bent arms could be taken for a swastika.
@@ -177,8 +178,46 @@ Worked out from daily records of the Vladimir station, 34 km south ([NOAA, stati
 - **Sticker.** The outer shape is a carved window frame: a pointed crown on top, straight sides, scrolls at the bottom corners. Inside, as if through the glass, a troika seen from the front under its bow, three heads spread like a fan, with one blue starry dome behind. A [bullfinch, a winter bird](https://api.inaturalist.org/v1/observations/422103277) sits on the sill.
 - **Six flat colors:** night blue, dome blue, dark red, lamp gold, snow white, log brown. The name goes on the sill board.
 
-## Open questions for Robert
+## What the scene shows
 
-1. **May we bring the houses to the river bank?** Suggested answer: yes. Both really stand in Suzdal, about 300 and 700 m from this spot.
-2. **Farm sleigh or curled visiting sleigh?** Suggested: the farm sleigh, with straw and a striped rug.
-3. **Is the flying boot welcome?** Suggested: yes, with its slip beside it.
+- **View.** A still night after snow, from the meadow. Across the frozen Kamenka stand the little log church, the cathedral with five blue domes, the long white bishop's house and the bell tower, on their snowy bank with bare trees behind.
+- **Houses.** On the left the log house, its narrow side toward you, with six windows in frames of bare gray wood, shutters folded open, lace along the gable and a band of carved fans. On the right the low blue house with dark red painted frames over a white brick foot. Two barns on legs by the river, a gate with a length of fence, and a stack of birch logs.
+- **Light.** The windows of both houses, a lantern at the gate, one on a wooden post and one on the map board. A tap on a building across the river puts out its windows, and they come back.
+- **Who passes.** The troika: three horses, a low sleigh with straw and a striped rug, a driver and two people who raise a hand after a tap. A neighbor with a lantern, from door to door. A brown hare, that stops and sits up. A shooting star.
+- **The boot.** Now and then, or after a tap on the gate, a felt boot flies over it and lands in the snow. Its toe points a new way each time, and a tap turns it again. The snow has it after a while.
+- **Changed on purpose.** Both houses are brought to this bank: the log house is the Kuzovkin house, and the blue one is [Lenin Street 46](https://commons.wikimedia.org/wiki/File:Suzdal_-_Lenina_-_46_-_p04.jpg). The buildings across the river are larger, closer together and drawn from a little nearer. The gate, the post, the boards, the mailbox on a post of its own and the birch logs are ours. No footbridge, no floodlights, no wires and no cars. No year is given: the little church came to town in 1960, and the lamps are older.
+
+## About text
+
+The year 1024, the 1220s, the domes and the river come from "Name, place and sticker", "Buildings" and "Which spot". The text says that the houses were brought here and that the evening is in no particular year. The link goes to photos of the Kremlin on Wikimedia Commons.
+
+## Notices
+
+The slips pinned with a round pin are true. Their sources are in the sections named here:
+
+| Slip | Where it comes from |
+| --- | --- |
+| Christmas is on January 7 | "True notices", 1 |
+| How to throw a boot | "True notices", 4 |
+| Three horses, two gaits | "The troika" |
+| Why the mailbox has a picture on it | "Everyday objects" |
+| Sbiten | "True notices", 5 |
+| New Year, again | "True notices", 2 |
+| What the carving is for | "Buildings", under "Window frames" |
+| No nails | "Buildings", under "The little log church" |
+| Cucumbers | "True notices", 6 |
+
+The taped slips are only for fun: the boot that was found, the snowball rules, and the note to the hare.
+
+## The sticker
+
+A carved window with a pointed crown. In it are three horses under their bow, and a blue dome with gold stars. A bullfinch sits on the sill. It says Suzdal and Russia, in the open font Ruslan Display.
+
+## Questions, and how they were settled
+
+Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, and that politics and sad events do not stop a place being drawn. So:
+
+1. **The houses:** brought to the river bank, and the About text says so.
+2. **The sleigh:** the low farm one, with straw and a striped rug.
+3. **The boot:** in, with its slip.
+4. **Politics:** nothing on the page touches it.

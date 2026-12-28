@@ -42,7 +42,7 @@ export function open(paths, x, z) {
     bumps(x / 330, z / 420) * (14 + 34 * f) +
     bumps(x / 120 + 9, z / 170) * (6 + 12 * f) +
     bumps(x / 44, z / 60 + 4) * 3 * s;
-  h *= z < -200 ? 0.55 : 1;
+  h *= mix(0.55, 1, ease((z + 240) / 80)); // lower far off, and never all at once, which would show as a line
   const d = toPath(paths, x, z) + bumps(x / 40, z / 40) * 9;
   return (
     h + (d < 13 ? -6.5 * s : d < 46 ? mix(-6.5, 3.5, ease((d - 13) / 33)) * s : 3.5 * s * Math.exp(-(d - 46) / 30))

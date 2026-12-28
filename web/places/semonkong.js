@@ -15,7 +15,17 @@ import { sitter } from '../kit/horse.js';
 import { House, plaster, slideOff } from '../kit/house.js';
 import { hungLantern, oilLamp } from '../kit/lantern.js';
 import { crossing, handsUp, live, person, visit } from '../kit/people.js';
-import { boardLegs, lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
+import {
+  boardLegs,
+  lampPole,
+  mapBoard,
+  mapFeet,
+  mapLamp,
+  noticeBoard,
+  poleLight,
+  standBoard,
+  standMap
+} from '../kit/props.js';
 import { RoundHouse } from '../kit/roundhouse.js';
 import { Sleeper } from '../kit/sleeper.js';
 import { drawStar, milkyWay, shootingStar } from '../kit/sky.js';
@@ -25,7 +35,7 @@ import { snowman } from '../kit/snowman.js';
 import { sift, spruce } from '../kit/trees.js';
 import notices from './semonkong-notices.js';
 
-let far, town, sky, feet, pole, bulb, mail, board, pot, sign, signLamp, wallLamp, sleeper;
+let far, town, sky, feet, pole, mail, board, pot, sign, signLamp, wallLamp, sleeper;
 let houses = [],
   electric = [],
   things = [],
@@ -143,7 +153,7 @@ function buildHouses() {
   houses = [stone, ...rooms, big, hut, hut2];
   electric = houses.filter(h => h !== hut);
   // no window comes back by itself while the line is down, so somebody looks out instead
-  for (const h of electric) h.darken = () => (bulb.out ? h.knock() : House.prototype.darken.call(h));
+  for (const h of electric) h.darken = () => (pole.out ? h.knock() : House.prototype.darken.call(h));
 }
 
 /* ---------- Things on the open ground ---------- */
@@ -203,10 +213,10 @@ function buildParts() {
 /* ---------- The lights of the town ---------- */
 // They all hang on one line, so the bulb on the pole takes every window with it
 const cut = () => {
-  putOut(bulb);
-  for (const h of electric) h.dark = bulb.out;
+  putOut(pole);
+  for (const h of electric) h.dark = pole.out;
 };
-const dark = () => 1 - bulb.lit;
+const dark = () => 1 - pole.lit;
 
 /* ---------- The pony ---------- */
 const BAY = { coat: '#6e4a35', shag: '#53372a', mane: '#241a18' };
@@ -263,20 +273,15 @@ function build() {
   const O = standIn(things),
     hut = houses[6],
     firs = [[1858, -250, 1.05], [70, -520, 0.8], [1470, -640, 0.62]].map(([x, z, k]) => O(parts.fir, x, z, { k: k * scaleAt(z), sink: 14, sway: 0.001, bend: 0.02 })); // prettier-ignore
-  // no shadow from it, since its bulb hangs right against its own shade
-  pole = O(parts.pole, 0, -40, { px: 38 / 130, sink: 12, solid: 1, fog: 0, shadow: false, touch: cut });
   mail = O(parts.mail, 0, -39, { tone: 1.1, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1660);
-  // the bulb is drawn on the pole. This is only its light, and the glow that goes out with it
-  parts.glow = new Sheet(40, 40, { ss: 2 });
-  parts.glow.fill(oval(20, 20, 8, 9), '#8f8a80', 0, 0, 0, '#ffe9b8');
-  bulb = new Flame({ sheet: parts.glow, x: 0, z: 0, py: 0.5, high: -4, range: 430, color: [1.5, 1.02, 0.58], cast: 1, shadow: false }); // prettier-ignore
-  bulb.touch = cut;
-  bulb.onhit = () => bulb.out || cut(); // a snowball only ever puts it out
+  pole = poleLight(parts.pole, { color: [1.5, 1.02, 0.58] });
+  pole.touch = cut;
+  pole.onhit = () => pole.out || cut(); // a snowball only ever puts it out
   wallLamp = new Flame({ sheet: parts.shelf, x: hut.wx(186), z: hut.z + 13, k: hut.k * 0.94, up: 34 * hut.k, high: 54, range: 400, color: [1.35, 0.66, 0.22], solid: 1, shadow: false }); // prettier-ignore
   pot = new Flame({ sheet: parts.pot, x: 0, z: 0, high: 22, range: 330, color: [1.35, 0.44, 0.12], solid: 1, sink: 10 }); // prettier-ignore
-  flames = [bulb, wallLamp, pot];
+  flames = [pole, wallLamp, pot];
   sleeper = new Sleeper({
     sheet: new Sheet(210, 160, { ss: 1.7, live: 1 }), x: 0, z: -190, hitW: 70, hitH: 100, tone: 0.8, high: 78, // prettier-ignore
     paint(s, up, jolt, snow) {
@@ -440,7 +445,6 @@ export default {
     const n = v.w < 1000,
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(pole, n ? 0.1 : 0.3, n ? 20 : -30, n ? 0.8 : 0.92);
-    Object.assign(bulb, { x: pole.x + 50 * pole.k, z: pole.z + 1, k: pole.k, up: 256 * pole.k });
     at(mail, n ? 0.38 : 0.45, n ? 130 : 10, n ? 0.8 : 0.9);
     at(pot, n ? 0.2 : 0.57, n ? 330 : 30, n ? 0.78 : 0.86);
     at(sleeper, n ? 0.4 : 0.735, n ? -190 : -170, n ? 0.92 : 1);
@@ -460,13 +464,12 @@ export default {
   },
   lights(add, t, fl) {
     for (const h of houses) h.lights(add, t, fl);
-    for (const f of flames) f.lights(add, f === bulb ? () => 1 : fl);
+    for (const f of flames) f.lights(add, f === pole ? () => 1 : fl);
   },
   mood(m, t, dt) {
     for (const h of houses) h.tick(dt);
     for (const f of flames) f.tick(dt);
-    pole.em = 2.4 * bulb.lit; // the glass of the bulb is part of the pole
-    town.em = 1.7 * bulb.lit;
+    town.em = 1.7 * pole.lit;
     sleeper.tick(dt);
     // with the town dark, the sky itself lights the snow a little
     const d = dark() * 0.4;
@@ -483,7 +486,7 @@ export default {
     walk: { odds: 5, start: from => visit(houses, LOOKS, from) },
     students: { odds: 4, start: students },
     rider: { odds: 2.6, start: rider },
-    out: { odds: 1.8, start: () => (bulb.out ? null : (cut(), { step: t => t < 20 })) },
+    out: { odds: 1.8, start: () => (pole.out ? null : (cut(), { step: t => t < 20 })) },
     shed: { odds: 1.6, start: () => slideOff(houses) },
     tree: { odds: 1.2, start: () => sift(things) },
     star: { odds: 1.6, start: shootingStar }

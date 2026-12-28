@@ -2,17 +2,27 @@
 // lights are below, and a wall of rock and ice fills the sky across the valley. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, any, mix, scaleAt } from '../engine/stage.js';
-import { standIn } from '../engine/things.js';
+import { scenery, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { surf } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { haze, peaks, ridge } from '../kit/hills.js';
-import { House, endWall, plaster, slideOff } from '../kit/house.js';
+import { House, endLine, longWall, plaster, slideOff } from '../kit/house.js';
 import { hungLantern } from '../kit/lantern.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
-import { boardLegs, lampPole, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
+import {
+  boardLegs,
+  lampPole,
+  mapBoard,
+  mapFeet,
+  mapLamp,
+  noticeBoard,
+  poleLight,
+  standBoard,
+  standMap
+} from '../kit/props.js';
 import { byHeadTorch } from '../kit/sledge.js';
 import { Sleeper } from '../kit/sleeper.js';
 import { cloudBank } from '../kit/sky.js';
@@ -22,7 +32,7 @@ import { snowman } from '../kit/snowman.js';
 import { birch, farSpruce, pine, sift } from '../kit/trees.js';
 import notices from './namche-notices.js';
 
-let far, bowl, cloud, feet, rock, pole, bulb, wallBulb, mail, board, sign, signLamp, sleeper;
+let far, bowl, cloud, feet, rock, pole, wallBulb, mail, board, sign, signLamp, sleeper;
 let houses = [],
   terraces = [], // the lit windows of the village, one sheet for each terrace
   things = [],
@@ -63,7 +73,7 @@ const ground = (x, z) => open(PATHS, x, z) * 0.6 + drifts(houses, x, z) * 0.45 +
 function mountain() {
   const R = dice(71);
   far = new Sheet(2080, 520, { ss: 1.1 });
-  peaks(far, [[-20, 330], [90, 268], [180, 286], [300, 214], [390, 150], [450, 168], [560, 96], [640, 112], [740, 52], [830, 70], [900, 28], [985, 46], [1080, 20], [1160, 58], [1250, 44], [1350, 104], [1440, 92], [1560, 170], [1660, 158], [1790, 236], [1900, 226], [2100, 300]], R); // prettier-ignore
+  peaks(far, [[-20, 330], [90, 268], [180, 286], [300, 214], [390, 150], [450, 168], [560, 96], [640, 112], [740, 52], [830, 70], [900, 28], [985, 46], [1080, 20], [1160, 58], [1250, 44], [1350, 104], [1440, 92], [1560, 170], [1660, 158], [1790, 230], [1900, 262], [2100, 330]], R); // prettier-ignore
   // ribs of bare rock, where it is too steep for snow
   for (let i = 0; i < 90; i++) {
     const x = R(300, 1740),
@@ -93,25 +103,20 @@ const ROOFS = ['#9c4038', '#3f7d6a', '#3c6c98', '#8a4a3c', '#5b6470'];
 function village() {
   const R = dice(83);
   bowl = new Sheet(2080, 378, { ss: 1.1 });
-  parts.terraces = terraces = RINGS.map(() => ({ sheet: new Sheet(2080, 378, { ss: 0.9 }), em: 0, lit: 1 }));
-  const under = at => {
-    let d = 'M0 378';
-    for (let x = 0; x <= 2080; x += 16) d += `L${x} ${at(x).toFixed(1)}`;
-    return path(d + 'V378Z');
-  };
+  parts.terraces = terraces = RINGS.map(() => ({ sheet: new Sheet(2080, 378, { ss: 0.9 }) }));
+  // the top of a terrace from one side to the other, `by` further down
+  const across = Array.from({ length: 131 }, (_, i) => i * 16),
+    edge = (r, by) => across.map(x => `${x} ${(ring(r, x) + by).toFixed(1)}`).join('L');
   // every terrace is a wall of loose stone with a white field on top, and there are narrow ones between the wide ones
   const steps = RINGS.flatMap((r, i) => {
     const next = RINGS[i + 1];
     return next ? [0, 0.36, 0.7].map(t => r.map((v, j) => mix(v, next[j], t))) : [r];
   });
   steps.forEach((r, i) => {
-    const at = x => ring(r, x);
-    bowl.fill(under(at), i % 2 ? '#a9b6dc' : '#b4c0e2', -960, 0, 0.7);
-    let d = '';
-    for (let x = 0; x <= 2080; x += 16) d += `${d ? 'L' : 'M'}${x} ${(at(x) + 5 + i * 0.12).toFixed(1)}`;
+    bowl.fill(path(`M0 378L${edge(r, 0)}V378Z`), i % 2 ? '#a9b6dc' : '#b4c0e2', -960, 0, 0.7);
     bowl.a.save();
     bowl.a.setLineDash([R(90, 260), R(6, 30), R(40, 160), R(4, 18)]);
-    bowl.ink(path(d), 2.4 + i * 0.16, 'rgba(48,50,88,.62)');
+    bowl.ink(path(`M${edge(r, 5 + i * 0.12)}`), 2.4 + i * 0.16, 'rgba(48,50,88,.62)');
     bowl.a.restore();
   });
   RINGS.forEach((r, i) => {
@@ -131,8 +136,7 @@ function village() {
       for (const t of terraces.slice(0, i + 1)) t.sheet.cut(box(left - 3, top - deep - 3, w + 7, h + deep + 3)); // the lights behind it
       bowl.fill(box(left, top, w, h), ['#8b8794', '#a5a0a6', '#79788c'][(R() * 3) | 0], z, 0, 0.05);
       // the roof from above, white, with its own color left along the edge
-      const slab = by => poly([left - 3, top + 3], [left + 5, top - deep + by], [left + w - 2, top - deep + by], [left + w + 4, top + 3]); // prettier-ignore
-      bowl.fill(slab(0), roof, z, 0, 0.5);
+      bowl.fill(poly([left - 3, top + 3], [left + 5, top - deep], [left + w - 2, top - deep], [left + w + 4, top + 3]), roof, z, 0, 0.5); // prettier-ignore
       bowl.fill(poly([left - 1, top - 0.5], [left + 5, top - deep - 2], [left + w - 2, top - deep - 2], [left + w + 2, top - 0.5]), '#c9d3ee', z + 0.1, 0, 0.8); // prettier-ignore
       const floors = h > 25 * near ? 2 : 1,
         cold = R() < 0.12;
@@ -144,6 +148,11 @@ function village() {
         }
     }
   });
+  // the first steps of the way down, in the gap of the wall
+  for (const [y, w] of [[330, 34], [338, 39], [348, 45], [361, 52]]) {
+    bowl.fill(path(`M${1116 - w} ${y}Q1116 ${y - 5} ${1116 + w} ${y}L${1118 + w} ${y + 7}Q1116 ${y + 3} ${1114 - w} ${y + 7}Z`), '#c9d3ee', -930, 0, 0.8); // prettier-ignore
+    bowl.ink(path(`M${1114 - w} ${y + 8}Q1116 ${y + 4} ${1118 + w} ${y + 8}`), 2.4, 'rgba(40,42,84,.6)');
+  }
 }
 // Which terrace a finger is on, if it is on one. The sheet starts 80 to the left of the stage, and `LOW` below its top
 const LOW = 206;
@@ -159,10 +168,9 @@ function dim(t) {
 /* ---------- The houses ---------- */
 // Gray cut stone in rows, with the long side toward us
 function cut(house, s, R) {
-  const { w, side, hh, z, col } = house,
+  const { w, hh, z } = house,
     P = (u, v) => house.pt(u, v);
-  endWall(house, s);
-  s.fill(poly(P(0, -10), P(w, -10), P(w, hh + 8), P(0, hh + 8)), col.front, z, 0, 0.05);
+  longWall(house, s);
   for (let v = 0; v < hh; v += 12) {
     for (let u = -R(26); u < w; ) {
       const long = R(18, 38),
@@ -170,7 +178,7 @@ function cut(house, s, R) {
       if (b > a + 3) s.fill(box(...P(a + 0.7, v + 11.4), b - a - 1.4, 10.6, 1), STONES[(R() * 4) | 0], z, 0, R(0, 0.16));
       u += long;
     }
-    s.ink(poly(P(w, v), P(w + side, side * 0.2 + (v * (hh - side * 0.1)) / hh)), 1, 'rgba(14,14,30,.3)');
+    s.ink(endLine(house, v), 1, 'rgba(14,14,30,.3)');
   }
 }
 // White panels under the windows, and the ledge over the door on the ends of its beams
@@ -227,6 +235,14 @@ function buildParts() {
   parts.hung = hungLantern();
   parts.pole = lampPole(R);
   {
+    // a bulb over a door, under a round of tin
+    const s = (parts.wallBulb = new Sheet(70, 60, { ss: 2.4, snow: 1 }));
+    s.line(path('M35 6V22'), 3, '#2c2a2e', 1);
+    s.fill(path('M12 34Q16 18 35 17Q54 18 58 34Z'), '#5d6a72', 3, 0, 0.4);
+    s.fill(oval(35, 37, 7, 8), '#8f8a80', 2, 0, 0, '#ffd890');
+    s.fill(path('M14 28Q18 12 35 11T56 28Q35 18 14 28Z'), SNOW, 4, 0, 0.8);
+  }
+  {
     // the low stone wall along the edge
     const s = (parts.wall = new Sheet(1120, 96, { ss: 1.3, snow: 1 }));
     s.fill(box(6, 34, 1108, 60), '#5f5e68', 0, 0, 0.05);
@@ -275,8 +291,9 @@ const FUR = '#a98259',
   PALE = '#f0d6ac';
 // Curled up tight, with its chin on its hind leg and its tail over its nose
 function asleep(s, x, snow) {
-  s.fill(path(`M${x - 56} 90Q${x - 58} 60 ${x - 20} 53Q${x + 16} 48 ${x + 42} 64Q${x + 60} 80 ${x + 48} 100Q${x} 116 ${x - 44} 106Q${x - 56} 102 ${x - 56} 90Z`), FUR, 1, 0, 0.5); // prettier-ignore
-  s.wash(path(`M${x - 54} 78Q${x - 46} 54 ${x - 6} 49Q${x + 30} 50 ${x + 50} 74Q${x + 20} 64 ${x - 10} 68Q${x - 40} 70 ${x - 54} 78Z`), 'rgba(40,28,26,.62)'); // prettier-ignore
+  const body = path(`M${x - 56} 90Q${x - 58} 60 ${x - 20} 53Q${x + 16} 48 ${x + 42} 64Q${x + 60} 80 ${x + 48} 100Q${x} 116 ${x - 44} 106Q${x - 56} 102 ${x - 56} 90Z`); // prettier-ignore
+  s.fill(body, FUR, 1, 0, 0.5);
+  s.within(body, () => s.wash(path(`M${x - 54} 78Q${x - 46} 54 ${x - 6} 49Q${x + 30} 50 ${x + 50} 74Q${x + 20} 64 ${x - 10} 68Q${x - 40} 70 ${x - 54} 78Z`), 'rgba(40,28,26,.62)')); // prettier-ignore
   s.fill(oval(x - 27, 88, 27, 19, -0.2), FUR, 2, -0.1, 0.45);
   s.ink(path(`M${x - 48} 80Q${x - 28} 62 ${x - 4} 82`), 2.2, 'rgba(60,34,20,.55)'); // its hip
   for (let i = 0; i < 12; i++) s.ink(path(`M${x - 46 + i * 7} ${74 + ((i * 7) % 4) * 6}q6 2 6 8`), 1.5, i % 2 ? 'rgba(255,236,208,.25)' : 'rgba(70,40,24,.22)'); // prettier-ignore
@@ -296,14 +313,15 @@ function curled(s, up, jolt, snow) {
   if (up < 0.35) return asleep(s, x, snow);
   const [hx, hy] = [mix(112, 122, up) + jolt * 1.6, mix(79, 56, up)],
     beat = up * (6 + Math.abs(jolt) * 2);
-  s.fill(path(`M${x - 60} 90Q${x - 60} 62 ${x - 24} 55Q${x + 12} 50 ${x + 38} 62Q${x + 58} 74 ${x + 52} 96Q${x + 2} 114 ${x - 46} 104Q${x - 60} 100 ${x - 60} 90Z`), FUR, 1, 0, 0.5); // prettier-ignore
-  s.wash(path(`M${x - 56} 78Q${x - 50} 56 ${x - 6} 50Q${x + 30} 52 ${x + 44} 72Q${x} 84 ${x - 56} 78Z`), 'rgba(40,28,26,.45)');
+  const body = path(`M${x - 60} 90Q${x - 60} 62 ${x - 24} 55Q${x + 12} 50 ${x + 38} 62Q${x + 58} 74 ${x + 52} 96Q${x + 2} 114 ${x - 46} 104Q${x - 60} 100 ${x - 60} 90Z`); // prettier-ignore
+  s.fill(body, FUR, 1, 0, 0.5);
+  s.within(body, () => s.wash(path(`M${x - 56} 78Q${x - 50} 56 ${x - 6} 50Q${x + 30} 52 ${x + 44} 72Q${x} 84 ${x - 56} 78Z`), 'rgba(40,28,26,.45)')); // prettier-ignore
   s.ink(path(`M${x - 22} 68Q${x - 50} 78 ${x - 38} 98`), 2, 'rgba(60,34,20,.4)'); // the curve of its hip
   for (let i = 0; i < 16; i++) s.ink(path(`M${x - 48 + i * 6} ${66 + ((i * 7) % 4) * 6}q6 2 6 8`), 1.5, i % 2 ? 'rgba(255,236,208,.22)' : 'rgba(70,40,24,.2)'); // prettier-ignore
   if (snow > 0.15) s.line(path(`M${x - 44} 61Q${x - 22} 53 ${x + 2} 53T${x + 28} 59`), 8 * snow, SNOW, 3, 0, 0.8);
   // a thick neck, with the ruff paler underneath
   s.line(path(`M${x + 18} 82Q${x + 34} 74 ${hx - 4} ${hy + 8}`), 34, FUR, 3, 0.1, 0.35);
-  if (up > 0.1) s.line(path(`M${x + 40} 98Q${hx + 6} ${hy + 30} ${hx + 2} ${hy + 16}`), 16 * up, PALE, 4, 0.2, 0.2);
+  s.line(path(`M${x + 40} 98Q${hx + 6} ${hy + 30} ${hx + 2} ${hy + 16}`), 16 * up, PALE, 4, 0.2, 0.2);
   for (const [u, z] of [[-13, 4], [2, 7]]) s.fill(path(`M${hx + u - 3} ${hy - 7}L${hx + u + 3} ${hy - 20}Q${hx + u + 11} ${hy - 16} ${hx + u + 11} ${hy - 6}Z`), DEEP, z, 0, 0.3); // prettier-ignore
   s.fill(oval(hx, hy, 18, 14), DEEP, 6, 0.2, 0.4);
   s.fill(path(`M${hx + 7} ${hy - 3}Q${hx + 20} ${hy - 1} ${hx + 26} ${hy + 5}Q${hx + 22} ${hy + 14} ${hx + 2} ${hy + 13}Q${hx + 1} ${hy + 4} ${hx + 7} ${hy - 3}Z`), PALE, 7, 0.3, 0.2); // prettier-ignore
@@ -330,39 +348,21 @@ function build() {
       [parts.pine, 1950, -480, 1]
     ].map(([sheet, x, z, k]) => O(sheet, x, z, { k: k * scaleAt(z), sink: 14, sway: 0.0012, bend: 0.02 }));
   // the village lies beyond the wall, so it is drawn over the flat snow that would be there
-  O(bowl, 0, -700, {
-    shadow: false,
-    missed: 1,
-    hollow: () => true,
-    draw() {
-      draw(bowl, 960, LOW, { py: 0, sz: -700, fog: 0.16, em: 1 });
-      for (const t of terraces) draw(t.sheet, 960, LOW, { py: 0, sz: -699, fog: 0.05, em: t.em });
-    }
+  scenery(O, bowl, -700, () => {
+    draw(bowl, 960, LOW, { py: 0, sz: -700, fog: 0.16, em: 1 });
+    for (const t of terraces) draw(t.sheet, 960, LOW, { py: 0, sz: -699, fog: 0.05, em: t.em });
   });
   for (const [x, z, flip] of [[440, -606, 0], [1632, -607, 1]]) O(parts.wall, x, z, { k: 0.94, flip, sink: 10, solid: 1, shadow: false, fog: 0.3 }); // prettier-ignore
   for (const x of [970, 1102]) O(parts.pier, x, -598, { k: 0.6, sink: 12, solid: 1, shadow: false });
   rock = O(parts.rock, 0, -180, { sink: 12, solid: 1, fog: 0.1 });
-  // no shadow from it, since its bulb hangs right against its own shade
-  pole = O(parts.pole, 0, -40, { px: 38 / 130, sink: 12, solid: 1, fog: 0, shadow: false, touch: () => bulb.touch() });
   mail = O(parts.mail, 0, -39, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1640);
-  // the bulb is drawn on the pole. This is only its light, and the glow that goes out with it
-  parts.glow = new Sheet(40, 40, { ss: 2 });
-  parts.glow.fill(oval(20, 20, 8, 9), '#8f8a80', 0, 0, 0, '#ffd890');
-  bulb = new Flame({ sheet: parts.glow, x: 0, z: 0, py: 0.5, high: -4, range: 430, color: [1.5, 0.9, 0.42], cast: 1, shadow: false }); // prettier-ignore
-  {
-    // another over a door, under a round of tin
-    const s = (parts.wallBulb = new Sheet(70, 60, { ss: 2.4, snow: 1 }));
-    s.line(path('M35 6V22'), 3, '#2c2a2e', 1);
-    s.fill(path('M12 34Q16 18 35 17Q54 18 58 34Z'), '#5d6a72', 3, 0, 0.4);
-    s.fill(oval(35, 37, 7, 8), '#8f8a80', 2, 0, 0, '#ffd890');
-    s.fill(path('M14 28Q18 12 35 11T56 28Q35 18 14 28Z'), SNOW, 4, 0, 0.8);
-  }
+  pole = poleLight(parts.pole, { color: [1.5, 0.9, 0.42] });
   const white = houses[1];
   wallBulb = new Flame({ sheet: parts.wallBulb, x: white.wx(328), z: white.z + 13, k: white.k * 0.9, up: 84 * white.k, high: 20, range: 380, color: [1.35, 0.8, 0.36], solid: 1, shadow: false }); // prettier-ignore
-  flames = [bulb, wallBulb];
-  sleeper = new Sleeper({ sheet: new Sheet(170, 118, { ss: 1.8, live: 1 }), x: 0, z: 0, px: 84 / 170, py: 1, sink: 6, hitW: 56, hitH: 64, tone: 1.05, high: 46, paint: curled }); // prettier-ignore
+  flames = [pole, wallBulb];
+  sleeper = new Sleeper({ sheet: new Sheet(170, 118, { ss: 1.8, live: 1 }), x: 0, z: 0, px: 84 / 170, sink: 6, hitW: 56, hitH: 64, tone: 1.05, high: 46, paint: curled }); // prettier-ignore
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.15, 0.64, 0.25] }))];
   things.push(...flames, ...houses, sleeper);
   feet = [
@@ -436,7 +436,7 @@ function goingHome() {
     look = LOOKS[(Math.random() * 3) | 0],
     paint = t => {
       const still = stop.up;
-      s.through([1, 0, 0, 1, 0, 38], () => person(s, still > 0.4 ? 0 : t, look, (x, y) => byHeadTorch.carry(x, y, s)));
+      s.through([1, 0, 0, 1, 0, 38], () => person(s, still > 0.4 ? 0 : t, look, byHeadTorch.carry));
       zopkyok(s, 142, 176, t, still);
     };
   return pausing(crossing({ sheet: s, paint, z: -140, k: 0.94, speed: 36, hitW: 150, hitH: 130, tracks: [], steps: [[-98, 3], [20, 4.4], [96, 4.4]], lamp: [84, 100], glow: byHeadTorch.glow, reach: 260, tone: 0.6 }), stop); // prettier-ignore
@@ -490,14 +490,14 @@ export default {
   id: 'namche',
   name: 'Namche Bazaar, Nepal',
   picture:
-    'A village at night on the terraces of a snowy bowl, with hundreds of small lit windows below a stone wall, and a huge pale mountain across the valley.', // prettier-ignore
+    'A village at night on the terraces of a snowy bowl, with hundreds of small lit windows below a stone wall, and a huge pale mountain across the valley.',
   about: {
     text: 'Namche Bazaar is a village of the Sherpa people, about 3,440 meters up in the Khumbu, in the mountains of Nepal. Its houses stand on terraces around a bowl in the mountainside, and Kongde Ri fills the sky across the valley. The real village has a stupa and many prayer flags. They are holy, so we left them out of a snowball game. Snow this deep is rare. To see more of it, start here:', // prettier-ignore
     links: [['Photos of Namche Bazaar', 'https://commons.wikimedia.org/wiki/Category:Namche_Bazaar']]
   },
   sticker,
   stickerSays:
-    'A sticker of terraces full of lit windows under a snowy mountain, with a horned zopkyok that wears a bell. It says Namche Bazaar, Nepal.', // prettier-ignore
+    'A sticker of terraces full of lit windows under a snowy mountain, with a horned zopkyok that wears a bell. It says Namche Bazaar, Nepal.',
   notices,
   board: { frame: '#4b382c', wood: '#97805f', pin: BLUE },
   focus: 1290,
@@ -514,7 +514,6 @@ export default {
     const n = v.w < 1000,
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(pole, n ? 0.12 : 0.36, n ? 10 : -60, n ? 0.8 : 0.9);
-    Object.assign(bulb, { x: pole.x + 50 * pole.k, z: pole.z + 1, k: pole.k, up: 256 * pole.k });
     at(mail, n ? 0.34 : 0.47, n ? 130 : 10, n ? 0.8 : 0.9);
     at(rock, n ? -0.12 : 0.26, n ? -120 : -190, n ? 0.8 : 0.9);
     at(sleeper, 0.6, n ? 330 : 40, n ? 0.76 : 0.82);
@@ -534,7 +533,6 @@ export default {
   mood(m, t, dt) {
     for (const h of houses) h.tick(dt);
     for (const f of flames) f.tick(dt);
-    pole.em = 2.4 * bulb.lit; // the glass of the bulb is part of the pole
     relight(dt, terraces.map(q => [q, 2.3])); // prettier-ignore
     sleeper.tick(dt);
     sleeper.up = surf(sleeper.x, sleeper.z) * 0.8; // it lies on the snow, not in it
