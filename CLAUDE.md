@@ -1,6 +1,6 @@
 # Lumi
 
-A small, free web game about playing in the snow by lantern light, in 20 real places around the world.
+A small, free web game about playing in the snow by lantern light, in 24 real places around the world.
 
 Read `docs/PRD.md` before changing anything. `docs/PLAN.md` has the tasks and where we are. `docs/PROTOTYPE.md` explains the code you are starting from, and `reference/` shows what to aim for and what to fix.
 

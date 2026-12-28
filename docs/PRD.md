@@ -11,7 +11,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 ## What is decided
 
 - **Free web page.** No server, no account, no tracking. It runs in the browser on phones, tablets and computers.
-- **22 real places,** each a still picture. You do not move around inside it.
+- **24 real places,** each a still picture. You do not move around inside it.
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
