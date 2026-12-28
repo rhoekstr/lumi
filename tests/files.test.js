@@ -9,7 +9,7 @@ const files = readdirSync(web, { recursive: true }).filter(f => /\.(js|css|html)
 const read = file => readFileSync(new URL(file, web), 'utf8');
 
 test('the page mentions no outside address except the studio, the names of two formats and a place\'s own links', () => {
-  const allowed = new Set(['awrylabs.com', 'lumi.awrylabs.com', 'www.w3.org', 'schema.org', 'siida.fi', 'samediggi.fi', 'commons.wikimedia.org', 'nzaht.org', 'www.woodstockhistorycenter.org', 'ich.unesco.org', 'jungfraualetsch.ch', 'www.ville.quebec.qc.ca', 'tpn.gov.pl', 'whc.unesco.org', 'www.heritage.org.nz', 'www.uautonoma.cl']); // the last twelve are links in the About panel and on the notice boards
+  const allowed = new Set(['awrylabs.com', 'lumi.awrylabs.com', 'www.w3.org', 'schema.org', 'siida.fi', 'samediggi.fi', 'commons.wikimedia.org', 'nzaht.org', 'www.woodstockhistorycenter.org', 'ich.unesco.org', 'jungfraualetsch.ch', 'www.ville.quebec.qc.ca', 'tpn.gov.pl', 'whc.unesco.org', 'www.heritage.org.nz', 'www.uautonoma.cl', 'www.nationalparks.nsw.gov.au']); // the last thirteen are links in the About panel and on the notice boards
   for (const file of files)
     for (const [, host] of read(file).matchAll(/https?:\/\/([^/"'\s)`]+)/g))
       assert.ok(allowed.has(host), `${file} mentions ${host}`);

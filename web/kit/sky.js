@@ -95,6 +95,30 @@ export function milkyWay(w, h, line, wide, R) {
   return s;
 }
 
+// The brightest stars, and small galaxies that look like scraps of cloud, on a sheet of their own.
+//   stars    each [x, y, size, color]
+//   clouds   each [x, y, wide, high, how many stars are in it]
+export function brightStars(w, h, stars, clouds, R) {
+  const s = new Sheet(w, h, { ss: 1 }),
+    layers = [s.a, s.e];
+  for (const [x, y, wide, high, n] of clouds) {
+    for (const layer of layers) {
+      layer.save();
+      layer.translate(x, y);
+      layer.scale(1, high / wide);
+      blot(layer, 0, 0, wide, '176,190,238', 0.34, 0.16, 0);
+      layer.restore();
+    }
+    const near = far => (R(-1, 1) + R(-1, 1)) * far * 0.4;
+    for (let i = 0; i < n; i++) s.fill(oval(x + near(wide), y + near(high), R(0.4, 1.1)), '#fff', -990, 0, 0, '#dfe8ff');
+  }
+  for (const [x, y, size, color = '#eef2ff'] of stars) {
+    for (const layer of layers) blot(layer, x, y, size * 5, '200,214,255', 0.4, 0.1, 0);
+    s.fill(oval(x, y, size), '#fff', -990, 0, 0, color);
+  }
+  return s;
+}
+
 // Cloud that comes up out of the valley, hides the mountain, and clears again. It is drawn in soft billows, with the moon on
 // them. `drift()` sets it off, and `draw(x, y)` goes in the backdrop, with the point where its foot rests when it is highest
 export function cloudBank(R) {

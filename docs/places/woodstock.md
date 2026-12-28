@@ -105,7 +105,7 @@ Checked on December 26 and 27, 2026. Every linked page or photo was opened. "Unc
 
 Horses belong here in another way. The stallion Justin Morgan, who gave his name to the Morgan breed, was boarded in the village in 1800 and 1801 ([National Register form](https://npgallery.nps.gov/NRHP/GetAsset/NRHP/73000274_text)).
 
-**The scene shows** a neighbor with empty hands who walks between the houses and the covered footpath, a deer and a barred owl. The owl lands on the bridge, and some snow falls. The deer has no antlers, so it is a doe.
+**The scene shows** a neighbor with empty hands who walks between the houses and the covered footpath, a deer and a barred owl. The owl lands on the bridge, and a little snow flies up. The deer has no antlers, so it is a doe.
 
 ## Snow
 

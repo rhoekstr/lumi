@@ -1247,6 +1247,56 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('in Kiandra the snow in the tunnel can be dug out, its light grows, someone comes out and takes the skis, the vane and the wire answer a tap, and the visitors go on', async () => {
+    const { page, faults, close } = await open(null, null, '?place=kiandra', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), before = Lumi.balls().length;
+      const find = sheet => Lumi.things().find(t => t.sheet === sheet), drift = Lumi.things().find(t => t.hole), pole = find(parts.pole), wire = find(parts.wire), [pair] = parts.pair.map(find);
+      const guest = () => visitors.acts.find(a => a.n === 'guest'), dig = () => tap(drift.door, drift.y - 60 * drift.k), light = () => { let far = 0; drift.lights((x, y, z, r, c) => (far = c[0]), () => 1); return far; };
+      wait(20); const dim = light(), home = pair.x;
+      dig(); wait(20); out.some = drift.open > 0.1 && drift.open < 0.7; out.shut = !guest();
+      for (let i = 0; i < 9 && drift.open < 0.7; i++) (dig(), wait(20));
+      wait(60); out.dug = drift.open > 0.95; out.shines = light() > dim * 3;
+      dig(); wait(4); out.out = !!guest(); wait(150); out.taken = pair.x < -1000;
+      for (let i = 0; i < 60 && guest(); i++) wait(60);
+      out.back = !guest() && pair.x === home;
+      const lies = () => drift.mask.d.reduce((n, d) => n + d, 0), was = lies(); wait(300); out.fills = lies() > was;
+      let half = 0; for (let i = 0; i < 400 && drift.open > 0.1; i++) { drift.heal(); drift.left(); if (drift.open > 0.3 && drift.open < 0.7) half++; } out.slowly = half > 5;
+      const turn = pole.turn;
+      tap(pole.x, pole.y - 200 * pole.k); wait(30); out.vane = Math.abs(pole.turn - turn) > 1; out.frost = wire.mask.d.some(d => d < 60);
+      for (const name of ['postie', 'children', 'wallaby']) {
+        Lumi.fire(name);
+        const trip = visitors.acts.find(a => a.n === name), [me] = trip.things(), gone = () => !visitors.acts.includes(trip);
+        wait(90); me.touch(); wait(20);
+        for (let i = 0; i < 60 && !gone(); i++) wait(60);
+        out[name] = gone();
+      }
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { some: true, shut: true, dug: true, shines: true, out: true, taken: true, back: true, fills: true, slowly: true, vane: true, frost: true, postie: true, children: true, wallaby: true, dropped: 0 });
+    // turned while someone is on the way out, they still come from the tunnel and leave past the new edge
+    const near = () => page.evaluate(async () => {
+      const drift = Lumi.things().find(t => t.hole), guest = (await import('./engine/surprises.js')).acts.find(a => a.n === 'guest');
+      return guest ? Math.abs(guest.things()[0].x - drift.door) : -1;
+    });
+    await page.evaluate(() => {
+      const drift = Lumi.things().find(t => t.hole);
+      for (let i = 0; i < 9 && drift.open < 0.7; i++) (drift.knock(), wait(12));
+      Lumi.fire('guest');
+      wait(30);
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => { dispatchEvent(new Event('resize')); wait(8); });
+    const off = await near();
+    assert.ok(off >= 0 && off < 20, `${off} from the tunnel`);
+    await page.evaluate(() => wait(900));
+    assert.equal(await near(), -1);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('in Srinagar the houseboat rises when its roof is cleared, boats go dark, the moon brightens the snow, and the visitors go on when they are touched', async () => {
     const { page, faults, close } = await open(null, null, '?place=srinagar', false, { width: 1440, height: 900 });
     await page.evaluate(fingers);

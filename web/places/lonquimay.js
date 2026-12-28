@@ -19,9 +19,9 @@ import { House, slideOff } from '../kit/house.js';
 import { hungLantern, lantern } from '../kit/lantern.js';
 import { owl } from '../kit/owl.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
-import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
+import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap, woodpile } from '../kit/props.js';
 import { brow, standBrow } from '../kit/shore.js';
-import { drawStar, milkyWay, shootingStar } from '../kit/sky.js';
+import { brightStars, drawStar, milkyWay, shootingStar } from '../kit/sky.js';
 import { block, cap } from '../kit/solid.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
@@ -57,28 +57,11 @@ function horizon() {
     s.wash(oval(x, y, R(7, 20), R(4, 10)), `rgba(${R() < 0.5 ? '34,44,84' : '176,188,224'},${R(0.08, 0.26)})`);
   }
   parts.brow = brow(R);
-  // the Milky Way comes down on the right. The two small clouds beside it are galaxies of their own
+  // the Milky Way comes down on the right
   sky = milkyWay(1100, 900, [[330, -60], [430, 160], [590, 400], [790, 640], [960, 900]], 210, R);
-  cross = new Sheet(760, 560, { ss: 1 });
-  const cloud = (x, y, w, h, n) => {
-    for (const layer of [cross.a, cross.e]) {
-      layer.save();
-      layer.translate(x, y);
-      layer.scale(1, h / w);
-      blot(layer, 0, 0, w, '176,190,238', 0.34, 0.16, 0);
-      layer.restore();
-    }
-    for (let i = 0; i < n; i++) cross.fill(oval(x + (R(-1, 1) + R(-1, 1)) * w * 0.4, y + (R(-1, 1) + R(-1, 1)) * h * 0.4, R(0.4, 1.1)), '#fff', -990, 0, 0, '#dfe8ff'); // prettier-ignore
-  };
-  cloud(250, 420, 88, 56, 90);
-  cloud(96, 380, 48, 36, 34);
-  const star = (x, y, r, c = '#eef2ff') => {
-    for (const layer of [cross.a, cross.e]) blot(layer, x, y, r * 5, '200,214,255', 0.4, 0.1, 0);
-    cross.fill(oval(x, y, r), '#fff', -990, 0, 0, c);
-  };
-  star(452, 486, 3); // Canopus
-  // the Southern Cross stands upright, high up
-  for (const [x, y, r, c] of [[330, 170, 2.6], [338, 60, 2.3, '#ffd9b8'], [286, 118, 2.4], [372, 108, 2], [352, 140, 1.2]]) star(x, y, r, c); // prettier-ignore
+  // two galaxies of their own, Canopus, and high up the Southern Cross, which stands upright
+  const stars = [[452, 486, 3], [330, 170, 2.6], [338, 60, 2.3, '#ffd9b8'], [286, 118, 2.4], [372, 108, 2], [352, 140, 1.2]];
+  cross = brightStars(760, 560, stars, [[250, 420, 88, 56, 90], [96, 380, 48, 36, 34]], R); // prettier-ignore
 }
 
 /* ---------- The houses ---------- */
@@ -376,17 +359,7 @@ function buildParts() {
     s.fill(path('M18 68Q16 54 40 54Q94 46 150 54Q174 54 172 68Q94 62 18 68Z'), SNOW, 8, 0, 0.8);
     s.line(path('M36 24Q60 6 94 7Q130 6 154 24'), 7, SNOW, 6, 0, 0.8);
   }
-  {
-    // split wood under the snow
-    const s = (parts.wood = new Sheet(170, 100, { ss: 2, snow: 1 }));
-    for (let j = 0; j < 4; j++)
-      for (let i = 0; i < 9 - (j % 2); i++) {
-        const [x, y] = [16 + i * 16 + (j % 2) * 8, 88 - j * 15];
-        s.fill(j + (i % 3) ? path(`M${x - 8} ${y + 6}Q${x - 6} ${y - 9} ${x + 7} ${y - 6}L${x + 8} ${y + 6}Z`) : oval(x, y, 8, 7), ['#b08a62', '#9c7854', '#c09a6e'][(R() * 3) | 0], 2, 0, 0.1); // prettier-ignore
-        s.ink(path(`M${x - 4} ${y + 3}q4 -7 9 -5`), 1, 'rgba(60,34,20,.5)');
-      }
-    cap(s, 6, 30, 146, 14, 15, 8, R);
-  }
+  parts.wood = woodpile(9, 4, R);
   {
     // a plain wooden box for letters, on a fence post
     const s = (parts.mail = new Sheet(84, 160, { ss: 2.4, snow: 1 }));

@@ -13,6 +13,7 @@ import { drifts, mounds, open } from '../kit/ground.js';
 import { House, endLine, gableWall, slideOff } from '../kit/house.js';
 import { hungLantern, lantern } from '../kit/lantern.js';
 import { Actor, crossing, follow, handsUp, live, pausing, person, visit } from '../kit/people.js';
+import { onSkis } from '../kit/skis.js';
 import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
 import { comeAndGo, drawStar, milkyWay, northernLights, shootingStar } from '../kit/sky.js';
 import { Sleeper } from '../kit/sleeper.js';
@@ -496,14 +497,6 @@ const SMOCK = { coat: '#b3a07a', coatD: '#8c7c5c', mitten: '#5f4730', scarf: '#6
   ],
   BOWERS = { ...SMOCK, coat: '#bdaa84', hat: '#3c7a48' },
   empty = () => {};
-// Someone on ski, with a lantern
-function onSki(s, t, look) {
-  s.line(path('M22 139H106Q116 139 119 131'), 3.4, '#8a5a34', 9, 0, 0.4);
-  s.line(path('M14 142H98Q108 142 111 134'), 3.4, '#7c4f2c', 11, 0, 0.4);
-  person(s, t * 0.55, look);
-  const swing = Math.sin(t * 3.9) * 12;
-  s.line(path(`M${58 - swing * 0.5} 92L${42 - swing} 138`), 2.4, '#c0a070', 12, 0, 0.2);
-}
 // The flare burns, and a small light far out on the ice answers it. It comes in, turns out to be someone on ski, and goes in
 // at the door
 function answer() {
@@ -530,7 +523,7 @@ function answer() {
     waited = 0;
   me.paint = t => {
     sheet.clear();
-    onSki(sheet, hands.up > 0.3 || now < 2.5 ? 0 : t, LOOKS[0]);
+    onSkis(sheet, hands.up > 0.3 || now < 2.5 ? 0 : t, LOOKS[0]);
     const away = clamp((0.45 - me.k) * 4, 0, 1); // from far off, only the light can be seen
     if (away) for (const layer of [sheet.a, sheet.e]) blot(layer, 99, 100, 14 + 32 * away, '255,196,104', 1, 0.5, 0);
   };

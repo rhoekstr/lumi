@@ -67,6 +67,13 @@ export class HippedHouse extends House {
   }
 }
 
+// Plain walls, the front and one end, under a roof on all four sides
+export function squareWalls(house, s) {
+  const { w, side, hh, z, col } = house,
+    P = (u, v) => house.pt(u, v);
+  s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72, 0, col.glow);
+  s.fill(poly(P(0, -10), P(w, -10), P(w, hh + 4), P(0, hh + 4)), col.front, z, 0, 0.05, col.glow);
+}
 // Boards laid level, with the paint worn off in places, for a hipped house or one with its gable toward us. `bare` is the
 // color of the wood. Lamplight turns blue paint gray, so a color can have a `glow` of its own, very faint
 export function levelBoards(house, s, R) {
@@ -74,10 +81,8 @@ export function levelBoards(house, s, R) {
     P = (u, v) => house.pt(u, v),
     top = long ? hh : hh + gable,
     ends = v => (v > hh ? ((v - hh) / gable) * (w / 2) : 0);
-  if (long) {
-    s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72, 0, col.glow);
-    s.fill(poly(P(0, -10), P(w, -10), P(w, hh + 4), P(0, hh + 4)), col.front, z, 0, 0.05, col.glow);
-  } else gableWall(house, s);
+  if (long) squareWalls(house, s);
+  else gableWall(house, s);
   for (let v = 0; v < top; v += 9) {
     const e = ends(v);
     s.ink(poly(P(e, v), P(w - e, v)), 1.2, col.gap);

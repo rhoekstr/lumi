@@ -189,3 +189,18 @@ export function poleLight(sheet, o) {
   light.spots = [{ box: [80, 60, 16, 18], act: () => light.touch() }]; // a fingertip may land a little beside the light
   return light;
 }
+
+// Split wood in rows under the snow, `long` logs wide and `rows` high
+export function woodpile(long, rows, R) {
+  const s = new Sheet(long * 16 + 26, rows * 15 + 40, { ss: 2, snow: 1 }),
+    foot = rows * 15 + 28;
+  s.fill(box(12, foot - rows * 15 + 12, long * 16 - 8, rows * 15 - 8), '#1d1412', 0, 0, 0); // the dark between the logs
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < long - (j % 2); i++) {
+      const [x, y] = [16 + i * 16 + (j % 2) * 8, foot - j * 15];
+      s.fill(j + (i % 3) ? path(`M${x - 8} ${y + 6}Q${x - 6} ${y - 9} ${x + 7} ${y - 6}L${x + 8} ${y + 6}Z`) : oval(x, y, 8, 7), ['#b08a62', '#9c7854', '#c09a6e'][(R() * 3) | 0], 2, 0, 0.1); // prettier-ignore
+      s.ink(path(`M${x - 4} ${y + 3}q4 -7 9 -5`), 1, 'rgba(60,34,20,.5)');
+    }
+  cap(s, 6, 30, long * 16 + 2, 14, 15, 8, R);
+  return s;
+}

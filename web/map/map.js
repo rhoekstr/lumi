@@ -226,6 +226,17 @@ export const P = [
     452,
     'A kitchen window hung with strings of seeds',
     'Someone on horseback, and a neighbor on round snowshoes'
+  ],
+  [
+    'kiandra',
+    'Kiandra',
+    'Australia',
+    148.5,
+    -35.87,
+    1010,
+    408,
+    'A tunnel of light through the snow to a hotel door',
+    'The postman on skis, and a wallaby'
   ]
 ];
 const X = l => ((l + 170) / 360) * 1200,
@@ -252,6 +263,11 @@ const glow = (x, y, r = 9, c = '#ffb347') =>
 const lamp = (x, y, h) =>
   `<path d="M${x} ${y}v-${h}" stroke="#14151b" stroke-width="1.8"/>${glow(x, y - h - 2, 10)}<path d="M${x - 3} ${y - h - 5}h6l-1 6h-4z" fill="#ffd98a" stroke="#14151b" stroke-width=".9"/>`;
 const PIC = {
+  kiandra:
+    mt('M-30 -2Q-12 -8 4 -8T30 -14V12H-30z', '#aebbdf') +
+    `<path d="M-30 14V-1H30V14z" fill="#6c768c"/><path d="M-24 -1V6M-16 -1V6M-8 -1V6M0 -1V6M8 -1V6M16 -1V6M24 -1V6" stroke="#4d566c" stroke-width="1.200"/><path d="M-30 -1Q0 -7 30 -2V1Q0 -2 -30 2z" fill="${S}"/>` +
+    `<path d="M-30 6Q-10 3 4 5T30 5V31H-30z" fill="${S}"/><path d="M-9 24V14Q-9 6 0 6T9 14V24z" fill="#d98a38"/><path d="M-5 22V11H5V22z" fill="#ffe3a0"/><path d="M-9 24H9L15 31H-15z" fill="#ffd9a0"/>` +
+    `<path d="M-14 26L-13 4M14 26L13 4" stroke="#a8733c" stroke-width="2.200" stroke-linecap="round"/>`,
   lonquimay:
     mt('M-30 4L-20 -8L-12 -1L-2 -12L10 0L18 -6L30 4V12H-30z', '#b9c6e4') +
     `<path d="M-26 18V4h28v14z" fill="#5fa39e"/><path d="M-30 5L-20 -6H-4L6 5z" fill="${S}"/><path d="M-30 5H6" stroke="#7c3438" stroke-width="1.600"/>` +

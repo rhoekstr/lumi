@@ -2,7 +2,7 @@
 
 The PRD says what Lumi should be. This says what to do next, in order. Tick things off here as they land, and stop at the end of each step to show Robert.
 
-**Now: Step 4 is done, with twenty-three places.** Lumi launched on December 27, 2026 with eleven, and Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar, Cape Evans, Naseby and Lonquimay were added the same day. A few checks are left over from the earlier steps.
+**Now: Step 4 is done, with twenty-four places.** Lumi launched on December 27, 2026 with eleven, and Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar, Cape Evans, Naseby, Lonquimay and Kiandra were added the same day. A few checks are left over from the earlier steps.
 
 ## Now: four southern places
 
@@ -11,7 +11,7 @@ Robert picked these on December 27, 2026, in this order. The reasons are in [`SO
 - [x] Cape Evans, Antarctica: Scott's hut on Midwinter night, 1911. The map gets a small round map of the far south, since the sheet ends below Cape Horn
 - [x] Naseby, New Zealand: a street of the 1930s, with the curling dam brought down to it. Sweep the lane, and a stone slides to the rings
 - [x] Lonquimay, Chile: farmhouses of the 1950s under monkey puzzle trees. Tap the strings of seeds in the kitchen window, and their shadows swing on the snow
-- [ ] Kiandra, Australia
+- [x] Kiandra, Australia: a gold town deep in snow around 1900. Dig out the tunnel to the hotel door, and its light runs over the street and someone skis away
 
 ## Waiting for Robert
 
@@ -132,12 +132,13 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Namche Bazaar | 27 KB | 7 KB | 3 KB |
 | Suzdal | 38 KB | 7 KB | 3 KB |
 | Srinagar | 38 KB | 11 KB | 3 KB |
-| Cape Evans | 37 KB | 6 KB | 3 KB |
+| Cape Evans | 36 KB | 6 KB | 3 KB |
 | Naseby | 32 KB | 11 KB | 3 KB |
-| Lonquimay | 31 KB | 5 KB | 3 KB |
+| Lonquimay | 30 KB | 5 KB | 3 KB |
+| Kiandra | 40 KB | 7 KB | 3 KB |
 
-- The kit is 161 KB, and every place uses most of it.
-- You download only the place you are in, so 23 places load as fast as one.
+- The kit is 167 KB, and every place uses most of it.
+- You download only the place you are in, so 24 places load as fast as one.
 - What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the lamplighter, the cab and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the sledges with torches. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat. For Ushuaia it was the mountains, the town on its hill, the port, the two houses with the tower, the lamp, the bench, the mailbox, the house on sledges and the heron. For Rothenburg it was the four old houses and the town wall, the iron lanterns, the stone wall, the mailbox, the bench, the watchman, the child with a sledge and the cat. For Ginzan Onsen it was the street of inns in perspective, the river with its bridges, the two inns that face us, the gas lamps, the railing, the round mailbox, the foot bath with its steam, the roof over the board, the umbrella, the snow pusher and the raccoon dog. For Göreme it was the two cones of rock with their rooms, the dovecote and its pigeon, the stone houses, the pillar with its oil lamp, the wall, the mailbox, the jars, the roof roller and the town on the slope. For Bukchon it was the gate with its silk lanterns, the patterned wall, the sauce jars, the drum stove, the burned-out coal, the wooden pole, the mailbox, the persimmon tree, the friends with their box, the seller, the sled and the magpie. For Imlil it was the brass lantern with its spots of light, the oven, the stone wall, the jars, the village on its slope and the mule. For Semonkong it was the tin roofs with their stones, the pot, the paraffin lamp, the mailbox, the pony, the two walkers and the rider. For Namche Bazaar it was the terraces of lit windows, the stone wall with its gap, the rock, the box for letters, the dog and the zopkyok. For Suzdal it was the town across the river, the two kinds of carved window, the barns, the gate, the mailbox, the birch logs, the boot, the troika and the hare. For Srinagar it was the lake with its far boats, the moon, the houseboat, the doonga, the two old houses, the mailbox, the plank, the upturned boat, the poplars and the reeds, the two boats that pass, the ducks, the friend and the shoveler. For Cape Evans it was the mountain and the ice cliff, the hut, the stable with its pony, the hill with its instruments, the flare, the cases, the sledge, the mailbox, the lantern on a case, the dogs, the tree with its four carriers and the skier. For Naseby it was the hotel with its wing, the watchmaker's, the printing works, the tin reading room, the lamp in its hoop, the bench, the mailbox, the wall, the curlers, the lamplighter, the child in a box and the car.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.
 - So research comes first, for several places at once, and then the places are drawn one at a time.
