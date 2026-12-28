@@ -1,9 +1,10 @@
 // The Spitalhof in Rothenburg ob der Tauber, the yard of the old hospital. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, calm, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { cat } from '../kit/cat.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
@@ -238,6 +239,40 @@ class Kitchen extends House {
     this.tower(s, R);
     this.drift(R);
   }
+  // The hands run round to the time where you are, and the lantern on top burns for a while
+  strike() {
+    const now = new Date(),
+      time = (now.getHours() + now.getMinutes() / 60) % 12;
+    this.wound = { from: this.hours, to: time + (time <= this.hours ? 12 : 0), t: 0 };
+    this.lamp.left = 9;
+    did('clock');
+  }
+  tick(dt) {
+    super.tick(dt);
+    const { wound, lamp } = this;
+    lamp.left -= dt;
+    lamp.lit = clamp(lamp.lit + (lamp.left > 0 ? 1.4 : -0.7) * dt, 0, 1);
+    if (!wound) return;
+    wound.t = calm ? 1 : Math.min(1, wound.t + dt / 3.4);
+    this.hours = mix(wound.from, wound.to, ease(wound.t));
+    if (wound.t < 1) return;
+    this.hours %= 12;
+    this.wound = null;
+  }
+  extra() {
+    super.extra();
+    const { k, z, clock, lamp, sheet } = this,
+      [px, py] = [this.px * sheet.w, this.py * sheet.h],
+      at = p => [this.x + (p.x - px) * k, this.y + (p.y - py) * k];
+    for (const [hand, turn] of [[parts.hour, this.hours / 12], [parts.minute, this.hours % 1]]) draw(hand, ...at(clock), { k, py: 0.8, rot: turn * Math.PI * 2, sz: z + 40, fog: 0.4 }); // prettier-ignore
+    if (lamp.lit > 0) draw(parts.towerLight, ...at(lamp), { k, py: 0.5, sz: z + 40, em: 2.4 * lamp.lit, al: lamp.lit });
+  }
+  lights(add, t, fl) {
+    super.lights(add, t, fl);
+    const { lamp, k } = this,
+      f = lamp.lit * fl(7, 0.06);
+    if (f > 0.02) add(this.x + (lamp.x - this.px * this.sheet.w) * k, lamp.high * k, this.z + 60, 560 * k, [1.15 * f, 0.6 * f, 0.22 * f]);
+  }
   tower(s, R) {
     const z = this.z + 30,
       [X, foot] = this.pt(34, -10),
@@ -268,7 +303,13 @@ class Kitchen extends House {
     pane(X - 26, 304, 17, 22);
     s.fill(oval(X + 14, at(316), 14), '#7d5a44', z + 6, 0.2, 0.1);
     s.fill(oval(X + 14, at(316), 11.5), '#efe6d2', z + 7, 0.2, 0.1, '#5a4320');
-    s.ink(path(`M${X + 14} ${at(316)}v-8M${X + 14} ${at(316)}l5 3`), 1.8, '#2a2026'); // four o'clock, for ever
+    this.clock = { x: X + 14, y: at(316) };
+    this.lamp = { x: X, y: at(406), high: 416, lit: 0, left: 0 };
+    this.spots.push(
+      { box: [X - 2, at(332), 32, 32], act: () => this.strike() },
+      { box: [X - 26, at(476), 52, 92], act: () => this.strike() }
+    );
+    this.hours = 4; // it stopped at four, until somebody taps it
     s.fill(path(`M${X - 19} ${foot}V${at(56)}A15 15 0 0 1 ${X + 11} ${at(56)}V${foot}Z`), '#948b80', z + 5, 0, 0.1);
     s.fill(path(`M${X - 15} ${foot}V${at(54)}A11 11 0 0 1 ${X + 7} ${at(54)}V${foot}Z`), '#3b2a22', z + 6, 0, 0.05);
     // a skirt of tiles, an open lantern of wood, and an onion cap of green copper
@@ -472,6 +513,16 @@ function iron(s, x, y) {
 }
 function buildParts() {
   const R = dice(29);
+  // the hands of the tower clock, each turning about its foot
+  for (const [name, long, wide] of [['hour', 6, 2.4], ['minute', 9.5, 1.7]]) {
+    const s = (parts[name] = new Sheet(6, long * 1.25, { ss: 5 }));
+    s.line(path(`M3 ${long}V1.2`), wide, '#2a2026', 0, 0.2, 0.1);
+  }
+  {
+    // the light in the open lantern on top of the tower, seen between its posts
+    const s = (parts.towerLight = new Sheet(48, 46, { ss: 2 }));
+    for (const x of [-13.5, 0, 13.5]) s.fill(box(24 + x - 3.4, 4, 6.8, 36, 2), '#e8a04a', 0, 0, 0, '#ffb95c');
+  }
   {
     const s = (parts.lamp = new Sheet(64, 90, { ss: 2.4, snow: 1 }));
     iron(s, 32, 86);

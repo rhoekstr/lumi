@@ -8,7 +8,7 @@ import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
-import { House, boarded, slideOff } from '../kit/house.js';
+import { House, boarded, feeds, slideOff } from '../kit/house.js';
 import { crossing, live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { RoundHouse } from '../kit/roundhouse.js';
@@ -423,8 +423,9 @@ function build() {
   ];
   for (let x = 130; x < 1000; x += 262) O(parts.rails, x, -535, { k: 0.826 * scaleAt(-535), sink: 10 });
   const yard = [1330, 1870].map(x => O(parts.boards, x, x < 1400 ? -430 : -400, { k: 0.95 * scaleAt(-420), sink: 12 }));
-  const wood = O(parts.wood, 500, -262, { k: 0.86, sink: 12 }),
+  const wood = O(parts.wood, 500, -262, { k: 0.86, sink: 12, solid: 1 }),
     sled = O(parts.sled, 1395, -90, { sink: 10, solid: 1 });
+  feeds(wood, houses[0]);
   const R = dice(77),
     tufts = [[80, 40], [300, -90], [520, 60], [890, -60], [980, 190], [1240, 30], [1560, -40], [1720, 210], [230, 250], [640, 310], [1330, 330], [1840, 20], [700, -330], [1290, -310]]; // prettier-ignore
   tufts.forEach(([x, z], i) =>

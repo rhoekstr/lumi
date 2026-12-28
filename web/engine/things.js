@@ -45,6 +45,7 @@ export class Thing {
     return this.at(this.sheet.over.cover(), u, v) > 90 && m.d[((v * m.h) | 0) * m.w + ((u * m.w) | 0)] > 120;
   }
   // What a tap here does. `spots` are parts of the sheet with a trick of their own, each { box: [x, y, wide, high], act },
+  // and `air: 1` lets one answer where nothing solid is drawn, such as smoke.
   // `touch` is a trick for the whole thing. Anything else that bends, holds snow or is `solid` gets shaken, so nothing is dead.
   // `mild` gives way to a small thing with a trick of its own under the same fingertip.
   trickAt(x, y) {
@@ -92,8 +93,8 @@ export class Thing {
         }
     return (this.edges = [l * w, t * h, (r - l) * w, (b - t) * h]);
   }
-  carve(x, y, r, add) {
-    // take snow off (or put it back); returns how much moved
+  carve(x, y, r, add, floor = 0) {
+    // take snow off (or put it back); returns how much moved. A `floor` above 0 presses it down and leaves some
     const m = this.mask;
     if (!m) return 0;
     const c = this.sheet.over.cover(),
@@ -112,7 +113,7 @@ export class Thing {
         if (q >= 1) continue;
         const k = j * m.w + i,
           o = m.d[k],
-          t = add ? Math.min(255, o + 255 * (1 - q * q)) : Math.min(o, 255 * q * q * q);
+          t = add ? Math.min(255, o + 255 * (1 - q * q)) : Math.min(o, Math.max(floor, 255 * q * q * q));
         if (c.a[k] > 90) n += Math.abs(o - t) / 255;
         m.d[k] = t;
       }

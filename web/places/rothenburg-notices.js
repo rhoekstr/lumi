@@ -18,8 +18,9 @@ export default [
   {
     look: 'poster',
     true: 1,
+    when: 'clock',
     title: 'The night watchman',
-    html: `${horn}<p>He walked these streets until 1920. The horn was for fires, and the long axe for rough company.</p>`
+    html: `${horn}<p>He walked these streets until 1920, lit the lamps and sang on the hour. The horn was for fires, and the long axe for rough company.</p>`
   },
   {
     look: 'recipe',
@@ -60,6 +61,18 @@ export default [
     true: 1,
     title: 'Next door: the brewery',
     html: '<p>The long house was the hospital’s wash house and its brewery. The dates on it are 1619 and 1661. The tall gable in its roof held a crane.</p>'
+  },
+  {
+    look: 'poster',
+    true: 1,
+    title: 'New Year pretzel',
+    html: '<p>In Franconia, friends give each other a pretzel at New Year. It is meant to keep bad luck, illness and hunger away.</p>'
+  },
+  {
+    look: 'letter',
+    true: 1,
+    title: 'Bring the washing in',
+    html: '<p>These are the <em>Rauhnächte</em>, the nights between Christmas and January 6. People said the Wild Hunt rode by, and might take white sheets off the line.</p>'
   },
   {
     look: 'scrap',

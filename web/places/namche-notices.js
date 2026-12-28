@@ -65,8 +65,21 @@ export default [
   {
     look: 'recipe',
     true: 1,
+    when: 'welcome',
     title: 'At any door',
     html: '<p><em>Nangla phewa</em> means “please come in.” You are letting the cold in.</p>'
+  },
+  {
+    look: 'recipe',
+    true: 1,
+    title: 'Riki kur',
+    html: '<p>Grate the potatoes finely, fry them as one big pancake, and eat it with butter and a sharp, creamy sauce. It used to be cooked on a hot stone.</p>'
+  },
+  {
+    look: 'typed',
+    true: 1,
+    title: 'A pot for winter',
+    html: '<p><em>Phalgi</em> is a Sherpa winter stew: maize dried in the sun, white beans, radish, potatoes and meat. Summer, saved up.</p>'
   },
   {
     look: 'scrap',

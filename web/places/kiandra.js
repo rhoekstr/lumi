@@ -6,13 +6,14 @@ import { Thing, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { footprint, puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { world } from '../engine/world.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { HippedHouse, squareWalls } from '../kit/hipped.js';
-import { House, boarded, longWall, slideOff } from '../kit/house.js';
+import { House, boarded, feeds, longWall, slideOff } from '../kit/house.js';
 import { hungLantern, lantern } from '../kit/lantern.js';
 import { Actor, crossing, follow, handsUp, live, pausing, person, visit } from '../kit/people.js';
 import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap, woodpile } from '../kit/props.js';
@@ -131,6 +132,7 @@ class Drift extends Thing {
   }
   // Knock at the snow, and some of it falls in. Knock at the open door, and someone comes out
   knock() {
+    did('dig');
     const snow = this.left(),
       { k, sheet } = this;
     if (this.open > DUG) return void fire('guest');
@@ -411,6 +413,7 @@ function build() {
   lamp = new Flame({ sheet: parts.lamp, x: 0, z: -150, high: 164, right: 35, range: 420, color: [1.6, 0.84, 0.31], solid: 1, sink: 8 }); // prettier-ignore
   pairs = parts.pair.map(sheet => O(sheet, 0, -172, { sink: 14, bend: 0.03, fog: 0.1 }));
   wood = O(parts.wood, 0, -205, { k: 0.85, sink: 10, solid: 1, fog: 0.2 });
+  feeds(wood, hotel);
   rail = O(parts.rail, 0, -312, { sink: 12, solid: 1, fog: 0.2 });
   mail = O(parts.mail, 0, 0, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);

@@ -6,6 +6,7 @@
 import { api, start } from './engine/engine.js';
 import { P as MAP, svg as mapPicture } from './map/map.js';
 import { board } from './notices.js';
+import { byWhatYouDid } from './engine/did.js';
 import { savePicture } from './save-picture.js';
 import { showSpeed } from './speed.js';
 
@@ -146,8 +147,9 @@ $('link')?.addEventListener('click', async () => {
 });
 
 /* ---------- The notice board ---------- */
+api.onslip = () => say('There is a slip about that on the notice board', 6000);
 api.onnotices = $('noticeb').onclick = () => {
-  if (!$('slips').firstChild) $('slips').innerHTML = board(place.notices);
+  $('slips').innerHTML = board(byWhatYouDid(place.notices)); // again each time, as you may have done something new
   for (const [part, color] of Object.entries(place.board || {})) $('board').style.setProperty('--' + part, color);
   $('board').showModal();
   $('slips').scrollTop = 0;

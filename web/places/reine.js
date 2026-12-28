@@ -1,11 +1,12 @@
 // The low shore of the inlet at Reine, in Lofoten, looking across the water to the village. Everything special to
 // this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, any, clamp, groundY, rnd, scaleAt } from '../engine/stage.js';
+import { SNOW, any, clamp, ease, groundY, rnd, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { afloat, ruffle, sail } from '../kit/afloat.js';
 import { putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
@@ -21,7 +22,7 @@ import { snowman } from '../kit/snowman.js';
 import notices from './reine-notices.js';
 
 const green = northernLights(0.55); // fainter than the moon, until they swell
-let far, feet, cabin, sign, signLamp;
+let far, feet, cabin, pole, sheaf, sign, signLamp;
 let moonlight = 0, // from 0 to 1, when the clouds part
   houses = [],
   things = [],
@@ -209,6 +210,23 @@ function buildParts() {
     lip(s, [{ line: [[6, 30], [354, 30]], z: 8, side: 0, sag: 0.3 }], 6, R); // prettier-ignore
   }
   {
+    // a pole with a peg at the top, and a sheaf of oats with its ears up
+    const p = (parts.pole = new Sheet(40, 230, { ss: 2, snow: 1 }));
+    p.fill(poly([15, 228], [17, 10], [23, 10], [25, 228]), '#6d5442', 0, 0, 0.1);
+    p.line(path('M20 24H34'), 3.4, '#5a4434', 2, 0, 0.2);
+    p.fill(path('M14 12Q14 3 20 3T26 12Z'), SNOW, 3, 0, 0.8);
+    const s = (parts.sheaf = new Sheet(80, 104, { ss: 2.2 })),
+      R = dice(23);
+    for (let i = 0; i < 110; i++) {
+      const a = R(-1, 1),
+        [x, y] = [40 + a * 30, 14 + Math.abs(a) * 16 + R(-7, 9)],
+        straw = ['#ecca7c', '#d8b264', '#f6de9e'][i % 3];
+      s.line(path(`M${40 + a * 15} ${98 - R(0, 6)}Q${40 + a * 5} 62 ${x} ${y + 12}`), 1.8, straw, i / 20, a * 0.7, 0.1);
+      s.fill(oval(x + a * 2, y + 5, 2.6, 6.5), straw, i / 20 + 1, a * 0.6, 0.3);
+    }
+    s.line(path('M32 62Q40 66 48 62'), 5, '#a8322a', 6, 0, 0.2);
+  }
+  {
     // a red post box on a post, with no mark on it
     const s = (parts.post = new Sheet(80, 150, { ss: 2.4, snow: 1 }));
     s.fill(box(36, 70, 8, 80), '#6b5a4c', -3);
@@ -294,6 +312,14 @@ function build() {
   });
   houses = [cabin, boathouse];
   const O = standIn(things);
+  // a sheaf of oats for the birds. It leans against a pole, and a tap hoists it to the top, where it stays
+  pole = O(parts.pole, 372, -352, { k: 0.9 * scaleAt(-352), sink: 10, solid: 1 });
+  sheaf = O(parts.sheaf, 372 + 9, -350, { k: 0.9 * scaleAt(-352), sink: 6, solid: 1, bend: 0.05, high: 0, hoisted: 0 });
+  sheaf.touch = pole.touch = () => {
+    sheaf.hoisted = 1;
+    sheaf.shake(sheaf.x, sheaf.y - 40);
+    did('sheaf');
+  };
   O(parts.village, 1010, -920, {
     k: 1,
     up: groundY(-920) - water.y,
@@ -477,6 +503,8 @@ export default {
       k: (n ? 0.86 : 1) * scaleAt(n ? 60 : 90)
     });
     signLamp.z = sign.z + 16;
+    pole.x = n ? 800 : 372; // by the cabin on a phone, where the boathouse is out of view
+    sheaf.x = pole.x + 9;
   },
   backdrop() {
     drawStar();
@@ -487,6 +515,8 @@ export default {
   },
   mood(m, t, dt) {
     for (const h of houses) h.tick(dt);
+    sheaf.high = clamp(sheaf.high + sheaf.hoisted * dt * 0.55, 0, 1);
+    sheaf.up = 128 * sheaf.k * ease(sheaf.high);
     relight(dt, [[things.find(t => t.sheet === parts.village), 2.4]]);
     green.shine(m, t, dt);
     m.amb = [0.028, 0.036, 0.074];

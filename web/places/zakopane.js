@@ -1,9 +1,10 @@
 // The ridge above Zakopane, in the south of Poland, looking over the town to Giewont. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, groundY, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, calm, clamp, groundY, mix, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { deer } from '../kit/deer.js';
 import { putOut, relight } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
@@ -27,6 +28,7 @@ let houses = [],
   lamps = [],
   lights = []; // the town below, in four parts
 const parts = {};
+let knight; // his outline, and the moonlight that runs along it
 
 /* ---------- Far away ---------- */
 // A line of peaks from left to right, as [x, y]. Every one is at its own height, so that Giewont can be known by its shape:
@@ -45,7 +47,8 @@ function outline(pts, foot, R) {
   }
   return path(`${d}V${foot}Z`);
 }
-// One mountain: pale snow, gray rock where it is too steep for snow, and gullies running down from every dip
+// One mountain: pale snow, gray rock where it is too steep for snow, and gullies running down from every dip.
+// Gives back its outline
 function mountain(pts, foot, z, snow, rock, R, steep) {
   const all = outline(pts, foot, R);
   far.fill(all, snow, z, 0, 0.35);
@@ -70,6 +73,7 @@ function mountain(pts, foot, z, snow, rock, R, steep) {
       );
     }
   });
+  return all;
 }
 // The town far below. A tap puts a part of it to sleep for a while, so its lights are painted dark and only glow
 const TOWN = [[250, 560], [560, 880], [880, 1240], [1240, 1700]]; // prettier-ignore
@@ -113,7 +117,9 @@ function mountains() {
   far = new Sheet(2080, 600, { ss: 1.2 });
   mountain(HIGH, 420, -1000, '#a9b6dc', 'rgba(58,70,116,.42)', R, 1.6);
   mountain(WEST, 420, -1000, '#a3b0d8', 'rgba(58,70,116,.36)', R, 1.6);
-  mountain(GIEWONT, 430, -990, '#c2cdee', 'rgba(56,66,112,.5)', R, 2.2);
+  const giewont = mountain(GIEWONT, 430, -990, '#c2cdee', 'rgba(56,66,112,.5)', R, 2.2);
+  const [left, right] = [GIEWONT[0][0], GIEWONT.at(-1)[0]];
+  knight = { giewont, left, right, high: 0, sheet: new Sheet(right - left, 430, { ss: 1.2, live: 1 }) };
   // foothills under spruce, darker the nearer they are, with haze between them
   for (const [y0, high, color, haze] of [
     [388, 20, '#3a4776', 0.2],
@@ -130,6 +136,33 @@ function mountains() {
     mist.addColorStop(1, `rgba(150,164,214,${haze})`);
     far.wash(box(0, y0 + 4, 2080, 48), mist);
   }
+}
+
+// The moon finds the sleeping knight: a pale light runs along the top of Giewont from one end to the other, and lingers
+const LINGER = 7;
+function moonlight() {
+  const { sheet: s, giewont, left, right } = knight;
+  let drawn = false; // once the light has run all the way it no longer changes
+  return {
+    step(t) {
+      const run = calm ? 1 : clamp(t / 3.2, 0, 1),
+        front = -0.14 + 1.28 * run,
+        glow = color => {
+          const g = s.a.createLinearGradient(left, 0, right, 0);
+          for (const [at, a] of [[front - 0.34, 0.5], [front - 0.05, 1], [front, 0]]) g.addColorStop(clamp(at, 0, 1), `rgba(${color},${a})`); // prettier-ignore
+          return g;
+        };
+      knight.high = clamp(Math.min(t * 1.5, (LINGER - t) / 2), 0, 1);
+      if (!drawn) {
+        s.clear();
+        drawn = run === 1;
+        s.through([1, 0, 0, 1, -left, 0], () =>
+          s.within(giewont, () => s.within(box(left, 0, right - left, 358), () => s.line(giewont, 5.5, glow('214,226,255'), 0, 0, 0.35, glow('150,176,235'))))
+        ); // prettier-ignore
+      }
+      return t < LINGER;
+    }
+  };
 }
 
 /* ---------- The log house and the old hut ---------- */
@@ -463,6 +496,7 @@ export default {
   backdrop() {
     drawStar();
     draw(far, 960, 0, { py: 0, sz: -4000, fog: 0.05, em: 1 }); // so far off that no lamp here lights it
+    if (knight.high > 0) draw(knight.sheet, knight.left - 80, 0, { px: 0, py: 0, sz: -4000, fog: 0, em: 1.6, al: knight.high });
   },
   lights(add, t, fl) {
     for (const h of houses) h.lights(add, t, fl);
@@ -475,13 +509,15 @@ export default {
     );
     m.aurora = 0;
     m.aur = [0, 0, 0];
+    const moon = 1 + 0.6 * knight.high;
     m.amb = [0.028, 0.036, 0.074];
-    m.moon = [0.085, 0.1, 0.155];
+    m.moon = [0.085 * moon, 0.1 * moon, 0.155 * moon];
     m.fog = [0.024, 0.031, 0.062];
     m.s0 = [0.003, 0.006, 0.024];
     m.s1 = [0.034, 0.046, 0.1];
   },
-  sky: () => 'star',
+  // y counts down from the top of the sky, as the mountain is drawn
+  sky: (x, y) => (far.a.isPointInPath(knight.giewont, (x + 80) * far.ss, y * far.ss) && y < 396 ? 'knight' : 'star'),
   events: {
     walk: {
       odds: 4,
@@ -492,6 +528,7 @@ export default {
     deer: { odds: 2, start: hind },
     fox: { odds: 1.6, start: () => fox(-370, [0.46, 0.56]) },
     shed: { odds: 1.8, start: () => (Math.random() < 0.5 ? slideOff(houses) : sift(things)) },
+    knight: { odds: 0.8, start: at => (at && did('knight'), moonlight()) },
     star: { odds: 1.4, start: at => shootingStar({ low: 80, left: 0.62, ...at }) }
   }
 };

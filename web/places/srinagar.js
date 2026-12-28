@@ -6,6 +6,7 @@ import { Lamp, standIn } from '../engine/things.js';
 import { dent, puff } from '../engine/snowfield.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { world } from '../engine/world.js';
 import { afloat, sail } from '../kit/afloat.js';
 import { putOut, relight } from '../kit/flame.js';
@@ -280,12 +281,53 @@ function walls(house, s, R) {
     s.ink(path(`M${x} ${y - 6}l5 6l-5 6l-5 -6z`), 1.4, 'rgba(232,186,134,.6)');
   }
 }
-// Ropes of red chilies, hung out to dry for the winter
-function chilies(s, x, y, long, R) {
-  s.ink(path(`M${x} ${y}v${long}`), 1.4, '#6b533c');
-  for (let v = 4; v < long; v += 3.4) {
-    const to = v % 2 > 1 ? 1 : -1;
-    s.line(path(`M${x} ${y + v}q${to * 5} 1 ${to * R(4, 7)} 8`), 3.4, R() < 0.5 ? '#d23a28' : '#e8553a', 9, to * 0.3, 0.2);
+// What is hung out to dry for the winter: ropes of red chilies, and rings of gourd on long threads
+function winterString(long, gourd) {
+  const s = new Sheet(24, long + 12, { ss: 2 }),
+    R = dice(long),
+    dark = new Sheet(24, long + 12, { ss: 1 });
+  s.line(path(`M12 0v${long}`), 1.4, '#6b533c');
+  if (gourd)
+    for (let v = 8; v < long; v += 6.5) {
+      s.line(oval(12 + R(-1.5, 1.5), v, 7, 2.6), 4, R() < 0.5 ? '#edcfae' : '#d9a878', 9, R(-0.2, 0.2), 0.3, 'rgba(226,150,96,.3)');
+    }
+  else
+    for (let v = 4; v < long; v += 3.4) {
+      const to = v % 2 > 1 ? 1 : -1;
+      s.line(path(`M12 ${v}q${to * 5} 1 ${to * R(4, 7)} 8`), 3.8, R() < 0.5 ? '#b81a0c' : '#d8341c', 9, to * 0.3, 0.2, 'rgba(200,36,14,.35)');
+    }
+  dark.fill(box(7, 2, 10, long, 5), '#1a0e18');
+  return { s, dark, a: 0, v: 0 };
+}
+// [along the wall, up it, how long, rings of gourd or not]
+const HUNG = [[72, 160, 56], [84, 163, 70], [95, 160, 60, 1], [216, 162, 74], [227, 160, 62, 1], [237, 162, 40]]; // prettier-ignore
+// The big house, with them on its front. A tap swings them all, and their shadows on the wall
+class Larder extends House {
+  constructor(o) {
+    super(o);
+    this.strings = HUNG.map(([u, v, long, gourd]) => ({ u, up: v, ...winterString(long, gourd) }));
+    const act = () => this.swing();
+    for (const [from, to] of [[64, 103], [208, 245]]) this.spots.unshift({ box: [...this.pt(from, 164), to - from, 80], act }); // prettier-ignore
+  }
+  swing() {
+    this.strings.forEach((s, i) => (s.v = 3.2 + 0.5 * Math.sin(i * 2.3)));
+    did('stores');
+  }
+  tick(dt) {
+    super.tick(dt);
+    for (const s of this.strings) {
+      s.v += (-s.a * 26 - s.v * 0.8) * dt;
+      s.a += s.v * dt;
+    }
+  }
+  extra() {
+    super.extra();
+    for (const { s, dark, a, u, up } of this.strings) {
+      const at = [this.wx(u), this.y - up * this.k],
+        o = { k: this.k, py: 0, sz: this.z + 10, fog: 0.1 };
+      draw(dark, at[0] + 5 * this.k, at[1] + 3 * this.k, { ...o, rot: a * 1.25, al: 0.38, z: this.z + 1 });
+      draw(s, ...at, { ...o, rot: a });
+    }
   }
 }
 function buildHouses() {
@@ -297,11 +339,10 @@ function buildHouses() {
     win: [[22, 54, 78, 42], [146, 54, 78, 42, 0], [270, 54, 78, 42, 0], [394, 54, 78, 42], [518, 54, 78, 42, 0]],
     col: { door: '#7d5236', trim: CARVED }
   }); // prettier-ignore
-  old = new House({
+  old = new Larder({
     x: 1236, z: -350, long: 1, w: 244, side: 130, hh: 190, gable: 60, floor: 90, bay: [104, 206], walls, lattice: 1,
     glass: PAPER, snow: 18, door: 130, chimney() {},
     win: [[24, 26, 34, 44], [80, 26, 30, 44, 0], [208, 26, 26, 44, 0], [24, 112, 36, 46, 0], [114, 114, 38, 48], [160, 114, 38, 48, 0]],
-    adorn: (s, at) => [[72, 160, 56], [84, 163, 70], [94, 160, 48], [216, 162, 74], [227, 160, 54], [236, 162, 40]].forEach(([u, v, long]) => chilies(s, ...at(u, v), long, dice(u))),
     col: wood
   }); // prettier-ignore
   houses = [

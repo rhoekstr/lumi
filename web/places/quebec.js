@@ -6,6 +6,7 @@ import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { later } from '../engine/later.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
@@ -742,6 +743,7 @@ function ride() {
 // While riders are still in view, only the lights answer, all at once
 function send() {
   const sent = fire('ride');
+  did('ride');
   hoops.forEach((h, i) => later(sent ? 0.2 + (2 - i) * 0.7 : 0, () => (h.out = 0.9))); // long enough for the glow to go
 }
 // The wind lifts the snow that has already fallen

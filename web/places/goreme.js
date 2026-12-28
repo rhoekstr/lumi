@@ -1,9 +1,11 @@
 // A lane in the old quarter of Göreme, a few generations ago. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
+import { puff } from '../engine/snowfield.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { cat } from '../kit/cat.js';
 import { donkey } from '../kit/donkey.js';
 import { FlatHouse, farFlat } from '../kit/flat.js';
@@ -11,7 +13,7 @@ import { Flame } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { haze, ridge } from '../kit/hills.js';
-import { House, slideOff } from '../kit/house.js';
+import { House, feeds, slideOff } from '../kit/house.js';
 import { hungLantern, lantern, oilLamp } from '../kit/lantern.js';
 import { owl } from '../kit/owl.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
@@ -211,13 +213,40 @@ function brushwood(s, [x, y], z, n, R) {
   }
   lip(s, [{ line: [[x - 26, y - 22], [x + 34, y - 31], [x + 92, y - 21]], z: z + 3, side: 0, sag: 0.6 }], 11, R); // prettier-ignore
 }
-// A heavy stone rolled over the roof to press the earth flat
-function roller(s, [x, y], z) {
-  s.line(path(`M${x - 4} ${y - 9}Q${x + 30} ${y - 40} ${x + 62} ${y - 11}`), 3.4, WOOD, z, 0, 0.2);
-  s.fill(box(x, y - 21, 56, 20, 9), '#a99d8f', z + 2, 0, 0.3);
-  s.wash(box(x, y - 9, 56, 8, 4), 'rgba(30,20,40,.3)');
-  for (const u of [2, 54]) s.fill(oval(x + u, y - 11, 4, 9), '#7f7469', z + 3, 0.3, 0.1);
-  s.fill(path(`M${x + 1} ${y - 18}Q${x + 14} ${y - 29} ${x + 30} ${y - 27}T${x + 55} ${y - 18}Q${x + 28} ${y - 14} ${x + 1} ${y - 18}Z`), SNOW, z + 4, 0, 0.8); // prettier-ignore
+// A heavy stone on a flat roof. A tap rolls it to the other end and back, to press the earth under the snow
+const STONE = { u: 56, back: 40, long: 4.6 };
+class Rolled extends StoneHouse {
+  constructor(o) {
+    super(o);
+    this.rolled = 0; // how far along it is, from 0 to 1
+    this.rolling = 0;
+    const [x, y] = this.set(STONE.u, this.hh, STONE.back);
+    this.spots.unshift({ box: [x - 10, y - 46, 84, 50], act: () => this.press() });
+  }
+  press() {
+    this.rolling ||= STONE.long;
+    did('roof');
+  }
+  tick(dt) {
+    super.tick(dt);
+    if (!this.rolling) return;
+    this.rolling = Math.max(0, this.rolling - dt);
+    this.rolled = ease(1 - Math.abs(1 - (2 * this.rolling) / STONE.long));
+    const [x, y] = this.stone();
+    this.carve(x, y - 11 * this.k, 15 * this.k, 0, 165); // pressed flat, not swept away
+    if (Math.random() < 0.3) puff(x, groundY(this.z) - y, this.z + 8, 1, 26, 5);
+  }
+  // where the middle of the stone is on the stage. It goes as far as the chimney
+  stone() {
+    const [x, y] = this.set(STONE.u + 28 + (this.w * 0.8 - 118) * this.rolled, this.hh, STONE.back);
+    return [this.wx(x - this.ox), this.y - (this.oy - y) * this.k];
+  }
+  extra() {
+    super.extra();
+    const at = this.stone();
+    draw(parts.stone, ...at, { k: this.k, py: 46 / 52, sz: this.z + 6, flip: this.flip, fog: 0.5 });
+    draw(parts.turn, ...at, { k: this.k, py: 0.5 + 10 / 14, sz: this.z + 7, al: 0.5 + 0.5 * Math.cos(this.rolled * 40), fog: 0.5 }); // prettier-ignore
+  }
 }
 
 /* ---------- Far away ---------- */
@@ -309,7 +338,7 @@ function buildHouses() {
       sideWin: [[0.4, 56, 0.24, 40]],
       onRoof: (s, at, z) => brushwood(s, at(236, 26), z + 6, 40, dice(8))
     }),
-    right = new StoneHouse({
+    right = new Rolled({
       x: 1664,
       z: -330,
       flip: 1,
@@ -322,10 +351,9 @@ function buildHouses() {
         [40, 50, 42, 50],
         [142, 50, 42, 50]
       ],
-      sideWin: [[0.4, 60, 0.24, 42]],
-      onRoof: (s, at, z) => roller(s, at(56, 40), z + 6)
+      sideWin: [[0.4, 60, 0.24, 42]]
     }),
-    back = new StoneHouse({
+    back = new Rolled({
       x: 640,
       z: -640,
       w: 280,
@@ -407,6 +435,19 @@ function buildParts() {
     s.fill(box(35, 98, 22, 5, 2), '#2a1a0c', 6, 0, 0.1);
     s.fill(box(33, 95, 26, 3, 1), '#f3c84a', 7, 0, 0.5);
     s.fill(path('M46 4Q56 18 66 34Q74 46 86 56Q74 61 64 54Q52 62 42 54Q30 62 22 55Q12 60 6 56Q22 44 28 32Q38 14 46 4Z'), SNOW, 9, 0, 0.7); // prettier-ignore
+  }
+  {
+    // the stone for the roof, with its bow of wood
+    const s = (parts.stone = new Sheet(76, 52, { ss: 2.2 })),
+      [x, y] = [10, 46];
+    s.wash(oval(x + 28, y, 32, 4), 'rgba(20,16,44,.4)');
+    s.line(path(`M${x - 4} ${y - 9}Q${x + 30} ${y - 40} ${x + 62} ${y - 11}`), 3.4, WOOD, 0, 0, 0.2);
+    s.fill(box(x, y - 21, 56, 20, 9), '#a99d8f', 2, 0, 0.3);
+    s.wash(box(x, y - 9, 56, 8, 4), 'rgba(30,20,40,.3)');
+    for (const u of [2, 54]) s.fill(oval(x + u, y - 11, 4, 9), '#7f7469', 3, 0.3, 0.1);
+    // the marks on it, which come and go as it turns
+    const m = (parts.turn = new Sheet(44, 14, { ss: 2.2 }));
+    for (const [u, v, r] of [[8, 4, 3], [21, 9, 4], [35, 5, 3.4]]) m.fill(oval(u, v, r, 1.6), '#6f6459', 0, 0, 0.3); // prettier-ignore
   }
   parts.board = noticeBoard({ wood: '#5b3f2e', back: '#94795a', snow: 9 });
   parts.legs = boardLegs('#4d3628', R);
@@ -494,6 +535,7 @@ function build() {
   mail = O(parts.mail, 0, -39, { tone: 1.2, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   pile = O(parts.pile, 0, 100, { sink: 16, solid: 1 });
+  feeds(pile, houses[3]); // its chimney shows at every size
   jars = O(parts.jars, 0, 60, { sink: 12, solid: 1 });
   sign = standMap(O, parts.sign, 1660);
   const WARM = [1.4, 0.74, 0.27],

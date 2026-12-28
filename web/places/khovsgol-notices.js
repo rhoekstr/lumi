@@ -52,6 +52,7 @@ export default [
   {
     look: 'recipe',
     true: 1,
+    when: 'fire',
     title: 'Where is the fire?',
     html: '<p>Indoors, in the iron stove in the middle of the ger. It stands for the whole family, so nobody throws rubbish in it or water on it.</p>'
   },

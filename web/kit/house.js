@@ -1,11 +1,13 @@
 // Houses any place can build: walls, a door that opens, windows that go dark for a while, a smoking chimney,
 // and a roof whose snow can slide off. A place gives the measurements, the colors and the kind of wall.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, clamp, ease, gl, mix, rnd, scaleAt } from '../engine/stage.js';
+import { SNOW, clamp, ease, gl, groundY, mix, rnd, scaleAt } from '../engine/stage.js';
 import { Thing } from '../engine/things.js';
 import { dent, puff } from '../engine/snowfield.js';
 import { draw, quad } from '../engine/draw.js';
 import { fire } from '../engine/surprises.js';
+import { did } from '../engine/did.js';
+import { embers } from './glow.js';
 import { longShape, roof, roofShade, roofShape } from './roof.js';
 import { bank, dice } from './snow.js';
 
@@ -184,9 +186,19 @@ function lattice(s, x, y, w, h, color, z) {
   for (let i = 1; i < down; i++) s.fill(box(x, y + (h * i) / down - 1, w, 2), color, z);
 }
 
-// Smoke that rises from (x, y) on the stage. `seed` makes one chimney's smoke unlike the next one's
-export const smoke = (x, y, k, seed) =>
-  quad('smoke', x - 70 * k, y - 270 * k, 140 * k, 274 * k, q => gl.uniform4f(q.uC, seed, 0, 0, 0));
+// Smoke that rises from (x, y) on the stage. `seed` makes one chimney's smoke unlike the next one's.
+// `fire` lights it from below, as when a log has just gone in
+export const smoke = (x, y, k, seed, fire = 0) =>
+  quad('smoke', x - 70 * k, y - 270 * k, 140 * k, 274 * k, q => gl.uniform4f(q.uC, seed, fire, 0, 0));
+
+const FED = 6; // seconds a new log burns high
+// A tap on this stack of wood takes a log to that house's fire
+export function feeds(wood, house) {
+  wood.touch = () => {
+    wood.shake(wood.x, wood.y - 40 * wood.k);
+    house.stoke();
+  };
+}
 
 /* ---------- The house ---------- */
 // x is where its left wall meets the ground. The side runs off to the right, or to the left when it is flipped.
@@ -241,6 +253,7 @@ export class House extends Thing {
       open: 0,
       lit: 1,
       dark: 0,
+      fed: 0, // seconds the last log goes on burning
       slide: 0,
       doorDrawn: -1,
       doorS: new Sheet(60, 116, { ss: 1.4, live: 1 })
@@ -248,6 +261,11 @@ export class House extends Thing {
     this.spots = this.spotsToTouch();
     this.body();
     this.roof();
+    // only now, since some roofs place their own chimney
+    if (this.ch0) {
+      const [x, y] = this.pt(...this.ch0);
+      this.spots.push({ box: [x - 17, y - 70, 34, 104], act: () => this.stoke(), air: 1 }); // the chimney and the smoke just above it
+    }
   }
   // where its left and right ends stand
   get ends() {
@@ -346,6 +364,17 @@ export class House extends Thing {
   darken() {
     this.dark = this.dark > 0 ? 0 : 20;
   }
+  // Someone puts a log on: sparks go up the chimney, and the windows burn brighter for a while
+  stoke() {
+    this.dark = 0;
+    this.fed = FED;
+    did('fire');
+    this.spark = 0;
+  }
+  // how high the fire is after that, from 0 to 1
+  get blaze() {
+    return clamp(this.fed / 2.5, 0, 1);
+  }
   knock() {
     // someone comes out, or looks out if a neighbor is already on the way
     if (!fire('walk', this) && !this.open) this.peek = 1.6;
@@ -416,7 +445,12 @@ export class House extends Thing {
     if (this.dark > 0) {
       this.dark -= dt;
       this.lit = Math.max(0, this.lit - dt * 5);
-    } else this.lit = Math.min(1, this.lit + dt * 0.8);
+      this.fed = 0;
+    } else {
+      const full = 1 + 0.5 * this.blaze;
+      this.lit = this.lit < full ? Math.min(full, this.lit + dt * 1.2) : Math.max(full, this.lit - dt * 0.4);
+    }
+    if (this.fed > 0) this.burn(dt);
     this.em = 2.3 * this.lit;
     if (this.slide > 0) {
       this.slide -= dt;
@@ -467,6 +501,12 @@ export class House extends Thing {
         );
     }
   }
+  burn(dt) {
+    this.fed -= dt;
+    if (!this.ch0 || this.fed < FED - 2.4 || (this.spark -= dt) > 0) return;
+    this.spark = 0.25;
+    embers(this.wx(this.ch0[0]), this.ch0[1] * this.k + groundY(this.z) - this.y, this.z + 4, this.k);
+  }
   shed() {
     if (this.slide > 0) return false;
     this.slide = 1.1;
@@ -499,7 +539,7 @@ export class House extends Thing {
     }
     if (!this.ch0) return; // not every house has a chimney
     const [u, v] = this.ch0;
-    smoke(this.wx(u), this.y - v * this.k, this.k, this.x);
+    smoke(this.wx(u), this.y - v * this.k, this.k, this.x, this.blaze * 0.9);
   }
   lights(add, t, fl) {
     for (const q of this.win) {

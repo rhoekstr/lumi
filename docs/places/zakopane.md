@@ -166,7 +166,7 @@ Sources are in the sections above unless given.
 
 - A still, cold evening after new snow, on the ridge north of the town, looking south. A log house on the left, an old log hut on the right, split-rail fences with a hat of snow on every post, spruces, the town's lights far below, and Giewont in the middle of the view.
 - **Changed on purpose.** No stalls, signs, light park, mast, chairlift, funicular or cross. Fewer people and fewer sleighs. The hut is ours, and so are the mailbox, the map, the notice board on the hut and the sleigh track. We could not confirm that sleighs cross this field. The bare larch by the house is left out. Shin-deep snow, in a good year.
-- **Light.** The house's windows and the lamp at its door, the lamp on the hut, the lamp on the map board, and the town. A tap puts out a lamp, a window or a quarter of the town. The torches come and go with the sleigh, and riders hold them.
+- **Light.** The house's windows and the lamp at its door, the lamp on the hut, the lamp on the map board, and the town. A tap puts out a lamp, a window or a quarter of the town. The torches come and go with the sleigh, and riders hold them. A tap on Giewont brings moonlight that runs along the sleeping knight and up over his face, and brightens the snow for a few seconds. The moon itself is out of view, and the way it runs is our own.
 - **The sleigh.** Two horses at a walk, a driver in an ordinary leather coat, and two riders with a torch each. The bells are a plain row of round ones, since the local kind is unconfirmed. One small red lamp behind.
 - **Kindness.** Three people in one sleigh, flat ground, no whip. Nothing can hurry or scare the horses. A tap makes the riders lift their torches, and a snowball flies past. The sleigh never stops in view, so there is no blanket.
 - **Who else passes.** A neighbor who goes from one house to the other. A grown-up pulling a child on a sledge. A red deer that passes behind the log house, a fox, a shooting star, and snow sliding off a roof or down from a tree.
@@ -190,6 +190,8 @@ The slips pinned with a round pin are true:
 | To wash a house | "True notices", number 3 |
 | Please do not feed the deer | "What could cross at night", under "Red deer" |
 | How deep is it? | "Snow, cold and wind" |
+| One more place | https://notesfrompoland.com/2024/12/18/carp-in-the-bath-hay-on-the-table-and-home-alone-the-most-unusual-polish-christmas-traditions/ |
+| Wait for the first star | the same page as “One more place” |
 
 The taped slips are only for fun: the lost torch, the soup, the left horse and the snowman. What the snowman says about his name is true too ("Names and language", under *Bałwan*).
 

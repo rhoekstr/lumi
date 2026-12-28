@@ -228,7 +228,7 @@ Sources are in the sections above unless given.
 
 - **View.** A still July night after snow, looking northeast to east over the enclosed bay. A long cream house with a red roof and a small tower, a small ochre house with a green roof, orange lamps and lit windows up the hill, sharp snowy peaks, all doubled in the water. White floodlights, sheds, containers, cranes and a cargo ship to the right.
 - **Changed on purpose.** The snow is deeper than most years. The shore road is only the way the house takes. The two houses are lived in, their details are changed, and they have no names on them. The tower stands on the left of the roof, and the ochre house has a door we placed ourselves. The mountains stand higher and nearer than they are. No museum, memorial, flags, statues, cars or wreck: see "Which spot" and "With care". The mailbox, the map, the notice board, the bench, and where the lamp by the path stands are ours. The mailbox is an Argentine type that we could not confirm in Ushuaia.
-- **Light.** Orange in the town, white at the port. A tap puts out the lamp by the path, the windows of the two houses, or a quarter of the town, and they come back. **Nothing puts out the lights of the port or the causeway,** because ships steer by them.
+- **Light.** Orange in the town, white at the port. A tap puts out the lamp by the path, the windows of the two houses, or a quarter of the town, and they come back. **Nothing puts out the lights of the port or the causeway,** because ships steer by them. A tap on the kitchen window of the ochre house sets a glass of hot milk on the sill, and a bar of chocolate sinks into it.
 - **Who passes.** A small wooden house on sledges, its window lit and its chimney smoking, pulled by three neighbors, the first with a lantern. A neighbor with ice skates who goes from door to door, a night heron that lands on the ochre house, a shooting star, a gust that breaks the mirror in the bay, and snow sliding off a roof. No source shows the heron on a roof. No ship sails past.
 - **Sky.** Stars, with Scorpius over the mountains as it stands there at nine in the evening in early July, a little smaller than it would look. No moon, and no southern lights.
 - **On arrival** the page says: "It is July here, the middle of winter."
@@ -253,8 +253,10 @@ The slips pinned with a round pin are true:
 | Please keep off the bay | "Snow, cold and wind", under "The bay" |
 | The night heron | "What could cross at night" |
 | You cannot see it from here | "Lamps and light", and "True notices", number 11 |
+| Submarino | https://www.canal26.com/historia/2026/07/27/la-historia-del-submarino-la-infusion-de-chocolate-que-nacio-en-las-mesas-argentinas-y-se-volvio-un-ritual-de-invierno/ |
+| The 29th is for gnocchi | https://www.lanacion.com.ar/lifestyle/comer-noquis-el-29-que-significa-poner-plata-debajo-del-plato-nid29092022/ |
 
-The taped slips are only for fun: the mitten, the hot milk, the snowman's hat and the bench.
+The taped slips are only for fun: the mitten, the snowman's hat and the bench.
 
 No slip is about the Yagán people or the prison. The first should wait until the Yagán community of Ushuaia has read it, and Robert has to decide about the second. The About text does say that this is their home.
 

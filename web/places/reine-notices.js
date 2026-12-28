@@ -72,6 +72,19 @@ export default [
     html: '<p>The big cod. Around Christmas they set out from the Barents Sea, and they are on their way here.</p>'
   },
   {
+    look: 'letter',
+    true: 1,
+    when: 'sheaf',
+    title: 'A sheaf for the birds',
+    html: '<p>A <em>julenek</em> goes up high at Christmas, where the birds can see it. If plenty of sparrows and bullfinches came, people said, the harvest would be good.</p>'
+  },
+  {
+    look: 'poster',
+    true: 1,
+    title: 'Who is at the door?',
+    html: '<p>The days between Christmas and New Year are called <em>romjul</em>. Children dress up, go from house to house, and sing for cakes and sweets.</p>'
+  },
+  {
     look: 'recipe',
     title: 'To whoever turned my boat over',
     html: '<p>That was me. It is for the winter.</p>'

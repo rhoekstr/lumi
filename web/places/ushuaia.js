@@ -1,13 +1,15 @@
 // The shore of an enclosed bay in Ushuaia, on a night in July, looking over the water to the town. Everything
 // special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, groundY, rnd, scaleAt } from '../engine/stage.js';
+import { SNOW, clamp, ease, groundY, rnd, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { ruffle } from '../kit/afloat.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
+import { brighter } from '../kit/glow.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
 import { House, boarded, slideOff, smoke } from '../kit/house.js';
@@ -322,6 +324,56 @@ function thin(house, R) {
   c.fill(path(d + 'Z'));
   c.restore();
 }
+// A tap on the window of the ochre house: a tall glass of hot milk is set on the sill, and a bar of chocolate dives in
+const SERVED = 13; // seconds until somebody drinks it
+class Kitchen extends House {
+  served = 0; // seconds the glass goes on standing there
+  constructor(o) {
+    super(o);
+    const [u, v, w, h] = this.win[0],
+      [x, y] = this.pt(u, v + h);
+    this.spots.unshift({ box: [x - 5, y - 5, w + 10, h + 14], act: () => this.serve() });
+  }
+  serve() {
+    this.dark = 0;
+    this.served ||= SERVED;
+    did('submarino');
+  }
+  // from 0 to 1: how far the glass is out on the sill
+  get out() {
+    return ease(clamp(Math.min((SERVED - this.served) * 1.6, this.served * 1.6), 0, 1));
+  }
+  tick(dt) {
+    super.tick(dt);
+    this.served = Math.max(0, this.served - dt);
+  }
+  extra() {
+    super.extra();
+    if (!this.served) return;
+    const s = live('glass', 44, 64),
+      [u, v, w] = this.win[0],
+      t = SERVED - this.served,
+      dive = clamp((t - 1.6) / 0.7, 0, 1) ** 2, // the bar falls
+      sunk = clamp((t - 2.3) / 1.8, 0, 1), // then goes slowly down
+      melted = clamp((t - 4) / 5, 0, 1),
+      bar = -18 + dive * 24 + sunk * 22;
+    s.clear();
+    if (t > 1.4 && sunk < 1) s.fill(box(15, 16 + bar, 10, 17, 1), '#3a1a0c', 2, 0, 0.1);
+    const milk = path('M10 20H30L28 57H12Z');
+    s.fill(milk, '#f1dfc2', 3, 0, 0.2, 'rgba(255,214,160,.35)');
+    s.within(milk, () => {
+      if (dive === 1) s.wash(box(15, 16 + bar, 10, 17, 1), `rgba(58,26,12,${0.85 * (1 - melted)})`); // seen through the milk
+      for (const [up, a] of [[0, 0.5], [9, 0.45], [19, 0.4]]) s.wash(box(8, 58 - (38 - up) * melted, 24, 40), `rgba(112,58,26,${a * melted})`); // darkest at the bottom
+    });
+    s.line(path('M8 12L11 58H29L32 12'), 2.2, '#56607c', 4, 0, 0.5);
+    s.line(path('M31 24Q41 25 39 36T29 47'), 3, '#56607c', 4, 0, 0.5); // the handle
+    draw(s, this.wx(u + w * 0.5), this.y - (v - 6) * this.k + (1 - this.out) * 10 * this.k, { k: this.k * 0.95, px: 20 / 44, py: 60 / 64, sz: this.z + 14, em: 1, al: this.out, fog: 0 }); // prettier-ignore
+    if (sunk > 0) smoke(this.wx(u + w * 0.5), this.y - (v + 40) * this.k, this.k * 0.24 * this.out * sunk, 8, 0.7); // once the bar is in
+  }
+  lights(add, t, fl) {
+    super.lights(brighter(add, 0.2 * this.out, 0.6 * this.out), t, fl);
+  }
+}
 function buildHouses() {
   const R = dice(61),
     wood = { walls: boarded, sag: 0.4, banked: 0.7 };
@@ -354,7 +406,7 @@ function buildHouses() {
       for (const v of [8, 112]) s.fill(box(...P(0, v), 396, 6), '#54382c', z + 4, 0, 0.3); // dark boards across it
     }
   });
-  yellow = new House({
+  yellow = new Kitchen({
     ...wood,
     x: 676,
     z: -330,

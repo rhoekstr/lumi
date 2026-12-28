@@ -75,6 +75,25 @@ export default [
     html: '<p>In 1895 the old men said that snow once came up to a man’s shoulders. The old men of everywhere say this. Here somebody wrote it down.</p>'
   },
   {
+    look: 'letter',
+    true: 1,
+    when: 'stores',
+    title: 'Summer, on a string',
+    html: '<p>Rounds of gourd are threaded into long garlands and hung on the front of the house to dry. In winter they go in the pot. Dried vegetables are called <em>houk seun</em>.</p>'
+  },
+  {
+    look: 'recipe',
+    true: 1,
+    title: 'Harissa',
+    html: '<p>Mutton and rice, cooked and stirred through the night over a wood fire. Come early. It does not last the morning.</p>'
+  },
+  {
+    look: 'recipe',
+    true: 1,
+    title: 'Kahwa',
+    html: '<p>Winter tea with saffron, cardamom, cinnamon and almonds. Hold the cup until your fingers come back.</p>'
+  },
+  {
     look: 'scrap',
     title: 'To the ducks',
     html: '<p>The turnips are for the market. We counted them.</p>'

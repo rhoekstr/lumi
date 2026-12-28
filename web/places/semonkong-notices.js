@@ -69,6 +69,25 @@ export default [
     html: '<p><em>Robala hantle.</em> It means “sleep well.”</p>'
   },
   {
+    look: 'recipe',
+    true: 1,
+    when: 'pot',
+    title: 'Bread from a pot',
+    html: '<p>Bread here can be of wheat, maize or sorghum. One study found ten kinds, and every one of them can be steamed. Keep the lid on. Well, nearly.</p>'
+  },
+  {
+    look: 'poster',
+    true: 1,
+    title: 'Khotso, Pula, Nala',
+    html: '<p>Peace, rain, plenty. It is the motto of Lesotho, and not a bad thing to wish anyone.</p>'
+  },
+  {
+    look: 'letter',
+    true: 1,
+    title: 'Fields on the wall',
+    html: '<p>Women comb patterns into fresh plaster on their houses, and color them with earth. It is called <em>litema</em>. The word also means ploughed land.</p>'
+  },
+  {
     look: 'scrap',
     title: 'Found',
     html: '<p>One switch. We do not know what it is for. Please stop pressing it during supper.</p>'

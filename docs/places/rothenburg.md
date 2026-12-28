@@ -140,7 +140,7 @@ Ordinary dark winter coats in the 2010 photo. The rest is general knowledge for 
 - **Seen from two sides at once.** The houses follow the photo from [the other side](https://commons.wikimedia.org/wiki/File:Spitalhof_2,_3,_6_Rothenburg_ob_der_Tauber_20210213_001.jpg), because the tower and the brew house show best there. They stand farther apart than they do, and the white hospital is left out.
 - **The brew house,** number 6, once the wash house and brewery: a long house of two floors with a steep roof and crane dormers three floors high, marked 1619 and 1661 ([monument list on Wikipedia](https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Rothenburg_ob_der_Tauber/Altstadt)). We draw one of them. The two low dormers are ours.
 - **Made up.** Candlelight in every window, the lantern on the Hegereiterhaus and the one on the brew house, smoke from the chimneys, the barn, the wall with the mailbox, the notice board and the map. The snow is deeper than most winters bring.
-- **Light.** An iron lantern on a gray post, three more on the houses, the lamp on the map board, and the windows. A tap puts out a lantern or a window. No floodlights and no Christmas lights.
+- **Light.** An iron lantern on a gray post, three more on the houses, the lamp on the map board, and the windows. A tap puts out a lantern or a window. No floodlights and no Christmas lights. The clock on the stair tower stands at four. A tap runs its hands round to the visitor's own time, and the lantern room above it lights the roofs for a few seconds. The light up there, and the clock setting it off, are ours.
 - **Who passes.** The night watchman, as in the days before 1920, with halberd and horn. The long cloak and the lantern follow the tours. A tap, and the lantern goes down in the snow and the horn is blown. There is no sound yet. The hat is a plain wide one, not the three-cornered one of the tours, so that it is nobody's likeness. That a watchman crossed this yard is our idea. Also a child with a sack on a sledge, a cat along the foot of the houses, and neighbors with a covered basket.
 - **Not shown.** The tour and its guide, the Christmas market and its shops, cars, dirndl and lederhosen.
 
@@ -161,6 +161,8 @@ The slips pinned with a round pin are true:
 | Over the hospital gate | "First ideas", number 8 under "Notices that teach". The town's page gives the Latin and this translation |
 | Sweep your path, please | "Snow, cold and daylight", under "Clearing" |
 | Next door: the brewery | "What the scene shows", under "The brew house" |
+| New Year pretzel | https://www.infranken.de/ratgeber/genuss/rezepte/fraenkische-neujahrsbrezel-art-6340134 |
+| Bring the washing in | https://www.infranken.de/ratgeber/feiertage-tradition/waescheaufhaengen-rauhnaechte-wilde-jagd-aberglaube-art-5361271 . It says how many nights they are is not the same everywhere |
 
 The taped slips are only for fun: the cat, the snowman's sugar, the choir and the note to the watchman.
 

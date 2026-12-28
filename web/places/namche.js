@@ -1,15 +1,16 @@
 // A village in Nepal on the terraces of a bowl in the mountainside, seen from its rim on a clear night after snow. The
 // lights are below, and a wall of rock and ice fills the sky across the valley. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, any, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, any, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { scenery, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { surf } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { haze, peaks, ridge } from '../kit/hills.js';
-import { House, endLine, longWall, plaster, slideOff } from '../kit/house.js';
+import { House, endLine, longWall, plaster, slideOff, smoke } from '../kit/house.js';
 import { hungLantern } from '../kit/lantern.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
 import {
@@ -194,11 +195,44 @@ function trims(s, at, z) {
   s.fill(box(x, y, 76, 8, 1), '#6d5140', z + 8, 0, 0.5);
   s.fill(path(`M${x - 2} ${y + 2}Q${x + 12} ${y - 8} ${x + 38} ${y - 7}T${x + 78} ${y + 2}Z`), SNOW, z + 9, 0, 0.8);
 }
+// A house where a knock brings somebody to the door with something hot to drink. Neighbors still come and go here too
+const STAY = 5.5; // seconds they hold it out
+class Welcome extends House {
+  host = 0;
+  aside = 0; // how far along the wall they walk to be seen, where the map board stands before the door
+  knock() {
+    if (this.open) return;
+    this.host = STAY;
+    did('welcome');
+  }
+  tick(dt) {
+    super.tick(dt);
+    this.host = Math.max(0, this.host - dt);
+    this.out = ease(clamp(Math.min((STAY - this.host) * 1.8 - 0.4, this.host * 1.6), 0, 1)); // how far they have come
+    if (this.ajar) this.host = Math.min(this.host, 0.6); // a neighbor wants to come in
+    if (this.host) this.open = Math.max(this.open, 0.95 * ease(Math.min(1, (STAY - this.host) * 2, this.host * 1.4)));
+  }
+  extra() {
+    super.extra();
+    if (!this.host || !this.out) return;
+    const s = live('host', 150, 146),
+      x = this.wx(this.door + 28 + this.aside * this.out),
+      k = this.k * 0.82;
+    s.clear();
+    if (this.aside) s.wash(oval(70, 137, 25, 5), 'rgba(34,26,66,.45)');
+    person(s, this.aside && this.out < 1 ? this.out * 3 : 0, LOOKS[2], (cx, cy) => {
+      s.fill(path(`M${cx - 6} ${cy - 44}h21l-4 19h-13z`), '#e9e2d2', 8, 0.1, 0.2); // a cup, held up
+      s.fill(oval(cx + 4.5, cy - 44, 10.5, 3), '#c98f63', 9, 0, 0.8);
+    });
+    draw(s, x, this.y + ((this.aside ? 15 : 3) * this.out - 4) * this.k, { k, px: 66 / 150, py: 136 / 146, sz: this.z + 8, z: this.z + 8, flip: this.flip, al: Math.min(1, this.out * 2), fog: 0.2 }); // prettier-ignore
+    smoke(x + (this.flip ? -1 : 1) * 37 * k, this.y - 74 * k, k * 0.24 * this.out, 5, 0.5 * this.lit);
+  }
+}
 function buildHouses() {
   const rows = (us, ...ups) => ups.flatMap(v => us.map((u, i) => [u, v, 38, 40, i % 2])), // every other light stays off the snow
     more = { long: 1, glass: BULBS, adorn: trims, snow: 11, sag: 0.35 };
   houses = [
-    new House({
+    new Welcome({
       x: 96, z: -360, w: 340, side: 130, hh: 196, gable: 50, ...more,
       walls: cut,
       door: 226,
@@ -206,7 +240,7 @@ function buildHouses() {
       win: rows([20, 88, 156, 288], 122).concat(rows([20, 88, 156], 38)),
       sideWin: [[0.32, 48, 0.28, 40], [0.32, 128, 0.28, 40]]
     }),
-    new House({
+    new Welcome({
       x: 1772, z: -340, flip: 1, w: 350, side: 130, hh: 190, gable: 50, ...more,
       walls: plaster,
       door: 236,
@@ -521,6 +555,7 @@ export default {
     board.hang();
     at(sign, n ? 0.87 : 0.9, n ? 60 : 90, n ? 0.86 : 1);
     signLamp.z = sign.z + 16;
+    houses[1].aside = n ? 150 : 0;
   },
   backdrop() {
     draw(far, 960, 34, { py: 0, sz: -4000, fog: 0.05, em: 1 }); // so far off that no lamp here lights it

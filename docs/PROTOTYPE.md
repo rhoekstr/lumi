@@ -14,6 +14,7 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/draw.js`, `shaders.js`, `frame.js` | Light, and how a picture is made. The rough texture of snow and paint is made once, at the start |
 | `engine/water.js` | Still water that doubles what stands behind it, and its rings and splashes |
 | `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
+| `engine/did.js` | What the visitor has done here, which brings its slip to the top of the notice board. Forgotten when the page closes |
 | `engine/keys.js` | The keyboard: a hand that the arrow keys move and the space bar presses |
 | `engine/surprises.js`, `later.js`, `keep.js`, `bury.js` | Visitors, things that happen a moment from now, saving, and the snow that covers what people made |
 | `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js`, `places/ilulissat.js`, `places/ushuaia.js`, `places/rothenburg.js`, `places/ginzan.js`, `places/goreme.js`, `places/bukchon.js`, `places/imlil.js`, `places/semonkong.js`, `places/namche.js`, `places/suzdal.js`, `places/srinagar.js`, `places/capeevans.js`, `places/naseby.js`, `places/lonquimay.js`, `places/kiandra.js` | Everything about one place, including its sticker. Only the place you are in is loaded |

@@ -185,7 +185,7 @@ Sherpa is mostly spoken, and spellings differ. These are from one book by Lhakpa
 
 - **View.** A still, clear night after snow. You stand in a small level yard on the rim of the bowl. Beyond a low stone wall the village runs round in terraces below you, white on top with dark stone edges, and thick with houses at the bottom. Across the valley stands Kongde Ri, with bare rock where it is too steep for snow.
 - **Light.** The windows of three houses near you and of the whole village, mostly orange with a few cold white ones. A bulb on a pole, another under a round of tin by a door, and a lamp on the map board. A tap on the village puts out one terrace of windows, and they come back. At most three terraces are dark at the same time.
-- **Houses.** A gray one of cut stone with blue frames and white panels under the windows, a white one with green frames, both with a door under a ledge on beam ends, and a small old one of field stone. Roofs of colored metal under thin snow. The way down to the village is a few snowy steps in a gap in the wall.
+- **Houses.** A gray one of cut stone with blue frames and white panels under the windows, a white one with green frames, both with a door under a ledge on beam ends, and a small old one of field stone. Roofs of colored metal under thin snow. The way down to the village is a few snowy steps in a gap in the wall. A knock at either of the first two brings someone out with a steaming cup held up. On a phone the map board stands before the second door, so they come a few steps along the wall.
 - **Things in the yard.** A dog asleep in the snow. A tap wakes it, and it lifts its head and shakes itself. A big rock with no mark on it, a wooden box for letters on a pillar of stones, a notice board and a map board.
 - **Who passes.** A neighbor with a head torch, from door to door. One *zopkyok* with a bell and nothing on its back, on its way home with somebody behind it. It stops when it is touched. Snow slips off a roof or a tree.
 - **In place of the shooting star:** cloud that comes up in front of the mountain, now and then or after a tap on the mountain or the sky.
@@ -236,6 +236,8 @@ The slips pinned with a round pin are true. Their sources are in the sections na
 | Upstairs, downstairs | "Buildings", under "The old kind" |
 | Look at the pines | [Nepali Times](https://nepalitimes.com/more-trekkers-more-trees) |
 | At any door | "Names and language" |
+| Riki kur | https://kathmandupost.com/food/2020/01/30/a-confluence-of-highland-food-cultures |
+| A pot for winter | the same page as “Riki kur” |
 
 The taped slips are only for fun: the lost red roof, the snowball rules, and the note about the dog. December 26 was a Saturday in 2026, but not in the next five years, so no slip says "today".
 

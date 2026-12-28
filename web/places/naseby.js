@@ -5,6 +5,7 @@ import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { world } from '../engine/world.js';
 import { cat } from '../kit/cat.js';
@@ -513,7 +514,11 @@ export default {
   parts,
   build,
   ground,
-  sweep: (x, z) => rink.sweep(x, z),
+  sweep(x, z) {
+    const ice = rink.sweep(x, z);
+    if (ice) did('sweep');
+    return ice;
+  },
   get things() {
     return things;
   },

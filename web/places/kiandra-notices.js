@@ -6,6 +6,7 @@ export default [
   {
     look: 'poster',
     true: 1,
+    when: 'dig',
     title: 'Way in',
     html: '<p>A visitor wrote in 1895 that the snow in the main street had been sixteen feet high, and that they dug a tunnel to a hotel door.</p>'
   },

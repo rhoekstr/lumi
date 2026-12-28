@@ -10,7 +10,7 @@ import { Flame, putOut, relight } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
-import { House, boarded, shutters, slideOff } from '../kit/house.js';
+import { House, boarded, feeds, shutters, slideOff } from '../kit/house.js';
 import { Actor, live, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { byHeadTorch, sledge, torchRun } from '../kit/sledge.js';
@@ -302,6 +302,7 @@ function build() {
   ];
   things.push(...posts, ...houses);
   O(parts.bank, 960, -612, { k: 1, sink: 16, fog: 0.15, shadow: false });
+  feeds(wood, chalet);
   feet = [...mapFeet(sign), [post, 0], [wood, -60], [wood, 60], ...trees.map(t => [t, 0]), [fir, 0], ...posts.map(p => [p, 0, 0.6])]; // prettier-ignore
 }
 function buildParts() {

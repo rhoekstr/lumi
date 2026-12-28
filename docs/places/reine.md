@@ -142,7 +142,7 @@ Spare: in 1896 about 32,000 people came to fish in Lofoten. Since the 1990s it h
 
 - The low shore of the inlet on a still night, looking northeast. The village, its white church and red cabins on poles stand across the water, under Olstinden. The snow is a little deeper and the water calmer than on most nights.
 - **Light.** Windows, street lamps, one red harbor light, a lamp by each near door and a paper star in the cabin's window, all electric. Northern lights, which the water mirrors, and the lantern in the rowing boat. A tap puts out a lamp, or the whole village, and the water goes dark with it. A tap on the water, or a snowball that falls in, sends out a ring. The harbor light keeps boats safe, so nothing puts it out.
-- **On the shore.** One red cabin, a boathouse, bare fish racks, an old rowing boat turned over for the winter, a red post box with no mark on it, and a map board. A fishing boat lies moored on the water, with its cabin lit.
+- **On the shore.** One red cabin, a boathouse, bare fish racks, an old rowing boat turned over for the winter, a red post box with no mark on it, and a map board. A fishing boat lies moored on the water, with its cabin lit. A pole with a sheaf of oats at its foot, which a tap hoists for the birds. It stays up until the next visit. The pole stands by the boathouse, and by the cabin on a phone.
 - **Who passes.** Someone rowing home in an open wooden boat, high at both ends, with a lantern in the bow. Its wake breaks up the reflections, and no snowball reaches it. The shape follows the old boats of the north by eye, and the lantern is ours. An otter. A neighbor with a band that shines back. A gust of wind, and the moon between clouds. A shooting star, and snow sliding off a roof.
 - **Not shown.** Fish on the racks, storms, wrecks, fire, tents or Sámi dress, Viking things, and signs with names.
 
@@ -160,6 +160,8 @@ The slips pinned with a round pin are true:
 | Mølje | "Christmas" |
 | Pocket money | "Eight true notice slips", number 7 |
 | Coming soon | "Eight true notice slips", number 6 |
+| A sheaf for the birds | https://snl.no/julenek . It names no grain, and ours is oats |
+| Who is at the door? | https://snl.no/romjul and https://snl.no/julebukk |
 
 The taped slips are only for fun: the mitten, the otter, the carrot, the village lights and the boat. None of them jokes about the sea, storms or anyone's faith.
 

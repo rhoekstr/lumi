@@ -172,7 +172,7 @@ Spare: shopkeepers here once wrote on birch bark and wrapped tea and sugar in it
 ## What the scene shows
 
 - **The boat.** The long side of a carved houseboat, with its porch at the right end so that it shows on a phone. A plank leads to the bank. Clear the snow from its roof and it rises a little, and its lamps with it. Behind it lies a doonga, whose windows go dark after a tap.
-- **The bank.** Two old houses with brick piers below, a braced frame above, papered windows and chilies hung to dry. Their roofs are earth, with last summer's stalks standing out of the snow. A mooring post with a lantern, an upturned boat, reeds, poplars, two chinars and a thin shelf of ice.
+- **The bank.** Two old houses with brick piers below, a braced frame above, papered windows and chilies hung to dry. Their roofs are earth, with last summer's stalks standing out of the snow. A mooring post with a lantern, an upturned boat, reeds, poplars, two chinars and a thin shelf of ice. Strings of dried gourd hang between the chilies. A tap swings all of them, and their shadows with them.
 - **Across the water.** A line of far boats, each of which goes dark after a tap, a dark hill with no name and nothing on it, and the white mountains. The boats and the far shore are doubled in the lake. A tap on the moon makes the snow shine for a while.
 - **Who passes.** A shikara, whose passenger waves after a tap. A grower's boat with turnips. Two mallards that tip up. A friend with an apple, who stops and shows the snow in it. Someone who comes up through the roof hatch and shovels, and lets the snow fall by the door. A neighbor with a lantern. A shooting star.
 - **Changed on purpose.** The old houses stood on the river and the canals, so they are brought here, and they are smaller than the real ones. The mountains are nearer. The lanterns on the boats, the post and in people's hands, the boards and the lamp by the door are ours. No kangri is drawn on anyone, since it would be hidden under the gown. No people are shown praying, and there is no shrine, flag or soldier.
@@ -197,6 +197,9 @@ The slips pinned with a round pin are true. Their sources are in the sections na
 | A garden that moves | "Eight true notice slips", 7 |
 | A word for tonight | "Winter customs", the last line |
 | It used to be deeper | "Eight true notice slips", 8 |
+| Summer, on a string | https://www.greaterkashmir.com/opinion/our-rich-tradition-of-houk-seun/ |
+| Harissa | “Winter customs” |
+| Kahwa | “Winter customs” |
 
 The taped slips are only for fun: the lost paddle, the snowball rules, and the note to the ducks.
 

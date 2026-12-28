@@ -4,11 +4,12 @@ import { SNOW, any, ease, groundY, mix, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { Flame } from '../kit/flame.js';
 import { deer } from '../kit/deer.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
-import { House, plaster, slideOff } from '../kit/house.js';
+import { House, feeds, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, passer, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
@@ -533,6 +534,7 @@ function build() {
   fences.push(O(parts.stakes, 1810, -178, { k: 0.88, sink: 34 }));
   stall = O(parts.stall, 1190, -150, { k: 0.88, sink: 12 });
   const wood = O(parts.wood, 96, -200, { k: 0.88, sink: 14 });
+  feeds(wood, home);
   pole = O(parts.pole, 800, -58, { k: 0.98, sink: 24, solid: 1, fog: 0, px: 55 / 150 });
   stumps = [
     O(parts.stump, 180, 60, { k: 1.05, sink: 14 }),
@@ -633,6 +635,7 @@ function build() {
   ];
   pole.touch = () => string[0].poke();
   stall.touch = () => {
+    did('stall');
     stallLamp.poke();
     stall.shake(stall.x, stall.y - 250 * stall.k); // and snow comes off its roof
   };

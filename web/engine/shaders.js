@@ -76,7 +76,7 @@ void main(){vec2 p=vg.xz;float e=4.;float h=ht(p),hx=ht(p+vec2(e,0))-ht(p-vec2(e
  vec3 al=mix(vec3(.80,.86,.97),vec3(.95,.92,.93),fbm(p/vec2(170.,240.)));vec3 c=al*lit(P,N,.03,2,-1)*ao*(1.+hol);c=mix(c,uFc,.8*smoothstep(-200.,-1000.,p.y));o=vec4(c,1);}`,
   smoke: `in vec2 vu,vw;out vec4 o;uniform vec4 uC;
 void main(){float y=1.-vu.y;float x=(vu.x-.5)*2.;float dr=y*y*.55+sin(uT*.35+uC.x)*.12*y;float w=.07+.5*y;float n=fbm(vec2(vu.x*4.+uC.x,vu.y*5.+uT*.42)),n2=fbm(vec2(vu.x*9.-uT*.06,vu.y*9.+uT*.7+uC.x));float d=smoothstep(w,w*.1,abs(x-dr+(n-.5)*.7*y))*smoothstep(.28,.72,n*.6+n2*.4+.22*(1.-y))*smoothstep(1.,.45,y)*smoothstep(0.,.05,y);
- vec3 c=vec3(.75,.8,.9)*(uAmb*2.+uAur*.9+uMoon*.9)+vec3(1.,.5,.2)*.35*exp(-y*9.);o=vec4(c,1)*d*.75;}`,
+ vec3 c=vec3(.75,.8,.9)*(uAmb*2.+uAur*.9+uMoon*.9)+vec3(1.,.5,.2)*(.35+uC.y)*exp(-y*(9.-5.*min(uC.y,1.)));o=vec4(c,1)*d*.75;}`,
   shadow: `in vec2 vs;in float vk;out vec4 o;uniform sampler2D uA,uM;uniform float uMk,uFx;void main(){vec2 u=vs;if(uFx<0.)u.x=1.-u.x;float a=texture(uA,u).a;if(uMk>.5)a*=smoothstep(.4,.6,texture(uM,u).r);o=vec4(a);}`,
   dot: `in vec4 vc;in float vk;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;float a=smoothstep(1.,.15,length(p));vec3 c=vc.rgb/max(vc.a,.001);c=c/(c+.6)*1.25;o=vec4(pow(c,vec3(.6)),1)*vc.a*a;}`,
   blur: `in vec2 vu;out vec4 o;uniform sampler2D uA;uniform vec2 uD;uniform float uTh;

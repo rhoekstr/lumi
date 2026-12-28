@@ -47,6 +47,7 @@ export default [
   {
     look: 'poster',
     true: 1,
+    when: 'roof',
     title: 'Please roll your roof',
     html: '<p>A flat roof of earth has to be pressed hard, or the rain comes through. That is what the heavy round stone up there is for.</p>'
   },
@@ -67,6 +68,24 @@ export default [
     true: 1,
     title: 'How to say snowman',
     html: '<p><em>Kardan adam.</em> It means “man of snow”.</p>'
+  },
+  {
+    look: 'recipe',
+    true: 1,
+    title: 'Winter sweets',
+    html: '<p><em>Köftür</em>: boil grape juice thick with flour and starch. Pour it on a tray, cut it in slices, and dry them in the sun. Walnuts if you like.</p>'
+  },
+  {
+    look: 'typed',
+    true: 1,
+    title: 'To wake up winter bread',
+    html: '<p>It is thin, dry, and keeps for months. Before supper, wet it a little, wrap it in a cloth, and wait. It goes soft again.</p>'
+  },
+  {
+    look: 'letter',
+    true: 1,
+    title: 'Many hands',
+    html: '<p>Rolling the winter’s bread takes at least five or six people. So the neighbors come, and next time you go to theirs. The word for it is <em>imece</em>.</p>'
   },
   {
     look: 'scrap',

@@ -6,6 +6,7 @@ export default [
   {
     look: 'typed',
     true: 1,
+    when: 'ride',
     title: 'Since 1884',
     html: `${toboggan}<p>People have been sliding down here since 1884. The slide wore out and closed in 1981. In 1992 it came back.</p>`
   },

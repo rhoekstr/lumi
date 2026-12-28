@@ -5,6 +5,7 @@ import { standIn, Thing } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { footprint, puff, surf } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { world } from '../engine/world.js';
 import { Flame } from '../kit/flame.js';
@@ -465,7 +466,7 @@ function build() {
   hill = O(parts.hill, 0, -440, { sink: 16, solid: 1, fog: 0.35, spin: 0, told: 0 });
   hill.spots = [
     { box: [290, 0, 64, 90], act: () => (hill.spin = 1) },
-    { box: [384, 0, 76, 92], act: () => (hill.told = hill.told > 0 ? 0 : 6) }
+    { box: [384, 0, 76, 92], act: () => ((hill.told = hill.told > 0 ? 0 : 6), did('bertram')) }
   ];
   hill.extra = instruments;
   // the cups are thin, so their whole box answers a mouse

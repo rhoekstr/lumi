@@ -57,3 +57,12 @@ test('every true slip on a notice board has its source in the notes, and no made
     }
   }
 });
+
+test('every slip that waits for something to be done can get it: some code says that it was done', async () => {
+  const kit = readdirSync(new URL('../web/kit/', import.meta.url)).map(f => readFileSync(new URL(`../web/kit/${f}`, import.meta.url), 'utf8')).join('');
+  for (const [place] of MAP) {
+    const { default: notices } = await import(`../web/places/${place}-notices.js`);
+    const code = kit + readFileSync(new URL(`../web/places/${place}.js`, import.meta.url), 'utf8');
+    for (const { when, title } of notices) if (when) assert.ok(code.includes(`did('${when}')`), `${place}: nothing brings up "${title}"`);
+  }
+});

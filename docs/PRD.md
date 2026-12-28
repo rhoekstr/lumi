@@ -66,6 +66,9 @@ Everything here changes the light and the shadows, not just the picture.
 | A lit window | The lights go out for 20 seconds |
 | A door, or the wall around it | Someone comes out and walks to another door |
 | A roof | Its snow slides off |
+| A chimney, or its smoke | The fire burns up: embers fly, the smoke is lit from below and the windows brighten |
+| Stacked wood | A log goes on the fire of a house nearby, and the wood drops its snow |
+| Something with a custom behind it, such as a tower clock or a pot | It does what it is for, and the slip about it goes to the top of the notice board |
 | A lamp post | Its lamp goes out, or its lanterns swing |
 | Anything else that stands in the scene | It drops its snow, or gives a puff of snow if it holds none. Dry grass, and scenery beyond the snow, let a tap through |
 | A passer-by | They notice you |
@@ -125,6 +128,7 @@ Each place has a notice board, so that people can learn something about it.
 - **The slips look like real ones,** in the style of the place: a meeting notice, a ruled card, a letter, a scrap, a poster with tear-off strips.
 - **Some teach.** A few plain sentences about something in the scene and the local custom behind it, each with a source in `docs/places/`.
 - **Some are only for fun:** a lost mitten, a note to a snowman.
+- **What you do teaches you.** The first time you do something with a slip behind it, the light nearest the board brightens for a moment, and that slip is at the top when you open the board. The first time in a visit, a line says so too. Nothing opens by itself and nothing about it is saved.
 - **You can tell which is which.** Round pins hold true things and tape holds the rest. The made-up ones are never about a people or their culture.
 
 ## Travel stickers

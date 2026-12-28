@@ -13,6 +13,7 @@ export default [
   {
     look: 'letter',
     true: 1,
+    when: 'string',
     title: 'On a string',
     html: `${string}<p>Toast the <em>piñones</em> lightly, peel them and hang them on a thread. In Pewenche homes this is called <em>menque</em>.</p>`
   },

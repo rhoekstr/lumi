@@ -5,6 +5,7 @@ import { SNOW, calm, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { world } from '../engine/world.js';
 import { Araucaria, araucaria, farAraucaria } from '../kit/araucaria.js';
@@ -15,7 +16,7 @@ import { drifts, mounds, open } from '../kit/ground.js';
 import { peaks, ridge } from '../kit/hills.js';
 import { HippedHouse, levelBoards } from '../kit/hipped.js';
 import { drawn, horse, sitter } from '../kit/horse.js';
-import { House, slideOff } from '../kit/house.js';
+import { House, feeds, slideOff } from '../kit/house.js';
 import { hungLantern, lantern } from '../kit/lantern.js';
 import { owl } from '../kit/owl.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
@@ -94,6 +95,7 @@ class BlueHouse extends HippedHouse {
     ];
   }
   swing() {
+    did('string');
     const push = Math.random() < 0.5 ? -1 : 1;
     this.swings.forEach((s, i) => (s.v = clamp(s.v + push * (2.6 + 0.5 * Math.sin(i * 2.3)), -3.4, 3.4))); // however often it is tapped
   }
@@ -436,6 +438,7 @@ function build() {
   light = new Flame({ sheet: parts.light, x: 0, z: -330, k: 0.5, high: 30, range: 640, color: [1.5, 0.8, 0.3], solid: 1, sink: 6 });
   bench = O(parts.bench, 0, 0, { sink: 12, solid: 1, fog: 0.1 });
   wood = O(parts.wood, 0, -160, { k: 0.72, sink: 10, solid: 1, fog: 0.1 });
+  feeds(wood, blue);
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.3, 0.72, 0.28] }))];
   things.push(...houses, light, pewen, young);
   feet = [[mail, 0], [light, 0, 0.4], [bench, -60, 0.6], [bench, 60, 0.6], [wood, -40, 0.6], [wood, 40, 0.6], [pewen, 0, 1.2], [young, 0], ...fences.flatMap(f => [-70, 0, 70].map(d => [f, d, 0.6])), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore

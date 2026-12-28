@@ -6,6 +6,7 @@ import { standIn } from '../engine/things.js';
 import { puff } from '../engine/snowfield.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { world } from '../engine/world.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
@@ -543,7 +544,11 @@ function build() {
       draw(parts.steam, x, bath.y - (44 + up * 96) * bath.k, { k: bath.k * (0.7 + up * 0.7), z: bath.z, sz: bath.z, flip: i % 2, fog: 0, al: Math.sin(up * Math.PI) * (0.6 + 0.3 * stir) }); // prettier-ignore
     }
   };
-  bath.touch = () => (puff(bath.x, 60 * bath.k, bath.z, 16, 70, 9), (stir = 1));
+  bath.touch = () => {
+    did('bath');
+    puff(bath.x, 60 * bath.k, bath.z, 16, 70, 9);
+    stir = 1;
+  };
   sign = standMap(O, parts.sign, 1660);
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 0, len: 6, color: [1.25, 0.76, 0.34] }))];
   const trees = [[150, -440, 0], [262, -505, 1], [1716, -500, 1], [1826, -430, 0]].map(([x, z, i], n) => O(parts.tree[i], x, z, { k: scaleAt(z), flip: n % 2, sink: 16, sway: 0.001, bend: 0.02 })); // prettier-ignore

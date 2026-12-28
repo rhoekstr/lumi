@@ -7,6 +7,7 @@ export default [
   {
     look: 'poster',
     true: 1,
+    when: 'sweep',
     title: 'Sweep!',
     html: `${curling}<p>If a stone is slowing down, run ahead and sweep the ice. It will go farther.</p>`
   },

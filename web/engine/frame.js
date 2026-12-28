@@ -3,6 +3,7 @@ import { world } from './world.js';
 import { Bb, Lc, Lp, draw, flick, light, maskTex, mood, quad, tex, tri, use } from './draw.js';
 import { GRID, NB, NL, progs } from './shaders.js';
 import { acts } from './surprises.js';
+import { flare } from './did.js';
 import { LR, Rad, SLOTS, above, foot, freeSlot, ptr, sy, tower, seat } from './balls.js';
 import { NX, NZ, h, hTex, surf } from './snowfield.js';
 import { api } from './engine.js';
@@ -198,6 +199,7 @@ export function render() {
   }
   for (const a of acts) a.lights && a.lights(light);
   world.scene.lights(light, world.time, flick);
+  flare(world.lights);
   // The four strongest that cast a shadow come first. If there are too many lights, the faintest are left out
   world.lights.sort((a, b) => b.w - a.w);
   const casting = world.lights.filter(l => l.cast).slice(0, 4);
@@ -331,7 +333,8 @@ export function render() {
   // it falls thicker while it covers things
   const thick = calm ? 1 : 1.25 + 0.75 * clamp((world.quiet - STAYS) / 40, 0, 1);
   flakes(420 * thick, 3, 3, calm ? 16 : 78, -420, 0.55, calm ? 0 : 9);
-  points(world.bits, p => [p.x, groundY(p.z) - p.y, p.s, p.z, 0.95, 0.97, 1, (1 - p.t / p.l) * (p.up ? 0.35 : 0.9)]);
+  // flakes, the wisps from a light put out, and embers
+  points(world.bits, p => [p.x, groundY(p.z) - p.y, p.s, p.z, ...(p.hot ? [4, 1.1, 0.2] : [0.95, 0.97, 1]), (1 - p.t / p.l) * (p.up && !p.hot ? 0.35 : 0.9)]); // prettier-ignore
   if (!calm) {
     flakes(300 * thick, 11, 4.4, 125, -60, 0.7, 14);
     flakes(90 * thick, 23, 8, 200, 260, 0.42, 26);

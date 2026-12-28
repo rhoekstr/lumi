@@ -30,7 +30,11 @@ function under(x, y) {
   for (const thing of order()) {
     if (ball && ball.z >= thing.z) break;
     const snow = thing.snowAt(x, y);
-    if (!snow && !thing.solidAt(x, y)) continue;
+    if (!snow && !thing.solidAt(x, y)) {
+      const air = thing.spots?.find(s => s.air && thing.inBox(s.box, x, y)); // smoke is not solid, and still answers
+      if (air) return { thing, trick: air.act, spot: air };
+      continue;
+    }
     const hit = thing.tray ? { trick: tapTray } : thing.trickAt(x, y);
     if (snow || hit || thing.block || thing.solid) return { thing, snow, ...hit };
   }

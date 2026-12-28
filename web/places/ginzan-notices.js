@@ -24,6 +24,7 @@ export default [
   {
     look: 'poster',
     true: 1,
+    when: 'bath',
     title: 'Warm your feet',
     html: `${bath}<p>The foot bath is free, from 6 in the morning to 10 at night. Bring a towel.</p>`
   },

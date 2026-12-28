@@ -1,18 +1,20 @@
 // A highland town in Lesotho on a July night, which is the middle of winter there. Its lights can all go out at once, and
 // then the Milky Way takes over. Everything special to this place lives here.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
-import { SNOW, mix, scaleAt } from '../engine/stage.js';
+import { SNOW, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { world } from '../engine/world.js';
 import { dog } from '../kit/dog.js';
 import { FlatHouse } from '../kit/flat.js';
 import { Flame, putOut } from '../kit/flame.js';
+import { brighter } from '../kit/glow.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { haze, ridge } from '../kit/hills.js';
 import { sitter } from '../kit/horse.js';
-import { House, plaster, slideOff } from '../kit/house.js';
+import { House, plaster, slideOff, smoke } from '../kit/house.js';
 import { hungLantern, oilLamp } from '../kit/lantern.js';
 import { crossing, handsUp, live, person, visit } from '../kit/people.js';
 import {
@@ -153,7 +155,8 @@ function buildHouses() {
   houses = [stone, ...rooms, big, hut, hut2];
   electric = houses.filter(h => h !== hut);
   // no window comes back by itself while the line is down, so somebody looks out instead
-  for (const h of electric) h.darken = () => (pole.out ? h.knock() : House.prototype.darken.call(h));
+  for (const h of electric)
+    for (const how of ['darken', 'stoke']) h[how] = () => (pole.out ? h.knock() : House.prototype[how].call(h));
 }
 
 /* ---------- Things on the open ground ---------- */
@@ -184,9 +187,14 @@ function buildParts() {
     s.line(path('M84 106V139'), 6, '#2a272e', 6, 0, 0.1);
     round(12, (a, b, side) => s.fill(path(`M${84 + a * 34} 62Q${84 + a * 52} 92 ${84 + a * 22} 114H${84 + b * 22}Q${84 + b * 52} 92 ${84 + b * 34} 62Z`), '#34313a', 4, side, 0.1)); // prettier-ignore
     s.line(path('M47 62H121'), 8, '#46424c', 7, 0, 0.5);
-    s.fill(path('M50 58Q84 40 118 58Z'), '#3d3942', 6, 0, 0.6);
-    s.fill(oval(84, 47, 6, 4), '#56515c', 7, 0, 0.5);
+    const loaf = (parts.loaf = new Sheet(64, 20, { ss: 2 })); // on its own, since it is wider than the lid is at the edge
+    loaf.fill(path('M2 18Q6 2 32 1T62 18Z'), '#e0a860', 5, 0, 0.8, '#6b3a14');
+    loaf.wash(path('M10 10Q20 3 38 4Q24 7 16 13Z'), 'rgba(255,226,170,.5)');
     s.ink(path('M46 66Q40 26 84 22T122 66'), 2.6, '#26242a');
+    const lid = (parts.lid = new Sheet(84, 30, { ss: 2 }));
+    lid.fill(path('M4 26Q7 8 42 7T80 26Z'), '#3d3942', 6, 0, 0.6);
+    lid.line(path('M4 26H80'), 3, '#46424c', 7, 0, 0.4);
+    lid.fill(oval(42, 6, 6, 4), '#56515c', 7, 0, 0.5);
     for (const [x, y] of [[26, 138], [50, 144], [84, 146], [118, 144], [142, 138]]) {
       s.fill(oval(x, y, 14, 10), STONES[(R() * 4) | 0], 9, R(-0.2, 0.2), 0.3);
       s.fill(path(`M${x - 12} ${y - 4}Q${x} ${y - 16} ${x + 12} ${y - 4}Q${x} ${y - 1} ${x - 12} ${y - 4}Z`), SNOW, 10, 0, 0.8);
@@ -208,6 +216,39 @@ function buildParts() {
   parts.sign = mapBoard({ post: '#4b3a31', wood: '#76604e', snow: 13 });
   parts.fir = spruce(230, 400, 15, 0.5);
   Object.assign(parts, snowman());
+}
+
+/* ---------- The pot ---------- */
+// The lid lifts by itself, as if somebody had a look: steam rolls out, lit from below, and the bread shows
+class Pot extends Flame {
+  constructor(o) {
+    super(o);
+    this.raised = this.left = 0;
+    this.spots = [
+      { box: [46, 14, 76, 50], act: () => this.lift() },
+      { box: [30, 66, 110, 72], act: () => this.touch() }
+    ];
+  }
+  lift() {
+    this.left = this.left > 0.5 ? 0.5 : 5;
+    did('pot');
+  }
+  tick(dt) {
+    super.tick(dt);
+    this.left = Math.max(0, this.left - dt);
+    this.raised = clamp(this.raised + (this.left > 0 ? 2.6 : -2.2) * dt, 0, 1);
+  }
+  extra() {
+    const a = ease(this.raised),
+      [x, y] = [this.x, this.y - 88 * this.k];
+    if (a > 0) draw(parts.loaf, x, y + 3 * this.k, { k: this.k, sz: this.z + 5, fog: 0, al: Math.min(1, a * 6) });
+    if (a > 0) smoke(x, y - 10 * this.k, this.k * 1.5 * a, 3, this.lit); // from behind the rim, over the bread
+    // over the rim, and down to lean on the side of the pot
+    draw(parts.lid, x + 50 * this.k * a, y + (4 + 40 * a - 46 * Math.sin(Math.PI * a)) * this.k, { k: this.k, py: 26 / 30, rot: 1.25 * a, sz: this.z + 8, fog: 0 });
+  }
+  lights(add, fl) {
+    super.lights(brighter(add, 0.25 * this.raised, 0.7 * this.raised), fl);
+  }
 }
 
 /* ---------- The lights of the town ---------- */
@@ -280,7 +321,7 @@ function build() {
   pole.touch = cut;
   pole.onhit = () => pole.out || cut(); // a snowball only ever puts it out
   wallLamp = new Flame({ sheet: parts.shelf, x: hut.wx(186), z: hut.z + 13, k: hut.k * 0.94, up: 34 * hut.k, high: 54, range: 400, color: [1.35, 0.66, 0.22], solid: 1, shadow: false }); // prettier-ignore
-  pot = new Flame({ sheet: parts.pot, x: 0, z: 0, high: 22, range: 330, color: [1.35, 0.44, 0.12], solid: 1, sink: 10 }); // prettier-ignore
+  pot = new Pot({ sheet: parts.pot, x: 0, z: 0, high: 22, range: 330, color: [1.35, 0.44, 0.12], solid: 1, sink: 10 }); // prettier-ignore
   flames = [pole, wallLamp, pot];
   sleeper = new Sleeper({
     sheet: new Sheet(210, 160, { ss: 1.7, live: 1 }), x: 0, z: -190, hitW: 70, hitH: 100, tone: 0.8, high: 78, // prettier-ignore

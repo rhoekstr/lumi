@@ -48,6 +48,7 @@ export default [
   {
     look: 'typed',
     true: 1,
+    when: 'fire',
     title: 'Why is there smoke?',
     html: '<p>Supper, and maybe bed. A <i>kang</i> is a wide brick or clay bed. Smoke from the cooking fire passes under it on the way out, and warms it.</p>'
   },
@@ -59,6 +60,7 @@ export default [
   {
     look: 'poster',
     true: 1,
+    when: 'stall',
     title: 'Candied hawthorn',
     html: '<p>Red fruit on a bamboo stick, in a hard shell of sugar. A winter snack across the north of China, called <i>bingtanghulu</i>.</p>'
   },

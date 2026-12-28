@@ -34,6 +34,7 @@ export default [
   {
     look: 'letter',
     true: 1,
+    when: 'knight',
     title: 'The one lying down',
     html: '<p>Look at Giewont for a while. Its outline is like a knight lying on his back. Old stories tell of knights asleep here, who will wake when Poland is in danger.</p>'
   },
@@ -64,6 +65,18 @@ export default [
     look: 'letter',
     title: 'From the snowman',
     html: '<p>In Polish my name also means a foaming wave, and a fool. I am choosing the wave.</p>'
+  },
+  {
+    look: 'letter',
+    true: 1,
+    title: 'One more place',
+    html: '<p>On Christmas Eve many families in Poland lay one more place than they need. It is for a wanderer who might knock. Nobody should be alone that night.</p>'
+  },
+  {
+    look: 'typed',
+    true: 1,
+    title: 'Wait for the first star',
+    html: '<p>Christmas Eve supper does not start until the first star is out. Children often get the job of watching for it.</p>'
   },
   {
     look: 'typed',

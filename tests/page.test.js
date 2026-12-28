@@ -1734,6 +1734,116 @@ describe('the page', { concurrency: 4 }, () => {
     }
   });
 
+  test('doing something local brings its slip to the top of the board, and the light nearest the board flares', async () => {
+    const { page, faults, close } = await open(null, null, '?place=namche', true);
+    const seen = await page.evaluate(async () => {
+      const { did } = await import('./engine/did.js'), { world } = await import('./engine/world.js'), $ = id => document.getElementById(id);
+      const titles = () => { $('noticeb').click(); const all = [...document.querySelectorAll('.slip h3')].map(h => h.lastChild.textContent); $('nx').click(); return all; };
+      const bright = () => world.lights.reduce((sum, l) => sum + l.c[0], 0);
+      step(2); const before = titles(), plain = bright(), hint = $('hint').textContent;
+      did('nothing here'); step(1); const unmoved = $('hint').textContent === hint && titles().join() === before.join();
+      Lumi.things().find(t => 'host' in t).knock(); step(20);
+      const flared = bright(), told = $('hint').textContent, after = titles();
+      step(400); const calmed = bright();
+      return { unmoved, flared: flared > plain * 1.05, told, first: after[0], rest: after.slice(1).join() === before.filter(b => b !== 'At any door').join(), calmed: calmed < flared };
+    });
+    assert.deepEqual(seen, { unmoved: true, flared: true, told: 'There is a slip about that on the notice board', first: 'At any door', rest: true, calmed: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  for (const [place, part] of [['suzdal', 'wood'], ['wengen', 'wood'], ['khovsgol', 'wood'], ['lonquimay', 'wood'], ['kiandra', 'wood'], ['xuexiang', 'wood'], ['goreme', 'pile']])
+    test(`a tap on the stacked wood feeds a fire (${place})`, async () => {
+      const { page, faults, close } = await open(null, null, `?place=${place}`);
+      const seen = await page.evaluate(async part => {
+        const { world } = await import('./engine/world.js'), wood = Lumi.things().find(t => t.sheet === Lumi.scene().parts[part]), lit = () => Math.max(...Lumi.things().filter(t => t.stoke).map(h => h.lit));
+        step(2); const rest = lit(); wood.touch(); step(30); const fed = lit(), embers = world.bits.some(b => b.hot), chimney = Lumi.things().some(t => t.fed > 0 && t.ch0);
+        step(300); return { rest, fed: fed > 1.3, embers: embers === chimney, after: lit() };
+      }, part);
+      assert.deepEqual(seen, { rest: 1, fed: true, embers: true, after: 1 });
+      assert.deepEqual(faults, []);
+      await close();
+    });
+
+  test('a tap on a chimney, or on the smoke above it, feeds the fire, even in a dark house', async () => {
+    const { page, faults, close } = await open(null, null, '?place=wengen');
+    await page.evaluate(fingers);
+    const seen = await page.evaluate(() => {
+      const h = Lumi.things().find(t => t.ch0), [u, v] = h.ch0;
+      h.darken(); step(30); const dark = h.lit;
+      return [dark, ...[-8, 50].map(up => { h.fed = 0; tap(h.wx(u), h.y - (v + up) * h.k); return h.fed > 5; }), h.dark];
+    });
+    assert.deepEqual(seen, [0, true, true, 0]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a chimney on a flat roof answers, and a mouse on the smoke does too', async () => {
+    for (const place of ['goreme', 'imlil', 'wengen']) {
+      const { page, faults, close } = await open(null, null, `?place=${place}`, false, { width: 1440, height: 900 });
+      await page.evaluate(fingers);
+      const seen = await page.evaluate(() => {
+        const v = Lumi.view(), c = document.getElementById('c'), all = Lumi.things().filter(t => t.ch0 && t.stoke);
+        const click = (x, y) => { for (const type of ['pointerdown', 'pointerup']) { c.dispatchEvent(new PointerEvent(type, { clientX: (x - v.x) / v.w * innerWidth, clientY: (y - v.y) / v.h * innerHeight, pointerType: 'mouse', pointerId: 1, button: 0 })); wait(2); } };
+        return all.filter(h => h.wx(h.ch0[0]) > v.x + 20 && h.wx(h.ch0[0]) < v.x + v.w - 20).map(h => [-8, 40].map(up => { h.fed = 0; click(h.wx(h.ch0[0]), h.y - (h.ch0[1] + up) * h.k); return h.fed > 5; }));
+      });
+      assert.ok(seen.length && seen.flat().every(Boolean), `${place}: ${JSON.stringify(seen)}`);
+      assert.deepEqual(faults, []);
+      await close();
+    }
+  });
+
+  test('while the power is out in Semonkong, a chimney does not bring a house its light back', async () => {
+    const { page, faults, close } = await open(null, null, '?place=semonkong');
+    const seen = await page.evaluate(() => {
+      const pole = Lumi.things().find(t => t.sheet === Lumi.scene().parts.pole), big = Lumi.things().find(t => t.ch0 && t.stoke);
+      pole.touch(); step(30); big.stoke(); step(10); const out = big.lit < 0.1;
+      pole.touch(); step(60); big.stoke(); step(30); return [out, big.lit > 1.3];
+    });
+    assert.deepEqual(seen, [true, true]);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  // Taps in the middle of the part that has a trick, or on the wall by it where a phone shows only that, and says what changed
+  const TRICKS = {
+    rothenburg: ['strike', t => { const was = t.hours; return () => t.hours !== was && t.lamp.lit === 1; }, 130, 'The night watchman'],
+    goreme: ['press', t => { const was = t.mask.d.reduce((a, b) => a + b); return () => t.mask.d.reduce((a, b) => a + b) < was && t.rolled === 0; }, 150, 'Please roll your roof'],
+    semonkong: ['lift', t => () => t.raised === 1 && t.lit === 1, 40, 'Bread from a pot'],
+    srinagar: ['strings', t => () => t.strings.every(s => Math.abs(s.a) > 0.1), 8, 'Summer, on a string'],
+    namche: ['host', t => () => t.open > 0.9 && t.out === 1, 50, 'At any door'],
+    ushuaia: ['serve', t => () => t.out === 1 && t.lit === 1, 60, 'Submarino'],
+    reine: ['hoisted', t => () => t.up > 60, 70, 'A sheaf for the birds']
+  };
+  for (const [place, [key, look, steps, title]] of Object.entries(TRICKS))
+    test(`the custom you can do yourself, and the slip about it (${place})`, async () => {
+      const { page, faults, close } = await open(null, null, `?place=${place}`);
+      await page.evaluate(fingers);
+      const seen = await page.evaluate(async ([key, look, steps]) => {
+        const v = Lumi.view(), t = Lumi.things().find(t => key in t && t.x > v.x && (t.wx ? t.wx(t.w) : t.x) < v.x + v.w && t.x < v.x + v.w * 1.1), changed = eval(look)(t);
+        step(2); const [a, b, w, h] = t.spots ? t.spots[0].box : t.outline(), s = t.sheet;
+        const spot = key === 'host' ? [480, 158, 0, 0] : key === 'strike' ? t.spots.at(-2).box : [a, b, w, h];
+        tap(t.x + (t.flip ? -1 : 1) * (spot[0] + spot[2] / 2 - t.px * s.w) * t.k, t.y + (spot[1] + spot[3] / 2 - t.py * s.h) * t.k); step(steps);
+        const ok = changed(); document.getElementById('noticeb').click();
+        return [ok, document.querySelector('.slip h3').lastChild.textContent];
+      }, [key, look.toString(), steps]);
+      assert.deepEqual(seen, [true, title]);
+      assert.deepEqual(faults, []);
+      await close();
+    });
+
+  test('a tap on the sleeping knight brings the moonlight, and a tap beside him a shooting star', async () => {
+    const { page, faults, close } = await open(null, null, '?place=zakopane');
+    const seen = await page.evaluate(() => {
+      const s = Lumi.scene(), at = [s.sky(900, 320), s.sky(900, 100), s.sky(300, 100)], m = {}, moon = () => (s.mood(m, 0, 0), m.moon[0]);
+      const dark = moon(); Lumi.fire('knight', { x: 900, y: 320 }); step(60); const lit = moon(); step(260);
+      return { at, brighter: lit > dark * 1.3, after: moon() === dark };
+    });
+    assert.deepEqual(seen, { at: ['knight', 'star', 'star'], brighter: true, after: true });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('the speed readout shows when asked for', async () => {
     const { page, faults, close } = await open(null, null, '?place=inari&speed');
     await page.evaluate(() => step(62));

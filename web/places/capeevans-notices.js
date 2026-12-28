@@ -42,6 +42,7 @@ export default [
   {
     look: 'letter',
     true: 1,
+    when: 'bertram',
     title: 'Please say hello to Bertram',
     html: `${slats}<p>Bertram is a thermometer. He lives up the hill, in a white box with slats.</p>`
   },

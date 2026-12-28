@@ -186,7 +186,7 @@ Lesotho and South Africa spell the same language differently. **Use Lesotho's sp
 - **A July evening after snow, before ten.** The page says that July is the middle of winter there and that snow is seldom this deep. A low house of brown stone with an orange door, a long row of four rented rooms with stones on the roof, two round thatched huts, and a bigger house under a tin roof. More of the town lies scattered over the plain, below smooth hills with one pointed top.
 - **Light.** Electric windows, near and far, and a bulb on a wooden pole. A tap on the bulb or the pole puts out every one of them at once, and the Milky Way comes out. They come back by themselves, or after another tap. It also happens now and then without a tap. A paraffin lamp by the door of one hut, the lamp on the map board and the embers stay lit, and go out one at a time.
 - **Sky.** The band of the Milky Way rises from low on the left toward straight overhead. On a wide screen it leans over further than it would there, because only a low strip of the sky is in view. No moon and no Southern Cross, which is behind you.
-- **Things on the open ground.** A three-legged iron pot over embers, a small tin mailbox with no mark on it, and a bay pony that dozes with one hind foot tipped. A tap wakes it, and it shakes off its snow.
+- **Things on the open ground.** A three-legged iron pot over embers, a small tin mailbox with no mark on it, and a bay pony that dozes with one hind foot tipped. A tap wakes it, and it shakes off its snow. A tap lifts the lid of the pot: steam comes up in the light of the embers, and there is bread inside.
 - **Who passes.** Two grown-ups on their way home from night school, one in a plain gray blanket pinned at the shoulder, one with a book bag and a torch, and a dog. Someone in the same gray, riding home late, who raises a hand. A neighbor with a lantern, and a shooting star. Snow slips off a roof or a tree.
 - **Made up.** How the houses stand to each other, the pole, the pot outdoors at night, the lamp on its shelf, the rider after dark, the notice board, the map board and the mailbox.
 - **Not shown.** The airfield, the mast, wires, graves, signs, the school itself, children, herds, sticks, grass hats, and any blanket with a pattern or a color that has a meaning.
@@ -233,6 +233,9 @@ The slips pinned with a round pin are true. Their sources are in the sections na
 | Two words for tonight | "Names and language" |
 | How often it snows | "Snow, cold and wind" |
 | Before you go home | "Names and language" |
+| Bread from a pot | Nkhabutlane, P. (2014), https://repository.up.ac.za/handle/2263/43204 , from its summary. That it is done in a pot like ours is our own guess |
+| Khotso, Pula, Nala | https://en.wikipedia.org/wiki/Lesotho , which gives the third word as “prosperity” |
+| Fields on the wall | https://en.wikipedia.org/wiki/Litema |
 
 The taped slips are only for fun: the snowman's nose, the snowball rules, and the switch.
 

@@ -13,6 +13,7 @@ export default [
   {
     look: 'typed',
     true: 1,
+    when: 'boot',
     title: 'How to throw a boot',
     html: `${boot}<p>In the days after Christmas, a girl threw her left boot over the gate. The toe showed where her husband would come from. If it pointed home, there was no wedding that year.</p>`
   },

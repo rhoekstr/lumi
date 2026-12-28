@@ -41,8 +41,10 @@ export default [
   },
   {
     look: 'recipe',
-    title: 'Hot milk with chocolate',
-    html: '<p>Heat the milk. Drop in a whole bar of chocolate. Watch it sink. Try to wait.</p>'
+    true: 1,
+    when: 'submarino',
+    title: 'Submarino',
+    html: '<p>Heat the milk and pour it in a tall glass. Drop in a whole bar of chocolate, and watch it go down like a submarine. Try to wait.</p>'
   },
   {
     look: 'poster',
@@ -78,6 +80,12 @@ export default [
     true: 1,
     title: 'You cannot see it from here',
     html: '<p>The red and white lighthouse is out in the channel. People often take it for the one in the Jules Verne book. It is not.</p>'
+  },
+  {
+    look: 'poster',
+    true: 1,
+    title: 'The 29th is for gnocchi',
+    html: '<p>On the 29th of the month many families in Argentina eat <em>ñoquis</em>, with a little money under the plate for luck.</p>'
   },
   {
     look: 'scrap',

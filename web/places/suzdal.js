@@ -6,11 +6,12 @@ import { Lamp, scenery, standIn } from '../engine/things.js';
 import { dent, puff } from '../engine/snowfield.js';
 import { draw } from '../engine/draw.js';
 import { api } from '../engine/engine.js';
+import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { drawn, sitter } from '../kit/horse.js';
-import { House, endLine, longWall, slideOff } from '../kit/house.js';
+import { House, endLine, feeds, longWall, slideOff } from '../kit/house.js';
 import { hungLantern, lantern } from '../kit/lantern.js';
 import { Actor, live, passer, visit } from '../kit/people.js';
 import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap } from '../kit/props.js';
@@ -574,8 +575,8 @@ function build() {
   // the river lies where the snow would be, so it is drawn over it
   scenery(O, ice, -705, () => draw(ice, 960, 484, { py: 0, sz: -700, fog: 0.2, em: 1 }));
   const barns = [[200, -520, 1], [356, -560, 0.94]].map(([x, z, k]) => O(parts.barn, x, z, { k: k * scaleAt(z), sink: 10, solid: 1 })); // prettier-ignore
-  O(parts.wood, 535, -262, { sink: 10, solid: 1 });
-  gate = O(parts.gate, 900, -322, { px: 75 / 250, sink: 12, solid: 1, touch: () => fire('boot') });
+  feeds(O(parts.wood, 535, -262, { sink: 10, solid: 1 }), houses[0]);
+  gate = O(parts.gate, 900, -322, { px: 75 / 250, sink: 12, solid: 1, touch: () => (did('boot'), fire('boot')) });
   post = O(parts.post, 0, -40, { px: 27 / 120, sink: 12, solid: 1, fog: 0 });
   mail = O(parts.mail, 0, -39, { px: 47 / 110, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
