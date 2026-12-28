@@ -1735,7 +1735,7 @@ describe('the page', { concurrency: 4 }, () => {
   });
 
   test('doing something local brings its slip to the top of the board, and the light nearest the board flares', async () => {
-    const { page, faults, close } = await open(null, null, '?place=namche', true);
+    const { page, faults, close } = await open(null, null, '?place=namche');
     const seen = await page.evaluate(async () => {
       const { did } = await import('./engine/did.js'), { world } = await import('./engine/world.js'), $ = id => document.getElementById(id);
       const titles = () => { $('noticeb').click(); const all = [...document.querySelectorAll('.slip h3')].map(h => h.lastChild.textContent); $('nx').click(); return all; };
