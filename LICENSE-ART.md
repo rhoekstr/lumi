@@ -16,6 +16,6 @@ A sticker you save from the game is yours to keep and share, as long as you do n
 
 **Someone else's, under their own terms**
 - The fonts in `web/fonts/`, under the SIL Open Font License beside them
-- The coastlines in `web/map/land.js`, from Natural Earth, which is in the public domain
+- The coastlines in `web/map/land.js` and `web/map/south.js`, from Natural Earth, which is in the public domain
 
 **Everything else is code,** under the MIT License.

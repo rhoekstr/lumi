@@ -1,6 +1,6 @@
 # More southern places: which ones to pick
 
-Robert asked for these on December 27, 2026. Nothing here is decided or drawn yet. The question for him is in `PLAN.md`.
+Robert asked for these on December 27, 2026. He picked 1 to 4, in this order. Cape Evans is drawn. `PLAN.md` says where the others are. Where a place has notes in `docs/places/`, trust those over this page.
 
 Checked December 27, 2026. This picks places. Full research on each comes later.
 
@@ -11,7 +11,7 @@ Checked December 27, 2026. This picks places. Full research on each comes later.
 | | Place | Set in | Why |
 | --- | --- | --- | --- |
 | 1 | **Cape Evans, Antarctica** | Midwinter night, June 22, 1911 | A real party, a homemade tree with candles, and a great aurora, all recorded for that one night |
-| 2 | **Naseby, Aotearoa New Zealand** | Before 1947 | Kerosene street lamps, mud-brick shops, curling on ice. Up to 25 cm of snow reported in July 2026 |
+| 2 | **Naseby, Aotearoa New Zealand** | Before 1947 | Kerosene street lamps, mud-brick shops, curling on ice. More than 25 cm of snow reported in July 2026 |
 | 3 | **Lonquimay, Chile** | 1950s to today | The surest village snow of all, and monkey puzzle trees, a shape no other place has |
 | 4 | **Kiandra, Australia** | About 1900 | A gold town where everyone went about on long wooden skis, the postman too |
 | 5 | **Grytviken, South Georgia** | 1920s and 30s | A small Norwegian church under huge mountains, a cinema, a ski jump |
@@ -22,7 +22,7 @@ Checked December 27, 2026. This picks places. Full research on each comes later.
 
 **Two things to know before starting**
 
-- **The game's paper map stops just below Cape Horn.** Antarctica is not drawn in `web/map/land.js`. Cape Evans needs a strip or a small round inset at the bottom.
+- **The game's paper map ends below Cape Horn,** so Antarctica has a small round map of its own.
 - **They are not all on one date.** Cape Evans must be June 22. The others suit early July, like Ushuaia and Semonkong.
 
 ## Snow, compared the same way
@@ -49,7 +49,7 @@ From a weather model ([Open-Meteo archive](https://open-meteo.com/en/docs/histor
 
 Left out because the model was no use: Cape Evans and Grytviken (it treats them as permanent ice), Port Lockroy and Orcadas (no depth), Arrowtown and Aoraki/Mount Cook Village (it seems to report the mountains), and Kilimanjaro's huts (its snowfall and depth contradict each other).
 
-**Daylight on June 21 (worked out):** Cape Evans none, not even twilight. Port Lockroy 3.7 hours. Grytviken 7.3. Naseby 8.8. Lonquimay 9.5. Kiandra 9.7. Rhodes 10.2. Potosí 10.9.
+**Daylight on June 21 (worked out):** Cape Evans none, only a faint red glow in the north around midday. Port Lockroy 3.7 hours. Grytviken 7.3. Naseby 8.8. Lonquimay 9.5. Kiandra 9.7. Rhodes 10.2. Potosí 10.9.
 
 ---
 
@@ -70,7 +70,7 @@ Left out because the model was no use: Cape Evans and Grytviken (it treats them 
 
 **Who passes**
 
-- Men on ski with a lantern. Someone back from reading a thermometer: two out on the ice were named Archibald and Clarence.
+- Men on ski with a lantern. Someone back from reading a thermometer: three of them had names: Algernon (Scott calls it Archibald), Bertram and Clarence.
 - **Sledge dogs,** kept outside on chains. A dog asleep in the snow already exists in the game.
 - A pony being walked. They lived in the stable all winter.
 - **Penguins: none.** Adélies leave Ross Island for the winter and come back in October (search only, [Audubon](https://www.audubon.org/magazine/spring-2019/follow-adelie-penguins-their-journey-long-polar), [Cape Crozier study](https://sora.unm.edu/sites/default/files/journals/wilson/v090n04/p0492-p0510.pdf)). Emperors are the only penguins that breed through the Antarctic winter, out on [sea ice](https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguins/), and the nearest ones were at Cape Crozier. A stray emperor is not impossible, but I found no winter record for this spot. Make the missing penguins a joke on a slip.
@@ -163,15 +163,15 @@ Left out because the model was no use: Cape Evans and Grytviken (it treats them 
 
 **True slips**
 
-1. *Everybody skis.* Men, women and children did, and many of the keenest and most skilled were [Chinese men and women](https://recollections.nma.gov.au/issues/volume_8_number_2/papers/chinese_skiers) (search only).
+1. *Everybody skis.* Men, women and children did, and many of the keenest and most skilled were [Chinese men and women](https://web.archive.org/web/20210225063350/https://recollections.nma.gov.au/issues/volume_8_number_2/papers/chinese_skiers) (read in an archived copy).
 2. *Skis were called snow shoes,* and people were sliding down these hills [by 1861](https://perisherhistory.org.au/?p=773).
-3. *Barbara Yan* won the ladies' downhill in 1887 ([Wikipedia](https://en.wikipedia.org/wiki/Skiing_in_Australia)). Her father was a Chinese gold miner (search only). A good true story to lead with.
+3. *Barbara Yan* won the ladies' downhill in 1887 ([Wikipedia](https://en.wikipedia.org/wiki/Skiing_in_Australia)). Her father was the Chinese gold miner Tom Ah Yan ([same article](https://web.archive.org/web/20210225063350/https://recollections.nma.gov.au/issues/volume_8_number_2/papers/chinese_skiers)). A good true story to lead with.
 
 **Only here.** The snow tunnel to the hotel door: dig it out and light spills through. Or a tap sends a racer straight down the hill, because these skis hardly turned.
 
 **Different from the 20.** Skiing as daily life in a rough gold town, not a resort. Snow gums, if used, are new too.
 
-**Care.** There were riots against Chinese miners here. That is no reason to drop it, but do not pretend all was friendly. This is Aboriginal country: find out whose, and say so on one slip.
+**Care.** There were riots against Chinese miners here. Chinese skiers were at first made to race separately, and newspapers mocked them ([same article](https://web.archive.org/web/20210225063350/https://recollections.nma.gov.au/issues/volume_8_number_2/papers/chinese_skiers)). That is no reason to drop it, but do not pretend all was friendly. This is Aboriginal country: find out whose, and say so on one slip.
 
 **To draw: medium.** New: skiers, the tunnel, gum trees.
 

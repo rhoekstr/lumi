@@ -9,7 +9,7 @@ import { putOut, relight } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { drawn, horse, sitter } from '../kit/horse.js';
-import { House, slideOff } from '../kit/house.js';
+import { House, gableWall, slideOff } from '../kit/house.js';
 import { live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, shootingStar } from '../kit/sky.js';
@@ -139,8 +139,7 @@ const logs = stone =>
     const { w, side, hh, gable, z, col } = house,
       P = (u, v) => house.pt(u, v),
       row = 13;
-    s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72); // prettier-ignore
-    s.fill(poly(P(0, -10), P(0, hh), P(w / 2, hh + gable), P(w, hh), P(w, -10)), col.front, z, 0, 0.05);
+    gableWall(house, s);
     for (let v = stone; v < hh + gable - 6; v += row) {
       const e = v > hh ? ((v - hh) * w) / 2 / gable : 0;
       s.ink(poly(P(e, v), P(w - e, v)), 2.4, 'rgba(38,20,12,.62)');

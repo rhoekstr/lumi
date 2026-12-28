@@ -69,6 +69,14 @@ export function endWall(house, s) {
     ];
   s.fill(poly(...ends.map(at => house.pt(...at))), col.side, z - 30, 0.72, 0);
 }
+// The end of a house and its front with the gable, in plain color
+export function gableWall(house, s) {
+  const { w, side, hh, gable, z, col } = house,
+    P = (u, v) => house.pt(u, v);
+  if (house.long) endWall(house, s);
+  else s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72); // prettier-ignore
+  s.fill(poly(P(0, -10), P(0, hh), P(w / 2, hh + gable), P(w, hh), P(w, -10)), col.front, z, 0, 0.05);
+}
 // The end of a house and its long front, in plain color. Brick, boards or stone are drawn over them
 export function longWall(house, s) {
   const { w, hh, z, col } = house;
@@ -95,9 +103,7 @@ export function boarded(house, s, R) {
     gap = col.gap || 'rgba(16,20,26,.42)',
     P = (u, v) => house.pt(u, v),
     roofAt = u => hh + gable - (Math.abs(u - w / 2) * gable * 2) / w;
-  if (house.long) endWall(house, s);
-  else s.fill(poly(P(w, -10), P(w + side, side * 0.2 - 10), P(w + side, hh + side * 0.1), P(w, hh)), col.side, z - 30, 0.72); // prettier-ignore
-  s.fill(poly(P(0, -10), P(0, hh), P(w / 2, hh + gable), P(w, hh), P(w, -10)), col.front, z, 0, 0.05);
+  gableWall(house, s);
   for (let u = 6; u < w; u += R(10, 15)) {
     s.ink(poly(P(u, -10), P(u, roofAt(u))), 1.2, gap);
     if (R() < 0.7) s.wash(poly(P(u, R(0, 40)), P(u, roofAt(u)), P(u + 9, roofAt(u + 9)), P(u + 9, R(0, 40))), R() < 0.5 ? 'rgba(236,230,206,.10)' : 'rgba(40,30,24,.16)'); // prettier-ignore

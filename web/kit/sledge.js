@@ -2,8 +2,7 @@
 // torchlight
 import { box, oval, path } from '../engine/sheet.js';
 import { dent, surf } from '../engine/snowfield.js';
-import { groundY, mix } from '../engine/stage.js';
-import { Actor, crossing, handsUp, live, person } from './people.js';
+import { Actor, crossing, follow, handsUp, live, person } from './people.js';
 import { torch } from './torch.js';
 
 function headTorch(x, y, s) {
@@ -70,7 +69,7 @@ export function sledge(grown, child, z = -150) {
 
 // A line of sledges that comes down a hill by torchlight, one behind the other. A tap makes everyone
 // hold their torch high
-//   way     where they go: [seconds, x, z, size, height on the stage]. Without a height they are on the snow
+//   way     where they go, as for `follow`
 //   looks   the riders' clothes, one of them after the other
 export function torchRun(way, looks) {
   const hands = handsUp();
@@ -94,19 +93,9 @@ export function torchRun(way, looks) {
       hands.tick(dt);
       for (const me of riders) {
         if (!onTheWay(me, t)) continue;
-        const at = t - me.late,
-          i = way.findIndex(p => p[0] > at),
-          [from, to] = [way[i - 1], way[i]],
-          between = n => mix(from[n], to[n], (at - from[0]) / (to[0] - from[0]));
-        const x = between(1);
-        me.flip = to[1] < from[1] ? 1 : 0;
-        me.x = x;
-        me.z = between(2);
-        me.k = between(3);
-        const far = from[4] && to[4];
-        me.clip = me.shadow = !far;
-        me.up = far ? groundY(me.z) - between(4) : surf(x, me.z) * 0.6 + 2;
-        const [dx, dz] = [x - me.last[0], me.z - me.last[1]],
+        const far = follow(me, way, t - me.late),
+          { x } = me,
+          [dx, dz] = [x - me.last[0], me.z - me.last[1]],
           gone = Math.hypot(dx, dz);
         if (far || gone < 6) continue;
         me.last = [x, me.z];

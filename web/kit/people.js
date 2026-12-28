@@ -1,6 +1,6 @@
 // Whoever passes through: neighbors on foot, and shy animals. A place says how they look.
 import { Sheet, oval, path } from '../engine/sheet.js';
-import { any, clamp, ease, mix, rnd, scaleAt } from '../engine/stage.js';
+import { any, clamp, ease, groundY, mix, rnd, scaleAt } from '../engine/stage.js';
 import { Thing } from '../engine/things.js';
 import { dent, footprint, puff, surf } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
@@ -229,6 +229,20 @@ export function pausing(trip, hands) {
       return hands.up > 0.3 || trip.step(t, dt);
     }
   };
+}
+
+// Moves someone along `way`, to where they are at `now`. Each point is [seconds, x, z, size, height on the stage]. Between two
+// points without a height they are on the snow. Says whether they are far off, where the height is given
+export function follow(me, way, now) {
+  const next = way.findIndex(p => p[0] > now),
+    i = next < 0 ? way.length - 1 : Math.max(1, next),
+    [from, to] = [way[i - 1], way[i]],
+    between = n => mix(from[n], to[n], clamp((now - from[0]) / (to[0] - from[0]), 0, 1)),
+    far = from[4] && to[4];
+  Object.assign(me, { x: between(1), z: between(2), k: between(3), flip: to[1] < from[1] ? 1 : 0 });
+  me.clip = me.shadow = !far;
+  me.up = far ? groundY(me.z) - between(4) : surf(me.x, me.z) * 0.6 + 2;
+  return far;
 }
 
 // Someone crosses from one side to the other, and hurries on if they are touched.

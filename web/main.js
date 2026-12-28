@@ -30,7 +30,8 @@ const BUILT = [
   'semonkong',
   'namche',
   'suzdal',
-  'srinagar'
+  'srinagar',
+  'capeevans'
 ];
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
@@ -103,15 +104,20 @@ function choose(to) {
   $('go').textContent = to === id ? 'Back to the snow' : `Go to ${name}`;
   for (const picture of $('w').querySelectorAll('.pl')) picture.classList.toggle('on', picture.dataset.id === to);
 }
+// Moves the map under its frame until a place is in the middle, where the screen is too narrow for all of it
+function center(picture) {
+  const sheet = $('w'),
+    here = picture.getBoundingClientRect(),
+    seen = sheet.getBoundingClientRect();
+  sheet.scrollBy(here.x + here.width / 2 - seen.x - seen.width / 2, here.y + here.height / 2 - seen.y - seen.height / 2);
+}
 function openMap() {
   const sheet = $('w');
   sheet.innerHTML = mapPicture(id, BUILT, BUILT.filter(api.builtIn)); // again each time, as you may have built something
   choose(id);
   $('d').showModal();
   sheet.parentNode.scrollTop = 0; // the button has the focus, and on a small screen it pulls the panel down
-  const here = sheet.querySelector('[aria-current]').getBoundingClientRect(),
-    seen = sheet.getBoundingClientRect();
-  sheet.scrollBy(here.x + here.width / 2 - seen.x - seen.width / 2, here.y + here.height / 2 - seen.y - seen.height / 2);
+  center(sheet.querySelector('[aria-current]'));
 }
 $('w').addEventListener('click', e => {
   const picture = pictureOf(e);
@@ -122,6 +128,10 @@ $('w').addEventListener('keydown', e => {
   if (!picture || (e.key !== 'Enter' && e.key !== ' ')) return;
   e.preventDefault();
   choose(picture.dataset.id);
+});
+$('w').addEventListener('focusin', e => {
+  const picture = pictureOf(e);
+  if (picture?.matches(':focus-visible')) center(picture); // not for a finger, or the map would jump away from under it
 });
 api.onmap = $('map').onclick = openMap;
 $('go').onclick = () => {

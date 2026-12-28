@@ -6,16 +6,16 @@ Lumi means snow in Finnish and Estonian, and it sounds like light. It is a small
 
 There is no score, no timer and no way to lose. It should feel cozy and quaint.
 
-Lumi began as a prototype of Lapland. Robert loved the scene, the northern lights and the small surprises. This document says what to keep, what to fix and how to get to 20 places. `docs/PLAN.md` breaks the work into tasks.
+Lumi began as a prototype of Lapland. Robert loved the scene, the northern lights and the small surprises. This document says what to keep, what to fix and how to get to 20 places and more. `docs/PLAN.md` breaks the work into tasks.
 
 ## What is decided
 
 - **Free web page.** No server, no account, no tracking. It runs in the browser on phones, tablets and computers.
-- **20 real places,** each a still picture. You do not move around inside it.
+- **21 real places,** each a still picture. You do not move around inside it.
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
 - **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
-- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal and Srinagar came the same day, which makes twenty.
+- **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar and Cape Evans came the same day, which makes twenty-one.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
@@ -205,6 +205,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Bukchon, Seoul | Red and blue silk lanterns at a gate | Friends with a box of wedding gifts, a night seller, children with a sled, a magpie, a cat |
 | Ginzan Onsen, Japan | Gas lamps along the river, and rows of paper windows | Guests in long lent coats, one under an umbrella, someone clearing the path, a raccoon dog |
 | Srinagar, Kashmir | Lamps on houseboats, papered windows, a full moon | A shikara, a grower's boat, ducks, a friend with an apple, and someone clearing a roof |
+| Cape Evans, Antarctica | A hut window and lanterns, the southern lights, and a flare on a hill | Someone on ski who answers the flare, four people with a tree and its candles, a pony on a halter, two sledge dogs asleep |
 | Namche Bazaar, Nepal | A bowl of electric windows, and bulbs under tin shades | A zopkyok with a bell, a neighbor with a head torch, and a dog asleep in the snow |
 | Ilulissat, Greenland | Orange paper stars in windows, northern lights | A raven, a small boat between the icebergs, an arctic fox |
 | Québec City, Canada | Golden hoops of lights over a toboggan slide, and globe lamps | A toboggan, people with hot drinks, an owl |

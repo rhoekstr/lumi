@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal', 'srinagar'];
+const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal', 'srinagar', 'capeevans'];
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -1120,6 +1120,45 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('at Cape Evans a flare is answered from the ice, the pony, the dogs and the instruments answer a tap, and the visitors answer a touch', async () => {
+    const { page, faults, close } = await open(null, null, '?place=capeevans', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, scene = Lumi.scene(), { parts } = scene, before = Lumi.balls().length;
+      const find = sheet => Lumi.things().find(t => t.sheet === sheet), on = name => visitors.acts.find(a => a.n === name);
+      const flare = find(parts.flare), hill = find(parts.hill), hut = Lumi.things().find(t => t.w === 290), stable = Lumi.things().find(t => t.hatch), dog = Lumi.things().find(t => t.awake);
+      const glow = () => { let most = 0; scene.lights((x, y, z, r, c) => (most = Math.max(most, x === flare.x ? c[0] : 0)), 0, () => 1); return most; };
+      out.unlit = glow();
+      tap(flare.x, flare.y - 88 * flare.k); wait(90); out.flare = glow() > 1;
+      const trip = on('answer'), [me] = trip.things(), far = [me.x, me.k];
+      out.small = me.k < 0.2;
+      tap(flare.x, flare.y - 88 * flare.k); wait(10); out.once = visitors.acts.filter(a => a.n === 'answer').length;
+      wait(600); const x = me.x; me.touch(); wait(12); const stood = me.x; wait(12); out.waits = Math.abs(me.x - stood) < 0.01;
+      for (let i = 0; i < 60 && visitors.acts.includes(trip); i++) wait(60);
+      out.home = Math.abs(me.x - hut.wx(83)) < 4 && !visitors.acts.includes(trip); out.spent = glow();
+      tap(stable.wx(63), stable.y - 40 * stable.k); wait(30); out.pony = stable.open > 0.9;
+      tap(dog.x, dog.y - 14); wait(20); out.dog = dog.awake.up > 0.8;
+      tap(hut.wx(hut.w + 160), hut.y - 118 * hut.k - 24); wait(30); out.window = hut.lit < 0.05;
+      tap(hill.x + 12 * hill.k, hill.y - 240 * hill.k); wait(5); out.cups = hill.spin > 0.8;
+      tap(hill.x + 112 * hill.k, hill.y - 222 * hill.k); wait(5); out.box = hill.told > 5;
+      tap(1090, 260); wait(5); out.steam = !!on('steam');
+      tap(700, 470); wait(5); out.gust = !!on('gust');
+      for (const name of ['party', 'pony', 'lookers']) {
+        Lumi.fire(name);
+        const trip = on(name), [me] = trip.things(), gone = () => !visitors.acts.includes(trip);
+        wait(60); me.touch(); wait(20);
+        const x = me.x; wait(10); out[name] = Math.abs(me.x - x) > 1; // the pony hurries on, and the others stand still
+        for (let i = 0; i < 60 && !gone(); i++) wait(60);
+        out[name] = [out[name], gone()];
+      }
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { unlit: 0, flare: true, small: true, once: 1, waits: true, home: true, spent: 0, pony: [true, true], dog: true, window: true, cups: true, box: true, steam: true, gust: true, party: [false, true], lookers: [false, true], dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('in Srinagar the houseboat rises when its roof is cleared, boats go dark, the moon brightens the snow, and the visitors go on when they are touched', async () => {
     const { page, faults, close } = await open(null, null, '?place=srinagar', false, { width: 1440, height: 900 });
     await page.evaluate(fingers);
@@ -1130,8 +1169,8 @@ describe('the page', { concurrency: 4 }, () => {
       for (let u = 0; u < 780; u += 25) for (const v of [112, 120, 128, 136, 144, 152]) boat.carve(boat.wx(u), boat.y - v * boat.k, 26);
       wait(180); out.rises = boat.up - up > 5; out.lamps = lamp.at()[1] - hung > 5;
       tap(1086, 478); wait(30); out.doonga = doonga.lit < 0.05;
-      const old = Lumi.things().find(t => t.w === 244), out0 = () => scene.lamps.filter(l => l.lit < 0.5).length;
-      tap(old.wx(153), old.y - 45 * old.k); wait(20); out.door = [out0(), visitors.acts.some(a => a.n === 'star')];
+      const old = Lumi.things().find(t => t.w === 244);
+      tap(old.wx(153), old.y - 45 * old.k); wait(20); out.door = [scene.lamps.filter(l => l.lit < 0.5).length, visitors.acts.some(a => a.n === 'star')];
       tap(1150, 572); wait(20); out.shore = visitors.acts.some(a => a.n === 'star');
       const near = parts.row.find(q => q.x > 960);
       tap(near.x + 20, near.y + 4); wait(30); out.far = parts.row.filter(q => q.lit < 0.05).length;
@@ -1470,6 +1509,19 @@ describe('the page', { concurrency: 4 }, () => {
       assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height, `${place} at ${width}: ${JSON.stringify(box)}`);
       await close();
     }
+  });
+
+  test('on a narrow screen the map moves along as you tab through the places', async () => {
+    const { page, close } = await open(null, null, '?place=ushuaia', false, { width: 390, height: 844 });
+    await page.locator('#map').click();
+    for (const place of ['capeevans', 'inari', 'bukchon']) {
+      await page.keyboard.press('Tab'); // so that the focus counts as the keyboard's
+      const ring = page.locator(`.pl[data-id=${place}]`);
+      await ring.focus();
+      const box = await ring.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= 390, `${place}: ${JSON.stringify(box)}`);
+    }
+    await close();
   });
 
   test('the map takes you to another place, and marks where you built something', async () => {

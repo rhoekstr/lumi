@@ -1,5 +1,6 @@
 // The old paper map. Add a place with a line in P and a picture in PIC. It shows once it is in BUILT, in main.js.
 import { LAND } from './land.js';
+import { SOUTH } from './south.js';
 
 // name, where, longitude, latitude, picture x, y, lit by, who passes through
 export const P = [
@@ -183,6 +184,17 @@ export const P = [
     'A neighbor crossing the bridge, a deer'
   ],
   [
+    'capeevans',
+    'Cape Evans',
+    'Antarctica',
+    166.4,
+    -77.6,
+    176,
+    578,
+    'A hut window and candles on a homemade tree, under the southern lights',
+    'Sledge dogs, and someone out on ski with a lantern'
+  ],
+  [
     'ushuaia',
     'Ushuaia',
     'Argentina',
@@ -196,6 +208,14 @@ export const P = [
 ];
 const X = l => ((l + 170) / 360) * 1200,
   Y = a => ((82 - a) / 140) * 600;
+// The sheet ends below Cape Horn, so what lies beyond 60 south is in a small round map of its own, seen from above
+const POLE = [243, 500, 59];
+const pin = (l, a) => {
+  if (a > -60) return [X(l), Y(a)];
+  const m = ((90 + a) / 30) * POLE[2],
+    t = (l * Math.PI) / 180;
+  return [POLE[0] + m * Math.sin(t), POLE[1] - m * Math.cos(t)];
+};
 /* small pictures: 60 across, centre 0,0, ground at 12 */
 const W = '#ffc766',
   S = '#e9eef6';
@@ -210,6 +230,13 @@ const glow = (x, y, r = 9, c = '#ffb347') =>
 const lamp = (x, y, h) =>
   `<path d="M${x} ${y}v-${h}" stroke="#14151b" stroke-width="1.8"/>${glow(x, y - h - 2, 10)}<path d="M${x - 3} ${y - h - 5}h6l-1 6h-4z" fill="#ffd98a" stroke="#14151b" stroke-width=".9"/>`;
 const PIC = {
+  capeevans:
+    `<path d="M-30 -8Q-14 -20 2 -13T30 -18V-26Q12 -22 0 -25T-30 -20z" fill="#5fc79a" opacity=".6"/>` +
+    mt('M-30 6Q-12 0 -2 -11Q2 -14 6 -11Q14 -3 30 2V12H-30z') +
+    `<path d="M-20 18V6l9 -6h20l12 6v12z" fill="#8a6a44"/><path d="M-23 7l10 -8h21l14 8" fill="none" stroke="${S}" stroke-width="3.200" stroke-linejoin="round"/>` +
+    win(-14, 8) +
+    win(-4, 8) +
+    `<path d="M8 18V9h6v9z" fill="#4a3522"/><path d="M3 -1v-7" stroke="#2a2c38" stroke-width="2.400"/>`,
   inari:
     `<path d="M-30 -14Q-14 -28 2 -16T30 -22V-12Q14 -6 0 -9T-30 -4z" fill="#3fc98a" opacity=".7"/>` +
     tree(-19, 12, 22) +
@@ -420,6 +447,10 @@ function rose(x, y, r) {
   }
   return s + `<text y="${-r * 1.24}" text-anchor="middle" font-size="17">N</text></g>`;
 }
+function farSouth() {
+  const [x, y, r] = POLE;
+  return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#e6d2a0"/><g fill="none" stroke="${INK}" stroke-width=".5" opacity=".45"><circle r="${r / 3}"/><circle r="${(r * 2) / 3}"/><path d="M0 ${-r}V${r}M${-r} 0H${r}"/></g><path d="${SOUTH}" transform="scale(${r / 100})" fill="#eddcb2" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle r="${r}" fill="none" stroke="${INK}" stroke-width="2.4"/><circle r="${r + 4}" fill="none" stroke="${INK}" stroke-width=".8"/></g>`; // prettier-ignore
+}
 // `cur` is where you are, `built` the places you can go to, and `yours` those where you left something
 export function svg(cur, built, yours) {
   const places = P.filter(p => built.includes(p[0]));
@@ -436,7 +467,7 @@ export function svg(cur, built, yours) {
 <g clip-path="url(#fr)"><path d="${rh}" stroke="${INK}" stroke-width=".5" opacity=".26"/><g fill="none" stroke="#7d6a4a" stroke-linejoin="round"><path d="${LAND}" stroke-width="15" opacity=".10"/><path d="${LAND}" stroke-width="9" opacity=".13"/><path d="${LAND}" stroke-width="4.5" opacity=".2"/></g><path d="${LAND}" fill="#eddcb2" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/></g>
 <g fill="none" stroke="${INK}"><rect x="16" y="-46" width="1168" height="680" stroke-width="1.2"/><rect x="9" y="-53" width="1182" height="694" stroke-width="3"/><path d="M12.5 -53V641M1187.5 -53V641" stroke-width="5" stroke-dasharray="34 34" opacity=".55"/><path d="M9 -49.5H1191M9 637.5H1191" stroke-width="5" stroke-dasharray="40 40" opacity=".55"/></g>
 <g fill="${INK}">${rose(112, 470, 44)}<g transform="translate(1000 560)"><path d="M-34 0q34 14 70 0l-8 15h-52z" fill="${INK}"/><path d="M-14 -2v-42M12 -2v-48" stroke="${INK}" stroke-width="2"/><path d="M-13 -42q20 12 1 34q-14 -2 -18 2q4 -20 17 -36zM13 -48q24 14 2 40q-14 -2 -17 2q3 -24 15 -42z" fill="#ead6a8" stroke="${INK}"/><path d="M-60 19q8 -6 16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="${INK}"/></g><text x="735" y="596" text-anchor="middle" font-size="30" font-style="italic">Lumi, nights in the snow</text></g>
-${places.map(p => `<path d="M${X(p[3]).toFixed(1)} ${Y(p[4]).toFixed(1)}L${p[5]} ${p[6]}" stroke="#a5342a" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="${X(p[3]).toFixed(1)}" cy="${Y(p[4]).toFixed(1)}" r="3.4" fill="#a5342a" stroke="#f3e6c4"/>`).join('')}
+${farSouth()}${places.map(p => { const [x, y] = pin(p[3], p[4]).map(v => v.toFixed(1)); return `<path d="M${x} ${y}L${p[5]} ${p[6]}" stroke="#a5342a" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="3.4" fill="#a5342a" stroke="#f3e6c4"/>`; }).join('')}
 ${places.map(p => {
   const here = p[0] === cur,
     mine = yours.includes(p[0]),

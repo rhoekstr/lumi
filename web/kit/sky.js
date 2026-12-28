@@ -7,6 +7,7 @@ import { Sheet, box, oval } from '../engine/sheet.js';
 import { clamp, ease, mix, rnd } from '../engine/stage.js';
 import { draw } from '../engine/draw.js';
 import { world } from '../engine/world.js';
+import { blot } from './glow.js';
 
 const streak = new Sheet(200, 6, { ss: 1 });
 let star = null;
@@ -67,13 +68,6 @@ export function northernLights(strength = 1) {
 export const comeAndGo = (long, set, power = 0.7) => ({
   step: t => (set(Math.sin(clamp(t / long, 0, 1) * Math.PI) ** power), t < long)
 });
-// A soft round patch on one layer of a sheet. It fades from the middle out through the strengths given
-function blot(layer, x, y, r, rgb, ...strengths) {
-  const g = layer.createRadialGradient(x, y, 0, x, y, r);
-  strengths.forEach((a, i) => g.addColorStop(i / (strengths.length - 1), `rgba(${rgb},${a})`));
-  layer.fillStyle = g;
-  layer.fill(oval(x, y, r));
-}
 // The Milky Way, as a sheet for the backdrop: a pale band of light through the points of `line`, with a dark cleft along it
 // and more stars in it than beside it. `wide` is how far it spreads
 export function milkyWay(w, h, line, wide, R) {

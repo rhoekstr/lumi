@@ -16,10 +16,10 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/hands.js` | Touch and mouse: what is under the finger, taps and drags |
 | `engine/keys.js` | The keyboard: a hand that the arrow keys move and the space bar presses |
 | `engine/surprises.js`, `later.js`, `keep.js`, `bury.js` | Visitors, things that happen a moment from now, saving, and the snow that covers what people made |
-| `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js`, `places/ilulissat.js`, `places/ushuaia.js`, `places/rothenburg.js`, `places/ginzan.js`, `places/goreme.js`, `places/bukchon.js`, `places/imlil.js`, `places/semonkong.js`, `places/namche.js`, `places/suzdal.js`, `places/srinagar.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
+| `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js`, `places/ilulissat.js`, `places/ushuaia.js`, `places/rothenburg.js`, `places/ginzan.js`, `places/goreme.js`, `places/bukchon.js`, `places/imlil.js`, `places/semonkong.js`, `places/namche.js`, `places/suzdal.js`, `places/srinagar.js`, `places/capeevans.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
 | `kit/` | Parts any place can use: houses and roofs from measurements, houses with flat roofs, houses with curved tiled roofs, round houses, snow on edges and against walls, boxes with depth, trees, hills, people and what they pull, horses in harness, torches, deer, a fox, an owl, a cat, a dog, a donkey, snowmen, a lantern, lights that stand still, things that float, boats, northern lights, the Milky Way, stones along a shore, the map board and the notice board |
-| `map/map.js` | The paper map, the 20 places and their small pictures |
-| `map/land.js` | Coastlines, made by `scripts/coastline.cjs` from Natural Earth |
+| `map/map.js` | The paper map, the 21 places and their small pictures, with Antarctica in a circle of its own |
+| `map/land.js`, `map/south.js` | Coastlines, and Antarctica from above, made by `scripts/coastline.cjs` from Natural Earth |
 | `main.js` | The page: buttons, panels and hints |
 | `notices.js`, `notices.css` | The notice board, opened up. Each place's slips are in `places/` |
 | `save-picture.js`, `speed.js` | Saving a sticker, and the speed readout |
