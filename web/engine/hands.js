@@ -71,7 +71,11 @@ const room = () => {
 };
 // A place can have ground, such as ice, where a touch sweeps the snow aside and does not pick it up. `scene.sweep(x, z)`
 // sweeps a patch there, and says whether the point is on that ground
-const sweep = (x, z) => !!world.scene.sweep?.(x, z) && (puff(x, surf(x, z) + 3, z, 2, 70), true);
+function sweep(x, z) {
+  if (!world.scene.sweep?.(x, z)) return false;
+  puff(x, surf(x, z) + 3, z, 2, 70);
+  return true;
+}
 // Snow out of the ground, or off a thing
 function dig(x, z, deep) {
   room();
@@ -192,10 +196,9 @@ function move(x, y, slack, pull, speed) {
   if (!press) return;
   // from where the finger was to where it is, so that a fast one leaves no gaps
   if (press.sweeps) {
-    const [ox, oy] = press.at || [press.x, press.y],
-      n = Math.ceil(Math.hypot(x - ox, (y - oy) * 2) / 16);
-    for (let i = 1; i <= n; i++) sweep(mix(ox, x, i / n), zAt(mix(oy, y, i / n)));
-    press.at = [x, y];
+    const n = Math.ceil(Math.hypot(x - press.x, (y - press.y) * 2) / 16);
+    for (let i = 1; i <= n; i++) sweep(mix(press.x, x, i / n), zAt(mix(press.y, y, i / n)));
+    Object.assign(press, { x, y });
   }
   if (!press.took && Math.hypot(x - press.x, y - press.y) > slack) take(true);
   const b = world.held;

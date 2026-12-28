@@ -7,7 +7,8 @@ import { crossing, handsUp } from './people.js';
 //   far     the one on the other side, where two go together
 //   hands   where the driver holds the reins
 //   bells   a row of round ones on its collar
-export function horse(s, x0, Y, t, { far, hands, bells }) {
+//   ridden  a saddle blanket in this color, in place of a collar and harness
+export function horse(s, x0, Y, t, { far, hands, bells, ridden }) {
   const [coat, shag, mane] = far ? ['#4a372d', '#3a2b24', '#1d1614'] : ['#6d4a34', '#573a2a', '#241a16'],
     face = far ? coat : '#86604a', // lighter, to stand out from the other head
     z = far ? -14 : 6,
@@ -33,9 +34,14 @@ export function horse(s, x0, Y, t, { far, hands, bells }) {
   s.fill(poly([X(140), y - 68 + nod], [X(141), y - 84 + nod], [X(149), y - 70 + nod]), shag, z + 3, 0, 0.3);
   s.fill(path(`M${X(96)} ${y - 22}Q${X(112)} ${y - 58} ${X(140)} ${y - 76 + nod}L${X(149)} ${y - 62 + nod}Q${X(126)} ${y - 50} ${X(117)} ${y - 18}Q${X(106)} ${y - 8} ${X(96)} ${y - 22}Z`), mane, z + 3, 0, 0.3); // prettier-ignore
   s.wash(oval(X(158), y - 56 + nod, 2.2), '#0c0908');
-  // harness: a leather collar, straps, and reins back to the driver's hands
-  s.line(path(`M${X(108)} ${y - 38}Q${X(130)} ${y - 14} ${X(118)} ${y + 20}`), 7, '#7a4526', z + 5, 0.2, 0.3);
-  s.ink(path(`M${X(116)} ${y - 2}L${X(4)} ${y + 2}M${X(66)} ${y - 24}V${y + 30}`), 3, '#4a2b1a');
+  if (ridden) {
+    s.fill(path(`M${X(38)} ${y - 29}Q${X(60)} ${y - 32} ${X(80)} ${y - 27}L${X(78)} ${y + 8}H${X(40)}Z`), ridden, z + 5, 0, 0.3);
+    s.ink(path(`M${X(62)} ${y + 6}Q${X(63)} ${y + 20} ${X(60)} ${y + 31}`), 3, '#4a2b1a');
+  } else {
+    // harness: a leather collar and straps
+    s.line(path(`M${X(108)} ${y - 38}Q${X(130)} ${y - 14} ${X(118)} ${y + 20}`), 7, '#7a4526', z + 5, 0.2, 0.3);
+    s.ink(path(`M${X(116)} ${y - 2}L${X(4)} ${y + 2}M${X(66)} ${y - 24}V${y + 30}`), 3, '#4a2b1a');
+  }
   for (let i = 0; bells && i < 6; i++) {
     const q = i / 5,
       shake = Math.sin(p * 2 + i) * 0.9;

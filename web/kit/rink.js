@@ -14,7 +14,7 @@ const STRIPS = 10, // the ice is drawn in strips, each at its own distance, so w
 
 // `near` and `far` are where the lane ends, `x` is its middle, `wide` half its width up close, and `tee` the middle of its rings.
 // The rings are scratched into the ice, `ring` across. `shine` is the light of lamps on it: [how far across, from -1 to 1,
-// width, color, strength, and a way to ask how brightly that lamp burns, from 0 to 1]
+// width, color, strength, and a way to ask how brightly that lamp burns, from 0 to 1. Left out, it always burns]
 export class Rink {
   constructor({ x, near, far, wide, tee, ring, shine = [] }) {
     Object.assign(this, { x, near, far, wide, tee, ring, shine, next: 0 });
@@ -56,7 +56,8 @@ export class Rink {
         const inside = clamp((1.16 - Math.abs(X - this.x) / this.half(Z)) * 4, 0, 1);
         h[k] = Math.min(h[k], mix(h[k], LEVEL, Math.min(1, (1 - q * q) * 1.7) * inside));
       }
-    return (world.hDirty = true);
+    world.hDirty = true;
+    return true;
   }
   // Lays the ice in a place. `O` is the place's own way to stand things (see standIn)
   layOn(O) {
@@ -86,12 +87,13 @@ export class Rink {
     const top = groundY(z),
       X = x => x - this.x + half,
       Y = z => groundY(z) - top,
+      end = Y(z + long),
       a = this.half(z),
       b = this.half(z + long),
-      lean = (b - a) / Y(z + long),
+      lean = (b - a) / end,
       up = a - lean, // it runs on a little above and below, so no line shows between two strips
       down = b + lean,
-      ice = poly([half - up, -1], [half + up, -1], [half + down, Y(z + long) + 1], [half - down, Y(z + long) + 1]);
+      ice = poly([half - up, -1], [half + up, -1], [half + down, end + 1], [half - down, end + 1]);
     s.clear();
     // it gives back more of the sky the farther off it is
     const far = clamp((this.near - z) / (this.near - this.far), 0, 1);
@@ -113,7 +115,7 @@ export class Rink {
       // it lies in long pale streaks, as the brooms left it
       for (let i = 0; i < 9; i++) {
         const u = Math.sin(i * 7.3) * 0.94;
-        s.ink(poly([half + u * a, 0], [half + u * b, Y(z + long)]), 1 + (i % 3), i % 2 ? 'rgba(168,196,238,.16)' : 'rgba(8,14,34,.3)');
+        s.ink(poly([half + u * a, 0], [half + u * b, end]), 1 + (i % 3), i % 2 ? 'rgba(168,196,238,.16)' : 'rgba(8,14,34,.3)');
       }
       const across = at => s.ink(path(`M0 ${Y(at)}H${half * 2}`), 1.6, 'rgba(206,222,250,.6)');
       across(this.tee);
@@ -122,14 +124,13 @@ export class Rink {
       for (const r of [1, 0.62, 0.28]) s.ink(oval(half, Y(this.tee), this.ring * r * scaleAt(this.tee), this.ring * r * 0.42), 1.5, 'rgba(214,228,252,.75)'); // prettier-ignore
     });
     // the snow that lies on it, and a soft edge all around
-    const end = Y(z + long),
-      fade = (layer, x0, y0, x1, y1) => {
-        const g = layer.createLinearGradient(x0, y0, x1, y1);
-        g.addColorStop(0, 'rgba(0,0,0,1)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        layer.fillStyle = g;
-        layer.fillRect(-60, -60, half * 2 + 120, 180);
-      };
+    const fade = (layer, x0, y0, x1, y1) => {
+      const g = layer.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      layer.fillStyle = g;
+      layer.fillRect(-60, -60, half * 2 + 120, 180);
+    };
     for (const layer of [s.a, s.e]) {
       layer.save();
       layer.globalCompositeOperation = 'destination-out';

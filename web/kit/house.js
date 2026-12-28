@@ -268,11 +268,16 @@ export class House extends Thing {
     this.walls(this, s, dice((5 + this.x) | 0));
     for (const q of this.sideWin) this.sideWindow(s, q);
     for (const q of this.win) this.window(s, q, fz);
-    this.shape = (this.long ? longShape : roofShape)(P, { width: w, side: sd, wall: hh, gable: g, peak: this.peak });
+    this.shape = this.roofLine(P);
     this.doorway(s);
     this.adorn && this.adorn(s, P, fz);
     this.chimney(s);
     roofShade(s, this.shape);
+  }
+  // where the slopes and the edges of its roof are (see roof.js)
+  roofLine(at) {
+    const { w, side, hh, gable, peak } = this;
+    return (this.long ? longShape : roofShape)(at, { width: w, side, wall: hh, gable, peak });
   }
   doorway(s) {
     s.fill(box(...this.pt(this.door - 5, 101), 56, 111, 2), this.col.trim || '#5a4636', this.z + 3);

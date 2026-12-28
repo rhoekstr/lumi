@@ -250,6 +250,28 @@ export function birch(w, h, seed, { bark = '#b9b2ab', twig = '#5d4c49', thick = 
   return s;
 }
 
+// A row of bare poplars, tall and thin like brooms standing on their handles
+export function poplars(w, h, n, seed) {
+  const s = new Sheet(w, h, { ss: 1.3, snow: 1 }),
+    R = dice(seed);
+  for (let i = 0; i < n; i++) {
+    const x = (w * (i + 0.5)) / n + R(-4, 4),
+      top = h * R(0.02, 0.2),
+      half = (w / n) * R(0.32, 0.46),
+      tall = h - top;
+    s.line(path(`M${x} ${h}L${x + R(-2, 2)} ${top + tall * 0.2}`), 6, '#5d5152', 0, 0.1, 0.1);
+    for (let j = 0; j < 46; j++) {
+      const t = R(0.08, 0.86), // how far up it leaves the trunk
+        y = h - tall * t,
+        long = Math.min(tall * R(0.14, 0.34), y - top),
+        out = half * R(-1, 1) * Math.sin(Math.PI * Math.min(0.96, t + 0.12)) ** 0.6;
+      s.line(path(`M${x} ${y}Q${x + out} ${y - long * 0.3} ${x + out} ${y - long}`), R(1, 2.6), j % 3 ? '#6d5f5e' : '#85746c', 0, out / half / 2, 0.1);
+      if (j % 4 === 0) s.line(path(`M${x + out * 0.8} ${y - long * 0.3}Q${x + out} ${y - long * 0.5} ${x + out} ${y - long * 0.8}`), 2.4, SNOW, 1, 0, 0.7);
+    }
+  }
+  return s;
+}
+
 // Boughs reaching into the picture from its edge. Each branch is [x, y, tip x, tip y, thickness].
 export function boughs() {
   const branches = [

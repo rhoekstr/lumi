@@ -10,30 +10,7 @@ import { savePicture } from './save-picture.js';
 import { showSpeed } from './speed.js';
 
 // Each has a file in places/, and only the one you are in is loaded
-const BUILT = [
-  'inari',
-  'xuexiang',
-  'york',
-  'woodstock',
-  'khovsgol',
-  'reine',
-  'wengen',
-  'quebec',
-  'zakopane',
-  'ilulissat',
-  'ushuaia',
-  'rothenburg',
-  'ginzan',
-  'goreme',
-  'bukchon',
-  'imlil',
-  'semonkong',
-  'namche',
-  'suzdal',
-  'srinagar',
-  'capeevans',
-  'naseby'
-];
+const PLACES = MAP.map(p => p[0]);
 const $ = id => document.getElementById(id);
 const asked = new URLSearchParams(location.search),
   still = asked.has('still');
@@ -47,12 +24,12 @@ function anywhere() {
   try {
     if (!still) last = localStorage.getItem(LAST);
   } catch {}
-  const others = BUILT.filter(id => id !== last);
+  const others = PLACES.filter(id => id !== last);
   return others[Math.floor(Math.random() * others.length)];
 }
 // People type these by hand, so Québec will do for quebec, and so will Québec City
 const plain = (asked.get('place') || '').normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase(),
-  id = BUILT.find(id => plain.startsWith(id)) || anywhere();
+  id = PLACES.find(id => plain.startsWith(id)) || anywhere();
 // This page's address, with everything else in it kept, at another place
 function addressOf(place) {
   const there = new URL(location);
@@ -63,7 +40,7 @@ if (!still) {
   try {
     localStorage.setItem(LAST, id);
   } catch {}
-  api.tidy(BUILT);
+  api.tidy(PLACES);
 }
 
 /* ---------- Hints, one at a time ---------- */
@@ -114,7 +91,7 @@ function center(picture) {
 }
 function openMap() {
   const sheet = $('w');
-  sheet.innerHTML = mapPicture(id, BUILT, BUILT.filter(api.builtIn)); // again each time, as you may have built something
+  sheet.innerHTML = mapPicture(id, PLACES, PLACES.filter(api.builtIn)); // again each time, as you may have built something
   choose(id);
   $('d').showModal();
   sheet.parentNode.scrollTop = 0; // the button has the focus, and on a small screen it pulls the panel down

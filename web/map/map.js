@@ -1,4 +1,4 @@
-// The old paper map. Add a place with a line in P and a picture in PIC. It shows once it is in BUILT, in main.js.
+// The old paper map. Add a place with a line in P, a picture in PIC and its file in places/. P is the only list of places.
 import { LAND } from './land.js';
 import { SOUTH } from './south.js';
 
@@ -215,6 +215,17 @@ export const P = [
     426,
     'One kerosene lamp, and a pointed window across the ice',
     'Curlers with brooms on their shoulders, and a lamplighter'
+  ],
+  [
+    'lonquimay',
+    'Lonquimay',
+    'Chile',
+    -71.37,
+    -38.45,
+    470,
+    452,
+    'A kitchen window hung with strings of seeds',
+    'Someone on horseback, and a neighbor on round snowshoes'
   ]
 ];
 const X = l => ((l + 170) / 360) * 1200,
@@ -241,6 +252,12 @@ const glow = (x, y, r = 9, c = '#ffb347') =>
 const lamp = (x, y, h) =>
   `<path d="M${x} ${y}v-${h}" stroke="#14151b" stroke-width="1.8"/>${glow(x, y - h - 2, 10)}<path d="M${x - 3} ${y - h - 5}h6l-1 6h-4z" fill="#ffd98a" stroke="#14151b" stroke-width=".9"/>`;
 const PIC = {
+  lonquimay:
+    mt('M-30 4L-20 -8L-12 -1L-2 -12L10 0L18 -6L30 4V12H-30z', '#b9c6e4') +
+    `<path d="M-26 18V4h28v14z" fill="#5fa39e"/><path d="M-30 5L-20 -6H-4L6 5z" fill="${S}"/><path d="M-30 5H6" stroke="#7c3438" stroke-width="1.600"/>` +
+    win(-22, 8, 8, 6) +
+    `<path d="M-9 18V8h5v10z" fill="#6d5f78"/><path d="M17 18V-14" stroke="#5a4c48" stroke-width="2.600"/>` +
+    `<path d="M4 -8Q17 -2 30 -8Q24 -1 17 -1T4 -8zM6 -14Q17 -8 28 -14Q22 -8 17 -7T6 -14zM9 -20Q17 -15 25 -20Q21 -14 17 -14T9 -20z" fill="#234638"/><path d="M6 -9Q17 -4 28 -9M8 -15Q17 -10 26 -15M10 -21Q17 -17 24 -21" fill="none" stroke="${S}" stroke-width="1.800"/>`,
   naseby:
     mt('M-30 -2Q-14 -10 0 -6T30 -9V12H-30z', '#a9b8dc') +
     `<path d="M-24 14V-1h3v-3h4l4 -5l4 5h4v3h3v15z" fill="#b9b096"/>${win(-21, 4)}${win(-9, 4)}<path d="M-15 14V5h4v9z" fill="#3c3a44"/><path d="M-8 31L4 8H13L30 31z" fill="#22335a"/>` +
@@ -467,7 +484,8 @@ function farSouth() {
   const [x, y, r] = POLE;
   return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#e6d2a0"/><g fill="none" stroke="${INK}" stroke-width=".5" opacity=".45"><circle r="${r / 3}"/><circle r="${(r * 2) / 3}"/><path d="M0 ${-r}V${r}M${-r} 0H${r}"/></g><path d="${SOUTH}" transform="scale(${r / 100})" fill="#eddcb2" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle r="${r}" fill="none" stroke="${INK}" stroke-width="2.4"/><circle r="${r + 4}" fill="none" stroke="${INK}" stroke-width=".8"/></g>`; // prettier-ignore
 }
-// `cur` is where you are, `built` the places you can go to, and `yours` those where you left something
+// `cur` is where you are, and `yours` the places where you left something. `built` is every place now. It stays so that a
+// browser can use an old copy of this file with a new main.js, for the minutes it keeps one
 export function svg(cur, built, yours) {
   const places = P.filter(p => built.includes(p[0]));
   let rh = '';

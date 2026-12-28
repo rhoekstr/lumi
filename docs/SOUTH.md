@@ -1,6 +1,6 @@
 # More southern places: which ones to pick
 
-Robert asked for these on December 27, 2026. He picked 1 to 4, in this order. Cape Evans and Naseby are drawn. `PLAN.md` says where the others are. Where a place has notes in `docs/places/`, trust those over this page.
+Robert asked for these on December 27, 2026. He picked 1 to 4, in this order. Cape Evans, Naseby and Lonquimay are drawn. `PLAN.md` says where the others are. Where a place has notes in `docs/places/`, trust those over this page.
 
 Checked December 27, 2026. This picks places. Full research on each comes later.
 

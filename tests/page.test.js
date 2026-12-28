@@ -3,8 +3,9 @@ import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { openBrowser } from '../scripts/browser.mjs';
 import { serve } from '../scripts/serve.mjs';
+import { P as MAP } from '../web/map/map.js';
 
-const PLACES = ['inari', 'xuexiang', 'york', 'woodstock', 'khovsgol', 'reine', 'wengen', 'quebec', 'zakopane', 'ilulissat', 'ushuaia', 'rothenburg', 'ginzan', 'goreme', 'bukchon', 'imlil', 'semonkong', 'namche', 'suzdal', 'srinagar', 'capeevans', 'naseby'];
+const PLACES = MAP.map(p => p[0]);
 
 describe('the page', { concurrency: 4 }, () => {
   let site, browser;
@@ -339,6 +340,8 @@ describe('the page', { concurrency: 4 }, () => {
         // past the far end of the snow there is only scenery, which may let a tap through to the sky or the water
         if (t && t.z > -600 && !lamp && hand !== 'pointer' && !t.snowAt(X, Y)) found.add(`${x},${y}: ${t.z}`);
       }
+      // the engine keeps the spot under the mouse in `hot`, so a place that keeps something of its own there breaks the picture
+      step(3); for (const t of Lumi.things()) if (typeof t.hot === 'number') found.add(`hot is taken: ${t.z}`);
       return [...found];
     });
     assert.deepEqual(dead, []);
@@ -678,17 +681,19 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('in Woodstock the lamps, the star and the bridge go dark at a tap, and an owl lands in the snow on the roof', async () => {
+  test('in Woodstock the lamps, the star and the bridge go dark at a tap, and an owl lands on the roof and leaves the snow whole', async () => {
     const { page, faults, close } = await open(null, null, '?place=woodstock');
     await page.evaluate(fingers);
-    const did = await page.evaluate(() => {
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js');
       const all = Lumi.things(), bridge = all.filter(t => t.shed)[1], [star, post] = all.filter(t => 'out' in t), out = {};
       tap(...middle(bridge, bridge.spots[0].box)); // before a visitor can stand in front of anything
       out.whole = star.solidAt(...onSheet(star, star.sheet.w / 2, star.sheet.h / 2)); // between its bulbs too
       for (const lamp of [star, post]) tap(...onSheet(lamp, lamp.sheet.w / 2, lamp.sheet.h * 0.55));
       out.deer = Lumi.fire('deer'); out.owl = Lumi.fire('owl');
       wait(20); out.dark = [bridge, star, post].every(t => t.lit < 0.2);
-      wait(110); const whole = bridge.mask.full; wait(70); out.landed = whole && !bridge.mask.full;
+      wait(160); const owl = visitors.acts.find(a => a.n === 'owl').things()[0], x = owl.x; wait(10);
+      out.landed = owl.x === x && Math.abs(x - bridge.wx(bridge.peak)) < 1 && bridge.mask.full;
       wait(700); out.back = [star, post, bridge].every(t => t.lit > 0.9);
       return out;
     });
@@ -1211,6 +1216,37 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
+  test('in Lonquimay the strings swing and their shadows with them, the pan, the roof, the goat and the hay answer a tap, the tree sheds its snow tier by tier, and the visitors go on', async () => {
+    const { page, faults, close } = await open(null, null, '?place=lonquimay', false, { width: 1440, height: 900 });
+    await page.evaluate(fingers);
+    const did = await page.evaluate(async () => {
+      const visitors = await import('./engine/surprises.js'), out = {}, { parts } = Lumi.scene(), before = Lumi.balls().length;
+      const find = sheet => Lumi.things().find(t => t.sheet === sheet), blue = Lumi.things().find(t => t.swings), barn = Lumi.things().find(t => t.w === 150);
+      const wing = find(parts.wing), pewen = find(parts.pewen), light = find(parts.light), on = (t, u, v) => tap(t.wx(u), t.y - v * t.k);
+      const lean = () => Math.max(...blue.swings.map(s => Math.abs(s.a)));
+      wait(5); const rest = lean(), was = blue.was; on(blue, 50, 60); wait(6); // about the far end of the first swing
+      out.strings = lean() > rest + 0.1; out.shadows = blue.was !== was; wait(600); out.still = lean() < 0.05;
+      on(blue, 120, 60); wait(6); out.pan = blue.frying > 0;
+      on(blue, 222, 130); wait(6); out.roof = blue.attic > 0;
+      tap(wing.x + 11 * wing.k, wing.y - 60 * wing.k); wait(6); out.goat = wing.calls > 0;
+      on(barn, 75, 150); wait(6); out.hay = barn.hay > 0 && visitors.acts.some(a => a.n === 'owl');
+      tap(light.x, light.y - 30 * light.k); wait(30); out.light = light.lit < 0.05;
+      pewen.touch(); wait(6); out.first = pewen.left; wait(150); out.last = pewen.left;
+      for (const name of ['rider', 'snowshoes', 'fox']) {
+        Lumi.fire(name);
+        const trip = visitors.acts.find(a => a.n === name), [me] = trip.things(), gone = () => !visitors.acts.includes(trip);
+        wait(90); me.touch(); wait(20);
+        for (let i = 0; i < 60 && !gone(); i++) wait(60);
+        out[name] = gone();
+      }
+      out.dropped = Lumi.balls().length - before;
+      return out;
+    });
+    assert.deepEqual(did, { strings: true, shadows: true, still: true, pan: true, roof: true, goat: true, hay: true, light: true, first: 4, last: 0, rider: true, snowshoes: true, fox: true, dropped: 0 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
   test('in Srinagar the houseboat rises when its roof is cleared, boats go dark, the moon brightens the snow, and the visitors go on when they are touched', async () => {
     const { page, faults, close } = await open(null, null, '?place=srinagar', false, { width: 1440, height: 900 });
     await page.evaluate(fingers);
@@ -1266,7 +1302,7 @@ describe('the page', { concurrency: 4 }, () => {
     const { page, faults, close } = await open(null, null, `?place=${place}`);
     const seen = await page.evaluate(() => {
       const homes = Lumi.things().filter(t => t.shed), doors = homes.filter(h => h.door > 0), { parts } = Lumi.scene(), through = [];
-      const solid = ['picket', 'fence', 'wall', 'rails', 'boards', 'wood'].map(name => parts[name]);
+      const solid = ['picket', 'fence', 'wall', 'rails', 'boards', 'wood', 'wing'].flatMap(name => parts[name]);
       const fences = Lumi.things().filter(t => t.sheet && solid.includes(t.sheet)).map(t => ({ z: t.z, ends: [-1, 1].map(d => t.x + d * t.sheet.w * t.k * 0.48) }));
       let walks = 0;
       for (let i = 0; i < doors.length * 3; i++) {

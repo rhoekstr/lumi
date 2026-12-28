@@ -5,7 +5,8 @@ import { puff } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
 import { Actor, live } from './people.js';
 
-// It glides in, sits for a while, and goes on. The snow it lands on slips off.
+// It glides in, sits for a while, and goes on. A little snow flies up where it lands. The rest stays as it was, or the top
+// of a roof would show a hole when it leaves.
 //   on    what it sits on, and `at` where that is: across the stage, and how high over the thing's foot. If that can move,
 //         keep `at` up to date from `layout`
 //   sits, flies   (sheet, time) draw it, facing right, on a sheet 150 wide and 110 high
@@ -36,7 +37,6 @@ export function lands(on, at, name, sits, flies, tone) {
         me.up = at[1] + Math.sin(q * Math.PI) * -26 + 150 * (1 - q) ** 2;
         if (t < IN) return true;
         landed = true;
-        on.carve(at[0], on.y - at[1] + 6, 15);
         puff(at[0], at[1], on.z + 20, 12, 40, 7);
         return true;
       }

@@ -87,8 +87,9 @@ export function milkyWay(w, h, line, wide, R) {
       blot(s.a, x, y, r, color, strength, 0);
       blot(s.e, x, y, r, glow, strength, 0);
     };
-  const N = 760;
-  for (let i = 0; i < N; i++) patch(at(i / N, side(wide * 0.36)), R(30, 100), ['190,200,240', '128,146,214'], R(0.02, 0.055)); // prettier-ignore
+  // few and strong, not many and faint: a browser hides the steps of each faint patch with a fine grid, and the grids add up
+  const N = 190;
+  for (let i = 0; i < N; i++) patch(at(i / N, side(wide * 0.36)), R(40, 100), ['190,200,240', '128,146,214'], R(0.08, 0.2)); // prettier-ignore
   for (let i = 0; i < 140; i++) patch(at(i / 140, side(wide * 0.1) + wide * 0.05 * Math.sin(i / 9)), R(8, 34), ['12,15,40', '6,8,24'], R(0.12, 0.34)); // prettier-ignore
   for (let i = 0; i < 3000; i++) s.fill(oval(...at(R(), side(wide * (i % 2 ? 0.55 : 0.3))), R() ** 5 * 1.6 + 0.5), '#fff', -990, 0, 0, R() < 0.2 ? '#ffe2c0' : '#dfe8ff'); // prettier-ignore
   return s;

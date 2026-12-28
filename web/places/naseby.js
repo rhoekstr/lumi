@@ -35,7 +35,7 @@ let things = [],
   cheer = 0, // seconds the street stays bright after a stone comes to rest in the rings
   glad = false; // true from then until the curlers have waved about it
 const parts = {},
-  rink = new Rink({ x: 1110, near: 345, far: -310, wide: 80, tee: -214, ring: 46, shine: [[-0.55, 30, '255,176,86', 0.3, () => lamp.lit], [0.25, 90, '110,140,210', 0.1], [0.86, 22, '255,170,80', 0.26, () => light.lit]] });
+  rink = new Rink({ x: 1110, near: 345, far: -310, wide: 80, tee: -214, ring: 46, shine: [[-0.55, 30, '255,176,86', 0.3, () => lamp.lit], [0.25, 90, '110,140,210', 0.1, () => 1], [0.86, 22, '255,170,80', 0.26, () => light.lit]] });
 
 /* ---------- The lie of the snow ---------- */
 const PATHS = [
@@ -315,12 +315,12 @@ function build() {
   feet = [[mail, 0], [lamp, 0], [light, 0, 0.4], [bench, -72, 0.6], [bench, 40, 0.6], [wall, -100, 0.6], [wall, 0, 0.6], [wall, 100, 0.6], ...larches.map(t => [t, 0]), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
 }
 // Hot coffee, for whoever is cold. A few soft wisps rise from the spout
-const pour = () => (bench.hot = 6);
+const pour = () => (bench.steaming = 6);
 function steaming() {
-  if (!(this.hot > 0)) return;
+  if (!(this.steaming > 0)) return;
   for (let i = 0; i < 12; i++) {
     const up = calm ? (i + 0.5) / 12 : (world.time * 0.3 + i / 12) % 1;
-    draw(parts.steam, this.x + (17 + Math.sin(up * 6) * 6) * this.k, this.y - (80 + up * 90) * this.k, { k: this.k * (0.25 + up * 0.9), sz: this.z + 2, fog: 0, em: 1.2, al: Math.min(1, up * 9) * (1 - up) * 0.75 * Math.min(1, this.hot) }); // prettier-ignore
+    draw(parts.steam, this.x + (17 + Math.sin(up * 6) * 6) * this.k, this.y - (80 + up * 90) * this.k, { k: this.k * (0.25 + up * 0.9), sz: this.z + 2, fog: 0, em: 1.2, al: Math.min(1, up * 9) * (1 - up) * 0.75 * Math.min(1, this.steaming) }); // prettier-ignore
   }
 }
 // A stone has come to rest in the rings. The street lights up, people look out, and the curlers come by with a wave
@@ -563,7 +563,7 @@ export default {
     for (const thing of [...houses, lamp, light, ...stones]) thing.tick(dt);
     rink.tick();
     cheer = Math.max(0, cheer - dt);
-    bench.hot = Math.max(0, (bench.hot || 0) - dt);
+    bench.steaming = Math.max(0, (bench.steaming || 0) - dt);
     lamp.boost = Math.max(0, (lamp.boost || 0) - dt);
     m.aurora = 0;
     m.amb = [0.03, 0.04, 0.078];
