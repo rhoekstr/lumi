@@ -5,7 +5,6 @@ import { SNOW, any, calm, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { Lamp, standIn } from '../engine/things.js';
 import { dent, puff } from '../engine/snowfield.js';
 import { draw } from '../engine/draw.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { world } from '../engine/world.js';
 import { afloat, sail } from '../kit/afloat.js';
@@ -23,7 +22,7 @@ import { snowman } from '../kit/snowman.js';
 import { birch, sift } from '../kit/trees.js';
 import notices from './srinagar-notices.js';
 
-let far, moon, feet, boat, plank, old, doonga, post, postLamp, doorLamp, mail, board, sign, signLamp;
+let far, moon, feet, boat, plank, old, doonga, post, postLamp, doorLamp, board, sign, signLamp;
 let houses = [],
   row = [], // the houseboats along the far shore, with the light of their windows on a sheet each
   things = [],
@@ -419,22 +418,6 @@ function buildParts() {
     s.fill(path('M18 18Q18 4 30 4T42 18Q30 23 18 18Z'), SNOW, 5, 0, 0.7);
   }
   {
-    // a red iron box for letters, round, chained to a short post
-    const s = (parts.mail = new Sheet(110, 176, { ss: 2.4, snow: 1 }));
-    s.fill(path('M66 172L67 52Q74 46 81 52L83 172Z'), '#5d4a3d', -2, 0, 0.1);
-    s.fill(path('M18 156V58Q18 36 43 36T68 58V156Q43 166 18 156Z'), '#a8322c', 2, 0, 0.1);
-    s.fill(path('M24 152V60Q26 46 36 42Q30 60 31 155Z'), '#c4483a', 3, -0.6, 0.1);
-    s.fill(path('M56 154V48Q68 50 68 62V154Q62 158 56 154Z'), '#7c2226', 3, 0.7, 0.1);
-    for (const y of [60, 146]) s.line(path(`M18 ${y}Q43 ${y + 8} 68 ${y}`), 4, '#8f2a28', 5, 0, 0.4);
-    s.fill(box(28, 74, 30, 6, 2), '#1c1014', 5);
-    s.line(path('M25 71Q43 76 61 71'), 3, '#c4483a', 6, 0, 0.5);
-    s.fill(box(31, 92, 24, 18, 1), '#e9e2d2', 5, 0, 0.1);
-    s.ink(path('M34 97h18M34 101h18M34 105h11'), 1.2, 'rgba(70,60,70,.6)');
-    for (let x = 60; x < 84; x += 5) s.ink(oval(x, 122 + (x % 2) * 2, 3, 2), 1.4, '#777b86');
-    s.fill(path('M14 46Q16 24 43 23T72 46Q43 54 14 46Z'), SNOW, 6, 0, 0.7);
-    heap(s, 74, 50, 20, 7);
-  }
-  {
     // a small boat turned over for the winter
     const s = (parts.upturned = new Sheet(280, 96, { ss: 1.8, snow: 1 }));
     s.fill(path('M8 88Q20 54 70 40H206Q254 52 272 86Q140 98 8 88Z'), '#6b5140', 2, 0, 0.2);
@@ -681,7 +664,6 @@ function build() {
   plank = O(parts.plank, boat.wx(boat.door + 23), -604, { k: 0.66, sink: 12, solid: 1, shadow: false });
   O(parts.upturned, 606, -450, { k: 0.8 * scaleAt(-450), sink: 10, solid: 1 });
   post = O(parts.post, 0, -40, { px: 30 / 120, sink: 12, solid: 1, fog: 0 });
-  mail = O(parts.mail, 0, -39, { px: 52 / 110, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1660);
   const hang = { sheet: parts.hung, py: 6 / 104, len: 50, grab: 34, range: 300 },
@@ -690,7 +672,7 @@ function build() {
   doorLamp = new Lamp({ ...hang, len: 24, grab: 22, k: 0.42, z: old.z + 16, cast: 0, range: 230, color: [1.2, 0.68, 0.28], at: () => [old.wx(190), 92 * old.k] }); // prettier-ignore
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.15, 0.64, 0.25] })), postLamp, doorLamp, porch(656), porch(752)]; // prettier-ignore
   things.push(...houses);
-  feet = [[post, 0], [mail, 0], ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d]), ...trees.map(t => [t, 0])];
+  feet = [[post, 0], ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d]), ...trees.map(t => [t, 0])];
 }
 
 /* ---------- The sticker, a kangri with the lake under its handle ---------- */
@@ -757,7 +739,6 @@ export default {
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(post, n ? 0.12 : 0.43, n ? 10 : -70, n ? 0.8 : 0.9);
     Object.assign(postLamp, { z: post.z + 14, k: 0.8 * post.k });
-    at(mail, n ? 0.34 : 0.55, n ? 130 : 0, n ? 0.8 : 0.9);
     at(board.legs, n ? 0.57 : 0.13, n ? 90 : 0, n ? 0.84 : 0.95);
     board.hang();
     at(sign, n ? 0.87 : 0.9, n ? 60 : 90, n ? 0.86 : 1);

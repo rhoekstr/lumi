@@ -4,7 +4,6 @@ import { SNOW, calm, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.
 import { standIn, Thing } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { footprint, puff, surf } from '../engine/snowfield.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { world } from '../engine/world.js';
@@ -25,7 +24,7 @@ import { snowman } from '../kit/snowman.js';
 import notices from './capeevans-notices.js';
 
 const lights = northernLights(1);
-let far, sky, plume, feet, hut, stable, hill, flare, lamp, mail, board, sign, signLamp, sled;
+let far, sky, plume, feet, hut, stable, hill, flare, lamp, board, sign, signLamp, sled;
 let dogs = [],
   things = [],
   lamps = [],
@@ -365,15 +364,6 @@ function buildParts() {
     cap(s, 44, 38, 246, 9, 7, 9, R);
   }
   {
-    // the box for unsigned pieces: a small case on a post
-    const s = (parts.mail = new Sheet(90, 150, { ss: 2.4, snow: 1 }));
-    s.fill(box(39, 66, 11, 82), '#8f7350', 0, 0, 0.1);
-    block(s, 14, 30, 58, 42, 12, '#b89c70', 3);
-    for (const y of [44, 58]) s.ink(path(`M15 ${y}H71`), 1.3, 'rgba(50,34,18,.4)');
-    s.fill(box(28, 37, 30, 5, 1), '#1d1712', 9);
-    cap(s, 14, 30, 58, 12, 10, 12, R);
-  }
-  {
     // a lantern on an empty case
     const s = (parts.lamp = new Sheet(110, 130, { ss: 2, snow: 1 }));
     crate(s, 18, 124, 66, 46, 0, R);
@@ -478,14 +468,13 @@ function build() {
   flare.onhit = light;
   flare.extra = flames;
   sled = O(parts.sled, 0, -190, { sink: 9, solid: 1 });
-  mail = O(parts.mail, 0, 0, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1660);
   lamp = new Flame({ sheet: parts.lamp, x: 0, z: 0, high: 62, range: 380, color: [1.4, 0.72, 0.26], solid: 1, sink: 9 });
   dogs = COATS.map(coat => new Sleeper({ sheet: new Sheet(130, 92, { ss: 2, live: 1 }), x: 0, z: 0, hitW: 52, hitH: 64, tone: 0.8, high: 46, paint: (...now) => curled(coat, ...now) })); // prettier-ignore
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.3, 0.72, 0.28] }))];
   things.push(hut, stable, lamp, ...dogs);
-  feet = [[mail, 0], [lamp, 0], [cases, -60, 0.6], [cases, 50, 0.6], [sled, -90, 0.5], [sled, 90, 0.5], ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
+  feet = [[lamp, 0], [cases, -60, 0.6], [cases, 50, 0.6], [sled, -90, 0.5], [sled, 90, 0.5], ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
 }
 
 /* ---------- Visitors ---------- */
@@ -740,7 +729,6 @@ export default {
     const n = v.w < 1000,
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(lamp, n ? 0.12 : 0.37, n ? 150 : 40, n ? 0.8 : 0.9);
-    at(mail, n ? 0.33 : 0.445, n ? 60 : -30, n ? 0.8 : 0.9);
     at(board.legs, n ? 0.57 : 0.12, n ? 90 : 0, n ? 0.84 : 0.95);
     board.hang();
     at(sign, n ? 0.87 : 0.9, n ? 60 : 90, n ? 0.86 : 1);

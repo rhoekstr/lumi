@@ -19,10 +19,10 @@ const STATES = {
   start: '', snowman,
   'lantern-out': `Lumi.lamps()[0].poke(3)`,
   scooped: `for (const t of Lumi.things()) if (t.block) t.carve(t.x + (t.flip ? -1 : 1) * 200 * t.k, t.y - 165 * t.k, 34 * t.k)`,
-  // the nearest tree in view, or the nearest of all
-  tree: `const v = Lumi.view(), out = t => t.x < v.x || t.x > v.x + v.w; const t = Lumi.things().filter(t => t.bend && t.z < 400).sort((a, b) => out(a) - out(b) || b.z - a.z)[0]; t?.shake(t.x, t.y - t.sheet.h * t.k * .5, 1)`,
+  // the nearest tree in view, or the nearest of all, and a mailbox, which bends too but is solid, only when there is no tree in view
+  tree: `const v = Lumi.view(), out = t => t.x < v.x || t.x > v.x + v.w; const t = Lumi.things().filter(t => t.bend && t.z < 400).sort((a, b) => out(a) - out(b) || !!a.solid - !!b.solid || b.z - a.z)[0]; t?.shake(t.x, t.y - t.sheet.h * t.k * .5, 1)`,
   walker: `Lumi.fire('walk', 0); __step(110)`,
-  map: `document.getElementById('map').click()`, sticker: `document.getElementById('mailb').click()`, notices: `document.getElementById('noticeb').click()`, about: `document.getElementById('logo').click()`
+  map: `document.getElementById('map').click()`, notices: `document.getElementById('noticeb').click()`, about: `document.getElementById('logo').click()`
 };
 // Whoever crosses only one of the places, caught halfway
 const VISITORS = { kiandra: { postie: 420, children: 420, wallaby: 170 }, lonquimay: { rider: 420, snowshoes: 420, fox: 170 }, naseby: { curlers: 620, lamplighter: 700, boxed: 420, car: 700 }, capeevans: { party: 420, answer: 420, lookers: 420, pony: 420, steam: 200 }, srinagar: { friend: 420, shovel: 88, moon: 240, windows: 60 }, suzdal: { troika: 260, hare: 170, boot: 70, windows: 60 }, namche: { zopkyok: 760, cloud: 240, terrace: 60 }, semonkong: { students: 420, rider: 420, out: 60 }, imlil: { mule: 420, cat: 420, fox: 260 }, bukchon: { gifts: 1000, seller: 420, sled: 420, magpie: 230 }, goreme: { donkey: 420, owl: 240, cat: 420 }, ushuaia: { house: 760, heron: 260 }, ilulissat: { raven: 260, boat: 420, fox: 300, aurora: 210 }, inari: { sleigh: 190, fox: 170 }, xuexiang: { seller: 330, child: 330, deer: 480 }, york: { lamplighter: 330, cab: 420, dog: 330 }, woodstock: { deer: 330, owl: 260 }, khovsgol: { rider: 300, dog: 330 }, reine: { boat: 560, aurora: 210, otter: 260, moon: 240 }, wengen: { torches: 850, train: 390, sledge: 330, cloud: 300 }, quebec: { ride: 130, stroll: 330, owl: 240 }, zakopane: { sleigh: 560, sledge: 330, deer: 420 }, rothenburg: { watchman: 640, sledge: 640, cat: 620 }, ginzan: { umbrella: 560, clearing: 640, tanuki: 480 } };

@@ -3,7 +3,6 @@ import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, calm, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { cat } from '../kit/cat.js';
 import { Flame } from '../kit/flame.js';
@@ -19,7 +18,7 @@ import { block, cap } from '../kit/solid.js';
 import { birch, sift } from '../kit/trees.js';
 import notices from './rothenburg-notices.js';
 
-let far, feet, kitchen, stone, brewery, wall, board, mail, bench, sign, signLamp, post, old;
+let far, feet, kitchen, stone, brewery, wall, board, bench, sign, signLamp, post, old;
 let houses = [],
   things = [],
   lamps = [],
@@ -158,7 +157,7 @@ function arch(s, at, u, z) {
 // Nearly a cube, under a tall roof like a tent, with a round stair tower at its corner
 class Kitchen extends House {
   body() {
-    const { w, side, hh, z, col, sheet: s } = this,
+    const { w, side, hh, z, sheet: s } = this,
       P = (u, v) => this.pt(u, v),
       R = dice(83);
     plain(this, s, R);
@@ -346,7 +345,7 @@ function plain(house, s, R) {
 // A tall timbered gable that stands up out of the brewery's roof, with a crane
 function hoist(house) {
   const s = house.sheet,
-    { z, col, hh } = house,
+    { z, hh } = house,
     [x] = house.pt(196, 0),
     y = v => house.pt(0, hh + v)[1],
     w = 37;
@@ -567,24 +566,8 @@ function buildParts() {
     stones(8, 98, 280, 98);
     block(s, 282, 34, 84, 162, 30, '#928a80', 0);
     stones(282, 34, 84, 162);
-    cap(s, 8, 98, 272, 24, 14, -1, dice(71));
+    cap(s, 8, 98, 245, 24, 14, -1, dice(71)); // up to the pier
     cap(s, 280, 34, 88, 30, 15, 3, dice(72));
-  }
-  {
-    // An old blue wall box with a curved lid and a gold edge. No horn and no words
-    const s = (parts.mail = new Sheet(66, 104, { ss: 2.6, snow: 1 }));
-    s.fill(path('M6 98V26Q33 6 60 26V98Z'), '#27508c', 3, 0, 0.05);
-    s.ink(path('M9 95V28Q33 11 57 28V95Z'), 2, '#d9ae4a');
-    s.fill(path('M3 28Q33 0 63 28V36Q33 16 3 36Z'), '#30609f', 8, 0, 0.6);
-    s.line(path('M4 36Q33 16 62 36'), 2.4, '#d9ae4a', 9, 0, 0.3);
-    s.fill(box(14, 40, 38, 8, 2), '#16305a', 6, 0, 0.4);
-    s.wash(box(17, 42.5, 32, 3.5, 1), '#0a1020');
-    s.fill(poly([23, 43], [45, 41], [47, 57], [25, 59]), '#f1e6cb', 9, 0, 0.1);
-    s.wash(box(38, 45, 5, 6), '#a8321f');
-    s.fill(box(15, 64, 36, 28, 2), '#234a82', 5, 0, 0.1);
-    s.ink(box(15, 64, 36, 28, 2), 1.6, '#d9ae4a');
-    s.ink(path('M22 78q5.500 -7 11 0t11 0'), 1.8, '#d9ae4a'); // an ornament, like a small wave
-    s.fill(path('M2 25Q33 -7 64 25Q64 30 56 26Q33 9 10 26Q2 30 2 25Z'), SNOW, 10, 0, 0.7);
   }
   {
     // A long bench of planks, deep in snow
@@ -617,7 +600,6 @@ function build() {
   old = tree(860, 860, 5, 34, 150, -130, 1.02);
   const trees = [old, tree(300, 330, 9, 8, 1122, -400, 0.95), tree(420, 460, 21, 13, 1790, -330, 1, { flip: 1 })];
   wall = O(parts.wall, 0, -40, { sink: 14, solid: 1, fog: 0 });
-  mail = O(parts.mail, 0, -39, { sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   bench = O(parts.bench, 0, 100, { sink: 36, solid: 1 });
   sign = standMap(O, parts.sign, 1660);
@@ -797,7 +779,6 @@ export default {
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(old, n ? -0.06 : 0.075, n ? -200 : -130);
     at(wall, n ? 0.13 : 0.2, n ? 10 : -30, n ? 0.86 : 1);
-    Object.assign(mail, { x: wall.x + 118 * wall.k, z: wall.z + 1, k: wall.k, up: 42 * wall.k });
     at(board.legs, n ? 0.56 : 0.655, n ? 120 : 10, n ? 0.84 : 0.95);
     board.hang();
     at(bench, n ? 0.27 : 0.15, n ? 280 : 150);

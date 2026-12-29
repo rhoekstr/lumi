@@ -19,7 +19,7 @@ import { snowman } from '../kit/snowman.js';
 import { birch, sift, spruce } from '../kit/trees.js';
 import notices from './woodstock-notices.js';
 
-let far, feet, bridge, stand, board, mail, sign, signLamp, post, star;
+let far, feet, bridge, stand, board, sign, signLamp, post, star;
 let houses = [],
   things = [],
   lamps = [],
@@ -381,28 +381,6 @@ function buildParts() {
     }
   }
   {
-    // The mailbox beside the road: a metal tunnel on a post, its door open and its flag up
-    const s = (parts.mail = new Sheet(150, 200, { ss: 2.2, snow: 1 }));
-    s.fill(box(66, 92, 14, 106), '#6d5744', 0, 0, 0.05);
-    s.fill(box(48, 90, 62, 9, 1), '#7b634e', 3, 0, 0.3);
-    s.fill(path('M44 90V56Q44 34 66 34H112Q92 36 92 56V90Z'), '#9aa4ab', 2, 0, 0.55); // the body, running back to the right
-    s.fill(path('M112 34Q132 36 132 56V88H92V56Q92 36 112 34Z'), '#7d878f', 1, 0.5, 0.2);
-    s.wash(path('M92 90V58Q92 36 112 34Q132 36 132 56V88Z'), 'rgba(20,20,46,.3)');
-    s.fill(path('M44 90V56Q44 34 66 34Q88 34 88 56V90Z'), '#8b959c', 6, 0, 0.1);
-    s.fill(path('M49 88V57Q49 40 66 40Q83 40 83 57V88Z'), '#191c22', 7);
-    s.fill(poly([53, 60], [80, 54], [82, 82], [56, 86]), '#f1e6cb', 8, 0, 0.1); // the sticker's envelope
-    s.wash(poly([58, 66], [66, 64], [67, 73], [59, 75]), '#b5231a');
-    s.fill(path('M42 90H90L96 104H48Z'), '#a5afb6', 9, 0, 0.6); // the little door, let down
-    for (const [r, up] of [
-      [1, 0.35],
-      [0.8, 0.62],
-      [0.5, 0.85]
-    ])
-      s.fill(path(`M${40 + 6 * (1 - r)} ${44 - 8 * (1 - r)}Q${50} ${26 - 4 * r} 72 ${24}H112Q134 ${26} ${137 - 6 * (1 - r)} ${46 - 8 * (1 - r)}Q112 ${36 - 4 * (1 - r)} 92 ${40 - 5 * (1 - r)}T${40 + 6 * (1 - r)} ${44 - 8 * (1 - r)}Z`), SNOW, 11, 0, up); // prettier-ignore
-    s.line(path('M122 76V14'), 4, '#b3261d', 13, 0.3, 0.1); // the flag: there is something to collect
-    s.fill(box(100, 10, 24, 15, 1), '#c22a20', 13, 0.2, 0.2);
-  }
-  {
     // The notice board's legs and little shingled roof. The slips hang on a sheet of their own
     const s = (parts.stand = new Sheet(196, 236, { ss: 1.8, snow: 1 }));
     for (const x of [26, 154]) s.fill(box(x, 40, 11, 194, 1), GREEN, 0, 0, 0.05);
@@ -468,7 +446,6 @@ function build() {
   ];
   O(parts.picket, 832, -262, { k: 0.76 * scaleAt(-262), sink: 10 }); // clear of the door, and of the way to the brick house
   const rails = [-185, 90, 365, 640, 915, 1500, 1775, 2050].map(x => O(parts.fence, x, -112, { sink: 12, em: 1.7 }));
-  mail = O(parts.mail, 420, 40, { sink: 14, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   stand = O(parts.stand, 700, 0, { sink: 16, solid: 1, fog: 0 });
   board = O(parts.board, 700, 1, {
     sink: 0,
@@ -510,7 +487,6 @@ function build() {
   feet = [
     [post, 0],
     [second, 0],
-    [mail, 0],
     [stand, -64],
     [stand, 64],
     ...mapFeet(sign),
@@ -627,7 +603,6 @@ export default {
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(post, n ? 0.4 : 0.475, -30, n ? 0.9 : 1);
     Object.assign(flames[0], { x: post.x, z: post.z + 1, k: post.k, up: 250 * post.k - 18 });
-    at(mail, n ? 0.105 : 0.225, n ? 90 : 60, n ? 0.9 : 1);
     at(stand, n ? 0.25 : 0.12, n ? -40 : -10, n ? 0.9 : 1);
     Object.assign(board, { x: stand.x + 4 * stand.k, z: stand.z + 1, k: stand.k, up: 60 * stand.k });
     at(sign, 0.86, n ? 60 : 90, n ? 0.86 : 1);

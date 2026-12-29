@@ -28,7 +28,7 @@ import { snowman } from '../kit/snowman.js';
 import { birch, farPine } from '../kit/trees.js';
 import notices from './naseby-notices.js';
 
-let far, sky, feet, hotel, wing, watch, works, room, lamp, light, bench, mail, board, sign, signLamp, wall, larches;
+let far, sky, feet, hotel, wing, watch, works, room, lamp, light, bench, board, sign, signLamp, wall, larches;
 let things = [],
   lamps = [],
   houses = [],
@@ -252,16 +252,6 @@ function buildParts() {
     lantern(s, 35, 58, 1, 4);
   }
   {
-    // a red iron letter box on a post, with no royal letters
-    const s = (parts.mail = new Sheet(84, 160, { ss: 2.4, snow: 1 }));
-    block(s, 34, 76, 10, 82, 8, '#7c6a52');
-    block(s, 14, 34, 48, 50, 16, '#9c2f2c', 3);
-    s.fill(box(23, 46, 30, 5, 1), '#1d1214', 9);
-    s.ink(path('M18 58H58M18 38H58V80H18Z'), 1.3, 'rgba(40,8,10,.6)');
-    s.fill(oval(38, 68, 2.6), '#d8a748', 9, 0, 0.3);
-    cap(s, 14, 34, 48, 16, 11, 12, R);
-  }
-  {
     // what is left of a mud wall
     const s = (parts.wall = new Sheet(330, 100, { ss: 1.6, snow: 1 })),
       line = 'M8 96V40L40 34L74 38L98 56L128 60L150 46L196 42L232 58L270 62L300 78L318 96Z';
@@ -301,7 +291,6 @@ function build() {
   rink.layOn(O);
   larches = [O(parts.larch[0], 1610, -350, { bend: 0.02, sink: 10, solid: 1 }), O(parts.larch[1], 1840, -260, { bend: 0.02, sink: 10, solid: 1 })]; // prettier-ignore
   wall = O(parts.wall, 1690, -180, { sink: 14, solid: 1 });
-  mail = O(parts.mail, 0, 0, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1660);
   lamp = new Flame({ sheet: parts.lamp, x: 0, z: 0, high: 206, range: 440, color: [1.25, 0.64, 0.24], solid: 1, sink: 8, py: 268 / 270 });
@@ -313,7 +302,7 @@ function build() {
   stones = [-1, 1].map(side => new Stone({ sheet: parts.stone, rink, home: { x: rink.x + side * 44, z: 322 }, reached }));
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.3, 0.72, 0.28] }))];
   things.push(...houses, lamp, light, ...stones);
-  feet = [[mail, 0], [lamp, 0], [light, 0, 0.4], [bench, -72, 0.6], [bench, 40, 0.6], [wall, -100, 0.6], [wall, 0, 0.6], [wall, 100, 0.6], ...larches.map(t => [t, 0]), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
+  feet = [[lamp, 0], [light, 0, 0.4], [bench, -72, 0.6], [bench, 40, 0.6], [wall, -100, 0.6], [wall, 0, 0.6], [wall, 100, 0.6], ...larches.map(t => [t, 0]), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
 }
 // Hot coffee, for whoever is cold. A few soft wisps rise from the spout
 const pour = () => (bench.steaming = 6);
@@ -535,8 +524,6 @@ export default {
     room.x = n ? 1440 : 1500;
     at(lamp, 0, -172, 0.9); // clear of the way between the shops and the curlers' room
     lamp.x = 1004;
-    at(mail, n ? 0.27 : 0.3, n ? 30 : 10, n ? 0.8 : 0.9);
-    mail.x = Math.min(mail.x, n ? 722 : 735); // clear of the door behind it, and of the notice board
     at(board.legs, n ? 0.175 : 0.12, n ? 190 : 20, n ? 0.76 : 0.95);
     board.hang();
     at(sign, n ? 0.85 : 0.9, n ? 190 : 90, n ? 0.76 : 1);

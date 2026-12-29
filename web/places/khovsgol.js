@@ -5,6 +5,7 @@ import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { world } from '../engine/world.js';
+import { did } from '../engine/did.js';
 import { api } from '../engine/engine.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
@@ -322,7 +323,7 @@ function buildParts() {
     s.fill(poly([124, 20], [132, 12], [132, 43], [124, 52]), '#7e5f3c', 5, 0.7);
     s.fill(box(64, 20, 60, 33, 1), '#a88150', 7, 0, 0.1);
     s.ink(path('M88 53V20L97 12M64 38H124L132 29'), 2, '#ece0c4');
-    s.fill(poly([90, 23], [121, 26], [118, 46], [88, 43]), '#f1e6cb', 8, 0, 0.1); // the sticker's envelope, tucked under the string
+    s.fill(poly([90, 23], [121, 26], [118, 46], [88, 43]), '#f1e6cb', 8, 0, 0.1); // its label, tucked under the string
     s.wash(poly([99, 30], [108, 31], [107, 39], [98, 38]), '#b5231a');
     s.ink(path('M88 40L121 34'), 1.8, '#ece0c4');
   }
@@ -443,7 +444,10 @@ function build() {
     sink: 9,
     solid: 1,
     fog: 0,
-    touch: () => api.onmail && api.onmail()
+    touch() {
+      did('parcel');
+      this.shake(this.x, this.y - 40 * this.k);
+    }
   });
   O(parts.board, shop.wx(65), shop.z + 6, {
     k: 0.74 * shop.k,

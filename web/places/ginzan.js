@@ -21,7 +21,7 @@ import { block, cap } from '../kit/solid.js';
 import { farSpruce, sift, spruce } from '../kit/trees.js';
 import notices from './ginzan-notices.js';
 
-let far, feet, mail, board, sign, signLamp, bath;
+let far, feet, board, sign, signLamp, bath;
 let houses = [],
   things = [],
   lamps = [],
@@ -413,23 +413,6 @@ function buildParts() {
       s.fill(oval(x, 10 - 12 * k, 6 * k), SNOW, 9, 0, 0.5);
     }
   }
-  {
-    // a round red pillar box with a domed cap. No mark on it and no words
-    const s = (parts.mail = new Sheet(92, 170, { ss: 2.4, snow: 1 })),
-      round = (x, y, w, h, color, z) => {
-        for (let i = 0; i < 10; i++) s.fill(box(x + (w * i) / 10, y, w / 10 + 0.7, h), color, z, ((i + 0.5) / 5 - 1) * 0.9, 0.05); // prettier-ignore
-      };
-    round(20, 38, 52, 110, '#b32a20', 0);
-    round(15, 146, 62, 20, '#8f2019', 2);
-    s.fill(path('M12 40Q12 18 46 12Q80 18 80 40Q46 50 12 40Z'), '#c23327', 5, 0, 0.6);
-    s.fill(path('M14 38Q46 49 78 38V45Q46 56 14 45Z'), '#8f2019', 6, 0, 0.1);
-    s.fill(box(30, 58, 32, 7, 3), '#2a1212', 6, 0, 0.1);
-    s.line(path('M29 56H63'), 3, '#d24a3a', 7, 0, 0.5);
-    s.fill(box(30, 78, 32, 34, 2), '#a3251c', 5, 0, 0.1);
-    s.fill(box(35, 83, 22, 14, 1), '#e9dfca', 6, 0, 0.1);
-    s.fill(oval(46, 105, 2.4), '#d9b45a', 7);
-    s.fill(path('M10 38Q8 12 46 3Q84 12 82 38Q72 44 62 36Q46 46 32 37Q20 45 10 38Z'), SNOW, 9, 0, 0.7);
-  }
   // prettier-ignore
   parts.board = noticeBoard({ wood: '#2f2320', back: '#7a5b41', snow: 3 }, [
     [27, 38, 34, 26, -0.03, '#f4ecda', 3], [66, 36, 26, 34, 0.04, '#ead9ae', 5], [99, 38, 36, 24, -0.04, '#f4ecda', 3],
@@ -532,7 +515,6 @@ function build() {
     new Flame({ ...gas, sheet: parts.single, x: 0, z: 110, sink: 12, range: 560, cast: 1, fog: 0 }) // prettier-ignore
   ];
   const rail = O(parts.rail, MIDDLE, -452, { k: 0.84, sink: 2, solid: 1, fog: 0.1 });
-  mail = O(parts.mail, 0, -80, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   const shelter = O(parts.shelter, 0, -60, { sink: 14, solid: 1, fog: 0 });
   board = O(parts.board, 0, -59, { sink: 0, solid: 1, fog: 0, shadow: false, shelter, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   bath = O(parts.bath, 0, 60, { sink: 10, solid: 1, fog: 0 });
@@ -553,7 +535,7 @@ function build() {
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 0, len: 6, color: [1.25, 0.76, 0.34] }))];
   const trees = [[150, -440, 0], [262, -505, 1], [1716, -500, 1], [1826, -430, 0]].map(([x, z, i], n) => O(parts.tree[i], x, z, { k: scaleAt(z), flip: n % 2, sink: 16, sway: 0.001, bend: 0.02 })); // prettier-ignore
   things.push(...flames, ...houses);
-  feet = [...mapFeet(sign), ...flames.slice(1).map(f => [f, 0]), [mail, 0], ...[-70, 84].map(d => [shelter, d]), ...[-120, 0, 120].map(d => [bath, d]), ...trees.map(t => [t, 0]), ...[-150, 0, 150].map(d => [rail, d])]; // prettier-ignore
+  feet = [...mapFeet(sign), ...flames.slice(1).map(f => [f, 0]), ...[-70, 84].map(d => [shelter, d]), ...[-120, 0, 120].map(d => [bath, d]), ...trees.map(t => [t, 0]), ...[-150, 0, 150].map(d => [rail, d])]; // prettier-ignore
 }
 
 /* ---------- Visitors ---------- */
@@ -724,7 +706,6 @@ export default {
   layout(v) {
     const n = v.w < 1000,
       put = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
-    put(mail, n ? 0.13 : 0.335, n ? -90 : -120);
     put(board.shelter, n ? 0.4 : 0.665, n ? -60 : -110, n ? 0.84 : 0.96);
     Object.assign(board, { x: board.shelter.x + 3, z: board.shelter.z + 1, k: board.shelter.k, up: 66 * board.shelter.k }); // prettier-ignore
     put(bath, n ? 0.27 : 0.17, n ? 330 : 60, n ? 0.72 : 0.92);

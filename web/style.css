@@ -327,37 +327,19 @@ dialog[open] {
 .two .main:hover {
   background: #8a2820;
 }
-#s,
 #about {
   width: min(460px, 94vw);
   max-height: 94dvh;
   margin: auto;
 }
 .post {
-  background: #e8d6aa radial-gradient(120% 110% at 40% 30%, #f3e6c4, #e3cd98 70%, #cfae72);
-  border-radius: 8px;
   padding: 18px 24px 24px;
-  text-align: center;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
   max-height: 94dvh;
   overflow: auto;
 }
-.post h2 {
-  margin: 0;
-  font-weight: 400;
-  font-size: 28px;
-  line-height: 1.15;
-}
 .post p {
   margin: 6px 0 16px;
-}
-#pic svg {
-  display: block;
-  width: min(100%, 42dvh);
-  height: auto;
-  margin: 10px auto 6px;
-  transform: rotate(-4deg);
-  filter: drop-shadow(0 6px 8px rgba(70, 40, 10, 0.4));
 }
 .two {
   display: flex;
@@ -368,9 +350,6 @@ dialog[open] {
 .two button:not(.main) {
   border: 1px solid rgba(74, 50, 26, 0.5);
   background: none;
-}
-#s .two button {
-  padding: 0 18px; /* all three fit beside each other on a sideways phone */
 }
 #about .post {
   background: #101d3a;

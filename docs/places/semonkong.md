@@ -141,7 +141,7 @@ There are three kinds here, and all three belong.
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** Lesotho's post is sent to numbered boxes at a post office: the sample address in the [world postal guide](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lsoEn.pdf) is a P.O. box. We found no street letter box and no post office in Semonkong. **Do not invent a national one.** Ours could be a small tin box with a door, on a wooden post, with no name.
+- **Mailbox (taken out on December 29, 2026).** Lesotho's post is sent to numbered boxes at a post office: the sample address in the [world postal guide](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lsoEn.pdf) is a P.O. box. We found no street letter box and no post office in Semonkong. **Do not invent a national one.** Ours could be a small tin box with a door, on a wooden post, with no name.
 - **Map.** Ours: a sheet on a plain board. No borders on it. Part of Lesotho's old land now lies in South Africa, and that is still argued about (general knowledge).
 - **Notice board.** By eye, the market has hand-painted signs on tin walls ([photo](https://commons.wikimedia.org/wiki/File:Semonkong_Village_market_01.jpg)). A plain wooden board by the road is ours.
 
@@ -186,9 +186,9 @@ Lesotho and South Africa spell the same language differently. **Use Lesotho's sp
 - **A July evening after snow, before ten.** The page says that July is the middle of winter there and that snow is seldom this deep. A low house of brown stone with an orange door, a long row of four rented rooms with stones on the roof, two round thatched huts, and a bigger house under a tin roof. More of the town lies scattered over the plain, below smooth hills with one pointed top.
 - **Light.** Electric windows, near and far, and a bulb on a wooden pole. A tap on the bulb or the pole puts out every one of them at once, and the Milky Way comes out. They come back by themselves, or after another tap. It also happens now and then without a tap. A paraffin lamp by the door of one hut, the lamp on the map board and the embers stay lit, and go out one at a time.
 - **Sky.** The band of the Milky Way rises from low on the left toward straight overhead. On a wide screen it leans over further than it would there, because only a low strip of the sky is in view. No moon and no Southern Cross, which is behind you.
-- **Things on the open ground.** A three-legged iron pot over embers, a small tin mailbox with no mark on it, and a bay pony that dozes with one hind foot tipped. A tap wakes it, and it shakes off its snow. A tap lifts the lid of the pot: steam comes up in the light of the embers, and there is bread inside.
+- **Things on the open ground.** A three-legged iron pot over embers, and a bay pony that dozes with one hind foot tipped. A tap wakes it, and it shakes off its snow. A tap lifts the lid of the pot: steam comes up in the light of the embers, and there is bread inside.
 - **Who passes.** Two grown-ups on their way home from night school, one in a plain gray blanket pinned at the shoulder, one with a book bag and a torch, and a dog. Someone in the same gray, riding home late, who raises a hand. A neighbor with a lantern, and a shooting star. Snow slips off a roof or a tree.
-- **Made up.** How the houses stand to each other, the pole, the pot outdoors at night, the lamp on its shelf, the rider after dark, the notice board, the map board and the mailbox.
+- **Made up.** How the houses stand to each other, the pole, the pot outdoors at night, the lamp on its shelf, the rider after dark, the notice board and the map board.
 - **Not shown.** The airfield, the mast, wires, graves, signs, the school itself, children, herds, sticks, grass hats, and any blanket with a pattern or a color that has a meaning.
 
 ## With care

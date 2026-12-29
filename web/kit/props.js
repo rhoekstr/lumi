@@ -1,7 +1,10 @@
-// Things to use: the board that opens the map, the notice board, and a box of candles.
+// Things to use: the board that opens the map, the notice board, a mailbox to knock on, and a box of candles.
 import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
+import { did } from '../engine/did.js';
 import { api } from '../engine/engine.js';
-import { SNOW, groundY } from '../engine/stage.js';
+import { later } from '../engine/later.js';
+import { dent, puff } from '../engine/snowfield.js';
+import { SNOW, groundY, scaleAt } from '../engine/stage.js';
 import { Lamp } from '../engine/things.js';
 import { Flame } from './flame.js';
 import { roof, roofShade, roofShape } from './roof.js';
@@ -166,6 +169,23 @@ export const standBoard = (O, { board, legs }, up = 62, right = 0) =>
     },
     touch: () => api.onnotices && api.onnotices()
   });
+
+// What a mailbox does, where the notice board has a slip about it: a knock rattles it, and the slip goes to the top
+export const mailbox = {
+  bend: 0.012,
+  touch() {
+    did('mailbox');
+    this.shake();
+  },
+  // All its snow slides off at once, since so small a cap would break into crumbs
+  shake() {
+    const up = this.sheet.h * this.k * 0.85,
+      fell = this.carve(this.x, this.y - up, this.sheet.w * this.k * 3) > 40;
+    this.bv = (Math.random() < 0.5 ? -9 : 9) * this.bend;
+    puff(this.x, groundY(this.z) - this.y + up, this.z + 14, fell ? 26 : 6, 50, 8);
+    if (fell) later(0.5, () => dent(this.x, this.z + 26, 26 * scaleAt(this.z), -6));
+  }
+};
 
 // A wooden pole with a bulb under a tin shade, at (88, 69) on its sheet. `R` is a dice
 export function lampPole(R) {

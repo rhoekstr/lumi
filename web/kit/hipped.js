@@ -77,7 +77,7 @@ export function squareWalls(house, s) {
 // Boards laid level, with the paint worn off in places, for a hipped house or one with its gable toward us. `bare` is the
 // color of the wood. Lamplight turns blue paint gray, so a color can have a `glow` of its own, very faint
 export function levelBoards(house, s, R) {
-  const { w, side, hh, gable, long, z, col } = house,
+  const { w, hh, gable, long, z, col } = house,
     P = (u, v) => house.pt(u, v),
     top = long ? hh : hh + gable,
     ends = v => (v > hh ? ((v - hh) / gable) * (w / 2) : 0);

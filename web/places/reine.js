@@ -17,7 +17,6 @@ import { live, passer, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { comeAndGo, drawStar, northernLights, shootingStar } from '../kit/sky.js';
 import { dice, lip } from '../kit/snow.js';
-import { cap } from '../kit/solid.js';
 import { snowman } from '../kit/snowman.js';
 import notices from './reine-notices.js';
 
@@ -227,15 +226,6 @@ function buildParts() {
     s.line(path('M32 62Q40 66 48 62'), 5, '#a8322a', 6, 0, 0.2);
   }
   {
-    // a red post box on a post, with no mark on it
-    const s = (parts.post = new Sheet(80, 150, { ss: 2.4, snow: 1 }));
-    s.fill(box(36, 70, 8, 80), '#6b5a4c', -3);
-    s.fill(path('M16 88V34Q40 24 64 34V88Z'), '#c22a22', 0, 0, 0.1);
-    s.fill(box(20, 42, 40, 9, 2), '#a41f1a', 3, 0, 0.5);
-    s.ink(box(24, 60, 32, 22, 1.5), 1.3, 'rgba(70,6,6,.6)');
-    cap(s, 14, 33, 42, 6, 17, 3, R);
-  }
-  {
     // a star of paper, for the window
     const s = (parts.star = new Sheet(60, 64, { ss: 3 })),
       at = [];
@@ -337,8 +327,7 @@ function build() {
   const racks = [466, 726].map((x, i) =>
       O(parts.rack, x, -440 - i * 30, { k: 0.8 * scaleAt(-430), sink: 10, bend: 0.02 })
     ),
-    boat = O(parts.boat, 640, -40, { sink: 12, solid: 1, bend: 0.012 }),
-    post = O(parts.post, 868, -200, { sink: 12, solid: 1, touch: () => api.onmail && api.onmail() });
+    boat = O(parts.boat, 640, -40, { sink: 12, solid: 1, bend: 0.012 });
   O(parts.board, cabin.wx(305), cabin.z + 6, { k: 0.72 * cabin.k, up: 30 * cabin.k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);
   lamps = [
@@ -357,7 +346,7 @@ function build() {
     (signLamp = mapLamp(sign, { sheet: parts.shade, k: 0.8, py: 0, len: 44, color: [1.5, 0.92, 0.42] }))
   ];
   things.push(...houses);
-  feet = [...mapFeet(sign), [boat, -100, 0.7], [boat, 0, 0.7], [boat, 100, 0.7], [post, 0], ...racks.flatMap(r => [-120, 0, 120].map(d => [r, d, 0.6]))]; // prettier-ignore
+  feet = [...mapFeet(sign), [boat, -100, 0.7], [boat, 0, 0.7], [boat, 100, 0.7], ...racks.flatMap(r => [-120, 0, 120].map(d => [r, d, 0.6]))]; // prettier-ignore
 }
 
 /* ---------- Visitors ---------- */

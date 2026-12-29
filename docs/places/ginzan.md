@@ -92,7 +92,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** There is a real one: [red, round, the old pillar kind](https://maedaphotos.com/photos/photos.php?n=144388036815845&p=0), photographed in October 2015 (a copyrighted picture, look only). The standard round box dates from [1949](https://news.allabout.co.jp/articles/o/41229/). Draw a plain red pillar with a domed cap and a slot, a cap of snow, and no postal mark. **It must not look like York's** (wall box), Reine's (small box on a post) or Québec's (tall square box).
+- **Mailbox (taken out on December 29, 2026).** There is a real one: [red, round, the old pillar kind](https://maedaphotos.com/photos/photos.php?n=144388036815845&p=0), photographed in October 2015 (a copyrighted picture, look only). The standard round box dates from [1949](https://news.allabout.co.jp/articles/o/41229/). Draw a plain red pillar with a domed cap and a slot, a cap of snow, and no postal mark. **It must not look like York's** (wall box), Reine's (small box on a post) or Québec's (tall square box).
 - **Map and notice board.** By eye, inns stand dark wooden A-frame boards by their doors. A map board or notice board at the park entrance is **unconfirmed**. A plain dark board under a small tiled roof would fit.
 
 ## Clothes
@@ -137,7 +137,7 @@ Spare: in summer this snowy town is known for [watermelons](https://www.mlit.go.
 
 ## First ideas
 
-The top end late on a snowy evening, looking down the river. Snow in front, a lamp with a single lantern, the red bridge without its plastic, a round red mailbox. **Changed on purpose:** the bend is opened so that tall inns show on both banks, the power pole and metal siding are gone, and the snow is as deep as in a good year. On phones, the middle must hold the river, one double lamp and one tall inn.
+The top end late on a snowy evening, looking down the river. Snow in front, a lamp with a single lantern, the red bridge without its plastic. **Changed on purpose:** the bend is opened so that tall inns show on both banks, the power pole and metal siding are gone, and the snow is as deep as in a good year. On phones, the middle must hold the river, one double lamp and one tall inn.
 
 ## What the scene shows
 

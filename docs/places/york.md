@@ -6,7 +6,7 @@ Checked on December 26, 2026. Every linked page was opened. "Unconfirmed" means 
 
 The scene is College Green on a rare night of snow, with the green as it is today and two passers-by from its past. We stand on the lawn and look west along College Street. St William's College is on the right, and the east end of York Minster is behind. Most of it is in the photos. What is ours:
 
-- The red wall box is really around the corner. We moved it here, into a piece of wall that we made up.
+- The piece of wall with the notice board is made up.
 - The lamp post is copied from one north of the Minster. No source shows a post in this spot. The lamp on the wall and the small one by the map are ours too.
 - The notice board and the map board are ours. The green does have public boards.
 - The lamplighter and the hansom cab are from an older York. No source puts a cab on this street.
@@ -130,7 +130,7 @@ The scene shows the sundial with its round seat, the curved bench and a row of b
 
 ## Mailbox
 
-**The scene shows** a red wall box without its crown or any words.
+**Taken out on December 29, 2026,** when the sticker moved to the notice board. The scene showed a red wall box without its crown or any words.
 
 - There is a real one about 80 meters from the sundial, at the corner of Minster Yard and Chapter House Street. It is a red wall box, tall and narrow, set into an old wall of pale stone and red brick with plants along the top ([photo, April 2026](https://www.geograph.org.uk/photo/8293984), [in its setting](https://www.geograph.org.uk/photo/8293985)).
 - It has a crown, "POST OFFICE" above the slot, a white collection plate and a large "GR" for George V.

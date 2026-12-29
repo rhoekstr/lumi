@@ -180,19 +180,19 @@ describe('the page', { concurrency: 4 }, () => {
     await page.keyboard.press('Tab'); // the hand goes away, and leaves nothing hanging
     await page.keyboard.up(' ');
     assert.deepEqual(await page.evaluate(async () => { const { world } = await import('./engine/world.js'); step(20); return [document.getElementById('hand').className, world.held, world.warm, document.activeElement.id]; }), ['', null, null, 'map']);
-    // the mailbox opens at a press, and closing it comes back to the scene
+    // the notice board opens at a press, and closing it comes back to the scene
     const target = await page.evaluate(() => {
-      const v = Lumi.view(), c = document.getElementById('c'), box = Lumi.things().find(t => String(t.touch).includes('onmail'));
+      const v = Lumi.view(), c = document.getElementById('c'), box = Lumi.things().find(t => t.sheet === Lumi.scene().parts.board);
       return [(box.x - v.x) / v.w * c.clientWidth, (box.y - box.sheet.h * box.k * 0.65 - v.y) / v.h * c.clientHeight];
     });
     await page.mouse.click(...target, { button: 'right' });
     await page.keyboard.press(' ');
-    assert.ok(await page.evaluate(() => document.getElementById('s').open), 'a press on the mailbox opens it');
+    assert.ok(await page.evaluate(() => document.getElementById('board').open), 'a press on the notice board opens it');
     await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'c', 'and closing it comes back to the scene');
     assert.ok((await see()).on, 'and to the hand');
     await page.mouse.click(...target);
-    assert.ok(await page.evaluate(() => document.getElementById('s').open), 'a click opens it too');
+    assert.ok(await page.evaluate(() => document.getElementById('board').open), 'a click opens it too');
     await page.keyboard.press('Escape');
     assert.equal((await see()).on, false, 'and Escape brings no hand to someone with a mouse');
     for (const key of ['Meta', 'Shift', 'a', 'Meta+Tab']) await page.keyboard.press(key);
@@ -502,11 +502,11 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('a drag that starts on the mailbox does not open it, and a slow press does', async () => {
+  test('a drag that starts on the notice board does not open it, and a slow press does', async () => {
     const { page, faults, close } = await open();
     await page.evaluate(fingers);
     const opened = await page.evaluate(async () => {
-      const { groundY } = await import('./engine/stage.js'), box = Lumi.scene().parts.mail, t = Lumi.things().find(t => t.sheet === box), x = t.x, y = groundY(t.z) - 130 * t.k, out = [], panel = document.getElementById('s');
+      const t = Lumi.things().find(t => t.sheet === Lumi.scene().parts.board), x = t.x, y = t.y - 60 * t.k, out = [], panel = document.getElementById('board');
       press(x, y); wait(2); for (let i = 1; i < 8; i++) { slide(x - i * 30, y); wait(1); } lift(x - 210, y); out.push(panel.open);
       press(x, y); wait(60); lift(x, y); out.push(panel.open);
       return out;
@@ -551,7 +551,7 @@ describe('the page', { concurrency: 4 }, () => {
     });
     assert.equal(opened, false);
     const cursor = () => page.evaluate(() => { step(30); return document.getElementById('c').style.cursor; });
-    const [x, y] = await page.evaluate(async () => { const { groundY } = await import('./engine/stage.js'), v = Lumi.view(), m = Lumi.things().find(t => t.sheet === Lumi.scene().parts.mail), c = document.getElementById('c'); return [((m.x - v.x) / v.w) * c.clientWidth, ((groundY(m.z) - 130 * m.k - v.y) / v.h) * c.clientHeight]; });
+    const [x, y] = await page.evaluate(() => { const v = Lumi.view(), m = Lumi.things().find(t => t.sheet === Lumi.scene().parts.board), c = document.getElementById('c'); return [((m.x - v.x) / v.w) * c.clientWidth, ((m.y - 60 * m.k - v.y) / v.h) * c.clientHeight]; });
     await page.mouse.move(x, y); assert.equal(await cursor(), 'pointer');
     await page.mouse.down(); await page.mouse.move(150, 610); await page.mouse.up();
     assert.equal(await cursor(), 'grab');
@@ -601,11 +601,11 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('a finger on the mailbox opens the sticker, and it stays open', async () => {
+  test('a finger on the notice board opens it, and it stays open', async () => {
     const { page, faults, close } = await open(null, null, '?place=inari', false, { width: 390, height: 844 });
     const spots = await page.evaluate(() => {
-      const v = Lumi.view(), mail = Lumi.things().find(t => t.sheet === Lumi.scene().parts.mail), found = [];
-      for (let x = 0; x < 390; x += 6) for (let y = 300; y < 844; y += 12) if (mail.solidAt(v.x + (x / 390) * v.w, v.y + (y / 844) * v.h)) found.push([x, y]);
+      const v = Lumi.view(), board = Lumi.things().find(t => t.sheet === Lumi.scene().parts.board), found = [];
+      for (let x = 0; x < 390; x += 6) for (let y = 300; y < 844; y += 12) if (board.solidAt(v.x + (x / 390) * v.w, v.y + (y / 844) * v.h)) found.push([x, y]);
       return found;
     });
     assert.ok(spots.length > 8, `${spots.length} spots`);
@@ -613,7 +613,7 @@ describe('the page', { concurrency: 4 }, () => {
       await page.touchscreen.tap(x, y);
       await page.waitForTimeout(20); // the click a browser makes of a tap comes a moment later
       const opened = await page.evaluate(() => { const shown = [...document.querySelectorAll('dialog')].filter(d => d.open).map(d => d.id); document.querySelectorAll('dialog').forEach(d => d.close()); return shown; });
-      assert.deepEqual(opened, ['s'], `at ${x}, ${y}`);
+      assert.deepEqual(opened, ['board'], `at ${x}, ${y}`);
     }
     assert.deepEqual(faults, []);
     await close();
@@ -792,7 +792,7 @@ describe('the page', { concurrency: 4 }, () => {
     }
   });
 
-  test('a link to a place forgives capitals and accents, and the mailbox copies one', async () => {
+  test('a link to a place forgives capitals and accents, and the notice board copies one', async () => {
     for (const [asked, name] of [['York, England', 'York, England'], ['KHÖVSGÖL', 'Khövsgöl, Mongolia']]) {
       const { page, close } = await open(null, null, `?place=${encodeURIComponent(asked)}`);
       assert.equal(await page.locator('#where').textContent(), name);
@@ -804,7 +804,7 @@ describe('the page', { concurrency: 4 }, () => {
       window.__copied = null;
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => { window.__copied = t; } } });
     });
-    await page.locator('#mailb').click();
+    await page.locator('#noticeb').click();
     await page.locator('#link').click();
     const wanted = (await page.evaluate(() => location.origin + location.pathname)) + '?place=quebec';
     assert.equal(await page.evaluate(() => window.__copied), wanted);
@@ -812,6 +812,8 @@ describe('the page', { concurrency: 4 }, () => {
     await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no')); });
     await page.locator('#link').click();
     assert.ok((await page.locator('#sm').textContent()).includes(wanted), 'if it cannot copy, it shows the link');
+    await page.evaluate(() => { document.getElementById('nx').click(); document.getElementById('noticeb').click(); });
+    assert.equal(await page.locator('#sm').textContent(), '', 'and next time the board says nothing of it');
     assert.deepEqual(faults, []);
     await close();
   });
@@ -1628,8 +1630,8 @@ describe('the page', { concurrency: 4 }, () => {
     assert.deepEqual(mute, [], 'every sticker has its words');
     const told = await page.evaluate(() => {
       const $ = id => document.getElementById(id);
-      $('mailb').click(); const sticker = $('pic').getAttribute('aria-label'), one = $('pic').matches('[role=img]') && $('pic').firstElementChild.getAttribute('aria-hidden') === 'true'; $('s').close();
-      $('noticeb').click(); const slips = [...document.querySelectorAll('.slip')].every(s => s.querySelector('h3').textContent.startsWith(s.classList.contains('pinned') ? 'True: ' : 'For fun: ')), unseen = [...document.querySelectorAll('.unseen')].every(e => e.offsetWidth <= 1); $('board').close();
+      $('noticeb').click(); const sticker = $('pic').getAttribute('aria-label'), one = $('pic').matches('[role=img]') && $('pic').firstElementChild.getAttribute('aria-hidden') === 'true';
+      const slips = [...document.querySelectorAll('.slip')].every(s => s.querySelector('h3').textContent.startsWith(s.classList.contains('pinned') ? 'True: ' : 'For fun: ')), unseen = [...document.querySelectorAll('.unseen')].every(e => e.offsetWidth <= 1); $('board').close();
       $('map').click();
       return { sticker, one, slips, unseen, card: $('t').closest('[role=status]') !== null, here: [...document.querySelectorAll('.pl[aria-current]')].map(p => p.dataset.id), york: document.querySelector('.pl[data-id=york]').getAttribute('aria-label') };
     });
@@ -1704,7 +1706,7 @@ describe('the page', { concurrency: 4 }, () => {
     await page.goto(site.url + '?place=xuexiang', { waitUntil: 'commit' });
     await page.waitForFunction(() => document.querySelector('#clear')?.disabled, null, { polling: 20 });
     const off = () => page.$$eval('nav button', all => all.filter(b => b.disabled).map(b => b.id));
-    assert.deepEqual(await off(), ['mailb', 'noticeb', 'clear']);
+    assert.deepEqual(await off(), ['noticeb', 'clear']);
     arrive(); await ready(page);
     assert.deepEqual(await off(), []);
     assert.deepEqual(faults, []);
@@ -1852,9 +1854,69 @@ describe('the page', { concurrency: 4 }, () => {
     await close();
   });
 
-  test('the map, the mailbox and the About panel open and close', async () => {
+  test('the sticker is on every notice board, above the slips, and can be saved', async () => {
+    const { page, faults, close } = await open(null, null, '?place=reine');
+    const seen = await page.evaluate(() => {
+      const $ = id => document.getElementById(id);
+      $('noticeb').click();
+      const [sticker, first] = [$('pic'), document.querySelector('.slip')].map(e => e.getBoundingClientRect()), room = $('slips').getBoundingClientRect();
+      return { above: sticker.bottom <= first.top, whole: sticker.top >= room.top, shows: room.bottom - first.top };
+    });
+    assert.ok(seen.above && seen.whole, 'the sticker is at the top');
+    assert.ok(seen.shows > 60, `and ${Math.round(seen.shows)} points of the first slip show under it on a phone`);
+    const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#keep').click()]);
+    assert.equal(file.suggestedFilename(), 'lumi-reine-sticker.png');
+    await page.waitForFunction(() => /^Saved/.test(document.getElementById('sm').textContent), null, { polling: 20 });
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  for (const [id, part, title] of [['suzdal', 'mail', 'Why the mailbox has a picture on it'], ['wengen', 'post', 'Yellow, please'], ['ilulissat', 'post', 'The big mailbox has moved'], ['khovsgol', 'parcel', 'Your parcel is here']])
+    test(`in ${id} a tap on the ${part === 'parcel' ? 'parcel' : 'mailbox'} shakes it and brings its slip to the top`, async () => {
+      const { page, faults, close } = await open(null, null, `?place=${id}`);
+      await page.evaluate(fingers);
+      const did = await page.evaluate(part => {
+        const t = Lumi.things().find(t => t.sheet === Lumi.scene().parts[part]), [, top, , high] = t.outline(), snow = () => t.mask.d.reduce((a, b) => a + b, 0), before = snow();
+        tap(t.x, t.y + (top + high * 0.45 - t.sheet.h) * t.k); wait(4);
+        document.getElementById('noticeb').click();
+        return { fell: snow() < before, first: document.querySelector('.slip h3').lastChild.textContent };
+      }, part);
+      assert.deepEqual(did, { fell: true, first: title });
+      assert.deepEqual(faults, []);
+      await close();
+    });
+
+  test('snow that comes down off a tree never comes off a mailbox', async () => {
+    const { page, faults, close } = await open(null, null, '?place=wengen'); // its mailbox stands back among the trees
+    const shaken = await page.evaluate(async () => {
+      const { sift } = await import('./kit/trees.js'), all = Lumi.things(), box = all.find(t => t.sheet === Lumi.scene().parts.post); let n = 0;
+      box.shake = () => n++; for (let i = 0; i < 100; i++) sift(all);
+      return n;
+    });
+    assert.equal(shaken, 0);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('a page from before the sticker moved loses its dead button and opens its board, and a new page never asks for an old script or old styles', async () => {
     const { page, faults, close } = await open();
-    for (const [button, panel, shut] of [['#map', '#d', '#go'], ['#mailb', '#s', '#sx'], ['#noticeb', '#board', '#nx'], ['#logo', '#about', '#ax']]) {
+    await page.route(/\/\?place=/, async r => {
+      const old = await r.fetch();
+      await r.fulfill({ response: old, body: (await old.text()).replace('<button id="noticeb">', '<button id="mailb">Mailbox</button><button id="noticeb">').replace('<dialog id="d"', '<dialog id="s"><div id="pic"></div></dialog><dialog id="d"').replace(/main\.js\?\d+/, 'main.js') });
+    });
+    await page.reload(); await ready(page);
+    assert.deepEqual(await page.$$eval('nav button', all => all.map(b => b.id)), ['map', 'noticeb', 'clear']);
+    await page.locator('#noticeb').click();
+    assert.ok(await page.evaluate(() => document.getElementById('board').open && document.querySelector('#slips svg')), 'and its notice board opens, with the sticker');
+    const now = await (await fetch(site.url)).text();
+    for (const file of ['main.js', 'style.css', 'notices.css']) assert.match(now, new RegExp(`"${file.replace('.', '\\.')}\\?\\d+"`), `${file} has its number`);
+    assert.deepEqual(faults, []);
+    await close();
+  });
+
+  test('the map, the notice board and the About panel open and close', async () => {
+    const { page, faults, close } = await open();
+    for (const [button, panel, shut] of [['#map', '#d', '#go'], ['#noticeb', '#board', '#nx'], ['#logo', '#about', '#ax']]) {
       await page.evaluate(id => document.querySelector(id).click(), button);
       assert.equal(await page.locator(panel).evaluate(d => d.open), true, `${panel} should open`);
       await page.evaluate(id => document.querySelector(id).click(), shut);

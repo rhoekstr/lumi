@@ -11,7 +11,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **The true light:** a black lamp post with lantern-shaped lamps, small lamps under the eaves, and warm paper windows.
 - **Children with a sled:** homemade sleds were common in Korean towns. We found none recorded in Bukchon itself. Today's children mostly sled on made slopes, by day.
 - **Snow:** usually none, or a dusting. New snow fell on December 24, 25 or 26 in 10 of the last 30 years. Deep snow is our choice.
-- **Settled:** an open place in Bukchon on a winter night in the 1960s, long before the evening rule. See the end. The notes on Unhyeongung below are kept, but the scene is not set there. Where older advice below differs, on flames, lanterns, the sled, the mailbox, clothes, colors or the link, "What the scene shows" is what we did.
+- **Settled:** an open place in Bukchon on a winter night in the 1960s, long before the evening rule. See the end. The notes on Unhyeongung below are kept, but the scene is not set there. Where older advice below differs, on flames, lanterns, the sled, clothes, colors or the link, "What the scene shows" is what we did.
 
 ## What has happened lately
 
@@ -181,7 +181,7 @@ From the Korean weather service's Seoul station, number 108: [new snow](https://
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** By eye, bright red, with a rounded top, one wide slot under a small hood, white Korean letters on top, POST in black, and a white bird-like mark. On a thick foot ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EC%9A%B0%ED%8E%B8).jpeg)) or on a wall ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EB%B2%BD%EB%A9%B4_%EB%B6%80%EC%B0%A9%ED%98%95).jpeg)). The nearest one mapped is about 190 m west ([map](https://www.openstreetmap.org/node/11982397469)). Ours stands by the gate, plain red, with no letters or mark.
+- **Mailbox (taken out on December 29, 2026).** By eye, bright red, with a rounded top, one wide slot under a small hood, white Korean letters on top, POST in black, and a white bird-like mark. On a thick foot ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EC%9A%B0%ED%8E%B8).jpeg)) or on a wall ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EB%B2%BD%EB%A9%B4_%EB%B6%80%EC%B0%A9%ED%98%95).jpeg)). The nearest one mapped is about 190 m west ([map](https://www.openstreetmap.org/node/11982397469)). Ours stands by the gate, plain red, with no letters or mark.
 - The usual box dates from 1984. A new kind, with a second slot for old medicine and coffee capsules, came to about 90 places from late 2024, many of them in this district ([Asia Business Daily](https://view.asiae.co.kr/en/article/2024121613424598173)).
 - **Map.** By eye, a wooden finger post stands by the tree (April 2015 photo). Ours can be a small wooden board on a post beside it.
 - **Notice board.** By eye, boards with hours and events stand at the gate ([December 2026](https://mediahub.seoul.go.kr/archives/2020435)). Ours can be a dark wooden frame with a little tiled roof. That one is ours.
@@ -282,9 +282,9 @@ Found later, with their sources under "The 1960s":
 - **An open place in Bukchon on a winter night in the 1960s.** The page says so. Three low houses with curved tiled roofs, a gate, a garden wall of patterned brick with tiles on top, roofs climbing a slope, and a rocky hill behind.
 - **Light.** Two red and blue silk lanterns at the gate, papered windows, a small lamp by two doors, a bulb on a wooden pole, the fire in a drum stove, and the lamp on the map board. A tap puts out any of them.
 - **Tiled roofs** curve up at the corners. A tap brings the snow down and leaves the dark rows of tiles.
-- **Things in the lane.** Sauce jars with caps of snow on their stone stand, burned-out coal with some of it crumbled over the snow, a red and blue mailbox, and a bare persimmon tree with the last fruit on it.
+- **Things in the lane.** Sauce jars with caps of snow on their stone stand, burned-out coal with some of it crumbled over the snow, and a bare persimmon tree with the last fruit on it.
 - **Who passes.** The friends of a groom with a box of gifts on one back, a squid mask, and a silk lantern in front. They stop at the gate until it has been opened. A tap, and they hop with joy. A seller with a tray of rice cakes, who stops there too. A child on a homemade sled with another pushing, a neighbor with a lantern, a magpie that comes for the fruit, and a cat.
-- **Made up.** The open place itself, since the lanes are narrow and steep. The two lanterns hung at the gate, the notice board, the map board, the shape of the mailbox, and the plain dark coats.
+- **Made up.** The open place itself, since the lanes are narrow and steep. The two lanterns hung at the gate, the notice board, the map board, and the plain dark coats.
 - **More snow than in most winters.**
 - **Not shown.** Any real home or lane, national dress, a charcoal face, drink or haggling over money, and any coal fire indoors.
 

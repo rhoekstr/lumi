@@ -34,6 +34,7 @@ export default [
   {
     look: 'typed',
     true: 1,
+    when: 'mailbox',
     title: 'Yellow, please',
     html: '<p>Swiss mailboxes were once green or red. From 1939 they all had to be yellow.</p>'
   },

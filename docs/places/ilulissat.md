@@ -149,7 +149,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** By eye, a **small red box hangs beside the yellow house's white door** ([2018](https://commons.wikimedia.org/wiki/File:Illulissat_Church_02.jpg)). It looks like a letter box, but we cannot be sure. The town also has a public post box on a wall, about 330 m east ([map](https://www.openstreetmap.org/node/11959359276)). Draw a plain red box with no name or logo.
+- **Mailbox.** A tap shakes it and brings the slip about it to the top of the notice board. By eye, a **small red box hangs beside the yellow house's white door** ([2018](https://commons.wikimedia.org/wiki/File:Illulissat_Church_02.jpg)). It looks like a letter box, but we cannot be sure. The town also has a public post box on a wall, about 330 m east ([map](https://www.openstreetmap.org/node/11959359276)). Draw a plain red box with no name or logo.
 - **The giant one.** A red Santa mailbox as big as a shed stood in Ilulissat in [July 2018](https://commons.wikimedia.org/wiki/File:Town_of_Ilulissat_Greenland_Buiobuione_15.jpg). It moved to Uummannaq that year ([David Perry](https://www.davidperry.com/newsroom/art-history-and-a-search-for-santas-mailbox.html)). It makes a good notice, not a prop.
 - **Map and notice board.** None found at this spot. Ours: a map on a low wooden stand by the path, and a plain board at the foot of the stair.
 - **A road sign with a dog sled** in a red triangle is real here ([2010](https://commons.wikimedia.org/wiki/File:Beware_of_Dog_Sleds.jpg)). It stands by the road, not on the meadow.

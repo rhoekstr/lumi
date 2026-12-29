@@ -5,7 +5,6 @@ import { SNOW, calm, clamp, groundY, scaleAt } from '../engine/stage.js';
 import { Thing, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { footprint, puff } from '../engine/snowfield.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { world } from '../engine/world.js';
@@ -22,11 +21,10 @@ import { bob, brim, onSkis, standingSkis } from '../kit/skis.js';
 import { brightStars, drawStar, milkyWay, shootingStar } from '../kit/sky.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
-import { block } from '../kit/solid.js';
 import { wallaby } from '../kit/wallaby.js';
 import notices from './kiandra-notices.js';
 
-let far, sky, stars, feet, paths, hotel, store, post, court, drift, lamp, pole, wire, wood, rail, mail, board, sign, signLamp;
+let far, sky, stars, feet, paths, hotel, store, post, court, drift, lamp, pole, wire, wood, rail, board, sign, signLamp;
 let things = [],
   lamps = [],
   houses = [],
@@ -378,26 +376,12 @@ function buildParts() {
     s.fill(path('M4 62Q6 46 24 48Q56 42 90 47Q110 46 110 62Q56 66 4 62Z'), SNOW, 6, 0, 0.8);
   }
   parts.wood = woodpile(8, 5, R);
-  {
-    // a canvas sack for letters, hung on a post
-    const s = (parts.mail = new Sheet(90, 160, { ss: 2.4, snow: 1 }));
-    block(s, 14, 34, 11, 124, 8, '#6b5a4c');
-    block(s, 14, 36, 58, 8, 8, '#6b5a4c');
-    s.line(path('M52 42V56'), 2.4, '#2a2420', 6);
-    s.fill(path('M44 58Q54 52 64 58Q74 84 72 106Q54 116 36 106Q34 84 44 58Z'), '#cdbf9c', 6, 0, 0.2);
-    s.ink(path('M46 64Q42 86 44 104M62 64Q66 84 63 106'), 1.4, 'rgba(70,50,30,.4)');
-    s.line(path('M43 60Q54 66 65 60'), 3.4, '#6b3a2c', 8, 0, 0.2);
-    s.through([1, 0, 0, 1, 54, 90], () => s.fill(path(MAIL), '#3a2c24', 9, 0, 0));
-    s.fill(path('M8 36Q10 20 30 22Q60 18 76 26Q82 32 78 37Z'), SNOW, 10, 0, 0.8);
-  }
   parts.hung = hungLantern();
   parts.legs = boardLegs('#75675a', dice(5));
   parts.board = noticeBoard({ wood: '#75675a', back: '#51463d' });
   parts.sign = mapBoard({ post: '#51463d', wood: '#a59d8c', snow: 18 });
   Object.assign(parts, snowman());
 }
-// prettier-ignore
-const MAIL = 'M-13.3 0q.1-.1 .2-.3 0-.1 .1-.3 0-.4 .1-.8 .1-.4 .1-.9 .1-.5 .2-1 0-.5 .1-.9 .1-.5 .1-.9 .1-.5 .1-.9 .1-.3 .1-.6 .1-.3 .1-.4h.6l3.1 5.7 3-5.7h.5l.8 5.8q0 .3 0 .5 .1 .2 .1 .3 .1 .1 .1 .2 0 .1 .1 .2v0h-1.3v0q.1-.1 .1-.2 0-.1 0-.3 0-.1 0-.1 0-.1 0-.2l-.6-4.6-2.9 5.4-.3-.1-2.9-5.4q-.2 1.2-.3 2.2-.1 .4-.2 .8 0 .4 0 .8-.1 .3-.1 .6 0 .3 0 .4 0 .2 0 .3 0 .1 0 .2 0 .1 0 .2h-1zM3.1 0v0q0 0 0-.1 0 0 0-.1 0-.1 0-.3 0-.2-.2-.5l-.6-1.3q-.2 0-.7 0-.4 0-1 0-.4 0-.7 0-.4 0-.7 0l-.5 1.3q-.1 .2-.2 .4-.1 .2-.1 .4 0 .1 .1 .1 0 .1 0 .1v0h-1v0q.1-.1 .2-.3 .1-.3 .3-.6l2.8-6.2h.4l2.6 5.9q.1 .2 .2 .4 .1 .2 .2 .4 .1 .1 .2 .2 0 .2 .1 .2v0zM0 -2.7q.2 0 .5 0 .3 0 .6 0 .3 0 .6 0 .2 0 .4 0l-1.3-3.1-1.4 3.1zM6.1 0q0-.1 .1-.3 0-.1 0-.3 0-.3 0-.6 0-.3 0-.7v-3.2q0-.4 0-.7 0-.3 0-.6 0-.2 0-.3-.1-.2-.1-.3v0h1.2v0q-.1 .1-.1 .3 0 .1 0 .3-.1 .3-.1 .6 0 .3 0 .7v3.2q0 .4 0 .7 0 .3 .1 .6 0 .2 0 .3 0 .2 .1 .3v0h-1.2zM10.7 -.4q.6 0 1.1-.1 .5 0 .8-.1 .5-.1 .8-.2l-.1 .8q-.1 0-.2 0-.1 0-.3 0-.1 0-.3 0-.1 0-.3 0-.1 0-.2 0-.1 0-.2 0h-2.1v0q0-.1 .1-.3 0-.1 0-.3 0-.3 0-.6 0-.3 0-.7v-3.2q0-.4 0-.7 0-.3 0-.6 0-.2 0-.3-.1-.2-.1-.3v0h1.2v0q-.1 .1-.1 .3 0 .1 0 .3 0 .3-.1 .6 0 .3 0 .7z';
 
 function build() {
   things = [];
@@ -415,12 +399,11 @@ function build() {
   wood = O(parts.wood, 0, -205, { k: 0.85, sink: 10, solid: 1, fog: 0.2 });
   feeds(wood, hotel);
   rail = O(parts.rail, 0, -312, { sink: 12, solid: 1, fog: 0.2 });
-  mail = O(parts.mail, 0, 0, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1690);
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.3, 0.72, 0.28] }))];
   things.push(...houses, drift, pole, lamp);
-  feet = [[mail, 0], [lamp, 0, 0.6], [pole, 0, 0.6], [rail, -40, 0.6], [rail, 40, 0.6], [wood, -40, 0.6], [wood, 40, 0.6], ...pairs.map(p => [p, 0, 0.5]), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
+  feet = [[lamp, 0, 0.6], [pole, 0, 0.6], [rail, -40, 0.6], [rail, 40, 0.6], [wood, -40, 0.6], [wood, 40, 0.6], ...pairs.map(p => [p, 0, 0.5]), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
 }
 // The vane spins, and the frost lets go of the wire from the pole outward
 function frost() {
@@ -619,8 +602,6 @@ export default {
       [[street - 30, 0], [drift.door + 70, -90], [drift.door, -190]],
       [[street, -190], [store.wx(111), -250], [store.wx(111), -315]]
     ]; // prettier-ignore
-    at(mail, 0, -80, 0.9);
-    mail.x = n ? 1256 : 1230;
     at(board.legs, n ? 0.16 : 0.065, n ? 330 : 40, n ? 0.7 : 0.92);
     board.hang();
     at(sign, n ? 0.85 : 0.9, n ? 220 : 90, n ? 0.76 : 1);

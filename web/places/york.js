@@ -18,7 +18,7 @@ import { block, cap } from '../kit/solid.js';
 import { birch, sift } from '../kit/trees.js';
 import notices from './york-notices.js';
 
-let far, feet, college, two, wall, board, mail, sign, signLamp, post, dial, bench, minsterX, minsterK;
+let far, feet, college, two, wall, board, sign, signLamp, post, dial, bench, minsterX, minsterK;
 let houses = [],
   things = [],
   lamps = [],
@@ -472,23 +472,6 @@ function buildParts() {
     cap(s, 8, 44, 380, 26, 15, 3, dice(71));
   }
   {
-    // The red wall box, without its crown or any words
-    const s = (parts.mail = new Sheet(72, 128, { ss: 2.4, snow: 1 }));
-    s.fill(box(3, 8, 66, 118, 4), '#8d8069', 0, 0, 0.1);
-    s.fill(path('M8 122V24Q36 8 64 24V122Z'), '#b3201c', 3, 0, 0.05);
-    s.fill(path('M6 26Q36 6 66 26V33Q36 16 6 33Z'), '#c9302a', 8, 0, 0.6);
-    s.fill(box(15, 38, 42, 9, 2), '#8c1713', 6, 0, 0.4);
-    s.wash(box(18, 41, 36, 4, 1), '#12090a');
-    s.fill(poly([24, 42], [48, 40], [50, 58], [26, 60]), '#f1e6cb', 9, 0, 0.1);
-    s.wash(box(40, 44, 6, 7), '#2f5a86');
-    s.fill(box(15, 66, 42, 50, 2), '#a81d19', 5, 0, 0.1);
-    s.ink(box(15, 66, 42, 50, 2), 1.6, 'rgba(40,0,0,.6)');
-    s.fill(box(26, 74, 20, 14, 1), '#e8e2d2', 6, 0, 0.1);
-    s.fill(oval(50, 96, 2.4), '#d9b36a', 7);
-    s.ink(path('M9 30V120'), 2, 'rgba(255,180,150,.35)');
-    s.fill(path('M4 22Q36 0 68 22Q68 27 60 24Q36 11 12 24Q4 27 4 22Z'), SNOW, 10, 0, 0.7);
-  }
-  {
     // The sundial: a fluted column with a cube and a ball on it, and a round seat that four stone lions carry
     const s = (parts.dial = new Sheet(150, 290, { ss: 1.8, snow: 1 })),
       C = '#a99d86';
@@ -597,7 +580,6 @@ function build() {
   dial = O(parts.dial, 700, -60, { sink: 12, solid: 1 });
   bench = O(parts.bench, 640, 190, { sink: 34, solid: 1 });
   wall = O(parts.wall, 240, -40, { sink: 14, solid: 1, fog: 0 });
-  mail = O(parts.mail, 0, -39, { sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onmail && api.onmail() });
   board = O(parts.board, 0, -39, {
     sink: 0,
     solid: 1,
@@ -867,7 +849,6 @@ export default {
     minsterK = n ? 0.62 : 0.54; // clear of the buttons
     at(wall, n ? 0.16 : 0.14, n ? 0 : -30, n ? 0.92 : 1);
     const on = (t, dx, up) => Object.assign(t, { x: wall.x + dx * wall.k, z: wall.z + 1, k: wall.k, up: up * wall.k });
-    on(mail, n ? -66 : -110, 6);
     on(board, n ? 106 : 70, 36);
     on(flames[1], n ? -4 : -20, 92);
     at(dial, n ? 0.55 : 0.375, n ? -110 : -70);

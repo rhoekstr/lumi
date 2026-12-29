@@ -19,7 +19,7 @@ import { block, cap } from '../kit/solid.js';
 import { birch, boughs, sift, spruce } from '../kit/trees.js';
 import notices from './xuexiang-notices.js';
 
-let far, feet, home, stall, stallLamp, stumps, pole, board, sign, signLamp, mail, bough;
+let far, feet, home, stall, stallLamp, stumps, pole, board, sign, signLamp, bough;
 let houses = [],
   things = [],
   lamps = [],
@@ -417,34 +417,6 @@ function buildParts() {
     );
   }
   {
-    // The village's green pillar box, without its writing
-    const s = (parts.mail = new Sheet(120, 250, { ss: 2.2, snow: 1 }));
-    const tube = (x, w, y, h, color, z) => {
-      for (let i = 0; i < 9; i++) {
-        const a = -1 + (2 * i) / 9,
-          b = -1 + (2 * (i + 1)) / 9;
-        s.fill(box(x + a * w, y, (b - a) * w + 0.8, h), color, z, (a + b) / 2.2, 0.05);
-      }
-    };
-    tube(60, 38, 226, 22, '#33745a', 0);
-    tube(60, 33, 212, 16, '#3a7d61', 2);
-    tube(60, 27, 72, 142, '#3f8768', 4);
-    for (const y of [84, 150, 206]) s.line(path(`M33 ${y}Q60 ${y + 5} 87 ${y}`), 2.6, '#c39a43', 7, 0, 0.3);
-    s.fill(path('M41 104Q60 109 79 104V114Q60 119 41 114Z'), '#9aa3a8', 8, 0, 0.4);
-    s.wash(path('M45 107Q60 111 75 107V111Q60 115 45 111Z'), '#10151a');
-    s.fill(path('M54 109L56 134L77 131L74 108Z'), '#f1e6cb', 10, 0, 0.1);
-    s.wash(path('M60 114l11 -1l1 11l-11 1z'), '#b5231a');
-    s.fill(path('M22 58Q60 70 98 58V68Q60 82 22 68Z'), '#387a5d', 9, 0, 0.1);
-    for (let i = -6; i <= 6; i++) s.fill(oval(60 + i * 5.9, 73.5 - (i * i) / 9, 1.8), '#d9b256', 11, 0, 0.3);
-    s.fill(oval(60, 58, 38, 9), '#3f8768', 6, 0, 0.8);
-    for (const [r, up] of [
-      [1, 0.3],
-      [0.84, 0.6],
-      [0.55, 0.85]
-    ])
-      s.fill(oval(60, 40 - (1 - r) * 12, 41 * r, 23 * r), SNOW, 12, 0, up);
-  }
-  {
     const s = (parts.ice = new Sheet(84, 92, { ss: 2 })),
       g = s.e.createRadialGradient(42, 58, 3, 42, 56, 42);
     g.addColorStop(0, '#fff2c8');
@@ -551,7 +523,6 @@ function build() {
     touch: () => api.onnotices && api.onnotices()
   });
   sign = standMap(O, parts.sign, 1560);
-  mail = O(parts.mail, 1360, 60, { sink: 14, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   ice = [iceLantern(600, 40, 0.95), iceLantern(676, 96, 0.75), iceLantern(1130, 60, 0.9)];
   things.push(...ice);
   bough = O(parts.bough, 0, 430, {
@@ -569,8 +540,6 @@ function build() {
   feet = [
     [pole, 0],
     ...mapFeet(sign),
-    [mail, -28],
-    [mail, 28],
     ...ice.map(i => [i, 0, 0.6]),
     [gate, -68],
     [gate, 44],
@@ -794,7 +763,6 @@ export default {
     board.x = pole.x - 2;
     at(stall, n ? 0.72 : 0.7, n ? -300 : -150, n ? 1.05 : 1);
     stall.flip = n ? 1 : 0; // the haws on the side nobody stands in front of
-    at(mail, n ? 0.255 : 0.605, n ? 110 : 40, 0.98);
     Object.assign(stallLamp, { z: stall.z + 22, k: stall.k * 1.08, len: stall.k * 50 });
     at(stumps[2], 0.985, -30, 1.15);
     at(sign, n ? 0.87 : 0.89, n ? 60 : 90, n ? 0.86 : 1.02);

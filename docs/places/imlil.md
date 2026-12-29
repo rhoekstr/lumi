@@ -158,7 +158,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 ## Mailbox, map and notice board
 
-- **Mailbox:** Moroccan post boxes are bright yellow, on a wall or a post ([Tangier, 2024](https://commons.wikimedia.org/wiki/File:Poste_maroc_postbox_tangier.jpg), [Ait Melloul, 2020](https://commons.wikimedia.org/wiki/File:Postbox_in_Ait_Melloul_2020.jpg)). We found none in Imlil or Aroumd. Use a small plain yellow box on the wall, with no logo and no lettering.
+- **Mailbox (taken out on December 29, 2026):** Moroccan post boxes are bright yellow, on a wall or a post ([Tangier, 2024](https://commons.wikimedia.org/wiki/File:Poste_maroc_postbox_tangier.jpg), [Ait Melloul, 2020](https://commons.wikimedia.org/wiki/File:Postbox_in_Ait_Melloul_2020.jpg)). We found none in Imlil or Aroumd. Use a small plain yellow box on the wall, with no logo and no lettering.
 - **Map board: true.** A national park map board stands about 120 m north of our spot ([map entry](https://www.openstreetmap.org/node/11051496654)).
 - **Notice board: true.** A board on how to prepare for the hike stands beside it, in French and English ([map entry](https://www.openstreetmap.org/node/11051496653)). We read the map entries, not the boards.
 - Draw our own boards, in plain wood. Do not copy the park's.
@@ -243,9 +243,9 @@ Added on December 27, 2026, when the scene was moved back in time.
 
 - **An evening after heavy snow, some decades ago.** The page says so, and says that snow this deep is rare. Four houses with flat roofs: two of earth plaster with a second floor, one smaller, and an older one of field stones with brushwood along the edge of its roof. More houses climb a dark slope at the right, under white peaks with a low gap between them.
 - **Light.** One pierced brass lantern on a post throws spots of light on the snow, and they go out with it. A plain lantern by a door, the fire in a clay oven, the lamp on the map board, and warm windows. A tap puts out any of them.
-- **Things in the lane.** A dry-stone wall, a loaf in the mouth of the oven, two clay jars and a basket of walnuts, a bare walnut tree, and a small yellow mailbox with no mark on it.
+- **Things in the lane.** A dry-stone wall, a loaf in the mouth of the oven, two clay jars and a basket of walnuts, and a bare walnut tree.
 - **Who passes.** Someone in a hooded wool cloak, leading a mule under a plain striped blanket. A tap, and the mule stops for a moment. A neighbor with a lantern, a fox, a cat and a shooting star. Snow slips off a roof or a tree.
-- **Made up.** The lantern on its post, the notice board, the map board, the mailbox, the jars, and how the houses stand to each other.
+- **Made up.** The lantern on its post, the notice board, the map board, the jars, and how the houses stand to each other.
 - **Not shown.** Any real house or hotel, the minaret, the trail, a tent, a crack or a sagging roof, a rider, a load, symbols or patterns, and any modern building.
 
 ## About text

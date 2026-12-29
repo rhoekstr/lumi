@@ -75,6 +75,7 @@ export default [
   },
   {
     look: 'letter',
+    when: 'parcel',
     title: 'Your parcel is here',
     html: '<p>It is on the bench. Please leave the string. It is good string.</p>'
   }

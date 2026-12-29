@@ -4,7 +4,6 @@ import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { world } from '../engine/world.js';
 import { dog } from '../kit/dog.js';
@@ -31,13 +30,13 @@ import {
 import { RoundHouse } from '../kit/roundhouse.js';
 import { Sleeper } from '../kit/sleeper.js';
 import { drawStar, milkyWay, shootingStar } from '../kit/sky.js';
-import { block, cap, fieldstone, round } from '../kit/solid.js';
+import { fieldstone, round } from '../kit/solid.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { sift, spruce } from '../kit/trees.js';
 import notices from './semonkong-notices.js';
 
-let far, town, sky, feet, pole, mail, board, pot, sign, signLamp, wallLamp, sleeper;
+let far, town, sky, feet, pole, board, pot, sign, signLamp, wallLamp, sleeper;
 let houses = [],
   electric = [],
   things = [],
@@ -200,17 +199,6 @@ function buildParts() {
       s.fill(path(`M${x - 12} ${y - 4}Q${x} ${y - 16} ${x + 12} ${y - 4}Q${x} ${y - 1} ${x - 12} ${y - 4}Z`), SNOW, 10, 0, 0.8);
     }
   }
-  {
-    // a tin mailbox on a post, with no mark on it
-    const s = (parts.mail = new Sheet(92, 160, { ss: 2.4, snow: 1 }));
-    s.fill(box(35, 92, 14, 66), WOOD, -1, 0, 0.1);
-    block(s, 14, 42, 54, 52, 14, '#9aa4ae', 0);
-    s.fill(box(20, 49, 42, 38, 2), '#aab4bd', 2, 0, 0.15);
-    s.ink(box(20, 49, 42, 38, 2), 1.8, 'rgba(30,34,52,.6)');
-    s.fill(box(28, 57, 26, 4, 1), '#22222e', 3);
-    s.fill(oval(57, 72, 2.6), '#5b4632', 4, 0, 0.3);
-    cap(s, 14, 42, 54, 14, 12, 4, R);
-  }
   parts.board = noticeBoard({ wood: '#58453a', back: '#8d7a62', snow: 9 });
   parts.legs = boardLegs('#4b3a31', R);
   parts.sign = mapBoard({ post: '#4b3a31', wood: '#76604e', snow: 13 });
@@ -314,7 +302,6 @@ function build() {
   const O = standIn(things),
     hut = houses[6],
     firs = [[1858, -250, 1.05], [70, -520, 0.8], [1470, -640, 0.62]].map(([x, z, k]) => O(parts.fir, x, z, { k: k * scaleAt(z), sink: 14, sway: 0.001, bend: 0.02 })); // prettier-ignore
-  mail = O(parts.mail, 0, -39, { tone: 1.1, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1660);
   pole = poleLight(parts.pole, { color: [1.5, 1.02, 0.58] });
@@ -334,7 +321,6 @@ function build() {
   things.push(...flames, ...houses, sleeper);
   feet = [
     [pole, 0],
-    [mail, 0],
     [pot, 0],
     ...mapFeet(sign),
     ...[-67, 67].map(d => [board.legs, d]),
@@ -486,7 +472,6 @@ export default {
     const n = v.w < 1000,
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(pole, n ? 0.1 : 0.3, n ? 20 : -30, n ? 0.8 : 0.92);
-    at(mail, n ? 0.38 : 0.45, n ? 130 : 10, n ? 0.8 : 0.9);
     at(pot, n ? 0.2 : 0.57, n ? 330 : 30, n ? 0.78 : 0.86);
     at(sleeper, n ? 0.4 : 0.735, n ? -190 : -170, n ? 0.92 : 1);
     at(board.legs, n ? 0.57 : 0.155, n ? 90 : 0, n ? 0.84 : 0.95);

@@ -280,7 +280,7 @@ export class House extends Thing {
     return [this.ox + u, this.oy - v];
   }
   body() {
-    const { w, side: sd, hh, gable: g, z: fz, col: C } = this,
+    const { z: fz } = this,
       s = this.sheet,
       P = (u, v) => this.pt(u, v);
     this.walls(this, s, dice((5 + this.x) | 0));

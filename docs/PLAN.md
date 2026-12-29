@@ -4,7 +4,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 **Now: Step 4 is done, with twenty-four places.** Lumi launched on December 27, 2026 with eleven, and Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar, Cape Evans, Naseby, Lonquimay and Kiandra were added the same day. A few checks are left over from the earlier steps.
 
-**On hold since December 28, 2026.** Robert put Lumi aside until a later date. Pick it up at the open line under Step 4 about the other 16 places.
+**On hold since December 28, 2026.** Robert put Lumi aside until a later date. One change came after that, on December 29: the travel stickers moved from the mailboxes to the notice boards, and most mailboxes went. Pick it up at the open line under Step 4 about the other 16 places.
 
 ## Four southern places
 
@@ -37,7 +37,7 @@ Robert picked these on December 27, 2026, in this order. The reasons are in [`SO
   - Reine has someone rowing home with a lantern, in place of the motor boat. The moored fishing boat stays.
   - Ushuaia has an old house moved on sledges, in place of the snowplow. The port keeps its floodlights, because ships steer by them. The little steam train stays out: it was the prison's train, and prisoners cut and hauled its wood.
   - Reine and Ilulissat have northern lights too, fainter than Inari's until they swell.
-- People can send someone to one place. The mailbox has a Copy link button, and the link forgives capitals and accents.
+- People can send someone to one place. The notice board has a Copy link button, and the link forgives capitals and accents.
 - All nine places that are left get drawn, Suzdal, Srinagar, Semonkong and Namche Bazaar too. This is how we read his direction, so he can say if one should go.
 
 ## What could sink it
@@ -111,6 +111,8 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 
 ### What a place costs
 
+The scene sizes are from before December 29, 2026, when most mailboxes went. Those scenes are up to 2 KB smaller now.
+
 | | Scene | Sticker | Notices |
 | --- | --- | --- | --- |
 | Inari, before the shared kit | 57 KB | 14 KB | 3 KB |
@@ -139,7 +141,7 @@ The snow lantern stays in Finland. Robert, December 26: everything in a scene sh
 | Lonquimay | 30 KB | 5 KB | 3 KB |
 | Kiandra | 40 KB | 7 KB | 3 KB |
 
-- The kit is 169 KB, and every place uses most of it.
+- The kit is 170 KB, and every place uses most of it.
 - You download only the place you are in, so 24 places load as fast as one.
 - What a new place needs of its own is its street furniture, its lamps, its visitors and its sticker. For Xuexiang that was the lantern pole, the stall, the gate, the pillar box, the ice lanterns and the sleds. For York it was the Minster, the leaning college, the sundial, the wall with its red box, the gas lanterns, the lamplighter, the cab and the dog. For Woodstock it was the covered bridge, two houses, the lamps, the fences, the mailbox and the board. For Khövsgöl it was the gers, the shop, the larches, the lake, the sled, the woodpile, the rider and the dog. For Reine it was the mountain, the village, the water, the boats, the racks, the paper star and the otter. For Wengen it was the slope of chalets, the chalet, the barn, the lit fir, the train and the sledges with torches. For Québec City it was the slide, the kiosk, the globe lamps, the railing, the river with its ice, the wall, the houses, the huts, the poster column, the mailbox and the toboggan. For Zakopane it was the mountains, the town below, the log walls, the fences, the mailbox, and the sleigh with its horses. For Ilulissat it was the icebergs, the rock with its stair and houses, the red building, the paper stars, the globe lamp, the sled, the raven and the boat. For Ushuaia it was the mountains, the town on its hill, the port, the two houses with the tower, the lamp, the bench, the mailbox, the house on sledges and the heron. For Rothenburg it was the four old houses and the town wall, the iron lanterns, the stone wall, the mailbox, the bench, the watchman, the child with a sledge and the cat. For Ginzan Onsen it was the street of inns in perspective, the river with its bridges, the two inns that face us, the gas lamps, the railing, the round mailbox, the foot bath with its steam, the roof over the board, the umbrella, the snow pusher and the raccoon dog. For Göreme it was the two cones of rock with their rooms, the dovecote and its pigeon, the stone houses, the pillar with its oil lamp, the wall, the mailbox, the jars, the roof roller and the town on the slope. For Bukchon it was the gate with its silk lanterns, the patterned wall, the sauce jars, the drum stove, the burned-out coal, the wooden pole, the mailbox, the persimmon tree, the friends with their box, the seller, the sled and the magpie. For Imlil it was the brass lantern with its spots of light, the oven, the stone wall, the jars, the village on its slope and the mule. For Semonkong it was the tin roofs with their stones, the pot, the paraffin lamp, the mailbox, the pony, the two walkers and the rider. For Namche Bazaar it was the terraces of lit windows, the stone wall with its gap, the rock, the box for letters, the dog and the zopkyok. For Suzdal it was the town across the river, the two kinds of carved window, the barns, the gate, the mailbox, the birch logs, the boot, the troika and the hare. For Srinagar it was the lake with its far boats, the moon, the houseboat, the doonga, the two old houses, the mailbox, the plank, the upturned boat, the poplars and the reeds, the two boats that pass, the ducks, the friend and the shoveler. For Cape Evans it was the mountain and the ice cliff, the hut, the stable with its pony, the hill with its instruments, the flare, the cases, the sledge, the mailbox, the lantern on a case, the dogs, the tree with its four carriers and the skier. For Naseby it was the hotel with its wing, the watchmaker's, the printing works, the tin reading room, the lamp in its hoop, the bench, the mailbox, the wall, the curlers, the lamplighter, the child in a box and the car.
 - Drawing them was not the slow part. Research, and then setting the light and the layout by eye at five screen sizes, took longer.

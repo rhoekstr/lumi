@@ -12,7 +12,7 @@ import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
 import { House, boarded, feeds, shutters, slideOff } from '../kit/house.js';
 import { Actor, live, visit } from '../kit/people.js';
-import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
+import { mailbox, mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { byHeadTorch, sledge, torchRun } from '../kit/sledge.js';
 import { cloudBank, drawStar, shootingStar } from '../kit/sky.js';
 import { dice, lip, ragged } from '../kit/snow.js';
@@ -288,7 +288,7 @@ function build() {
       [parts.tree2, 150, -560, 0.8]
     ].map(([sheet, x, z, k, flip = 0]) => O(sheet, x, z, { k: k * scaleAt(z), flip, bend: 0.03, sink: 12 })), // prettier-ignore
     wood = O(parts.wood, 1420, -250, { k: 0.86, sink: 12, solid: 1 }),
-    post = O(parts.post, 872, -170, { sink: 14, solid: 1, touch: () => api.onmail && api.onmail() });
+    post = O(parts.post, 872, -170, { sink: 14, solid: 1, ...mailbox });
   O(parts.board, barn.wx(134), barn.z + 6, { k: 0.72 * barn.k, up: 24 * barn.k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);
   posts = [[200, -170], [1330, -520]].map(([x, z]) => {

@@ -96,7 +96,7 @@ A boat should show a red light on its left side, a green one on its right and wh
 
 ## Mailbox, notice board and map
 
-- **Mailbox.** Norway's post boxes are red, upright metal boxes with a slightly arched top and a slot under a flap, on a wall or a post ([photos](https://commons.wikimedia.org/wiki/Category:Red_post_boxes_in_Norway)). One is photographed wearing a tall cap of snow. Leave off the word "posten", the crown and the horn. **Unconfirmed:** that one stands in Reine now. It must not look like York's: this one is a small box on a post, not set in a wall.
+- **Mailbox (taken out on December 29, 2026).** Norway's post boxes are red, upright metal boxes with a slightly arched top and a slot under a flap, on a wall or a post ([photos](https://commons.wikimedia.org/wiki/Category:Red_post_boxes_in_Norway)). One is photographed wearing a tall cap of snow. Leave off the word "posten", the crown and the horn. **Unconfirmed:** that one stands in Reine now. It must not look like York's: this one is a small box on a post, not set in a wall.
 - **Map.** Reine has a tourist office inside the national park visitor center, listed as open all year ([Visit Lofoten](https://visitlofoten.com/turistinformasjon/)). The village guidelines come with a printed map ([PDF](https://aeco.no/wp-content/uploads/2024/04/reine-new-profile.pdf)). A plain wooden map board by the path is reasonable. **Unconfirmed:** a board on this shore.
 - **Notice board.** The red boards of a boathouse wall, with slips pinned under a small lamp. **Unconfirmed,** but ordinary.
 
@@ -142,7 +142,7 @@ Spare: in 1896 about 32,000 people came to fish in Lofoten. Since the 1990s it h
 
 - The low shore of the inlet on a still night, looking northeast. The village, its white church and red cabins on poles stand across the water, under Olstinden. The snow is a little deeper and the water calmer than on most nights.
 - **Light.** Windows, street lamps, one red harbor light, a lamp by each near door and a paper star in the cabin's window, all electric. Northern lights, which the water mirrors, and the lantern in the rowing boat. A tap puts out a lamp, or the whole village, and the water goes dark with it. A tap on the water, or a snowball that falls in, sends out a ring. The harbor light keeps boats safe, so nothing puts it out.
-- **On the shore.** One red cabin, a boathouse, bare fish racks, an old rowing boat turned over for the winter, a red post box with no mark on it, and a map board. A fishing boat lies moored on the water, with its cabin lit. A pole with a sheaf of oats at its foot, which a tap hoists for the birds. It stays up until the next visit. The pole stands by the boathouse, and by the cabin on a phone.
+- **On the shore.** One red cabin, a boathouse, bare fish racks, an old rowing boat turned over for the winter, and a map board. A fishing boat lies moored on the water, with its cabin lit. A pole with a sheaf of oats at its foot, which a tap hoists for the birds. It stays up until the next visit. The pole stands by the boathouse, and by the cabin on a phone.
 - **Who passes.** Someone rowing home in an open wooden boat, high at both ends, with a lantern in the bow. Its wake breaks up the reflections, and no snowball reaches it. The shape follows the old boats of the north by eye, and the lantern is ours. An otter. A neighbor with a band that shines back. A gust of wind, and the moon between clouds. A shooting star, and snow sliding off a roof.
 - **Not shown.** Fish on the racks, storms, wrecks, fire, tents or Sámi dress, Viking things, and signs with names.
 
@@ -173,4 +173,4 @@ The end of a cabin on poles. Inside, a red cabin with a star in its window stand
 
 1. **Say that snow is not certain?** A slip could read "Some Decembers it rains."
 2. **Mention the Sámi past in a slip?** It is true and little known. A Sámi reader should check the words first.
-3. **Who could check this?** One email to the tourist office in Reine could settle the post box, the stars in the windows, the color of the street lamps, the map board and whose lawn it is.
+3. **Who could check this?** One email to the tourist office in Reine could settle the stars in the windows, the color of the street lamps, the map board and whose lawn it is.

@@ -5,7 +5,6 @@ import { SNOW, any, clamp, ease, mix, scaleAt } from '../engine/stage.js';
 import { scenery, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { surf } from '../engine/snowfield.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
@@ -33,7 +32,7 @@ import { snowman } from '../kit/snowman.js';
 import { birch, farSpruce, pine, sift } from '../kit/trees.js';
 import notices from './namche-notices.js';
 
-let far, bowl, cloud, feet, rock, pole, wallBulb, mail, board, sign, signLamp, sleeper;
+let far, bowl, cloud, feet, rock, pole, wallBulb, board, sign, signLamp, sleeper;
 let houses = [],
   terraces = [], // the lit windows of the village, one sheet for each terrace
   things = [],
@@ -291,17 +290,6 @@ function buildParts() {
     cap(s, 10, 36, 58, 18, 15, 3, R);
   }
   {
-    // a wooden box for letters, on a short pillar of stones
-    const s = (parts.mail = new Sheet(100, 164, { ss: 2.4, snow: 1 }));
-    block(s, 20, 92, 48, 68, 20, '#6b6972', -1);
-    fieldstone(s, (u, v) => [20 + u, 160 - v], 48, 66, 0, R, STONES);
-    block(s, 14, 40, 58, 52, 20, '#8a5a38', 1);
-    for (const y of [57, 74]) s.ink(path(`M15 ${y}H71`), 1.3, 'rgba(30,14,8,.5)');
-    s.fill(box(26, 54, 34, 5, 1), '#1e1716', 3);
-    s.fill(box(22, 49, 42, 5, 1), BLUE, 3, 0, 0.3);
-    cap(s, 14, 40, 58, 20, 12, 4, R);
-  }
-  {
     // a big rock that was here before the houses, with no mark on it
     const s = (parts.rock = new Sheet(230, 150, { ss: 1.7, snow: 1 }));
     s.fill(poly([12, 146], [18, 104], [38, 74], [58, 66], [82, 40], [120, 34], [156, 44], [172, 66], [204, 82], [212, 112], [220, 146]), '#6d6c78', 0, -0.1, 0.2); // prettier-ignore
@@ -389,7 +377,6 @@ function build() {
   for (const [x, z, flip] of [[440, -606, 0], [1632, -607, 1]]) O(parts.wall, x, z, { k: 0.94, flip, sink: 10, solid: 1, shadow: false, fog: 0.3 }); // prettier-ignore
   for (const x of [970, 1102]) O(parts.pier, x, -598, { k: 0.6, sink: 12, solid: 1, shadow: false });
   rock = O(parts.rock, 0, -180, { sink: 12, solid: 1, fog: 0.1 });
-  mail = O(parts.mail, 0, -39, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1640);
   pole = poleLight(parts.pole, { color: [1.5, 0.9, 0.42] });
@@ -401,7 +388,6 @@ function build() {
   things.push(...flames, ...houses, sleeper);
   feet = [
     [pole, 0],
-    [mail, 0],
     [rock, -60],
     [rock, 50],
     ...mapFeet(sign),
@@ -548,7 +534,6 @@ export default {
     const n = v.w < 1000,
       at = (t, x, z, k = 1) => Object.assign(t, { x: v.x + v.w * x, z, k: k * scaleAt(z) });
     at(pole, n ? 0.12 : 0.36, n ? 10 : -60, n ? 0.8 : 0.9);
-    at(mail, n ? 0.34 : 0.47, n ? 130 : 10, n ? 0.8 : 0.9);
     at(rock, n ? -0.12 : 0.26, n ? -120 : -190, n ? 0.8 : 0.9);
     at(sleeper, 0.6, n ? 330 : 40, n ? 0.76 : 0.82);
     at(board.legs, n ? 0.57 : 0.155, n ? 90 : 0, n ? 0.84 : 0.95);

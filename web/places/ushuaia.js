@@ -23,7 +23,7 @@ import { snowman } from '../kit/snowman.js';
 import { spruce } from '../kit/trees.js';
 import notices from './ushuaia-notices.js';
 
-let far, scorpion, feet, red, yellow, sign, signLamp, lamp, bench, pillar, tower;
+let far, scorpion, feet, red, yellow, sign, signLamp, lamp, bench, tower;
 let houses = [],
   things = [],
   lamps = [],
@@ -254,20 +254,6 @@ function buildParts() {
     lip(s, [{ line: [[13, 147], [60, 146], [107, 147]], z: 16, side: 0, sag: 0.2 }], 8, R); // prettier-ignore
   }
   {
-    // an iron pillar for letters, with a round cap
-    const s = (parts.pillar = new Sheet(70, 130, { ss: 3, snow: 1 }));
-    s.fill(box(16, 104, 38, 20, 3), '#1d2027', 0, 0, 0.1);
-    s.fill(box(18, 34, 34, 74), '#b3261f', 2, 0, 0.1);
-    s.wash(box(18, 34, 8, 74), 'rgba(255,190,170,.16)');
-    s.wash(box(42, 34, 10, 74), 'rgba(40,0,10,.28)');
-    for (const y of [40, 98]) s.fill(box(16, y, 38, 5, 2), '#8f1d18', 4, 0, 0.4);
-    s.fill(path('M10 34Q12 18 35 14Q58 18 60 34Z'), '#8f1d18', 5, 0, 0.5);
-    s.fill(box(24, 50, 22, 5, 1), '#2b0807', 6);
-    s.fill(box(26, 62, 18, 13, 1), '#d9d2c2', 5);
-    s.ink(path('M29 66h12M29 70h8'), 1.2, '#5b4a44');
-    s.over.fill(path('M9 34Q8 12 35 5Q62 12 61 34Q54 38 48 33T35 34T21 33Q14 38 9 34Z'), SNOW, 8, 0, 0.8);
-  }
-  {
     const s = (parts.bench = new Sheet(190, 100, { ss: 2, snow: 1 }));
     for (const x of [22, 156]) {
       s.line(path(`M${x} 96V54L${x - 6} 14`), 6, '#2b303c', 0, 0, 0.1);
@@ -466,14 +452,13 @@ function build() {
   lamp = new Flame({ sheet: parts.lamp, x: 1030, z: -210, k: 0.94 * scaleAt(-210), sink: 10, fog: 0.1, high: 176, range: 460, bright: 2.2, color: [1.15, 0.72, 0.36], cast: 1 }); // prettier-ignore
   things.push(lamp);
   bench = O(parts.bench, 1106, -232, { k: 0.86 * scaleAt(-232), sink: 9, solid: 1, fog: 0 });
-  pillar = O(parts.pillar, 966, -262, { k: 0.92 * scaleAt(-262), sink: 8, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() }); // prettier-ignore
   const k = 0.86 * scaleAt(-250),
     legs = O(parts.legs, 592, -254, { k, sink: 10, fog: 0, py: 1, solid: 1 });
   O(parts.board, 596, -250, { k, up: 48 * k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.shade, k: 0.8, py: 0, len: 44, color: [1.5, 0.92, 0.42] }))];
   things.push(...houses);
-  feet = [...mapFeet(sign), [lamp, 0], [pillar, 0, 0.7], [bench, -50, 0.6], [bench, 50, 0.6], [legs, -44, 0.5], [legs, 44, 0.5]]; // prettier-ignore
+  feet = [...mapFeet(sign), [lamp, 0], [bench, -50, 0.6], [bench, 50, 0.6], [legs, -44, 0.5], [legs, 44, 0.5]]; // prettier-ignore
 }
 
 /* ---------- Visitors ---------- */

@@ -142,7 +142,7 @@ The scene is the old, low village: yellow plaster and log houses, no tall hotels
 
 ## Mailbox
 
-**The scene shows** the round green pillar box with gold studs and rings under a snow cap. It has no text and no emblem.
+**Taken out on December 29, 2026,** when the sticker moved to the notice board. The scene showed the round green pillar box with gold studs and rings under a snow cap. It had no text and no emblem.
 
 **What is true**
 - The village has a post office with a sign reading "Snow Town Fairy Tale Post Office" (雪乡童话邮局) ([photo](https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E4%B9%A1%E9%82%AE%E5%B1%80_2.jpg)).

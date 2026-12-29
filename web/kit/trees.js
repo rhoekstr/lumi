@@ -332,7 +332,7 @@ export function farSpruce(x, foot, high, roll) {
 // Snow comes down off one of the trees
 export function sift(things) {
   const { x, w } = world.view,
-    all = things.filter(t => t.bend && t.z < 0),
+    all = things.filter(t => t.bend && !t.solid && t.z < 0), // a mailbox bends too, but it is solid
     seen = all.filter(t => t.x > x && t.x < x + w),
     trees = seen.length ? seen : all,
     t = trees[(Math.random() * trees.length) | 0];

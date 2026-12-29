@@ -10,7 +10,6 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **A donkey with firewood: old, and not at night.** Donkeys still carried crops here in the late 1990s. We found no dated sign of a working donkey since, and no source for one with firewood after dark.
 - **Best spot:** a lane in the **old quarter on the slope above the town center.** Pale stone houses with flat roofs, at least five doors, and fairy chimneys standing right behind them.
 - **Snow is thin.** On December 26 the nearest station reported snow on the ground in 6 of 12 years. In 5 of them it was 1 to 3 cm. The most was 12 cm, in 2018.
-- **A gift:** the Turkish mailbox is yellow, eight-sided and has a pointed roof. It looks like a small fairy chimney.
 
 ## Which spot
 
@@ -51,7 +50,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **By eye, in the valleys:** a cone keeps almost none. It gets a thin dusting on ledges and on the shaded side, and a deep bank at its foot ([February 2008](https://commons.wikimedia.org/wiki/File:50180_G%C3%B6reme-Nev%C5%9Fehir_Merkez-Nev%C5%9Fehir,_Turkey_-_panoramio_-_Robert_Helvie_(6).jpg)). In light snow, only the gentler ridges turn white ([2000](https://commons.wikimedia.org/wiki/File:Cappadocia_034_n.jpg)).
 - So a chimney must **not** wear a thick white hat. That will be the most tempting mistake.
 - **Flat roofs** hold an even layer to the edge, with a small lip over the wall (worked out). We found no photo of the town's roofs under snow. **Unconfirmed.**
-- **Snow to scoop:** the lane, the bank, flat roofs, the stone wall, the woodpile, door steps, the mailbox and the foot of a chimney.
+- **Snow to scoop:** the lane, the bank, flat roofs, the stone wall, the woodpile, door steps and the foot of a chimney.
 
 ## Lamps and light
 
@@ -113,7 +112,7 @@ A dash means that no snow was reported. That is not proof of bare ground.
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** By eye, bright yellow metal, eight-sided, with a pointed roof of overlapping scales, a slot marked MEKTUP ("letter") and a pointed arch pressed into each panel. It stands on the ground ([2015](https://commons.wikimedia.org/wiki/File:PttPostBox.jpg)) or on a post ([2014](https://commons.wikimedia.org/wiki/File:PTT1.JPG)). Nothing shows that these are from Göreme, and we found none there. Leave off the post's badge. The town has a post office (Tucker, page 21).
+- **Mailbox (taken out on December 29, 2026).** By eye, bright yellow metal, eight-sided, with a pointed roof of overlapping scales, a slot marked MEKTUP ("letter") and a pointed arch pressed into each panel. It stands on the ground ([2015](https://commons.wikimedia.org/wiki/File:PttPostBox.jpg)) or on a post ([2014](https://commons.wikimedia.org/wiki/File:PTT1.JPG)). Nothing shows that these are from Göreme, and we found none there. Leave off the post's badge. The town has a post office (Tucker, page 21).
 - **Map.** A board of its own on two posts, ours.
 - **Notice board.** A plain board on two posts, ours. No photo found.
 - **The fountain** could come from the square next door: a white stone slab with a pointed top, one brass tap and a trough. It carries writing we could not read. We left it out.
@@ -174,9 +173,9 @@ Slip 4 is one person's memory, so keep it nameless. Slip 5 speaks of the region,
 - **Light.** An oil lamp on the shelf of every lit opening in the rock, lanterns by two doors, the windows, the lamp on the map board, and an oil lamp in a niche of a stone pillar near us. A tap puts out any of them.
 - **The chimneys** keep only a dusting on their ledges, and a bank at the foot. The near one is a home with a turquoise door. The far one has a dovecote with white painted around its holes, and a knock on it makes a pigeon look out.
 - **The stone houses** have flat roofs with an even layer of snow. A tap brings it down over the front, and leaves bare earth. On an upper floor it only shakes. Brushwood lies on one roof, and roof rollers on two. A tap on a stone roller sends it along the roof and back, and it leaves a pressed track in the snow. A tap on the split logs feeds the fire in the small house farther back.
-- **Things in the lane.** A low wall of rough stones, the yellow mailbox, a stack of split logs, two clay jars, an old vine on the front of a house.
+- **Things in the lane.** A low wall of rough stones, a stack of split logs, two clay jars, an old vine on the front of a house.
 - **Who passes.** A neighbor who leads a donkey loaded with firewood. A tap, and the donkey stops with its ears back until it is ready. Neighbors who carry an armful of firewood from door to door. Their plain wool, shawls and hats are our choice. A cat, a red fox, and a little owl that lands on the pillar.
-- **Made up.** The pillar with its niche outdoors, since the shelves we know of are inside the houses. The notice board, the map board, and how the houses stand to each other. The mailbox is real, but we do not know that one stood here, or in those years.
+- **Made up.** The pillar with its niche outdoors, since the shelves we know of are inside the houses. The notice board, the map board, and how the houses stand to each other.
 - **More snow than in most years.** Ankle deep has happened here, and shin deep would be rare.
 - **Not shown.** Churches and frescoes, the mosque, balloons, hotels, costume, blue eye beads, and anything that falls from the rock.
 

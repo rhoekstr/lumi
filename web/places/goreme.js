@@ -4,7 +4,6 @@ import { SNOW, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { puff } from '../engine/snowfield.js';
 import { draw } from '../engine/draw.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { cat } from '../kit/cat.js';
 import { donkey } from '../kit/donkey.js';
@@ -25,7 +24,7 @@ import { block, cap } from '../kit/solid.js';
 import { birch, sift } from '../kit/trees.js';
 import notices from './goreme-notices.js';
 
-let far, feet, home, cote, wall, mail, board, pile, jars, pillar, sign, signLamp, old;
+let far, feet, home, cote, wall, board, pile, jars, pillar, sign, signLamp, old;
 let houses = [], // all with a door
   things = [],
   lamps = [],
@@ -408,35 +407,6 @@ function buildParts() {
     cap(s, 8, 34, 280, 26, 15, 2, R);
   }
   {
-    // a yellow mailbox with eight sides and a pointed roof. No mark on it and no words
-    const s = (parts.mail = new Sheet(92, 176, { ss: 2.4, snow: 1 })),
-      X = [14, 32, 60, 78],
-      face = [
-        [-0.75, '#e0991a'],
-        [0, '#ffc02a'],
-        [0.75, '#d68f18']
-      ];
-    face.forEach(([nx, color], i) => {
-      const [a, b] = [X[i], X[i + 1]],
-        low = i === 1 ? 170 : 166,
-        [p, q] = [i === 0 ? 162 : 170, i === 2 ? 162 : 170];
-      s.fill(poly([a, 58], [b, 58], [b, q], [a, p]), color, i === 1 ? 4 : 0, nx, 0.05);
-      const m = (a + b) / 2,
-        d = (b - a) * 0.3;
-      s.ink(path(`M${m - d} ${low - 14}V92Q${m - d} 80 ${m} 73Q${m + d} 80 ${m + d} 92V${low - 14}Z`), 1.8, 'rgba(110,70,10,.6)'); // prettier-ignore
-      // the roof, in rows of scales
-      s.fill(poly([a - (i === 0 ? 5 : 0), 58], [b + (i === 2 ? 5 : 0), 58], [46, 12]), color, i === 1 ? 5 : 1, nx * 0.7, 0.5); // prettier-ignore
-    });
-    for (let y = 26, n = 2; y < 58; y += 8, n++) {
-      const w = ((y - 12) / 46) * 36;
-      for (let i = 0; i < n; i++) s.ink(path(`M${46 - w + (i * 2 * w) / n} ${y - 3}q${w / n} 9 ${(2 * w) / n} 0`), 1.4, 'rgba(110,70,10,.55)'); // prettier-ignore
-    }
-    s.line(path('M8 58H84'), 5, '#d9a422', 7, 0, 0.3);
-    s.fill(box(35, 98, 22, 5, 2), '#2a1a0c', 6, 0, 0.1);
-    s.fill(box(33, 95, 26, 3, 1), '#f3c84a', 7, 0, 0.5);
-    s.fill(path('M46 4Q56 18 66 34Q74 46 86 56Q74 61 64 54Q52 62 42 54Q30 62 22 55Q12 60 6 56Q22 44 28 32Q38 14 46 4Z'), SNOW, 9, 0, 0.7); // prettier-ignore
-  }
-  {
     // the stone for the roof, with its bow of wood
     const s = (parts.stone = new Sheet(76, 52, { ss: 2.2 })),
       [x, y] = [10, 46];
@@ -532,7 +502,6 @@ function build() {
   O(parts.vine, left.wx(66), left.z + 9, { k: left.k, solid: 1, fog: 0, sink: 4 });
   wall = O(parts.wall, 0, -40, { sink: 14, solid: 1, fog: 0 });
   pillar = O(parts.pillar, 0, -30, { sink: 12, solid: 1, fog: 0 });
-  mail = O(parts.mail, 0, -39, { tone: 1.2, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   pile = O(parts.pile, 0, 100, { sink: 16, solid: 1 });
   feeds(pile, houses[3]); // its chimney shows at every size
@@ -550,7 +519,6 @@ function build() {
   things.push(...flames, cote, ...houses);
   feet = [
     [pillar, 0],
-    [mail, 0],
     ...mapFeet(sign),
     ...[-120, -40, 40, 110].map(d => [wall, d]),
     ...[-67, 67].map(d => [board.legs, d]),
@@ -675,7 +643,6 @@ export default {
     at(pillar, n ? 0.36 : 0.315, n ? 24 : -14, n ? 0.88 : 1);
     Object.assign(flames[0], { x: pillar.x - 14 * pillar.k, z: pillar.z + 1, k: pillar.k, up: 62 * pillar.k });
     Object.assign(perch, [pillar.x, 163 * pillar.k]);
-    at(mail, n ? 0.15 : 0.4, n ? 110 : 10, n ? 0.8 : 0.92);
     at(board.legs, n ? 0.6 : 0.655, n ? 90 : 0, n ? 0.84 : 0.95);
     board.hang();
     at(pile, n ? 0.24 : 0.13, n ? 330 : 190, n ? 0.8 : 0.95);

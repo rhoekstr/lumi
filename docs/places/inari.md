@@ -89,7 +89,7 @@ These are shops, not institutions, so treat this as good but not strong evidence
 
 ## Mailbox
 
-**The scene shows** a tall, narrow orange box with square corners and a metal flap, on a wooden post. It has an envelope drawn on the front and a travel sticker waiting in the slot.
+**Taken out on December 29, 2026,** when the sticker moved to the notice board. The scene showed a tall, narrow orange box with square corners and a metal flap, on a wooden post. It had an envelope drawn on the front and a travel sticker waiting in the slot.
 
 **What is true**
 - Posti calls its own box the orange mailbox ([Posti](https://www.posti.fi/en/receiving/mail-delivery/mail-is-also-delivered-by-companies-other-than-posti)).
@@ -222,7 +222,7 @@ The Sámi Parliament's [tourism principles](https://samediggi.fi/wp-content/uplo
 The Sámi Duodji association says it is hard to set one rule for outsiders who are inspired by Sámi work. It points to a view that commercial use needs permission, and suggests working with Sámi makers ([Sámi Duodji FAQ](https://asiakas.kotisivukone.com/files/samiduodji.palvelee.fi/Luova_ala/Usein_kysyttya_-_ENGLISH.pdf)).
 
 **Do**
-- Show an ordinary village today: parkas, knit caps, electric candle arches, a Posti-orange box.
+- Show an ordinary village today: parkas, knit caps and electric candle arches.
 - Draw the reindeer, sled and harness as working gear, correctly.
 - Say in the About panel that Inari is a center of Sámi culture, and link to Siida and the Sámi Parliament.
 - Use the Sámi names as place names, spelled correctly and checked.

@@ -4,7 +4,6 @@ import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, clamp, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { api } from '../engine/engine.js';
 import { world } from '../engine/world.js';
 import { acts } from '../engine/surprises.js';
 import { cat } from '../kit/cat.js';
@@ -24,7 +23,7 @@ import { TileHouse, tileRoof } from '../kit/tiled.js';
 import { birch, pine, sift } from '../kit/trees.js';
 import notices from './bukchon-notices.js';
 
-let far, feet, mail, board, jars, coal, stove, pole, sign, signLamp, old;
+let far, feet, board, jars, coal, stove, pole, sign, signLamp, old;
 let houses = [],
   things = [],
   lamps = [],
@@ -178,19 +177,6 @@ function buildParts() {
     for (const [x, y, a] of [[52, 68, 0.3], [70, 72, -0.2], [62, 62, 0.1]]) s.fill(oval(x, y, 13, 6, a), '#8a3f4c', 6, 0, 0.4); // prettier-ignore
     for (const x of [40, 72, 104]) s.fill(box(x, 158, 12, 12), '#8a8088', 6, 0, 0.1); // it stands on bricks
   }
-  {
-    // a mailbox with a rounded top, red and blue, as from 1967. Which part was which is our guess. No mark on it and no words
-    const s = (parts.mail = new Sheet(80, 150, { ss: 2.4, snow: 1 }));
-    s.fill(box(30, 98, 18, 48), '#27406e', -1, 0, 0.1);
-    block(s, 14, 32, 48, 72, 14, '#3f6bb0', 0);
-    s.fill(box(14, 32, 48, 34), '#d8382e', 1, 0, 0.05);
-    s.wash(poly([62, 32], [72.5, 30], [72.5, 64], [62, 66]), 'rgba(190,40,36,.8)');
-    s.fill(path('M14 34Q14 12 38 12T62 34Z'), '#d8382e', 1, 0, 0.3);
-    s.fill(box(22, 46, 32, 5, 2), '#2a0e0c', 3, 0, 0);
-    s.fill(path('M19 45Q38 36 57 45V42Q38 32 19 42Z'), '#dd5a4c', 4, 0, 0.5);
-    s.ink(box(22, 70, 32, 28, 3), 1.6, 'rgba(10,20,60,.6)');
-    s.fill(path('M10 26Q12 6 38 5Q64 6 73 22Q62 18 54 22Q42 17 32 22Q20 19 10 26Z'), SNOW, 6, 0, 0.75);
-  }
   parts.board = noticeBoard({ wood: WOOD, back: '#a58a66', snow: 9 });
   {
     // its legs, and the small tiled roof over it
@@ -254,7 +240,6 @@ function build() {
   old = tree(persimmons(), 60, -180, 1);
   const trees = [old, tree(pine(270, 470, 8), 610, -690, 1), tree(pine(230, 380, 19), 1450, -640, 1.1, { flip: 1 }), tree(pine(260, 430, 27), 1850, -520, 1)], // prettier-ignore
     [left, , right, gate] = houses;
-  mail = O(parts.mail, 0, -39, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts, 74, -5);
   jars = O(parts.jars, 0, 60, { sink: 12, solid: 1 });
   coal = O(parts.coal, 0, 60, { sink: 6, solid: 1 });
@@ -270,7 +255,6 @@ function build() {
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.2, 0.72, 0.32] }))];
   things.push(...flames, ...houses);
   feet = [
-    [mail, 0],
     [pole, 0],
     [stove, 0],
     [coal, 0],
@@ -481,7 +465,6 @@ export default {
     at(jars, n ? 0.2 : 0.17, n ? 330 : 90, n ? 0.72 : 0.95);
     at(stove, n ? 0.36 : 0.345, n ? 60 : 0, n ? 0.84 : 0.92);
     at(coal, n ? 0.47 : 0.28, n ? 210 : 80, n ? 0.72 : 0.8);
-    at(mail, n ? 0.075 : 0.455, n ? 90 : 10, n ? 0.8 : 0.9);
     at(board.legs, n ? 0.61 : 0.66, n ? 90 : 0, n ? 0.84 : 0.95);
     board.hang();
     at(sign, n ? 0.86 : 0.89, n ? 60 : 90, n ? 0.86 : 1);

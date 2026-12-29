@@ -30,7 +30,7 @@ The rest of this page is the research. Where it differs from this section, this 
 - **"Still full of the things people left in it"** in the About text comes from the Trust's [project page](https://nzaht.org/conserve/ross-sea-heritage-restoration-project/), which counts 20,000 objects in its huts, and from [Wikipedia](https://en.wikipedia.org/wiki/Scott%27s_Hut), which says this one is largely as it was in 1917.
 - **People stop and look up** at the southern lights, as they did that night. The pony's walk by lantern is ours: they went out in the afternoon.
 - **Clothing colors are our guess,** except the green hat.
-- **The lantern on a case, the mailbox, the notice board and the map** are ours.
+- **The lantern on a case, the notice board and the map** are ours.
 - **The notice board has twelve slips:** nine true and three made up.
 
 ## Which spot
@@ -185,7 +185,7 @@ The rest of this page is the research. Where it differs from this section, this 
 
 ## Everyday objects
 
-- **Mailbox.** The real one was the box for unsigned pieces for the *South Polar Times* (Ponting's "Editor's Box"). Ours is a wooden case on a post by the porch.
+- **Mailbox (taken out on December 29, 2026).** The real one was the box for unsigned pieces for the *South Polar Times* (Ponting's "Editor's Box"). Ours is a wooden case on a post by the porch.
 - **Notice board.** Ours: the boards beside the door.
 - **Map.** Ours: a chart inside the lid of a packing case.
 
@@ -209,7 +209,7 @@ The rest of this page is the research. Where it differs from this section, this 
 
 **Wide.** Left, the frozen bay, a dark ice cliff and the brightest Milky Way. Middle, the hut: porch, door, lit window, stovepipe with smoke, the stable running off to the left under a thick drift. Erebus behind it, black against the green. Right, Bowers's storeroom, stacked cases, a sledge, and Wind Vane Hill with its spinning cups. Over half the picture is sky.
 
-**Phone.** Porch, door and window in the middle, Erebus right above, aurora filling the top. One dog and the mailbox low in front. The bay's far lantern should sit just inside the left edge.
+**Phone.** Porch, door and window in the middle, Erebus right above, aurora filling the top. One dog low in front. The bay's far lantern should sit just inside the left edge.
 
 **Snow lies on:** hut roof, stable roof, porch, storeroom, cases, sledge, thermometer box, dogs' hollows, hill and ground.
 

@@ -133,14 +133,14 @@ The figures are worked out from the [Woodstock weather station's daily records](
 
 ## Mailbox
 
+**Taken out on December 29, 2026,** when the sticker moved to the notice board. The scene showed the household kind, on a post, with its little door down and its red flag up. It had no words.
+
 - The nearest one found is a blue collection box outside the brick post office on Central Street ([photo, January 2024](https://commons.wikimedia.org/wiki/File:Post_Office_in_Woodstock,_Vermont.png)). It is not in this view.
 - **Do not draw it.** The Postal Service claims the look of its round-top collection box as its own, along with the eagle logo ([USPS annual report, 2016](https://about.usps.com/what/financials/annual-reports/fy2016/annual_report2016_tech_056.htm)). Here the shape itself is the problem, not only the badge.
 - **Use a household mailbox instead:** the tunnel-shaped metal box on a post with a small red flag. A Post Office engineer, Roy Joroleman, designed it in 1915, and it was never patented ([99% Invisible](https://99percentinvisible.org/article/open-source-icon-rural-americas-classic-metal-mailbox-with-flag-design/)). The raised flag means there is mail to collect, which suits the sticker.
 - Leave off the eagle, "U.S. Mail", "USPS", any approval stamp, and any house number or family name. This is caution, not legal advice.
 
 **Unconfirmed:** whether any house by the bridge has one.
-
-**The scene shows** the household kind, on a post, with its little door down and its red flag up. It has no words.
 
 ## Notice board and map
 

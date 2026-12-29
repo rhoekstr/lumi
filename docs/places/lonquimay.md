@@ -26,7 +26,7 @@ The rest of this page is the research. Where it differs from this section, this 
 - **The orange house** has one floor and a plain gable, not two floors with cut corners. The poplars that grow beside the real one stand farther off.
 - **The sky** looks south-southwest, with the two Magellanic Clouds, Canopus, and the Milky Way on the right. The Southern Cross is only on tall screens, and on wide ones the two clouds are high up, among the buttons. The hills are not a real outline, and the volcano is left out.
 - **Snow slides off the roofs** only when you ask or now and then. The snow here is wet and heavy.
-- **The mailbox, the notice board and the map** are ours. The bench of bent branches is from the photo of the 1930s.
+- **The notice board and the map** are ours. The bench of bent branches is from the photo of the 1930s.
 - **The colors** are from photos of today.
 - **The notice board has thirteen slips:** ten true and three made up.
 
@@ -220,7 +220,7 @@ The third comes close to a joke about being buried in snow. Drop it if in doubt,
 
 ## Everyday objects
 
-- **Mailbox.** Not found. A plain wooden box on a fence post is ours.
+- **Mailbox (taken out on December 29, 2026).** Not found. A plain wooden box on a fence post is ours.
 - **Notice board.** The barn door, with slips pinned to the planks. Ours.
 - **Map.** Ideas, all ours: painted on the inside of an open shutter of the orange house (Serra confirms the shutters), or on a flour sack hung on the fence.
 - **Bench.** The bent-branch garden bench from the 1930s photo. Real, local, and good for holding snow.
@@ -276,7 +276,7 @@ The third comes close to a joke about being buried in snow. Drop it if in doubt,
 - **Old photos of the town.** One family portrait from the 1930s is all I found. Commons searches came back empty or were refused, so Commons was not properly searched. Memoria Chilena showed nothing useful for the town.
 - **How strings of piñones look when they hang.** Read, never seen.
 - **Snowshoes on the Chilean side.** One newspaper line, which I could not open.
-- **Winter clothing before 1990,** firewood by ox cart, and the mailbox.
+- **Winter clothing before 1990,** and firewood by ox cart.
 - **Whether the volcano shows from the town.**
 - **The spelling of *ngülliu*,** and what the language is called locally.
 - **The book *Ngülliwbe pewen ñi puñeñ*** (Unidad Cultura Lonquimay, 2021). If anyone finds a copy, read it before anything else.

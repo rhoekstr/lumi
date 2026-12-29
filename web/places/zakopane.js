@@ -17,7 +17,6 @@ import { drawStar, shootingStar } from '../kit/sky.js';
 import { byHeadTorch, sledge } from '../kit/sledge.js';
 import { dice, lip, ragged } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
-import { block, cap } from '../kit/solid.js';
 import { torch } from '../kit/torch.js';
 import { sift, spruce } from '../kit/trees.js';
 import notices from './zakopane-notices.js';
@@ -249,17 +248,6 @@ function buildParts() {
     s.fill(path(d + 'V96Z'), SNOW, 6, 0, 0.8);
     ragged(s, 90, R);
   }
-  {
-    // the mailbox: red, wider than tall, under a lid, on two posts by the fence
-    const s = (parts.post = new Sheet(110, 170, { ss: 2, snow: 1 }));
-    for (const x of [26, 76]) s.fill(box(x, 70, 9, 100, 1), '#76583e', -4, 0, 0.1);
-    block(s, 14, 60, 78, 56, 20, '#c32a22', 0);
-    s.fill(box(24, 72, 58, 6, 2), '#4a0f0c', 3);
-    s.fill(box(22, 66, 62, 6, 2), '#dc4a3c', 6, 0, 0.7);
-    s.fill(box(34, 88, 38, 20, 2), '#e9e2d2', 4, 0, 0.1);
-    for (const y of [94, 100]) s.ink(path(`M39 ${y}h28`), 1.4, '#7a7468');
-    cap(s, 10, 60, 88, 20, 14, 8, R);
-  }
   parts.board = noticeBoard({ wood: '#8a6440', back: '#57402c', snow: 9 }, [
     [28, 38, 20, 28, 0.04, '#e9e2cf', 3], [54, 38, 27, 20, -0.04, '#e6d9a8', 2], [87, 38, 22, 28, -0.03, '#eae6da', 3], [115, 39, 20, 24, 0.05, '#d9e2ea', 2],
     [28, 72, 24, 25, -0.03, '#eae6da', 3], [58, 68, 21, 30, 0.03, '#e9e2cf', 4], [84, 74, 28, 21, -0.05, '#e6d9a8', 2], [117, 70, 19, 28, -0.02, '#e9e2cf', 3]
@@ -350,8 +338,7 @@ function build() {
       [parts.tree2, 1730, -500, 0.95],
       [parts.tree, 1830, -330, 1.06, 1]
     ].map(([sheet, x, z, k, flip = 0]) => O(sheet, x, z, { k: k * scaleAt(z), flip, bend: 0.03, sink: 12 })), // prettier-ignore
-    rails = O(parts.rails, 862, -300, { k: 0.86, sink: 12, solid: 1 }),
-    post = O(parts.post, 846, -236, { k: 0.8, sink: 10, solid: 1, touch: () => api.onmail && api.onmail() });
+    rails = O(parts.rails, 862, -300, { k: 0.86, sink: 12, solid: 1 });
   O(parts.board, hut.wx(126), hut.z + 6, { k: 0.72 * hut.k, up: 20 * hut.k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);
   lamps = [
@@ -360,7 +347,7 @@ function build() {
     (signLamp = mapLamp(sign, { sheet: parts.shade, k: 0.8, py: 0, len: 44, color: [1.5, 0.92, 0.42] }))
   ];
   things.push(...houses);
-  feet = [...mapFeet(sign), [post, 0], ...[-140, -50, 40, 130].map(d => [rails, d]), ...trees.map(t => [t, 0])];
+  feet = [...mapFeet(sign), ...[-140, -50, 40, 130].map(d => [rails, d]), ...trees.map(t => [t, 0])];
 }
 
 /* ---------- Who comes by ---------- */

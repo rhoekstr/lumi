@@ -13,7 +13,6 @@ import { candleBox, mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '..
 import { drawStar, northernLights, shootingStar } from '../kit/sky.js';
 import { dice, gable, heap, lip } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
-import { block, cap } from '../kit/solid.js';
 import { birch, boughs, farPine, pine, sift, spruce } from '../kit/trees.js';
 import { api } from '../engine/engine.js';
 import notices from './inari-notices.js';
@@ -31,7 +30,6 @@ let R,
   board,
   sign,
   crate,
-  mail,
   bigL,
   bigR,
   bouL,
@@ -294,14 +292,6 @@ function build() {
   });
   sign = standMap(O, parts.sign, 1660, { k: 1.08 });
   crate = O(parts.crate, 350, 170, { k: 1.1, sink: 12, solid: 1, fog: 0, tray: 1 });
-  mail = O(parts.mail, 1380, 170, {
-    k: 1.15,
-    sink: 16,
-    solid: 1,
-    fog: 0,
-    flip: 1,
-    touch: () => api.onmail && api.onmail()
-  });
   bouL = O(parts.bough, 0, 420, {
     k: 1,
     px: 0,
@@ -327,7 +317,7 @@ function build() {
   });
   things.push(...cabins);
   // the two big pines stand in a thin drift
-  feet = [[post, -19], ...mapFeet(sign), [mail, 8], ...trees.map(t => [t, 0, t.z > 0 ? 0.4 : 1])];
+  feet = [[post, -19], ...mapFeet(sign), ...trees.map(t => [t, 0, t.z > 0 ? 0.4 : 1])];
   lamps = [
     new Lamp({
       sheet: parts.lamp,
@@ -374,26 +364,6 @@ function buildParts() {
     [95, 64, 20, 41, 0.04, '#ecd9a6', 4], [120, 77, 19, 25, -0.08, '#e9d08a', 2]
   ]);
   parts.crate = candleBox();
-  {
-    // The village mailbox, with the sticker waiting in the slot. Flipped, like the board.
-    const s = (parts.mail = new Sheet(150, 226, { ss: 2.2, snow: 1 }));
-    block(s, 54, 100, 17, 122, 17, '#6a4c36');
-    for (let i = 0; i < 9; i++) {
-      const y = R(124, 210);
-      s.ink(path(`M${R(57, 68)} ${y}q2 8 0 ${R(8, 22)}`), 1, 'rgba(20,10,5,.4)');
-    }
-    block(s, 32, 26, 62, 90, 42, '#d9741c');
-    s.ink(box(38, 58, 50, 52, 3), 1.4, 'rgba(70,24,4,.55)'); // the door the postman opens
-    s.ink(path('M39.5 109V59.5H87'), 1, 'rgba(255,214,150,.4)');
-    s.fill(box(39, 47, 48, 7, 1), '#2a1b12', 0);
-    s.fill(path('M50 48L52 73L77 71L75 48Z'), '#f1e6cb', 5, 0, 0.1);
-    s.wash(oval(64, 61, 8), '#b5382a');
-    s.wash(oval(64, 61, 5.2), '#1f4a63');
-    s.fill(poly([38, 38], [88, 38], [90, 49], [36, 49]), '#8e9499', 6, 0, 0.45); // the metal flap over the slot, tilted out
-    s.ink(path('M36 50.5H90'), 2, 'rgba(20,8,4,.6)');
-    s.ink(path('M48 82h30v20h-30zM48 82l15 11l15 -11'), 2.4, '#4a2a12');
-    cap(s, 32, 26, 62, 42, 14, 6, dice(53));
-  }
   parts.lamp = new Sheet(64, 104, { ss: 2.4 });
   lantern(parts.lamp, 32, 66, 1, 0);
   Object.assign(parts, snowman());
@@ -623,9 +593,6 @@ export default {
     board.shadow = !n; // with the lights far behind it, a hard slab on the snow
     crate.x = post.x + (n ? 118 : 128);
     sign.x = v.x + v.w * (n ? 0.82 : 0.85);
-    mail.x = v.x + v.w * (n ? 0.53 : 0.71);
-    mail.z = n ? 30 : 46;
-    mail.k = 0.98 * scaleAt(mail.z);
     bigL.x = v.x + (n ? 14 : 6);
     bigR.x = v.x + v.w - (n ? 10 : 2);
     // No overhead boughs where they would hang apart from their tree: above its top in a tall view,

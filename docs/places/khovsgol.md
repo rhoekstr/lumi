@@ -138,7 +138,7 @@ Apart from the interview, these come from travel guides. They agree on what to d
 - Khatgal has a post office ([Wikipedia](https://en.wikipedia.org/wiki/Khatgal)). Mongol Post has over 389 post offices and rents PO boxes ([Wikipedia](https://en.wikipedia.org/wiki/Mongol_Post)).
 - A country address gives the person, the *bagh* and *sum*, then the province and postcode. Mail can also wait at a post office to be collected ([Universal Postal Union](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mngEn.pdf)).
 - **No street post box in Khatgal was found.** That does not prove there is none. Do not invent one with a color and a badge.
-- **In the scene** the mailbox is a parcel tied with string on the shop bench, waiting to be picked up, with the sticker tucked under the string. A bus from Ulaanbaatar was due to run on Fridays and Sundays from December 12, 2025 ([ikon.mn](https://ikon.mn/n/3jv5)). **Unconfirmed:** that it carries parcels.
+- **In the scene** there is a parcel tied with string on the shop bench, waiting to be picked up. A tap shakes it and brings its slip to the top of the notice board. A bus from Ulaanbaatar was due to run on Fridays and Sundays from December 12, 2025 ([ikon.mn](https://ikon.mn/n/3jv5)). **Unconfirmed:** that it carries parcels.
 
 ## Something to hold the map, and a notice board
 

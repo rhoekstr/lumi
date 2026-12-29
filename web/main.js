@@ -1,5 +1,5 @@
 // The page around the scene: buttons, panels and hints.
-//   ?place=inari  opens one place, and Copy link in the mailbox gives you such a link. Without it, somewhere other than
+//   ?place=inari  opens one place, and Copy link on the notice board gives you such a link. Without it, somewhere other than
 //                 last time
 //   &still        holds the clock and the dice, so every picture comes out the same. Nothing is loaded or saved
 //   &speed        shows how fast it runs
@@ -119,13 +119,17 @@ $('go').onclick = () => {
   location.assign(addressOf(chosen));
 };
 
-/* ---------- The mailbox ---------- */
-api.onmail = $('mailb').onclick = () => {
-  $('pic').innerHTML = place.sticker();
-  $('pic').firstElementChild.setAttribute('aria-hidden', 'true'); // the words below speak for it
-  $('pic').setAttribute('aria-label', place.stickerSays);
-  $('sm').textContent = 'A sticker for your suitcase.';
-  $('s').showModal();
+/* ---------- The notice board, with the travel sticker ---------- */
+api.onslip = () => say('There is a slip about that on the notice board', 6000);
+api.onnotices = $('noticeb').onclick = () => {
+  // Again each time, as you may have done something new
+  $('slips').innerHTML =
+    `<div id="pic" role="img" aria-label="${place.stickerSays}"><div aria-hidden="true">${place.sticker()}</div></div>` +
+    board(byWhatYouDid(place.notices));
+  $('sm').textContent = '';
+  for (const [part, color] of Object.entries(place.board || {})) $('board').style.setProperty('--' + part, color);
+  $('board').showModal();
+  $('slips').scrollTop = 0;
 };
 $('keep').onclick = async () => {
   try {
@@ -135,7 +139,7 @@ $('keep').onclick = async () => {
     $('sm').textContent = 'The sticker wasn’t saved. Press Save sticker to try again.';
   }
 };
-// The button is not there on a page from before it was added, which a browser may still hold
+// A page from before this button, which a browser may still hold, does not have it
 $('link')?.addEventListener('click', async () => {
   const here = new URL(`?place=${id}`, location).href;
   try {
@@ -146,23 +150,14 @@ $('link')?.addEventListener('click', async () => {
   }
 });
 
-/* ---------- The notice board ---------- */
-api.onslip = () => say('There is a slip about that on the notice board', 6000);
-api.onnotices = $('noticeb').onclick = () => {
-  $('slips').innerHTML = board(byWhatYouDid(place.notices)); // again each time, as you may have done something new
-  for (const [part, color] of Object.entries(place.board || {})) $('board').style.setProperty('--' + part, color);
-  $('board').showModal();
-  $('slips').scrollTop = 0;
-};
-
 /* ---------- Everything else ---------- */
+$('mailb')?.remove(); // a page from before the sticker moved to the board, which a browser may still hold, has a button for it
 $('clear').onclick = () => {
   api.fresh();
   say('A clean blanket of snow', 2600);
 };
 $('logo').onclick = () => $('about').showModal();
 for (const [button, panel] of [
-  ['sx', 's'],
   ['nx', 'board'],
   ['ax', 'about']
 ])
@@ -183,7 +178,7 @@ function fail(e, why) {
 // not at all in a browser that does not say whether this is the second time
 async function startAfresh() {
   if ((performance.getEntriesByType('navigation')[0]?.type ?? 'reload') === 'reload') return;
-  const files = performance.getEntriesByType('resource').filter(f => f.name.endsWith('.js'));
+  const files = performance.getEntriesByType('resource').filter(f => /\.js(\?|$)/.test(f.name));
   try {
     await Promise.all(files.map(f => fetch(f.name, { cache: 'reload' })));
   } catch {
@@ -194,13 +189,13 @@ async function startAfresh() {
   await new Promise(() => {}); // nothing more to do on this page
 }
 let place;
-const needPlace = [$('mailb'), $('noticeb'), $('clear')];
+const needPlace = [$('noticeb'), $('clear')];
 for (const button of needPlace) button.disabled = true; // until it is there
 try {
   place = (await import(`./places/${id}.js`)).default;
 } catch (e) {
   if (e instanceof SyntaxError) await startAfresh(); // a name that one file wants is not in the other
-  $('mailb').hidden = $('noticeb').hidden = true; // both belong to the place. The map still leads elsewhere
+  $('noticeb').hidden = true; // the board belongs to the place. The map still leads elsewhere
   fail(e, 'This place didn’t load. Check your connection, then reload the page.');
 }
 if (place) {

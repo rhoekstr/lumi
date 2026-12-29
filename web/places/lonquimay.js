@@ -4,7 +4,6 @@ import { Sheet, box, oval, path, poly } from '../engine/sheet.js';
 import { SNOW, calm, clamp, ease, groundY, mix, scaleAt } from '../engine/stage.js';
 import { standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
 import { fire } from '../engine/surprises.js';
 import { world } from '../engine/world.js';
@@ -23,13 +22,12 @@ import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.j
 import { boardLegs, mapBoard, mapFeet, mapLamp, noticeBoard, standBoard, standMap, woodpile } from '../kit/props.js';
 import { brow, standBrow } from '../kit/shore.js';
 import { brightStars, drawStar, milkyWay, shootingStar } from '../kit/sky.js';
-import { block, cap } from '../kit/solid.js';
 import { dice } from '../kit/snow.js';
 import { snowman } from '../kit/snowman.js';
 import { poplars } from '../kit/trees.js';
 import notices from './lonquimay-notices.js';
 
-let far, sky, cross, feet, paths, blue, barn, orange, wing, pewen, young, light, bench, wood, mail, board, sign, signLamp, fences, row;
+let far, sky, cross, feet, paths, blue, barn, orange, wing, pewen, young, light, bench, wood, board, sign, signLamp, fences, row;
 let things = [],
   lamps = [],
   houses = [];
@@ -362,15 +360,6 @@ function buildParts() {
     s.line(path('M36 24Q60 6 94 7Q130 6 154 24'), 7, SNOW, 6, 0, 0.8);
   }
   parts.wood = woodpile(9, 4, R);
-  {
-    // a plain wooden box for letters, on a fence post
-    const s = (parts.mail = new Sheet(84, 160, { ss: 2.4, snow: 1 }));
-    block(s, 34, 60, 13, 98, 9, '#7a6a5c');
-    block(s, 14, 34, 48, 42, 16, '#94785a', 3);
-    for (const y of [46, 60]) s.ink(path(`M14 ${y}H62`), 1.2, 'rgba(50,30,20,.5)');
-    s.fill(box(24, 48, 28, 5, 1), '#1d1214', 9);
-    cap(s, 14, 34, 48, 16, 12, 12, R);
-  }
   // pickets cut to points like spearheads, with the red paint nearly gone
   parts.fence = [210, 190].map((wide, n) => {
     const s = new Sheet(wide, 100, { ss: 2, snow: 1 }),
@@ -432,7 +421,6 @@ function build() {
   wing = O(parts.wing, 0, -376, { sink: 8, solid: 1, py: 142 / 150, touch: () => (wing.calls ||= 4) });
   wing.extra = goat;
   fences = parts.fence.map(sheet => O(sheet, 0, -134, { sink: 12, solid: 1 }));
-  mail = O(parts.mail, 0, 0, { sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   sign = standMap(O, parts.sign, 1660);
   light = new Flame({ sheet: parts.light, x: 0, z: -330, k: 0.5, high: 30, range: 640, color: [1.5, 0.8, 0.3], solid: 1, sink: 6 });
@@ -441,7 +429,7 @@ function build() {
   feeds(wood, blue);
   lamps = [(signLamp = mapLamp(sign, { sheet: parts.hung, k: 0.72, py: 6 / 104, color: [1.3, 0.72, 0.28] }))];
   things.push(...houses, light, pewen, young);
-  feet = [[mail, 0], [light, 0, 0.4], [bench, -60, 0.6], [bench, 60, 0.6], [wood, -40, 0.6], [wood, 40, 0.6], [pewen, 0, 1.2], [young, 0], ...fences.flatMap(f => [-70, 0, 70].map(d => [f, d, 0.6])), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
+  feet = [[light, 0, 0.4], [bench, -60, 0.6], [bench, 60, 0.6], [wood, -40, 0.6], [wood, 40, 0.6], [pewen, 0, 1.2], [young, 0], ...fences.flatMap(f => [-70, 0, 70].map(d => [f, d, 0.6])), ...mapFeet(sign), ...[-67, 67].map(d => [board.legs, d])]; // prettier-ignore
 }
 
 /* ---------- Visitors ---------- */
@@ -584,8 +572,6 @@ export default {
     fences[1].x = gate + 128;
     light.x = barn.wx(30);
     wood.x = blue.wx(blue.w + 44);
-    at(mail, 0, -70, 0.9);
-    mail.x = gate + (n ? 44 : 46);
     at(bench, 0, n ? 60 : 40, 0.85);
     bench.x = n ? 1400 : 1300;
     at(board.legs, n ? 0.16 : 0.065, n ? 430 : 40, n ? 0.68 : 0.92); // clear of the light from the kitchen window

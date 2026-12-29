@@ -28,7 +28,7 @@ The rest of this page is the research. Where it differs from this section, this 
 - **The telegraph pole** has a weather vane that spins, and frost falls from the wire.
 - **The sky** looks south and a little west. The Southern Cross is to the right with the two Pointers beside it, and the Milky Way comes down through it. Canopus and the two Magellanic Clouds are low, near the hills.
 - **The hills** are not a real outline. The small dark trees along the top are snow gums.
-- **The mailbox** is a canvas sack on a post, and it is ours. So are the notice board and the map.
+- **The notice board and the map** are ours.
 - **Left out:** horses and cattle, which went down to the plains for winter, and anything about gold.
 - **The notice board has thirteen slips:** ten true and three made up.
 
@@ -237,7 +237,7 @@ The notes for Naseby, Semonkong and Ushuaia all leave the Southern Cross out, be
 
 ## Everyday objects
 
-- **Mailbox.** No photo found. **Our idea:** a canvas mail sack hanging on the post office verandah, like the postman's.
+- **Mailbox (taken out on December 29, 2026).** No photo found. **Our idea:** a canvas mail sack hanging on the post office verandah, like the postman's.
 - **Notice board.** The side wall of the store, already covered in boards and posters [eye]. A perfect fit.
 - **Map.** Our idea: painted on the hotel's hanging sign, under the lantern. The weather vane on the telegraph pole can point to it.
 - **For snow to sit on:** the woodpile, the rail outside the store, picket fence, roofs, chimneys, the sign, the lantern cap, the telegraph pole's arms, a toboggan.

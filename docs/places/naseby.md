@@ -25,7 +25,7 @@ The rest of this page is the research. Where it differs from this section, this 
 - **The clock** shows the time where you are, and strikes when you tap it.
 - **The hotel** has gabled roofs, where the real one has a hipped roof. It has no name.
 - **Roofs and hills** carry more snow than a usual July 5. The model is July 1908.
-- **Clothing and the color of the car are our guess.** So are the mailbox and the hurricane lantern beside the ice.
+- **Clothing and the color of the car are our guess.** So is the hurricane lantern beside the ice.
 - **Left out:** the mud-brick shop, the sheepdog and the cart.
 - **The notice board has thirteen slips:** ten true and three made up.
 
@@ -183,7 +183,7 @@ Spares: **Keep it dark.** In 2025 Naseby became the first town in New Zealand na
 
 ## Everyday objects
 
-- **Mailbox.** Not researched. Red iron is likely (general knowledge). Leave off royal letters.
+- **Mailbox (taken out on December 29, 2026).** Not researched. Red iron is likely (general knowledge). Leave off royal letters.
 - **Map.** Our idea: the slatted blind of the watchmaker's window, rolled down with the map painted on it.
 - **Notice board.** The newspaper office's big window, already papered over with sheets in 1940 [eye].
 

@@ -18,7 +18,7 @@ Run it with `npm start`, then open http://localhost:8000.
 | `engine/keys.js` | The keyboard: a hand that the arrow keys move and the space bar presses |
 | `engine/surprises.js`, `later.js`, `keep.js`, `bury.js` | Visitors, things that happen a moment from now, saving, and the snow that covers what people made |
 | `places/inari.js`, `places/xuexiang.js`, `places/york.js`, `places/woodstock.js`, `places/khovsgol.js`, `places/reine.js`, `places/wengen.js`, `places/quebec.js`, `places/zakopane.js`, `places/ilulissat.js`, `places/ushuaia.js`, `places/rothenburg.js`, `places/ginzan.js`, `places/goreme.js`, `places/bukchon.js`, `places/imlil.js`, `places/semonkong.js`, `places/namche.js`, `places/suzdal.js`, `places/srinagar.js`, `places/capeevans.js`, `places/naseby.js`, `places/lonquimay.js`, `places/kiandra.js` | Everything about one place, including its sticker. Only the place you are in is loaded |
-| `kit/` | Parts any place can use: houses and roofs from measurements, houses with flat roofs, houses with curved tiled roofs, houses with a roof on all four sides, round houses, shops with a tall flat front, a clock that shows your own time, a lane of ice with sliding stones, snow on edges and against walls, boxes with depth, trees, monkey puzzle trees, hills, people and what they pull, skis, horses in harness, torches, deer, a fox, a wallaby, an owl, a cat, a dog, a donkey, snowmen, a lantern, lights that stand still, things that float, boats, northern lights, the Milky Way, bright stars, stones along a shore, the map board and the notice board |
+| `kit/` | Parts any place can use: houses and roofs from measurements, houses with flat roofs, houses with curved tiled roofs, houses with a roof on all four sides, round houses, shops with a tall flat front, a clock that shows your own time, a lane of ice with sliding stones, snow on edges and against walls, boxes with depth, trees, monkey puzzle trees, hills, people and what they pull, skis, horses in harness, torches, deer, a fox, a wallaby, an owl, a cat, a dog, a donkey, snowmen, a lantern, lights that stand still, things that float, boats, northern lights, the Milky Way, bright stars, stones along a shore, the map board, the notice board and what a mailbox does |
 | `map/map.js` | The paper map, the 24 places and their small pictures, with Antarctica in a circle of its own |
 | `map/land.js`, `map/south.js` | Coastlines, and Antarctica from above, made by `scripts/coastline.cjs` from Natural Earth |
 | `main.js` | The page: buttons, panels and hints |
@@ -59,8 +59,8 @@ Robert's notes and the drawing faults are in the PRD. These are in the code.
 
 All of it used simulated input. `npm test` repeats part of it. The names of the tests say what.
 
-- **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the mailbox, saving the sticker in Chrome, and building a snow lantern by hand.
-- **With the keyboard:** rolling, lifting and throwing with Shift, putting a ball down with Escape, and opening the mailbox.
+- **This version:** rolling, stacking two, scooping a roof, tapping and relighting a lantern, throwing, opening the notice board, saving the sticker in Chrome, and building a snow lantern by hand.
+- **With the keyboard:** rolling, lifting and throwing with Shift, putting a ball down with Escape, and opening the notice board.
 - **The first version only,** before the snow and touch code was rewritten: stacking three.
 
 **Not tested:** Safari on a computer, Firefox, a screen reader, older phones, and long sessions. Robert has played it on his iPhone and saw no problem, but nothing was measured there.

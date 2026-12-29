@@ -101,7 +101,7 @@ Worked out from the German Weather Service's station in the town, number 4287 ([
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** The nearest is an ordinary **yellow** box at Spitalgasse 36, about 85 meters away ([OpenStreetMap](https://www.openstreetmap.org/node/295731038)). The town also has an old **blue** wall box with a curved lid and gold trim, still in use in 2017 ([photo](https://commons.wikimedia.org/wiki/File:Historic_Postbox_in_Rothenburg.jpg)). Where it hangs is unconfirmed.
+- **Mailbox (taken out on December 29, 2026).** The nearest is an ordinary **yellow** box at Spitalgasse 36, about 85 meters away ([OpenStreetMap](https://www.openstreetmap.org/node/295731038)). The town also has an old **blue** wall box with a curved lid and gold trim, still in use in 2017 ([photo](https://commons.wikimedia.org/wiki/File:Historic_Postbox_in_Rothenburg.jpg)). Where it hangs is unconfirmed.
 - Leave off the horn, the lettering and the company name. This is caution, not legal advice.
 - **Map.** A street map of the town stands about 75 meters away ([OpenStreetMap](https://www.openstreetmap.org/node/11757707655)).
 - **Notice board.** There is one about 120 meters away, checked in September 2026 ([OpenStreetMap](https://www.openstreetmap.org/node/11739418528)). None is shown on the lawn itself.
@@ -139,7 +139,7 @@ Ordinary dark winter coats in the 2010 photo. The rest is general knowledge for 
 - The Spitalhof under deep, fresh snow, from the lawn. Left to right: a big bare tree, a low barn, the Steinhaus, the Hegereiterhaus with its stair tower, and the long former wash and brew house. Behind them are the town wall, two of its towers, and roofs.
 - **Seen from two sides at once.** The houses follow the photo from [the other side](https://commons.wikimedia.org/wiki/File:Spitalhof_2,_3,_6_Rothenburg_ob_der_Tauber_20210213_001.jpg), because the tower and the brew house show best there. They stand farther apart than they do, and the white hospital is left out.
 - **The brew house,** number 6, once the wash house and brewery: a long house of two floors with a steep roof and crane dormers three floors high, marked 1619 and 1661 ([monument list on Wikipedia](https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Rothenburg_ob_der_Tauber/Altstadt)). We draw one of them. The two low dormers are ours.
-- **Made up.** Candlelight in every window, the lantern on the Hegereiterhaus and the one on the brew house, smoke from the chimneys, the barn, the wall with the mailbox, the notice board and the map. The snow is deeper than most winters bring.
+- **Made up.** Candlelight in every window, the lantern on the Hegereiterhaus and the one on the brew house, smoke from the chimneys, the barn, the low wall, the notice board and the map. The snow is deeper than most winters bring.
 - **Light.** An iron lantern on a gray post, three more on the houses, the lamp on the map board, and the windows. A tap puts out a lantern or a window. No floodlights and no Christmas lights. The clock on the stair tower stands at four. A tap runs its hands round to the visitor's own time, and the lantern room above it lights the roofs for a few seconds. The light up there, and the clock setting it off, are ours.
 - **Who passes.** The night watchman, as in the days before 1920, with halberd and horn. The long cloak and the lantern follow the tours. A tap, and the lantern goes down in the snow and the horn is blown. There is no sound yet. The hat is a plain wide one, not the three-cornered one of the tours, so that it is nobody's likeness. That a watchman crossed this yard is our idea. Also a child with a sack on a sledge, a cat along the foot of the houses, and neighbors with a covered basket.
 - **Not shown.** The tour and its guide, the Christmas market and its shops, cars, dirndl and lederhosen.
@@ -199,7 +199,7 @@ These came before the scene was drawn. Where they differ from "What the scene sh
 5. Snow slides off the steep tent roof.
 6. Spare: the snow turns to drizzle and the roofs drip.
 
-**Map object.** The town map in a simple frame by the low wall. **Mailbox object.** A plain blue wall box with a gold edge, on the Steinhaus wall. **Notice board.** Beside the benches. All three are moved here from nearby, so they are small cheats.
+**Map object.** The town map in a simple frame by the low wall. **Mailbox object (taken out on December 29, 2026).** A plain blue wall box with a gold edge, on the Steinhaus wall. **Notice board.** Beside the benches. All three are moved here from nearby, so they are small cheats.
 
 **Notices that teach**
 1. "This house has the wrong name. The Hegereiter had nothing to do with it."
@@ -219,4 +219,4 @@ These came before the scene was drawn. Where they differ from "What the scene sh
 2. Is it fair to let the watchman cross this yard? Settled: yes. The scene goes with the old and warm choice.
 3. Should the page say that snow in this week is now rare here?
 4. Should the page say anything about 1298 and 1938, or only avoid those places?
-5. May someone write one email to the town archive or tourist office? It could settle the yard's night lighting, the fir, the blue postbox and the hospital's history under the Nazis.
+5. May someone write one email to the town archive or tourist office? It could settle the yard's night lighting, the fir and the hospital's history under the Nazis.

@@ -12,7 +12,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **No shooting star and no owl here.** In a book of Sherpa sayings, both mean that someone will die. This matters, because a shooting star is one of the game's usual treats.
 - **Best spot:** a paved lane on the east side of the bowl, looking west to Kongde. We found a photo from this exact point by day and another by night.
 - **Snow is unlikely.** A weather model has snow on the ground on December 26 in 12 of 31 years, and 5 cm or more in only 4.
-- **Settled:** the evening after a rare deep snow, from a yard at the rim of the bowl. Where older advice below differs, on waiting, the lane, the steps, how deep the snow is, the mailbox or asking someone about the crossbreed, "What the scene shows" is what we did.
+- **Settled:** the evening after a rare deep snow, from a yard at the rim of the bowl. Where older advice below differs, on waiting, the lane, the steps, how deep the snow is or asking someone about the crossbreed, "What the scene shows" is what we did.
 
 **What makes it different from the other mountain places.** Wengen and Zakopane look up from a valley floor. Here you stand on the rim of a bowl and look down on roofs. The lights are below you, the terraces run round like seats in a theater, and the mountain across the valley fills the sky to 22 degrees up.
 
@@ -148,7 +148,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** Namche has a post office ([on the map](https://www.openstreetmap.org/node/6904613985)). Stamps are sold in shops too, and visitors disagree on whether letters arrive ([Wikivoyage](https://en.wikivoyage.org/wiki/Namche)). In the photo it is a plain plank door with "POST OFFICE" painted on it by hand. **We found no street mailbox.** Ours: a small wooden box with a slot, on the wall by a door. No crest and no claim to be the highest.
+- **Mailbox (taken out on December 29, 2026).** Namche has a post office ([on the map](https://www.openstreetmap.org/node/6904613985)). Stamps are sold in shops too, and visitors disagree on whether letters arrive ([Wikivoyage](https://en.wikivoyage.org/wiki/Namche)). In the photo it is a plain plank door with "POST OFFICE" painted on it by hand. **We found no street mailbox.** Ours: a small wooden box with a slot, on the wall by a door. No crest and no claim to be the highest.
 - **Map.** Ours: a sheet on a wooden stand. Show the bowl, the lanes and the terraces. **No borders, no Tibet, no route to Everest,** and no mark on the stupa, the monastery or Khumbila.
 - **Notice board.** The map marks several information boards around the village. What they look like is unconfirmed. Ours is a plain board under a little tin roof.
 
@@ -186,7 +186,7 @@ Sherpa is mostly spoken, and spellings differ. These are from one book by Lhakpa
 - **View.** A still, clear night after snow. You stand in a small level yard on the rim of the bowl. Beyond a low stone wall the village runs round in terraces below you, white on top with dark stone edges, and thick with houses at the bottom. Across the valley stands Kongde Ri, with bare rock where it is too steep for snow.
 - **Light.** The windows of three houses near you and of the whole village, mostly orange with a few cold white ones. A bulb on a pole, another under a round of tin by a door, and a lamp on the map board. A tap on the village puts out one terrace of windows, and they come back. At most three terraces are dark at the same time.
 - **Houses.** A gray one of cut stone with blue frames and white panels under the windows, a white one with green frames, both with a door under a ledge on beam ends, and a small old one of field stone. Roofs of colored metal under thin snow. The way down to the village is a few snowy steps in a gap in the wall. A knock at either of the first two brings someone out with a steaming cup held up. On a phone the map board stands before the second door, so they come a few steps along the wall.
-- **Things in the yard.** A dog asleep in the snow. A tap wakes it, and it lifts its head and shakes itself. A big rock with no mark on it, a wooden box for letters on a pillar of stones, a notice board and a map board.
+- **Things in the yard.** A dog asleep in the snow. A tap wakes it, and it lifts its head and shakes itself. A big rock with no mark on it, a notice board and a map board.
 - **Who passes.** A neighbor with a head torch, from door to door. One *zopkyok* with a bell and nothing on its back, on its way home with somebody behind it. It stops when it is touched. Snow slips off a roof or a tree.
 - **In place of the shooting star:** cloud that comes up in front of the mountain, now and then or after a tap on the mountain or the sky.
 - **Changed on purpose.** Much deeper snow than most years. The yard, joined from the lane and the playground. The third house, all three doors, the pole and both bulbs. No wires and no signs, and a plain house where the hospital is. The *zopkyok* at night is ours.
@@ -264,6 +264,6 @@ Robert said on December 27, 2026 that "generally supported" is enough, that no l
 - Any measured snow depth, or wind, in Namche.
 - Whether pack animals ever move through the village at nine at night, and whether any local rule covers it.
 - Whether the playground, the fence and the two houses still look as they did in 2013.
-- A sure photo of a *dzopkyo*, a photo of our spot in snow, and a photo of a mailbox.
+- A sure photo of a *dzopkyo* and a photo of our spot in snow.
 - What everyday winter clothes look like now.
 - The Rising Nepal, the national parks office and the local council's site did not answer. Montagna.tv and the Japan Times refused us. Photo search on Wikimedia Commons was too busy, so we looked only at photos tagged near the village.

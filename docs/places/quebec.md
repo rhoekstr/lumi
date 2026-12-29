@@ -110,7 +110,7 @@ Airport figures for 1981 to 2010, the newest set we could open with snow depth (
 
 ## Mailbox, map and notice board
 
-- **Mailbox.** By eye, Canadian boxes are tall, square and red on a gray base, with a slanted slot at the top ([photo](https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_aux_lettres,_Postes_Canada,_fond_blanc.jpg)). None was found on the terrace. Draw it plain, with no name or codes.
+- **Mailbox (taken out on December 29, 2026).** By eye, Canadian boxes are tall, square and red on a gray base, with a slanted slot at the top ([photo](https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_aux_lettres,_Postes_Canada,_fond_blanc.jpg)). None was found on the terrace. Draw it plain, with no name or codes.
 - **Map.** By eye, a low green stand with a sloping top is by the steps at the south end ([photo](https://commons.wikimedia.org/wiki/File:Glissades_de_la_Terrasse_Dufferin_02.JPG)).
 - **Notice board.** The city has round poster columns, thick with old paper ([2011](https://commons.wikimedia.org/wiki/File:Advertising_column_with_posters_in_the_snow,_Quebec_City,_2011.jpg)). None was seen on the terrace.
 
@@ -165,7 +165,7 @@ Sources are in the sections above.
 ## What the scene shows
 
 - The south part of the terrace on a still, cold evening in a good snow year, looking south. River and railing on the left, a striped kiosk, the lit slide, a white hill, a stone wall with town houses above it, and two huts at the slide's foot.
-- **Changed on purpose.** No hotel, flags, cannon, fort, signs or names. Far fewer people. Kiosk, slide and houses stand closer together than they do. The slide ends sooner, and only one toboggan comes down at a time. The second kiosk, the steps and the snow fences along the lanes are left out. The café hut is plain and has only a cup on its sign. The mailbox and the poster column are ours, since none was found there. The map board stands in for the low green stand by the steps. The three firs and the smaller hut are ours too.
+- **Changed on purpose.** No hotel, flags, cannon, fort, signs or names. Far fewer people. Kiosk, slide and houses stand closer together than they do. The slide ends sooner, and only one toboggan comes down at a time. The second kiosk, the steps and the snow fences along the lanes are left out. The café hut is plain and has only a cup on its sign. The poster column is ours, since none was found there. The map board stands in for the low green stand by the steps. The three firs and the smaller hut are ours too.
 - **Light.** Five lamp posts with white globes, the hoops of small lamps over the slide, a soft light under the kiosk's roof, windows in the houses, the café's window and lamp, and the lamp on the map board. All electric. A tap puts out one lamp post, a hanging lamp, the café's window, the kiosk or the row of houses. A tap on the slide sends a toboggan down, and its lamps go out and on again as it passes.
 - **Who passes.** A grown-up and a child on a toboggan, who come down the slide, stop, get off and pull it away. Two people with hot drinks. A neighbor who goes home to one of the huts. A barred owl, on the smaller hut's roof. Wind that lifts the loose snow. A shooting star, and snow sliding off a roof or down from a tree.
 - **On the river,** broken plates of ice drift by. No ship.

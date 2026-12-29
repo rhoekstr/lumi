@@ -14,7 +14,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 - **24 real places,** each a still picture. You do not move around inside it.
 - **Always night,** lit by things that belong there: lanterns, gas lamps, candles, open fires.
 - **You play in the scene's own snow,** from your feet back to the houses. Never on a ledge in front of the scene.
-- **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The mailbox has a button that copies the link to where you are.
+- **Every visit starts somewhere random,** unless you follow a link to one place, such as `?place=quebec`. The notice board has a button that copies the link to where you are.
 - **It launched with eleven places** on December 27, 2026. Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar, Cape Evans, Naseby, Lonquimay and Kiandra came the same day, which makes twenty-four.
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
@@ -68,15 +68,14 @@ Everything here changes the light and the shadows, not just the picture.
 | A roof | Its snow slides off |
 | A chimney, or its smoke | The fire burns up: embers fly, the smoke is lit from below and the windows brighten |
 | Stacked wood | A log goes on the fire of a house nearby, and the wood drops its snow |
-| Something with a custom behind it, such as a tower clock or a pot | It does what it is for, and the slip about it goes to the top of the notice board |
+| Something with a slip about it, such as a tower clock, a pot or a mailbox | It does what it is for, and the slip about it goes to the top of the notice board |
 | A lamp post | Its lamp goes out, or its lanterns swing |
 | Anything else that stands in the scene | It drops its snow, or gives a puff of snow if it holds none. Dry grass, and scenery beyond the snow, let a tap through |
 | A passer-by | They notice you |
 | The sky | Something small, such as a shooting star, where you touched it |
 | Still water | A ring spreads and breaks up the reflections |
 | The map | The paper map opens |
-| The mailbox, or its local equivalent | The travel sticker |
-| The notice board | The slips pinned to it, to read |
+| The notice board | The travel sticker, to save, and the slips pinned to it, to read |
 
 Open fires are not decided. Suggestion: a tap sends up sparks and the fire flares for a moment.
 
@@ -133,7 +132,7 @@ Each place has a notice board, so that people can learn something about it.
 
 ## Travel stickers
 
-Each place has a mailbox, poster board or similar in the local style. It holds a sticker in the style of an old luggage label. The Inari one in the prototype is the model: a round label, a ribbon with the name, one strong scene and five or six flat colors.
+Each place has a sticker in the style of an old luggage label, stuck to its notice board above the slips. Until December 29, 2026 it was in a mailbox. Robert moved it, because a sticker makes no sense in a mailbox, and only the three mailboxes with a slip about them stayed: Suzdal, Wengen and Ilulissat. The Inari one in the prototype is the model: a round label, a ribbon with the name, one strong scene and five or six flat colors.
 
 - Each sticker has its own shape, colors and lettering, so a full set looks like a collection.
 - It saves as a picture with a clear background, 1,400 points across.
@@ -142,8 +141,8 @@ Each place has a mailbox, poster board or similar in the local style. It holds a
 
 ## The page
 
-- **Header:** Lumi and the place name on the left, then Map, Mailbox, Notices and Fresh snow, and *awry***Labs** at the far right. It opens an About panel, like Thallo and Asteria.
-- **On a phone** the four buttons sit at the bottom.
+- **Header:** Lumi and the place name on the left, then Map, Notices and Fresh snow, and *awry***Labs** at the far right. It opens an About panel, like Thallo and Asteria.
+- **On a phone** the three buttons sit at the bottom.
 - **Each place needs its own phone layout,** not a crop. In picture 4, the mailbox and the map board cover the cabins, and the big lantern washes out the snow lantern.
 - **Nothing loads from anyone else.** The fonts are in the project, and a test fails if the page asks another site for anything.
 
@@ -178,12 +177,12 @@ These are targets. **Nobody has measured it on a real phone yet.** On Robert's M
 
 A place is two files: one for the scene and its sticker, and one for its notices. The engine never mentions a place by name.
 
-1. **Research.** Notes with sources in `docs/places/`: the buildings, the lamps, the clothes, the trees, the mailbox, the snow. The table below comes from general knowledge, so check every line.
+1. **Research.** Notes with sources in `docs/places/`: the buildings, the lamps, the clothes, the trees, the snow. The table below comes from general knowledge, so check every line.
 2. **Real and specific.** This village, not "a Chinese street". No costumes or symbols used as decoration. Inari is a center of Sámi culture, so take care there.
 3. **Light** that belongs to the place, with at least one lamp you can touch.
 4. **Snow** you can scoop from at least five kinds of thing.
 5. **Four surprises** or more.
-6. **A map object, a mailbox object, a notice board and a sticker.**
+6. **A map object, a notice board and a sticker.**
 7. **Two layouts,** wide and phone.
 8. **It passes the review,** including the visual check at every size.
 

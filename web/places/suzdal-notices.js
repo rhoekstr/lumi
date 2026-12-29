@@ -31,6 +31,7 @@ export default [
   {
     look: 'typed',
     true: 1,
+    when: 'mailbox',
     title: 'Why the mailbox has a picture on it',
     html: `${envelope}<p>It was for everyone who could not read. The envelope was painted by hand, for about 80 years.</p>`
   },

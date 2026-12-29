@@ -12,7 +12,7 @@ import { drifts, mounds, open } from '../kit/ground.js';
 import { House, boarded, slideOff } from '../kit/house.js';
 import { lands } from '../kit/owl.js';
 import { live, visit } from '../kit/people.js';
-import { mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
+import { mailbox, mapBoard, mapFeet, mapLamp, noticeBoard, shade, standMap } from '../kit/props.js';
 import { drawStar, northernLights, shootingStar } from '../kit/sky.js';
 import { meltAway, stones } from '../kit/shore.js';
 import { dice, lip } from '../kit/snow.js';
@@ -443,7 +443,7 @@ function build() {
   const k = 0.86 * scaleAt(-250);
   const legs = O(parts.legs, 650, -254, { k, sink: 10, fog: 0, py: 1, solid: 1 });
   O(parts.board, 654, -250, { k, up: 48 * k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onnotices && api.onnotices() }); // prettier-ignore
-  O(parts.post, yellow.wx(132), yellow.z + 7, { k: 0.8 * yellow.k, up: 48 * yellow.k, sink: 0, solid: 1, fog: 0, shadow: false, touch: () => api.onmail && api.onmail() }); // prettier-ignore
+  O(parts.post, yellow.wx(132), yellow.z + 7, { k: 0.8 * yellow.k, up: 48 * yellow.k, sink: 0, solid: 1, fog: 0, shadow: false, ...mailbox }); // prettier-ignore
   sign = standMap(O, parts.sign, 1660);
   const paper = (house, i, k, range) => {
     const [u, v, w, h] = house.win[i];

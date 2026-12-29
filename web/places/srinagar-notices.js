@@ -49,7 +49,7 @@ export default [
     look: 'typed',
     true: 1,
     title: 'A stove to carry',
-    html: '<p>A <em>kangri</em> is a clay bowl of embers in a wicker basket. People keep one under their long wool gown, the <em>pheran</em>. Look for one in the mailbox.</p>'
+    html: '<p>A <em>kangri</em> is a clay bowl of embers in a wicker basket. People keep one under their long wool gown, the <em>pheran</em>. The sticker up here is shaped like one.</p>'
   },
   {
     look: 'scrap',

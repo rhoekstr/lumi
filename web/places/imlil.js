@@ -4,7 +4,6 @@ import { Sheet, box, oval, path } from '../engine/sheet.js';
 import { SNOW, scaleAt } from '../engine/stage.js';
 import { scenery, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
-import { api } from '../engine/engine.js';
 import { cat } from '../kit/cat.js';
 import { donkey } from '../kit/donkey.js';
 import { FlatHouse, farFlat } from '../kit/flat.js';
@@ -23,7 +22,7 @@ import { snowman } from '../kit/snowman.js';
 import { birch, sift } from '../kit/trees.js';
 import notices from './imlil-notices.js';
 
-let far, feet, brass, wall, mail, board, post, oven, jars, sign, signLamp, old;
+let far, feet, brass, wall, board, post, oven, jars, sign, signLamp, old;
 let houses = [],
   things = [],
   lamps = [],
@@ -240,17 +239,6 @@ function buildParts() {
     for (let i = 0; i < 20; i++) s.fill(oval(R(128, 174), R(77, 86), 4.6, 4), i % 2 ? '#c39a64' : '#a97f4c', 7, R(-0.3, 0.3), 0.4); // prettier-ignore
     s.line(path('M120 86Q151 94 182 86'), 6, '#8a6638', 9, 0, 0.4);
   }
-  {
-    // a plain yellow mailbox. No mark on it and no words
-    const s = (parts.mail = new Sheet(84, 160, { ss: 2.4, snow: 1 }));
-    s.fill(box(33, 100, 14, 58), WOOD, -1, 0, 0.1);
-    block(s, 14, 34, 50, 70, 14, '#f0b420', 0);
-    s.fill(box(21, 50, 36, 6, 2), '#2a1a0c', 3, 0, 0.1);
-    s.fill(box(18, 46, 42, 4, 1), '#ffd050', 4, 0, 0.6);
-    s.ink(box(22, 66, 34, 30, 2), 1.8, 'rgba(110,70,10,.6)');
-    s.fill(oval(50, 82, 2.2), '#6b4712', 4);
-    cap(s, 14, 34, 50, 14, 14, 4, R);
-  }
   parts.board = noticeBoard({ wood: '#5b3f2e', back: '#a08058', snow: 9 });
   parts.legs = boardLegs('#4d3628', R);
   parts.sign = mapBoard({ post: '#4d3628', wood: '#7d5a40', snow: 14 });
@@ -271,7 +259,6 @@ function build() {
   const trees = [old, tree(400, 540, 33, 10, 1880, -480, 440), tree(380, 500, 27, 9, 1040, -700, 400)];
   wall = O(parts.wall, 0, -40, { sink: 14, solid: 1, fog: 0 });
   post = O(parts.post, 0, -40, { sink: 14, solid: 1, fog: 0 });
-  mail = O(parts.mail, 0, -39, { tone: 1.1, sink: 10, solid: 1, fog: 0, touch: () => api.onmail && api.onmail() });
   board = standBoard(O, parts);
   jars = O(parts.jars, 0, 60, { sink: 12, solid: 1 });
   sign = standMap(O, parts.sign, 1660);
@@ -291,7 +278,6 @@ function build() {
   things.push(...flames, ...houses);
   feet = [
     [post, 0],
-    [mail, 0],
     [oven, 0],
     ...mapFeet(sign),
     ...[-120, -40, 40, 110].map(d => [wall, d]),
@@ -408,7 +394,6 @@ export default {
     at(wall, n ? 0.0 : 0.19, n ? 20 : -20, n ? 0.8 : 1);
     at(post, n ? 0.34 : 0.335, n ? 30 : 0, n ? 0.84 : 0.95);
     Object.assign(brass, { x: post.x + 33 * post.k, z: post.z + 1, k: post.k, up: 84 * post.k });
-    at(mail, n ? 0.15 : 0.47, n ? 110 : 10, n ? 0.8 : 0.9);
     at(board.legs, n ? 0.61 : 0.66, n ? 90 : 0, n ? 0.84 : 0.95);
     board.hang();
     at(oven, n ? 0.24 : 0.12, n ? 330 : 130, n ? 0.8 : 0.95);

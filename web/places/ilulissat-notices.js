@@ -75,6 +75,7 @@ export default [
   {
     look: 'poster',
     true: 1,
+    when: 'mailbox',
     title: 'The big mailbox has moved',
     html: '<p>A red mailbox for Santa, as big as a shed, stood in this town until 2018. It is in Uummannaq now. Letters to anyone else go in the small one by the door.</p>'
   }
