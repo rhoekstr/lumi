@@ -102,7 +102,6 @@ Worked out from the German Weather Service's station in the town, number 4287 ([
 ## Mailbox, map and notice board
 
 - **Mailbox (not in the scene).** The nearest is an ordinary **yellow** box at Spitalgasse 36, about 85 meters away ([OpenStreetMap](https://www.openstreetmap.org/node/295731038)). The town also has an old **blue** wall box with a curved lid and gold trim, still in use in 2017 ([photo](https://commons.wikimedia.org/wiki/File:Historic_Postbox_in_Rothenburg.jpg)). Where it hangs is unconfirmed.
-- Leave off the horn, the lettering and the company name. This is caution, not legal advice.
 - **Map.** A street map of the town stands about 75 meters away ([OpenStreetMap](https://www.openstreetmap.org/node/11757707655)).
 - **Notice board.** There is one about 120 meters away, checked in September 2026 ([OpenStreetMap](https://www.openstreetmap.org/node/11739418528)). None is shown on the lawn itself.
 
