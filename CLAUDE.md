@@ -22,12 +22,14 @@ Follow the steps in the PRD. Stop at the end of each one and show Robert.
 - **No server, no build step, and nothing loaded from anyone else.** Plain modules in `web/`. Playwright is for tests only.
 - **Real places, checked facts.** Notes and sources go in `docs/places/`. Never use a culture's dress or symbols as decoration.
 - **Code is MIT, art is not.** A new file with art in it goes on the list in `LICENSE-ART.md`.
+- **Never delete `web/sw.js`, or take it out with a plain revert.** Whoever has visited would stay on that version for good. `docs/PROTOTYPE.md`, under "With no connection", has the safe way to turn it off.
 - **Say what was measured and on what.** Speed on a machine with no graphics card means nothing.
 - Look at the page yourself before calling anything visual done. Tests cannot see a floating cabin.
 
 ## Commands
 - `npm start` runs it at http://localhost:8000.
 - `npm test` checks the files and plays the page in a browser.
+- `npm run keep` updates the list of files that Lumi keeps for when there is no connection. Run it after any change in `web/`, or a test fails.
 - `npm run shots` takes the same pictures every time, into `shots/`. Add `-- --size phone --state start,map` for a few.
 
 **A push to `main` goes live** at lumi.awrylabs.com once the tests pass.
