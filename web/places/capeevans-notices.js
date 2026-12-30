@@ -25,7 +25,7 @@ export default [
   {
     look: 'scrap',
     title: 'Found',
-    html: '<p>One mitten, left. It would like to meet a right.</p>'
+    html: '<p>Half a pudding, behind the books. Nobody has claimed it. Nobody has left it alone, either.</p>'
   },
   {
     look: 'poster',

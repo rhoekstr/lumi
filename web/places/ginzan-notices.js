@@ -13,7 +13,7 @@ export default [
   {
     look: 'scrap',
     title: 'Found',
-    html: '<p>Two very small snowmen, on the railing. They say they are staying.</p>'
+    html: '<p>Two very small snowmen, on the railing. No luggage. They have asked for the coldest room.</p>'
   },
   {
     look: 'letter',
@@ -60,7 +60,7 @@ export default [
   {
     look: 'poster',
     title: 'Lost',
-    html: '<p>One mitten, red. Last seen on a snowman, who looked pleased with it.</p>'
+    html: '<p>One umbrella. It was white when I put it down, and so was everything else.</p>'
   },
   {
     look: 'typed',

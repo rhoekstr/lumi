@@ -12,7 +12,7 @@ export default [
   {
     look: 'scrap',
     title: 'Lost',
-    html: '<p>One ski. The other one misses it.</p>'
+    html: '<p>One ski. It left without me, and was doing very well when I last saw it.</p>'
   },
   {
     look: 'poster',
@@ -47,7 +47,7 @@ export default [
   {
     look: 'scrap',
     title: 'To whoever goes first',
-    html: '<p>With the torch. Please steer around the snowman. He was here first.</p>'
+    html: '<p>You have the front torch, so we are all following you. Please know the way.</p>'
   },
   {
     look: 'typed',

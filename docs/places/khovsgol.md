@@ -4,7 +4,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 
 ## In short
 
-- **Open fires between the tents: not true as an everyday thing.** The fire is indoors, in an iron stove with a pipe through the roof. The one night fire found by the lake is a shaman ceremony at the ice festival, in late winter. We do not draw that one. Our first list had open fires, so this is a change for Robert to agree to.
+- **Open fires between the tents: not true as an everyday thing.** The fire is indoors, in an iron stove with a pipe through the roof. The one night fire found by the lake is a shaman ceremony at the ice festival, in late winter. We do not draw that one. Our first list had open fires.
 - **Horsemen: true, but not the whole truth.** People here ride. Most Mongolian herders now use motorcycles for their animals. One rider is honest. A band of horsemen is not.
 - **We look at the north edge of Khatgal,** the village at the south end of the lake, where fenced yards, log houses and gers meet the shore.
 - **The ice is new and dangerous in late December.** Horse sleds on the ice belong to late winter. In December 2026, officials put up "no entry" signs on the ice at Khatgal.
@@ -192,7 +192,7 @@ Apart from the interview, these come from travel guides. They agree on what to d
 | Those trees are not dead | "Trees, hills and sky" above |
 | Look low | "Trees, hills and sky", under "Stars" |
 
-The taped slips are only for fun: the mitten, the dog's letter, the snowman, the wind and the parcel. None of them jokes about the ice, the cold, faith or hard winters.
+The taped slips are only for fun: the yak's bell, the dog's letter, the snowman, the wind and the parcel. None of them jokes about the ice, the cold, faith or hard winters.
 
 ## Sticker
 

@@ -27,7 +27,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 Robert, December 27, 2026. This settles most questions about places, and wins over anything older in this document or in `docs/places/`.
 
 - **It celebrates cultures, with joy and coziness.** Politics, or something bad that once happened in a place, is no reason to leave the place out.
-- **Show a place's cultural history, not its modern development.** A scene does not have to look like today. When a choice is open, take the older, warmer thing. Lumi as a whole has no fixed year: lamplight, wood smoke, animals and boats, and no motors.
+- **Show a place's cultural history, not its modern development.** A scene does not have to look like today. When a choice is open, take the older, warmer thing. Lumi as a whole has no fixed year: lamplight, wood smoke, animals and boats, and no motors (agreed December 29, 2026).
 - **Generally supported is good enough.** Check facts as well as we can from here. Nobody local has to approve a scene.
 - **The only line is gross or offensive misrepresentation.**
 - **The first ideas for each place were drafts.** Drop or swap them freely.
@@ -77,7 +77,7 @@ Everything here changes the light and the shadows, not just the picture.
 | The map | The paper map opens |
 | The notice board | The travel sticker, to save, and the slips pinned to it, to read |
 
-Fires answer too. A tap on a chimney, on its smoke or on a stack of wood feeds the fire in that house, and embers fly up. Open fires go only where people do cook on them, such as the pot over embers in Semonkong.
+Open fires go only where people do cook on them, such as the pot over embers in Semonkong. A tap puts one out for a while, like a lantern.
 
 ### Make it cleaner
 
@@ -153,9 +153,10 @@ These are targets. **Nobody has measured it on a real phone yet.** On Robert's M
 - 60 frames a second on a current iPhone and on a laptop without a separate graphics card. Never below 30.
 - If it runs slowly, lower the sharpness first, then thin the falling snow. Never slow the game itself.
 - The first picture appears within 2 seconds on a home connection.
-- Only the place you are in is loaded.
+- Only the place you are in is loaded before you can play.
 - Drawing stops when the page is hidden.
-- Once it has been opened, it works with no connection. Robert agreed to this on December 29, 2026, and it is not built yet.
+- Once it has been opened, it works with no connection, in every place. All of Lumi is fetched in the background after the first picture, about 730 KB compressed, and not for someone whose browser is set to save data.
+- Nobody stays on an old version. After an update, a browser that has been here shows the new version, all of it at once, the next time a page opens after it has arrived. A page that cannot start fetches its files again by itself, once.
 
 ## When things go wrong
 
@@ -210,7 +211,7 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Ginzan Onsen, Japan | Gas lamps along the river, and rows of paper windows | Guests in long lent coats, one under an umbrella, someone clearing the path, a raccoon dog |
 | Srinagar, Kashmir | Lamps on houseboats, papered windows, a full moon | A shikara, a grower's boat, ducks, a friend with an apple, and someone clearing a roof |
 | Cape Evans, Antarctica | A hut window and lanterns, the southern lights, and a flare on a hill | Someone on ski who answers the flare, four people with a tree and its candles, a pony on a halter, two sledge dogs asleep |
-| Naseby, New Zealand | A kerosene street lamp, a pointed window and a small clock, by a lane of dark ice | Two curlers who lift their bonnets, a lamplighter with a ladder, a child in a box on the ice, an early car, a little owl, a cat |
+| Naseby, New Zealand | A kerosene street lamp, a pointed window and a small clock, by a lane of dark ice | Two curlers who lift their bonnets, a lamplighter with a ladder, a child in a box on the ice, a horse and cart, a little owl, a cat |
 | Lonquimay, Chile | A kitchen window hung with strings of seeds, a stove, and a lantern by a barn | Someone on horseback, a neighbor on round snowshoes, a gray fox, a horned owl, a goat at its door |
 | Kiandra, Australia | A tunnel through a drift to a hotel door, and a glass lantern beside its sign | The postman on skis, three children on skis, someone from the hotel, a wallaby |
 | Namche Bazaar, Nepal | A bowl of electric windows, and bulbs under tin shades | A zopkyok with a bell, a neighbor with a head torch, and a dog asleep in the snow |
@@ -257,4 +258,4 @@ Music or sound, an app, playing together, accounts, daytime scenes, moving aroun
 
 ## Questions for Robert
 
-They are in one list, in `docs/PLAN.md` under "Waiting for Robert".
+None are open. The older lists in `docs/places/` were closed on December 27, 2026, as the plan says. New ones go in `docs/PLAN.md`, under "Waiting for Robert".

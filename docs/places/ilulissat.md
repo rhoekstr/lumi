@@ -108,7 +108,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 | **A raven** | Strong for the area, with 46 sightings within 25 km. One in town on [April 7, 2026](https://api.inaturalist.org/v1/observations/348657266), by day, is not yet confirmed by others. In winter and at night: unconfirmed |
 | **An arctic fox** | Fair. One at the edge of town on [May 6, 2025](https://api.inaturalist.org/v1/observations/287643073). In December: unconfirmed. Keep it far off and never tame |
 | **A snowmobile** | Strong for the town, by eye (March 2016 photo). Noisy, and not seen on this meadow |
-| **A small boat with a light** | Fair, if the bay is open. Boats go out in late December |
+| **A small boat with a light** | Fair, if the bay is open. Boats go out in late December. Rowing it is ours, since Lumi has no motors |
 | **A dog sled** | Weak here at night. See above |
 | A kicksled | Nothing found. **Leave out** |
 
@@ -209,7 +209,7 @@ Slip 5 says "used to", because the custom is dying out.
 - **Changed on purpose.** Shin-deep snow, which was normal in the 1960s and 1970s and is not certain now. No church, flagpole, cars, wires or drying racks. The yellow house has its own details and no number. The blue house stands lower than the real one, and the green one is ours. The map, the notice board and the parked sled are ours too. The icebergs are drawn larger than they would look on most days.
 - **Light.** Northern lights, which the water mirrors. Orange paper stars in the windows, a round white lamp at the foot of the stair, and the lamp on the map board. A tap puts out a star, the lamp, or the windows on the rock and in the red building.
 - **The sled** is empty and put away for the night. A tap rocks it and drops its snow. No dogs are shown.
-- **Who passes.** A neighbor with a flashlight, a raven that lands on the yellow house, an arctic fox far off along the shore, a small boat with one light, a shooting star, wind that blows snow off the roofs, and snow sliding off a roof. No source shows the raven or the fox there on a winter night. The fox is white by our choice.
+- **Who passes.** A neighbor with a flashlight, a raven that lands on the yellow house, an arctic fox far off along the shore, someone rowing a small boat with one light, a shooting star, wind that blows snow off the roofs, and snow sliding off a roof. No source shows the raven or the fox there on a winter night. The fox is white by our choice.
 - **Never.** An iceberg that breaks or rolls over, or anyone at the water's edge. The boat cannot be hit.
 - **Not shown.** The moon, a moving dog team, children singing, and candles in windows.
 

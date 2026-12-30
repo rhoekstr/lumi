@@ -7,7 +7,8 @@
     "start": "python3 -m http.server 8000 -d web",
     "test": "node --test tests/*.test.js",
     "shots": "node scripts/shots.mjs",
-    "share": "node scripts/share.mjs"
+    "share": "node scripts/share.mjs",
+    "keep": "node scripts/keep.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.1"

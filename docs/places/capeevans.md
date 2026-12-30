@@ -175,7 +175,7 @@ The rest of this page is the research. Where it differs from this section, this 
 **Three playful ones. INVENTED, for taped slips:**
 - *The tree does not need watering. Thank you to whoever tried.*
 - *Choir practice tonight. The dogs already know the tune.*
-- *Found: one mitten, left. It would like to meet a right.*
+- *Found: half a pudding, behind the books. Nobody has claimed it. Nobody has left it alone, either.*
 
 ## Snow, ice and daylight
 

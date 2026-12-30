@@ -92,3 +92,13 @@ export function drawn({ paint, breath, ...how }) {
     }
   };
 }
+
+// A turning wheel with twelve spokes, `r` from its hub to its rim
+export function wheel(s, x, y, r, turn, color, hub) {
+  s.line(oval(x, y, r), 5.5, color, 9, 0, 0.3);
+  for (let i = 0; i < 12; i++) {
+    const a = turn + (i * Math.PI) / 6;
+    s.line(path(`M${x} ${y}l${Math.cos(a) * r} ${Math.sin(a) * r}`), 2.4, color, 9, 0, 0.3);
+  }
+  s.fill(oval(x, y, 6), hub, 9, 0, 0.3);
+}

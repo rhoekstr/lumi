@@ -55,7 +55,7 @@ export default [
   {
     look: 'letter',
     title: 'To the snowman',
-    html: '<p>That is my hat. It looks better on you. Keep it.</p>'
+    html: '<p>You have been looking at my house since Tuesday. Would you like some soup? Perhaps not soup.</p>'
   },
   {
     look: 'typed',

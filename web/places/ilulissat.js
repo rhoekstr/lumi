@@ -5,7 +5,7 @@ import { Lamp, standIn } from '../engine/things.js';
 import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
-import { afloat, ruffle, sail } from '../kit/afloat.js';
+import { afloat, rower, ruffle, sail } from '../kit/afloat.js';
 import { Flame, putOut, relight } from '../kit/flame.js';
 import { fox } from '../kit/fox.js';
 import { drifts, mounds, open } from '../kit/ground.js';
@@ -515,19 +515,18 @@ function flying(s, t) {
 const raven = () => lands(yellow, [yellow.wx(yellow.w / 2 + 40), (yellow.hh + yellow.gable + 6) * yellow.k], 'raven', perched, flying); // prettier-ignore
 // An arctic fox in its winter white, far off along the shore
 const WHITE = { coat: '#dfe6f2', legs: ['#a9b4ca', '#bcc6da'], tip: '#f4f7ff', tone: 1 };
-// A small open boat with one light picks its way between the ice
+// Someone rows a small open boat between the ice, with one light in the bow
 function boat() {
-  const s = live('jolle', 130, 60),
-    paint = () => {
+  const s = live('jolle', 140, 60),
+    paint = t => {
+      const nearOar = rower(s, t, LOOKS[0], [0.78, 0, 0, 0.78, -4, -2]);
       s.fill(path('M10 40H98Q112 38 122 32Q116 54 104 60H16Q10 52 10 40Z'), '#d9dee4', 0, 0, 0.2);
       s.line(path('M10 40H98Q112 38 122 32'), 3, '#8d2f28', 2, 0, 0.5);
-      s.fill(box(3, 30, 10, 20, 2), '#2a2f3a', 1); // its motor
-      s.fill(path('M30 42Q28 24 38 22Q48 24 47 42Z'), '#1f2c44', -1, 0, 0.3); // someone in a warm coat, steering
-      s.fill(oval(38, 17, 6.5), '#8f2a26', -1, 0, 0.4);
-      s.line(path('M84 40V12'), 2.4, '#8a93a2', 1);
-      s.fill(oval(84, 10, 4), '#ffffff', 3, 0, 0, '#fff2d8');
+      nearOar();
+      s.line(path('M100 40V14'), 2.4, '#8a93a2', 1);
+      s.fill(oval(100, 12, 4), '#ffffff', 3, 0, 0, '#fff2d8');
     };
-  return sail({ sheet: s, paint, y: 462, k: 0.72, speed: 38, wake: [0.9, 46, 0.55], ...ADRIFT });
+  return sail({ sheet: s, paint, y: 462, k: 0.72, speed: 26, wake: [1.3, 40, 0.5], ...ADRIFT });
 }
 // A gust ruffles the bay and blows dry snow off the roofs
 const gust = () =>

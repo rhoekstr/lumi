@@ -1,4 +1,5 @@
 // What floats on still water, boats that cross it, and the wind that ruffles it
+import { oval, path } from '../engine/sheet.js';
 import { groundY, rnd } from '../engine/stage.js';
 import { ring } from '../engine/water.js';
 import { world } from '../engine/world.js';
@@ -57,4 +58,21 @@ export function ruffle(size, off) {
       return t < 5;
     }
   };
+}
+
+// Someone rowing, in the clothes of `look`. Gives back the near oar, to draw once the hull is there
+export function rower(s, t, look, at = [1, 0, 0, 1, 0, 0]) {
+  const pull = Math.sin(t * 2.1), // from -1, reaching for the stroke, to 1, leaning back
+    dip = Math.cos(t * 2.1) > 0 ? 6 : -3, // the oar is in the water only on the way back
+    lean = pull * 7,
+    hand = [66 + pull * 9, 44];
+  s.through(at, () => {
+    s.line(path(`M${hand}L${92 - pull * 26} ${70 + dip}`), 2.6, '#a98457', -1, 0, 0.3); // the far oar
+    s.fill(path(`M74 60Q${72 + lean} 40 ${80 + lean} 32Q${92 + lean} 30 ${96 + lean} 40Q100 52 98 62Z`), look.coat, 0, 0, 0.2); // prettier-ignore
+    s.fill(path(`M${75 + lean} 30Q${84 + lean} 36 ${93 + lean} 30V36Q${84 + lean} 41 ${75 + lean} 36Z`), look.scarf, 2, 0, 0.2); // prettier-ignore
+    s.fill(oval(83 + lean, 22, 8.4, 9), '#d9a17c', 1, -0.2, 0, '#2a180e');
+    s.fill(path(`M${74 + lean} 21C${73 + lean} 7 ${94 + lean} 7 ${93 + lean} 22Q${84 + lean} 17 ${74 + lean} 21Z`), look.hat, 3, 0, 0.4); // prettier-ignore
+    s.line(path(`M${86 + lean} 38L${hand}`), 7, look.coatD, 3, 0, 0.2);
+  });
+  return () => s.through(at, () => s.line(path(`M${hand}L${100 - pull * 30} ${76 + dip}`), 3, '#c9a06c', 6, 0, 0.4));
 }

@@ -25,8 +25,8 @@ The rest of this page is the research. Where it differs from this section, this 
 - **The clock** shows the time where you are, and strikes when you tap it.
 - **The hotel** has gabled roofs, where the real one has a hipped roof. It has no name.
 - **Roofs and hills** carry more snow than a usual July 5. The model is July 1908.
-- **Clothing and the color of the car are our guess.** So is the hurricane lantern beside the ice.
-- **Left out:** the mud-brick shop, the sheepdog and the cart.
+- **Clothing and the look of the cart are our guess.** So is the hurricane lantern beside the ice.
+- **Left out:** the mud-brick shop and the sheepdog.
 - **The notice board has thirteen slips:** ten true and three made up.
 
 ## Which spot
@@ -115,8 +115,8 @@ This is also how it looked. In [1937](https://kura.aucklandlibraries.govt.nz/dig
 | **The lamplighter,** with ladder and can | Strong |
 | **Two curlers going home,** brooms on shoulders, bonnets on | Clothes and brooms strong. At night is ours |
 | **A child pushed in a box on the ice** | Strong by day: [1912](https://kura.aucklandlibraries.govt.nz/digital/collection/photos/id/206578), children skating in a chain and pushing friends in a wooden box [eye] |
-| **An early car** | Strong. Rounded cars stand in the 1940 street and by the 1937 ice [eye]. Slow, with two weak yellow lamps |
-| **A horse and light two-wheeled cart** | Good for [1908](https://collections.tepapa.govt.nz/object/321665) [eye]. Old-fashioned by the 1930s |
+| **An early car** | Strong. Rounded cars stand in the 1940 street and by the 1937 ice [eye]. Taken out on December 29, 2026, because Lumi has no motors |
+| **A horse and light two-wheeled cart** | Good for [1908](https://collections.tepapa.govt.nz/object/321665) [eye]. Old-fashioned by the 1930s, and that is why we took it. It goes by with a lantern on its side |
 | **A sheepdog, with a few sheep** | Sheep country, and [sheep are still moved by road](https://commons.wikimedia.org/wiki/File:Moving_sheep,_Naseby_Region,_Central_Otago.jpg) [read, title only]. In town at night is ours |
 | **A cat** | General knowledge |
 | **A small owl** | **Use the little owl, not the ruru.** [iNaturalist](https://api.inaturalist.org/v1/observations/species_counts?lat=-45.02&lng=170.14&radius=60&iconic_taxa=Aves&per_page=200) has 7 little owls and no ruru within 60 km [read]. Few people log birds here, so ask someone local before saying there are no ruru |

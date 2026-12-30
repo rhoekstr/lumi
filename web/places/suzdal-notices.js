@@ -73,6 +73,6 @@ export default [
   {
     look: 'scrap',
     title: 'To the hare',
-    html: '<p>The cabbages are under the snow, and they are not yours.</p>'
+    html: '<p>The cabbages are mine. The footprints are yours. We should talk.</p>'
   }
 ];

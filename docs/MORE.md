@@ -1,6 +1,6 @@
 # More to do and more to learn
 
-**Status:** approved by Robert on December 28, 2026. The three changes under "What would help everywhere" and the eight places marked "built" are done, with their slips. The other 16 places are on hold until Robert picks Lumi up again. A pass through all 24 places, looking for what seems to do something and does not, and for customs the boards leave out.
+**Status:** approved by Robert on December 28, 2026. The three changes under "What would help everywhere" and the eight places marked "built" are done, with their slips. The other 16 places are on hold until Robert says so. A pass through all 24 places, looking for what seems to do something and does not, and for customs the boards leave out.
 
 Helpers read the research notes and opened the linked pages. Each slip gets its source checked once more before it is pinned.
 

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { P as MAP } from '../web/map/map.js';
+import { upToDate } from '../scripts/keep.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const files = readdirSync(web, { recursive: true }).filter(f => /\.(js|css|html)$/.test(f));
@@ -65,4 +66,8 @@ test('every slip that waits for something to be done can get it: some code says 
     const code = kit + readFileSync(new URL(`../web/places/${place}.js`, import.meta.url), 'utf8');
     for (const { when, title } of notices) if (when) assert.ok(code.includes(`did('${when}')`), `${place}: nothing brings up "${title}"`);
   }
+});
+
+test('the list of files kept for when there is no connection is up to date', () => {
+  assert.ok(read('sw.js') === upToDate(), 'something in web/ changed. Run `npm run keep`');
 });

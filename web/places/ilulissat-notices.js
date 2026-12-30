@@ -70,7 +70,7 @@ export default [
   {
     look: 'scrap',
     title: 'About the sled',
-    html: '<p>No dogs, no driver, no hurry. It is not going anywhere tonight.</p>'
+    html: '<p>It is resting. The dogs are at home, doing the same. Please whisper.</p>'
   },
   {
     look: 'poster',

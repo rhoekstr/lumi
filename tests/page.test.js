@@ -1198,14 +1198,14 @@ describe('the page', { concurrency: 4 }, () => {
       tap(lamp.x, lamp.y - 206 * lamp.k); wait(30); out.lamp = lamp.lit < 0.05;
       let opened = 0; Lumi.onnotices = () => opened++;
       tap(works.wx(28), works.y - 60 * works.k); wait(5); out.works = opened;
-      for (const name of ['curlers', 'lamplighter', 'boxed', 'car']) {
+      for (const name of ['curlers', 'lamplighter', 'boxed', 'cart']) {
         if (name === 'lamplighter' && lamp.lit > 0.5) { tap(lamp.x, lamp.y - 206 * lamp.k); wait(30); } // it had come back by itself
         Lumi.fire(name);
         const trip = on(name), [me] = trip.things(), gone = () => !visitors.acts.includes(trip);
         wait(60);
         if (name === 'lamplighter') out.early = lamp.lit > 0.05; // he is still on his way to it
         me.touch(); wait(20);
-        const x = me.x; wait(10); out[name] = Math.abs(me.x - x) > 1; // the lamplighter and the car hurry on, and the others stand and wave
+        const x = me.x; wait(10); out[name] = Math.abs(me.x - x) > 1; // the lamplighter hurries on, the cart keeps its pace, and the others stand and wave
         for (let i = 0; i < 60 && !gone(); i++) wait(60);
         out[name] = [out[name], gone()];
       }
@@ -1213,7 +1213,7 @@ describe('the page', { concurrency: 4 }, () => {
       out.dropped = Lumi.balls().length - before;
       return out;
     });
-    assert.deepEqual(did, { short: true, back: true, over: true, gathered: 0, rings: true, told: true, clock: true, lamp: true, works: 1, curlers: [false, true], early: false, lamplighter: [true, true], boxed: [false, true], car: [true, true], relit: true, dropped: 0 });
+    assert.deepEqual(did, { short: true, back: true, over: true, gathered: 0, rings: true, told: true, clock: true, lamp: true, works: 1, curlers: [false, true], early: false, lamplighter: [true, true], boxed: [false, true], cart: [true, true], relit: true, dropped: 0 });
     assert.deepEqual(faults, []);
     await close();
   });

@@ -13,7 +13,7 @@ export default [
   {
     look: 'scrap',
     title: 'Found',
-    html: '<p>One mitten, left hand. Still warm.</p>'
+    html: '<p>One hat, at the bottom of the slide. Its owner is expected shortly.</p>'
   },
   {
     look: 'poster',

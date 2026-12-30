@@ -190,7 +190,7 @@ The slips pinned with a round pin are true:
 | How deep is it? | "Snow, cold and wind" |
 | Two old words | "Names and language", and "The toboggan slide" |
 
-The taped slips are only for fun: the mitten, the hot chocolate, whoever sat in front, and the snowman.
+The taped slips are only for fun: the hat, the hot chocolate, whoever sat in front, and the snowman.
 
 ## Sticker
 

@@ -168,7 +168,7 @@ The slips pinned with a round pin are true. The numbers are those under "Eight t
 | Thunder before the first snow | Number 7 |
 | A small street | Number 8, and "Crowding" |
 
-The taped slips are only for fun: the two snowmen, the thanks for clearing the path, and the mitten.
+The taped slips are only for fun: the two snowmen, the thanks for clearing the path, and the umbrella.
 
 ## Sticker
 

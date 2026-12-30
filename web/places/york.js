@@ -7,7 +7,7 @@ import { api } from '../engine/engine.js';
 import { Flame } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { dog } from '../kit/dog.js';
-import { drawn, horse, sitter } from '../kit/horse.js';
+import { drawn, horse, sitter, wheel } from '../kit/horse.js';
 import { House, brick, endWall, plaster, slideOff } from '../kit/house.js';
 import { crossing, live, person, visit } from '../kit/people.js';
 import { mapBoard, mapFeet, mapLamp, noticeBoard, standMap } from '../kit/props.js';
@@ -748,13 +748,7 @@ function cab() {
     // the shafts, the step, and the wheel in front of it all
     s.line(path('M110 176Q160 184 200 162L328 154'), 5, '#6d4a2c', 8, 0, 0.4);
     s.line(path('M148 176v14h16'), 4, DARK, 6, 0, 0.4);
-    const [x, y, r] = [100, Y - 42, 40];
-    s.ink(oval(x, y, r), 5.5, '#8c3b34');
-    for (let i = 0; i < 12; i++) {
-      const a = t * 1.35 + (i * Math.PI) / 6;
-      s.ink(path(`M${x} ${y}l${Math.cos(a) * r} ${Math.sin(a) * r}`), 2.4, '#8c3b34');
-    }
-    s.fill(oval(x, y, 6), '#c79a4a', 9, 0, 0.3);
+    wheel(s, 100, Y - 42, 40, t * 1.35, '#8c3b34', '#c79a4a');
     s.fill(box(112, 126, 11, 16, 2), '#fff0c8', 10, 0, 0, '#ffcf80'); // its lamp
     s.ink(box(112, 126, 11, 16, 2), 2, DARK);
     horse(s, 206, Y, t, { hands: [48 + hand[0], 64 + hand[1]] });

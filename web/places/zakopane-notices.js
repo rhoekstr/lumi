@@ -29,7 +29,7 @@ export default [
   {
     look: 'recipe',
     title: 'Soup, after the ride',
-    html: '<p>Hold the bowl until you can feel your fingers. Then look for the spoon.</p>'
+    html: '<p>The bowl is for your hands. The spoon is for later, when you can feel them.</p>'
   },
   {
     look: 'letter',

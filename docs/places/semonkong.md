@@ -86,7 +86,7 @@ All worked out for this spot.
 
 **Warm or white?** We suggest mixed white windows and one deep orange lamp (worked out, no night photo found).
 
-**Open fires (the PRD's question 1).** Our advice for this place: none outside.
+**Open fires.** Our first advice for this place was none outside. The scene has one pot over embers. See the end.
 
 ## What could cross at night
 

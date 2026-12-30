@@ -41,7 +41,7 @@ export default [
   {
     look: 'scrap',
     title: 'Found',
-    html: '<p>One bicycle. It is under the snow, somewhere on this green. That is all we know.</p>'
+    html: '<p>One bicycle. I found it with my foot. The bicycle is still under the snow.</p>'
   },
   {
     look: 'typed',

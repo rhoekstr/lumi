@@ -7,7 +7,7 @@ import { draw } from '../engine/draw.js';
 import { puff } from '../engine/snowfield.js';
 import { api } from '../engine/engine.js';
 import { did } from '../engine/did.js';
-import { afloat, ruffle, sail } from '../kit/afloat.js';
+import { afloat, rower, ruffle, sail } from '../kit/afloat.js';
 import { putOut, relight } from '../kit/flame.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { crag } from '../kit/hills.js';
@@ -364,21 +364,12 @@ function boat() {
   const s = live('faering', 190, 72),
     look = any(LOOKS),
     paint = t => {
-      const pull = Math.sin(t * 2.1), // from -1, reaching for the stroke, to 1, leaning back
-        dip = Math.cos(t * 2.1) > 0 ? 6 : -3, // the oar is in the water only on the way back
-        lean = pull * 7,
-        hand = [66 + pull * 9, 44];
-      s.line(path(`M${hand}L${92 - pull * 26} ${70 + dip}`), 2.6, '#a98457', -1, 0, 0.3); // the far oar
-      s.fill(path(`M74 60Q${72 + lean} 40 ${80 + lean} 32Q${92 + lean} 30 ${96 + lean} 40Q100 52 98 62Z`), look.coat, 0, 0, 0.2); // prettier-ignore
-      s.fill(path(`M${75 + lean} 30Q${84 + lean} 36 ${93 + lean} 30V36Q${84 + lean} 41 ${75 + lean} 36Z`), look.scarf, 2, 0, 0.2); // prettier-ignore
-      s.fill(oval(83 + lean, 22, 8.4, 9), '#d9a17c', 1, -0.2, 0, '#2a180e');
-      s.fill(path(`M${74 + lean} 21C${73 + lean} 7 ${94 + lean} 7 ${93 + lean} 22Q${84 + lean} 17 ${74 + lean} 21Z`), look.hat, 3, 0, 0.4); // prettier-ignore
-      s.line(path(`M${86 + lean} 38L${hand}`), 7, look.coatD, 3, 0, 0.2);
+      const nearOar = rower(s, t, look);
       // the hull: three wide planks, each over the next, and a stem that sweeps up at each end
       s.fill(path('M4 30Q12 56 30 70H152Q172 56 184 26Q168 48 144 52H42Q18 48 4 30Z'), '#7d5a3a', 4, 0, 0.1);
       for (const d of [0, 7]) s.ink(path(`M${14 + d} ${49 + d}Q34 ${59 + d} 56 ${58 + d}H132Q156 ${58 + d} ${174 - d} ${47 + d}`), 1.6, 'rgba(40,22,10,.6)'); // prettier-ignore
       s.line(path('M4 30Q18 48 42 52H144Q168 48 184 26'), 3.2, '#b08a5c', 5, 0, 0.5);
-      s.line(path(`M${hand}L${100 - pull * 30} ${76 + dip}`), 3, '#c9a06c', 6, 0, 0.4); // the near oar
+      nearOar();
       s.line(path('M156 48V14'), 2.4, '#6d4a2c', 5, 0, 0.2);
       lantern(s, 156, 30, 0.42, 7);
     };

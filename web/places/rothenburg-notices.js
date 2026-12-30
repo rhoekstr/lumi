@@ -13,7 +13,7 @@ export default [
   {
     look: 'scrap',
     title: 'Lost',
-    html: '<p>One cat. Answers to nothing. Will come home when it likes.</p>'
+    html: '<p>One cat. He is out by the houses, and would like it known that he is not lost.</p>'
   },
   {
     look: 'poster',

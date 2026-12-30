@@ -14,6 +14,7 @@ import { blot } from '../kit/glow.js';
 import { drifts, mounds, open } from '../kit/ground.js';
 import { ridge } from '../kit/hills.js';
 import { House, endLine, gableWall, plaster, slideOff } from '../kit/house.js';
+import { drawn, horse, sitter, wheel } from '../kit/horse.js';
 import { hungLantern, lantern } from '../kit/lantern.js';
 import { owl } from '../kit/owl.js';
 import { crossing, handsUp, live, pausing, person, visit } from '../kit/people.js';
@@ -423,28 +424,28 @@ function boxed() {
     };
   return pausing(crossing({ sheet: s, paint, z: 40, k: 0.95, speed: 62, hitW: 92, hitH: 130, lamp: [212, 36], reach: 220, tracks: [6, -6], every: 10, steps: [[-54, 4]], tone: 0.55 }), hands); // prettier-ignore
 }
-// A small round car goes by behind the houses, slowly, with two weak yellow lamps
-function car() {
-  const s = live('car', 300, 130),
-    paint = t => {
-      // its body rocks a little over the wheels
-      s.through([1, 0, 0, 1, 0, Math.sin(t * 9) * 0.8], () => {
-        s.fill(path('M176 98V58L250 62Q258 64 258 98Z'), '#3a4150', 0, 0, 0.3);
-        s.fill(path('M44 98Q40 60 54 26H172L186 58V98Z'), '#434b5c', 1, 0, 0.2);
-        s.fill(path('M60 58L68 34H100V58ZM108 34H134V58H108ZM142 34H166L176 58H142Z'), '#4c3a24', 2, 0, 0, '#6a4420');
-        s.ink(path('M104 30V96M138 30V96M46 66H256'), 1.6, 'rgba(12,14,24,.6)');
-        s.fill(path('M44 28Q50 13 70 14H160Q174 14 180 27Q110 20 44 28Z'), SNOW, 4, 0, 0.8);
-        s.line(path('M88 100H206'), 5, '#23262f', 2, 0, 0.3);
-        for (const x of [70, 226]) s.fill(path(`M${x - 34} 98Q${x - 30} 66 ${x} 66T${x + 34} 98Z`), '#2c3240', 3, 0, 0.4);
-        s.fill(oval(262, 74, 8, 9), '#e8cf8a', 6, 0.4, 0, '#ffd27a');
-      });
-      for (const x of [70, 226]) {
-        s.fill(oval(x, 104, 20), '#17181f', 4, 0, 0.1);
-        s.fill(oval(x, 104, 9), '#7d8794', 5, 0, 0.2);
-        for (let i = 0; i < 4; i++) s.ink(path(`M${x} 104l${Math.cos(t * 5 + i * 1.571) * 18} ${Math.sin(t * 5 + i * 1.571) * 18}`), 1.6, 'rgba(150,160,176,.5)'); // prettier-ignore
-      }
+// A light two-wheeled cart goes home behind the houses, with a lantern on its side. A tap makes the driver wave
+function cart() {
+  const s = live('cart', 380, 210),
+    WOOD = '#7a5636',
+    driver = { ...TWEED, plain: 1 },
+    paint = (t, up) => {
+      const hand = [mix(34, 26, up), mix(20, -40, up)],
+        [x, y, r] = [92, 158, 42];
+      // the far wheel, the box with its low back, and someone on the bench
+      s.ink(oval(x + 7, y - 3, r - 2), 4, '#3b2a22');
+      s.line(path('M52 114L46 92H74'), 5, WOOD, 1, 0, 0.4);
+      s.fill(path('M44 112H142L136 142H50Z'), WOOD, 2, 0, 0.3);
+      s.ink(path('M47 126H140'), 1.6, 'rgba(40,24,12,.6)');
+      sitter(s, 92, 74, driver, t, hand);
+      s.line(path('M44 112H142'), 4, '#a07a50', 9, 0, 0.6);
+      // the shafts, which the horse's body hides
+      s.line(path('M120 138Q170 146 206 138L290 129'), 5, WOOD, 8, 0, 0.4);
+      wheel(s, x, y, r, t * 1.9, '#8f6a44', '#5a4030');
+      lantern(s, 140, 122, 0.5, 12);
+      horse(s, 176, 200, t, { hands: `${92 + hand[0]} ${74 + hand[1]}` });
     };
-  return crossing({ sheet: s, paint, z: -590, k: 0.5, speed: 46, hitW: 120, hitH: 100, lamp: [286, 60], glow: [1.5, 1, 0.36], reach: 210, tracks: [7, -7], tone: 0.7 }); // prettier-ignore
+  return drawn({ sheet: s, paint, breath: [168, 118], z: -590, k: 0.45, speed: 36, hitW: 170, hitH: 170, lamp: [140, 84], reach: 210, tracks: [7, -7], tone: 0.7 }); // prettier-ignore
 }
 // The hotel goes to bed, and then somebody thinks of one more thing
 const bedtime = () => {
@@ -571,7 +572,7 @@ export default {
     curlers: { odds: 2.6, start: curlers },
     lamplighter: { odds: 2.6, start: lamplighter },
     boxed: { odds: 2.6, start: boxed },
-    car: { odds: 2, start: car },
+    cart: { odds: 2, start: cart },
     cat: { odds: 2, start: () => cat(-60, [0.2, 0.4]) },
     owl: { odds: 1.6, start: () => owl(works, [works.wx(39), 148 * works.k], LITTLE) },
     bedtime: { odds: 1.6, start: bedtime },

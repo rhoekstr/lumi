@@ -187,7 +187,7 @@ The board itself is made up, like the lamp post. The slips held by a round pin a
 | Reindeer, then and now | "Reindeer sleigh" above |
 | Four official languages | "Name and place" below. The link is to Siida |
 
-The taped slips are only for fun: the village meeting, the mittens, the big pine, the sled partner and the hat. None of them is about Sámi people or culture. `npm test` checks that none of them uses the word.
+The taped slips are only for fun: the village meeting, the mittens, the big pine, the sled partner and the snowman. None of them is about Sámi people or culture. `npm test` checks that none of them uses the word.
 
 ## Name and place
 

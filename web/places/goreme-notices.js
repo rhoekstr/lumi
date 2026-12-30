@@ -19,7 +19,7 @@ export default [
   {
     look: 'scrap',
     title: 'To the snowman by the wall',
-    html: '<p>That hat belongs to my husband. You may keep it until spring.</p>'
+    html: '<p>That hat belongs to my husband. He says it looks better on you. We are discussing this.</p>'
   },
   {
     look: 'poster',

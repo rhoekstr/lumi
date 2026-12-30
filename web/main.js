@@ -3,10 +3,12 @@
 //                 last time
 //   &still        holds the clock and the dice, so every picture comes out the same. Nothing is loaded or saved
 //   &speed        shows how fast it runs
+//   &offline      keeps Lumi for when there is no connection on a test server too. The real site does
 import { api, start } from './engine/engine.js';
 import { P as MAP, svg as mapPicture } from './map/map.js';
 import { board } from './notices.js';
 import { byWhatYouDid } from './engine/did.js';
+import { startAfresh } from './offline.js';
 import { savePicture } from './save-picture.js';
 import { showSpeed } from './speed.js';
 
@@ -173,28 +175,14 @@ function fail(e, why) {
   $('fail').hidden = false;
   $('fail').textContent = why;
 }
-// Just after an update a browser can hold old files next to new ones, which then ask each other for things that are not
-// there. Fetching them all again and starting over puts that right. Once only, or a real mistake would never stop, and
-// not at all in a browser that does not say whether this is the second time
-async function startAfresh() {
-  if ((performance.getEntriesByType('navigation')[0]?.type ?? 'reload') === 'reload') return;
-  const files = performance.getEntriesByType('resource').filter(f => /\.js(\?|$)/.test(f.name));
-  try {
-    await Promise.all(files.map(f => fetch(f.name, { cache: 'reload' })));
-  } catch {
-    return; // no connection
-  }
-  history.replaceState(null, '', addressOf(id)); // or a visit with no place in its link would start over somewhere else
-  location.reload();
-  await new Promise(() => {}); // nothing more to do on this page
-}
+const here = addressOf(id); // or starting over, with no place in the link, would lead somewhere else
 let place;
 const needPlace = [$('noticeb'), $('clear')];
 for (const button of needPlace) button.disabled = true; // until it is there
 try {
   place = (await import(`./places/${id}.js`)).default;
 } catch (e) {
-  if (e instanceof SyntaxError) await startAfresh(); // a name that one file wants is not in the other
+  await startAfresh(here); // whatever went wrong, it may go right the second time
   $('noticeb').hidden = true; // the board belongs to the place. The map still leads elsewhere
   fail(e, 'This place didn’t load. Check your connection, then reload the page.');
 }
@@ -221,7 +209,7 @@ if (place) {
     if (asked.has('speed')) showSpeed(api);
   } catch (e) {
     if (e instanceof TypeError) {
-      await startAfresh(); // the names are all there, but one does not do what the other expects
+      await startAfresh(here); // the names are all there, but one does not do what the other expects
       fail(e, 'This place didn’t load. Reload the page in a few minutes.');
     } else fail(e, 'Lumi is a game about playing in the snow by lantern light. It needs a browser with WebGL 2 graphics. Try a recent version of Safari, Chrome, Edge or Firefox.');
   }

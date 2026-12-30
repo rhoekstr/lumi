@@ -180,7 +180,7 @@ The slips pinned with a round pin are true:
 | The fences up there | "True notices", number 8 |
 | An old name | "Name, language and place" |
 
-The taped slips are only for fun: the ski, the barn, the snowman, the sledge and the moon. None of them jokes about avalanches or the mountains' dead.
+The taped slips are only for fun: the ski, the barn, the front torch, the sledge and the moon. None of them jokes about avalanches or the mountains' dead.
 
 ## Sticker
 

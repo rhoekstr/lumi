@@ -4,7 +4,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 **Now: Step 4 is done, with twenty-four places.** Lumi launched on December 27, 2026 with eleven, and Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar, Cape Evans, Naseby, Lonquimay and Kiandra were added the same day. A few checks are left over from the earlier steps.
 
-**On hold since December 28, 2026.** Robert put Lumi aside until a later date. One change came after that, on December 29: the travel stickers moved from the mailboxes to the notice boards, and most mailboxes went. Pick it up at the list under "Settled on December 29, 2026", and at the open line under Step 4 about the other 16 places.
+**New places' extras are on hold.** Robert put Lumi aside on December 28, 2026. On December 29 the travel stickers moved from the mailboxes to the notice boards, and he took it off hold for the list under "Settled on December 29, 2026", which is done. What comes next is the open line under Step 4 about the other 16 places, when he says so.
 
 ## Four southern places
 
@@ -21,7 +21,7 @@ Nothing. The map says "Kashmir" for Srinagar, with no country, as suggested, and
 
 ### Settled on December 29, 2026
 
-- **Lumi as a whole has no fixed year.** Lamplight, wood smoke, animals and boats, and no motors. A place may have a time of its own, such as Cape Evans in 1911. Two things in live places have a motor, and are on the list below.
+- **Lumi as a whole has no fixed year.** Lamplight, wood smoke, animals and boats, and no motors. A place may have a time of its own, such as Cape Evans in 1911. What had one is on the list below.
 - **Khövsgöl keeps its fire in the stove,** where it belongs and is sacred. Open fires go where people do cook on them, such as Semonkong.
 - **No saving a picture of your snowman.** Robert finds it not necessary. The sticker is what you take with you.
 - **Lumi should work with no connection,** once it has been opened.
@@ -29,11 +29,11 @@ Nothing. The map says "Kashmir" for Srinagar, with no country, as suggested, and
 - **The jokes on the slips are decent, and can be better.**
 - **The icon and the sharing picture are right.**
 
-What that leaves to do, when Lumi is picked up again:
+Robert took Lumi off hold the same day to do what that leaves:
 
-- [ ] Work with no connection, once opened. It must never keep someone on an old version, or mix old and new files
-- [ ] No motors: Naseby's small car, and the outboard on the little boat in Ilulissat. We would keep Wengen's cog train, because no road goes there and a slip is about it
-- [ ] A pass over the jokes on the slips that tape holds. They are never about a people or their culture
+- [x] It works with no connection, once opened. A browser that has been here keeps one whole version, checked file by file, and swaps it for the next one when all of that has arrived. How it works is in [`PROTOTYPE.md`](PROTOTYPE.md)
+- [x] No motors: in Naseby a horse and a light cart, in place of the small car. In Ilulissat someone rows, in place of the outboard. We keep Wengen's cog train, because no road goes there and a slip is about it, and also Reine's moored fishing boat and the ship at the port in Ushuaia, which lie still
+- [x] A pass over the jokes on the slips that tape holds. Fourteen of 92 are new, and there are fewer lost mittens
 
 ### Settled on December 27, 2026
 
@@ -179,7 +179,7 @@ The scene sizes are from before December 29, 2026, when most mailboxes went. Tho
 - [x] Rothenburg: research, scene, notice board, sticker, both layouts
 - [x] Ginzan Onsen: research, scene, notice board, sticker, both layouts
 - [x] Göreme: research, scene, notice board, sticker, both layouts, and flat roofs, a cat and a donkey for other places to use
-- [ ] Start over, or say so, when an engine or page file arrives but does not fit the rest, as can happen for ten minutes after a push. Places and the kit do this already, also when a kit file has every name but does something else, and a missing file gets a message. Needed before a push that renames what one engine or page file takes from another.
+- [x] Start over once, and then say so, when any file arrives but does not fit the rest, as can happen for ten minutes after a push. This covers any fault in Lumi's own files that stops the game from starting. A fault that shows only later, while playing, waits for the next version
 - [x] Bukchon: research, scene, notice board, sticker, both layouts, and curved tiled roofs for other places to use
 - [x] Imlil: research, scene, notice board, sticker, both layouts, and snowy peaks and a hood for other places to use
 - [x] Semonkong: research, scene, notice board, sticker, both layouts, and round thatched houses and the Milky Way for other places to use
@@ -189,7 +189,7 @@ The scene sizes are from before December 29, 2026, when most mailboxes went. Tho
 - [x] A short list of more places in the southern hemisphere, in their own winter: [`SOUTH.md`](SOUTH.md). Robert asked for this on December 27, 2026
 - [x] A pass through all 24 places for more to do and more to learn: [`MORE.md`](MORE.md). Robert asked for it, and approved it, on December 28, 2026
 - [x] From that list: what you do brings up its slip, stacked wood and chimneys feed the fire, and one new thing to do and new slips in Rothenburg, Zakopane, Göreme, Semonkong, Srinagar, Namche, Ushuaia and Reine
-- [ ] From that list: the other 16 places, a few at a time, each source opened again first. On hold: on December 28, 2026, Robert put Lumi aside until a later date, and this is where to pick it up
+- [ ] From that list: the other 16 places, a few at a time, each source opened again first. On hold since December 28, 2026, until Robert says so
 
 ## Step 5. Music and sound
 
