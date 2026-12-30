@@ -237,7 +237,7 @@ The notes for Naseby, Semonkong and Ushuaia all leave the Southern Cross out, be
 
 ## Everyday objects
 
-- **Mailbox (not in the scene).** No photo found. **Our idea:** a canvas mail sack hanging on the post office verandah, like the postman's.
+- **Mailbox (not in the scene).** No photo found.
 - **Notice board.** The side wall of the store, already covered in boards and posters [eye]. A perfect fit.
 - **Map.** Our idea: painted on the hotel's hanging sign, under the lantern. The weather vane on the telegraph pole can point to it.
 - **For snow to sit on:** the woodpile, the rail outside the store, picket fence, roofs, chimneys, the sign, the lantern cap, the telegraph pole's arms, a toboggan.

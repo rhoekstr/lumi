@@ -91,7 +91,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 
 ## Mailbox, map and notice board
 
-- **Mailbox (not in the scene).** There is a real one: [red, round, the old pillar kind](https://maedaphotos.com/photos/photos.php?n=144388036815845&p=0), photographed in October 2015 (a copyrighted picture, look only). The standard round box dates from [1949](https://news.allabout.co.jp/articles/o/41229/). Draw a plain red pillar with a domed cap and a slot, a cap of snow, and no postal mark. **It must not look like York's** (wall box), Reine's (small box on a post) or Québec's (tall square box).
+- **Mailbox (not in the scene).** There is a real one: [red, round, the old pillar kind](https://maedaphotos.com/photos/photos.php?n=144388036815845&p=0), photographed in October 2015 (a copyrighted picture, look only). The standard round box dates from [1949](https://news.allabout.co.jp/articles/o/41229/).
 - **Map and notice board.** By eye, inns stand dark wooden A-frame boards by their doors. A map board or notice board at the park entrance is **unconfirmed**. A plain dark board under a small tiled roof would fit.
 
 ## Clothes

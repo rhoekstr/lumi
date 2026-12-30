@@ -220,7 +220,7 @@ The third comes close to a joke about being buried in snow. Drop it if in doubt,
 
 ## Everyday objects
 
-- **Mailbox (not in the scene).** Not found. A plain wooden box on a fence post is ours.
+- **Mailbox (not in the scene).** Not found.
 - **Notice board.** The barn door, with slips pinned to the planks. Ours.
 - **Map.** Ideas, all ours: painted on the inside of an open shutter of the orange house (Serra confirms the shutters), or on a flour sack hung on the fence.
 - **Bench.** The bent-branch garden bench from the 1930s photo. Real, local, and good for holding snow.

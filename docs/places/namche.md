@@ -4,7 +4,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## In short
 
-- **Sad news first.** On August 26, 2026 a glacier collapse sent a flood through north-central Nepal. By December 24, 2026 Nepal counted 4,568 dead. It was about 140 km west of Namche (worked out), not in it. So nothing in the scene falls from a mountain or floods, and the page does not mention it.
+- **Sad news first.** On August 26, 2026 a glacier collapse sent a flood through north-central Nepal. By December 24, 2026 Nepal counted 4,568 dead. It was about 140 km west of Namche (worked out), not in it. Out of care for the people it struck, nothing in the scene falls from a mountain or floods, and the page does not mention it.
 - **Butter lamps: leave them out.** They are offerings, also lit for the dead. They are not street lamps, and not a toy to tap.
 - **The true light is electric,** for years from a small river power plant. A flood broke its dam in 2024, and we could not confirm the repair: orange and white lamps in steps around a dark bowl, under a very big mountain.
 - **A yak train with bells at nine at night: not supported.** Pack trains are real here, by day. Most of the animals are crossbreeds, called *dzopkyo* or *zopkyok*.
@@ -146,7 +146,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## Mailbox, map and notice board
 
-- **Mailbox (not in the scene).** Namche has a post office ([on the map](https://www.openstreetmap.org/node/6904613985)). Stamps are sold in shops too, and visitors disagree on whether letters arrive ([Wikivoyage](https://en.wikivoyage.org/wiki/Namche)). In the photo it is a plain plank door with "POST OFFICE" painted on it by hand. **We found no street mailbox.** Ours: a small wooden box with a slot, on the wall by a door. No crest and no claim to be the highest.
+- **Mailbox (not in the scene).** Namche has a post office ([on the map](https://www.openstreetmap.org/node/6904613985)). Stamps are sold in shops too, and visitors disagree on whether letters arrive ([Wikivoyage](https://en.wikivoyage.org/wiki/Namche)). In the photo it is a plain plank door with "POST OFFICE" painted on it by hand. **We found no street mailbox.**
 - **Map.** Ours: a sheet on a wooden stand. Show the bowl, the lanes and the terraces. **No borders, no Tibet, no route to Everest,** and no mark on the stupa, the monastery or Khumbila.
 - **Notice board.** The map marks several information boards around the village. What they look like is unconfirmed. Ours is a plain board under a little tin roof.
 

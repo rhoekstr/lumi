@@ -112,7 +112,7 @@ A dash means that no snow was reported. That is not proof of bare ground.
 
 ## Mailbox, map and notice board
 
-- **Mailbox (not in the scene).** By eye, bright yellow metal, eight-sided, with a pointed roof of overlapping scales, a slot marked MEKTUP ("letter") and a pointed arch pressed into each panel. It stands on the ground ([2015](https://commons.wikimedia.org/wiki/File:PttPostBox.jpg)) or on a post ([2014](https://commons.wikimedia.org/wiki/File:PTT1.JPG)). Nothing shows that these are from Göreme, and we found none there. Leave off the post's badge. The town has a post office (Tucker, page 21).
+- **Mailbox (not in the scene).** By eye, bright yellow metal, eight-sided, with a pointed roof of overlapping scales, a slot marked MEKTUP ("letter") and a pointed arch pressed into each panel. It stands on the ground ([2015](https://commons.wikimedia.org/wiki/File:PttPostBox.jpg)) or on a post ([2014](https://commons.wikimedia.org/wiki/File:PTT1.JPG)). Nothing shows that these are from Göreme, and we found none there. The town has a post office (Tucker, page 21).
 - **Map.** A board of its own on two posts, ours.
 - **Notice board.** A plain board on two posts, ours. No photo found.
 - **The fountain** could come from the square next door: a white stone slab with a pointed top, one brass tap and a trough. It carries writing we could not read. We left it out.

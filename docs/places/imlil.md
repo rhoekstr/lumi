@@ -158,7 +158,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 ## Mailbox, map and notice board
 
-- **Mailbox (not in the scene):** Moroccan post boxes are bright yellow, on a wall or a post ([Tangier, 2024](https://commons.wikimedia.org/wiki/File:Poste_maroc_postbox_tangier.jpg), [Ait Melloul, 2020](https://commons.wikimedia.org/wiki/File:Postbox_in_Ait_Melloul_2020.jpg)). We found none in Imlil or Aroumd. Use a small plain yellow box on the wall, with no logo and no lettering.
+- **Mailbox (not in the scene):** Moroccan post boxes are bright yellow, on a wall or a post ([Tangier, 2024](https://commons.wikimedia.org/wiki/File:Poste_maroc_postbox_tangier.jpg), [Ait Melloul, 2020](https://commons.wikimedia.org/wiki/File:Postbox_in_Ait_Melloul_2020.jpg)). We found none in Imlil or Aroumd.
 - **Map board: true.** A national park map board stands about 120 m north of our spot ([map entry](https://www.openstreetmap.org/node/11051496654)).
 - **Notice board: true.** A board on how to prepare for the hike stands beside it, in French and English ([map entry](https://www.openstreetmap.org/node/11051496653)). We read the map entries, not the boards.
 - Draw our own boards, in plain wood. Do not copy the park's.

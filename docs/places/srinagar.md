@@ -124,7 +124,7 @@ Spare: shopkeepers here once wrote on birch bark and wrapped tea and sugar in it
 
 ## Everyday objects
 
-- **Mailbox (not in the scene).** By eye, outside the floating post office in 2014: a [red iron cylinder with a small domed lid, chained to a post](https://commons.wikimedia.org/wiki/File:Tiya_posting_a_Postcard_to_Grandma_and_Grandad_(14576453654).jpg). Hang ours on the mooring post. No post office name or mark. The floating post office itself opened in 2011 (Wikipedia, Dal Lake), so it is newer than our scene.
+- **Mailbox (not in the scene).** By eye, outside the floating post office in 2014: a [red iron cylinder with a small domed lid, chained to a post](https://commons.wikimedia.org/wiki/File:Tiya_posting_a_Postcard_to_Grandma_and_Grandad_(14576453654).jpg). The floating post office itself opened in 2011 (Wikipedia, Dal Lake), so it is newer than our scene.
 - **Map.** Our idea: a painted papier mâché panel with a flower border, hung in the houseboat's porch.
 - **Notice board.** Ours: the plank wall of the old house, under the eaves, with a lamp.
 - **Clothes.** The *pheran* is a loose wool gown with wide sleeves, to the knee or lower, worn by Hindus and Muslims, women and men. Men's are plain, women's often embroidered ([Wikipedia](https://en.wikipedia.org/wiki/Pheran)). By eye, winter ones are [brown or gray checked wool, with a knit cap](https://commons.wikimedia.org/wiki/File:Kashmiri_man_with_his_grand_son.jpg). **A telling detail:** hands pulled inside, one sleeve hanging empty, and a bump in front from the kangri (general knowledge). Ordinary boots.

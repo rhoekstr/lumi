@@ -183,7 +183,7 @@ Spares: **Keep it dark.** In 2025 Naseby became the first town in New Zealand na
 
 ## Everyday objects
 
-- **Mailbox (not in the scene).** Not researched. Red iron is likely (general knowledge). Leave off royal letters.
+- **Mailbox (not in the scene).** Not researched. Red iron is likely (general knowledge).
 - **Map.** Our idea: the slatted blind of the watchmaker's window, rolled down with the map painted on it.
 - **Notice board.** The newspaper office's big window, already papered over with sheets in 1940 [eye].
 

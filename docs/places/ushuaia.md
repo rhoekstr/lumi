@@ -151,7 +151,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## Mailbox, map and notice board
 
-- **Mailbox (not in the scene).** Argentina's old street boxes are round iron pillars, first painted bright red. The country ordered 715 of them in 1895 ([La Capital](https://www.lacapitalmdp.com/los-buzones-volvieron-a-vivir/)). By eye, in [Buenos Aires in 2008](https://commons.wikimedia.org/wiki/File:Red_mail_drop_box_Buenos_Aires.jpg): a wide round cap, a slot under it, a black foot. **None confirmed in Ushuaia.** The shape is new for the game and looks fine with a hat of snow. Leave off the post office's name.
+- **Mailbox (not in the scene).** Argentina's old street boxes are round iron pillars, first painted bright red. The country ordered 715 of them in 1895 ([La Capital](https://www.lacapitalmdp.com/los-buzones-volvieron-a-vivir/)). By eye, in [Buenos Aires in 2008](https://commons.wikimedia.org/wiki/File:Red_mail_drop_box_Buenos_Aires.jpg): a wide round cap, a slot under it, a black foot. **None confirmed in Ushuaia.**
 - **Map.** Ours: a sheet on a plain wooden stand by the path. **No outline of the province or the South Atlantic on it.** Any such map must show the islands one way or the other.
 - **The game's world map** does not draw the islands at all (checked in `web/map/land.js`). Its line for this place names the house on sledges and the heron.
 - **Notice board.** Ours: a plain board near the yellow house.
@@ -257,7 +257,7 @@ The slips pinned with a round pin are true:
 
 The taped slips are only for fun: the mitten, the snowman's hat and the bench.
 
-No slip is about the prison, or about the Yagán people. The Yagán community of Ushuaia should read that one first.
+No slip is about the prison or the Yagán people. The Yagán community of Ushuaia should first read any slip about them.
 
 ## Sticker
 

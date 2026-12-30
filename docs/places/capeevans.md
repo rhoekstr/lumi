@@ -185,7 +185,7 @@ The rest of this page is the research. Where it differs from this section, this 
 
 ## Everyday objects
 
-- **Mailbox (not in the scene).** The real one was the box for unsigned pieces for the *South Polar Times* (Ponting's "Editor's Box"). Ours is a wooden case on a post by the porch.
+- **Mailbox (not in the scene).** The real one was the box for unsigned pieces for the *South Polar Times* (Ponting's "Editor's Box").
 - **Notice board.** Ours: the boards beside the door.
 - **Map.** Ours: a chart inside the lid of a packing case.
 

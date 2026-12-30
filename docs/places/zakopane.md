@@ -118,7 +118,7 @@ Worked out from the Polish weather service's daily files for the Zakopane statio
 
 ## Mailbox, map and notice board
 
-- **Mailbox (not in the scene).** By eye, a red metal box on a wall, wider than tall, with a lipped lid, a flap on each side, raised white letters POCZTA ("post") and a round blue badge with a yellow horn ([photo](https://commons.wikimedia.org/wiki/File:Mailbox_in_Poland.jpg)). None was found on the ridge. Hang ours on the house's fence, with no badge.
+- **Mailbox (not in the scene).** By eye, a red metal box on a wall, wider than tall, with a lipped lid, a flap on each side, raised white letters POCZTA ("post") and a round blue badge with a yellow horn ([photo](https://commons.wikimedia.org/wiki/File:Mailbox_in_Poland.jpg)). None was found on the ridge.
 - **Map.** A map for visitors is marked by the funicular, about 1 km east ([map](https://www.openstreetmap.org/#map=17/49.3065/19.9333)). Ours can stand on two log posts.
 - **Trail marks.** Three stripes, white, color, white, 9 by 15 cm, on trees and posts. The color does **not** show how hard the path is ([Polish Wikipedia](https://pl.wikipedia.org/wiki/Szlak_turystyczny)). One on a fence post would be true to the country.
 - **Notice board.** A log frame with a little shingle roof fits, but it is ours. No photo was found.

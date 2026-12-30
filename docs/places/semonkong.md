@@ -141,7 +141,7 @@ There are three kinds here, and all three belong.
 
 ## Mailbox, map and notice board
 
-- **Mailbox (not in the scene).** Lesotho's post is sent to numbered boxes at a post office: the sample address in the [world postal guide](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lsoEn.pdf) is a P.O. box. We found no street letter box and no post office in Semonkong. **Do not invent a national one.** Ours could be a small tin box with a door, on a wooden post, with no name.
+- **Mailbox (not in the scene).** Lesotho's post is sent to numbered boxes at a post office: the sample address in the [world postal guide](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lsoEn.pdf) is a P.O. box. We found no street letter box and no post office in Semonkong. **Do not invent a national one.**
 - **Map.** Ours: a sheet on a plain board. No borders on it. Part of Lesotho's old land now lies in South Africa, and that is still argued about (general knowledge).
 - **Notice board.** By eye, the market has hand-painted signs on tin walls ([photo](https://commons.wikimedia.org/wiki/File:Semonkong_Village_market_01.jpg)). A plain wooden board by the road is ours.
 

@@ -199,7 +199,7 @@ These came before the scene was drawn. Where they differ from "What the scene sh
 5. Snow slides off the steep tent roof.
 6. Spare: the snow turns to drizzle and the roofs drip.
 
-**Map object.** The town map in a simple frame by the low wall. **Mailbox object (not in the scene).** A plain blue wall box with a gold edge, on the Steinhaus wall. **Notice board.** Beside the benches. All three are moved here from nearby, so they are small cheats.
+**Map object.** The town map in a simple frame by the low wall. **Notice board.** Beside the benches. Both are moved here from nearby, so they are small cheats.
 
 **Notices that teach**
 1. "This house has the wrong name. The Hegereiter had nothing to do with it."
@@ -217,6 +217,6 @@ These came before the scene was drawn. Where they differ from "What the scene sh
 
 1. **The Spitalhof instead of the famous Plönlein.** It is less known, but it is the only one with room to play.
 2. **The watchman** crosses this yard, because the scene follows the town's history more than its present.
-3. **The murder of Jewish people in 1298, and the driving out of the last in 1938** (see "With care"): the scene keeps away from the places where these happened. The page does not mention them, and we are not sure that is right.
+3. **1298 and 1938.** Jewish people were murdered here in 1298, and the last who lived here were driven out in 1938 (see "With care"). The scene keeps away from the places where this happened. The page does not mention it, and we are not sure that is right.
 
 **Still open.** No slip says yet that snow in this week is now rare here. The town archive or the tourist office could settle the yard's night lighting, the fir and the hospital's history under the Nazis. Nobody has asked them.
