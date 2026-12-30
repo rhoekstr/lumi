@@ -110,7 +110,7 @@ Airport figures for 1981 to 2010, the newest set we could open with snow depth (
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** By eye, Canadian boxes are tall, square and red on a gray base, with a slanted slot at the top ([photo](https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_aux_lettres,_Postes_Canada,_fond_blanc.jpg)). None was found on the terrace. Draw it plain, with no name or codes.
+- **Mailbox (not in the scene).** By eye, Canadian boxes are tall, square and red on a gray base, with a slanted slot at the top ([photo](https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_aux_lettres,_Postes_Canada,_fond_blanc.jpg)). None was found on the terrace. Draw it plain, with no name or codes.
 - **Map.** By eye, a low green stand with a sloping top is by the steps at the south end ([photo](https://commons.wikimedia.org/wiki/File:Glissades_de_la_Terrasse_Dufferin_02.JPG)).
 - **Notice board.** The city has round poster columns, thick with old paper ([2011](https://commons.wikimedia.org/wiki/File:Advertising_column_with_posters_in_the_snow,_Quebec_City,_2011.jpg)). None was seen on the terrace.
 
@@ -205,4 +205,4 @@ The kiosk's striped roof with snow on it. Under it, the river with ice, the lit 
 5. **The Huron-Wendat Nation** is not named on a slip. Words about the Nation should be checked by the Nation first.
 6. **Snow is not certain.** A slip says that there was none on December 26, 2014.
 
-A local French speaker could check the slips, and the slide's operator its length and lights. Nobody has yet. If you can, please tell us.
+A local French speaker could check the slips, and the slide's operator could check its length and lights. Nobody has yet. If you can, please tell us.

@@ -1,5 +1,5 @@
 CLAUDE.md
 CLAUDE.local.md
-.claude/
-.githooks/
+.claude/agents/
+.claude/skills/
 notes/

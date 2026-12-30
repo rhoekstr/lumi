@@ -4,14 +4,14 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## In short
 
-- **Sad news:** we found no recent disaster or death in Bukchon. Nothing of that kind stops it being drawn.
+- **Sad news:** we found no recent disaster or death in Bukchon.
 - **But the famous lanes are the wrong place for a night scene.** Since March 2025, sightseers must be out of the busiest lanes by 5 pm, because the people who live there asked for quiet. A game about playing there after dark would show the very thing they asked us not to do.
 - **Best spot:** the front yard of **Unhyeongung**, a historic house right beside Bukchon. Nobody lives there. It is level, open and free to visit. Look east.
 - **Red and blue silk lanterns: not true as a nightly light.** We found none hanging in Bukchon's lanes. They belong to weddings, festivals and palace tours. At Unhyeongung, visitors could **make one** at the winter solstice in 2025.
 - **The true light:** a black lamp post with lantern-shaped lamps, small lamps under the eaves, and warm paper windows.
 - **Children with a sled:** homemade sleds were common in Korean towns. We found none recorded in Bukchon itself. Today's children mostly sled on made slopes, by day.
 - **Snow:** usually none, or a dusting. New snow fell on December 24, 25 or 26 in 10 of the last 30 years. Deep snow is our choice.
-- **The scene:** an open place in Bukchon on a winter night in the 1960s, long before the evening rule. The notes on Unhyeongung below are kept, but the scene is not set there. Some notes below were made before the scene was drawn. Where they differ, on flames, lanterns, the sled, clothes, colors or the link, "What the scene shows" is right.
+- **The scene:** an open place in Bukchon on a winter night in the 1960s, long before the evening rule. The notes on Unhyeongung below are kept, but the scene is not set there. Where older notes below differ, on flames, lanterns, the sled, clothes, colors or the link, "What the scene shows" is right.
 
 ## What has happened lately
 
@@ -63,7 +63,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 **On a phone:** the lamp post, the gate and the zelkova stand close together and work as one narrow strip. The brick wall and the guards' house can be cut.
 
-**Two doors.** The plank door or big gate behind the tree, and the guards' house. To get both on a wide screen, turn the view a little to the right, or move the guards' house in. Say so if we do.
+**Two doors.** The plank door or big gate behind the tree, and the guards' house. To get both on a wide screen, turn the view a little to the right, or move the guards' house in.
 
 **What to simplify.** The mansion belongs to a university now (same 2021 page). The office blocks are true and very Seoul: a few dim lit windows high up behind the roofs would be honest. Leave off every sign.
 
@@ -87,7 +87,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Where it is seen now:** in visitors' hands on the moonlight tour of Changdeokgung, a palace east of Bukchon, from September 10 to October 17 this year ([Asia Business Daily](https://view.asiae.co.kr/en/article/2026081422331266072)). Not in December.
 - **The one link to this yard in December:** a free solstice day on December 22, 2025, where people could make their own ([city notice](https://mediahub.seoul.go.kr/archives/2016546)). Whether this was repeated in 2026 is unconfirmed.
 
-**For this yard,** the lamp post, the paper windows and one small lamp by a door would be true. One handmade red and blue lantern at the guards' house on December 26 would be a choice, not a fact. A row of them, or any on the gates, would be wrong.
+**For the yard at Unhyeongung today,** the lamp post, the paper windows and one small lamp by a door would be true. One handmade red and blue lantern at the guards' house on December 26 would be a choice, not a fact. The scene is set elsewhere, on the evening before a wedding, so its gate has two.
 
 ## What could cross at night
 
@@ -181,7 +181,7 @@ From the Korean weather service's Seoul station, number 108: [new snow](https://
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** By eye, bright red, with a rounded top, one wide slot under a small hood, white Korean letters on top, POST in black, and a white bird-like mark. On a thick foot ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EC%9A%B0%ED%8E%B8).jpeg)) or on a wall ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EB%B2%BD%EB%A9%B4_%EB%B6%80%EC%B0%A9%ED%98%95).jpeg)). The nearest one mapped is about 190 m west ([map](https://www.openstreetmap.org/node/11982397469)). Ours stands by the gate, plain red, with no letters or mark.
+- **Mailbox (not in the scene).** By eye, bright red, with a rounded top, one wide slot under a small hood, white Korean letters on top, POST in black, and a white bird-like mark. On a thick foot ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EC%9A%B0%ED%8E%B8).jpeg)) or on a wall ([April 2026](https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%B2%B4%ED%86%B5_(2026,_%EB%B2%BD%EB%A9%B4_%EB%B6%80%EC%B0%A9%ED%98%95).jpeg)). The nearest one mapped is about 190 m west ([map](https://www.openstreetmap.org/node/11982397469)). Ours stands by the gate, plain red, with no letters or mark.
 - The usual box dates from 1984. A new kind, with a second slot for old medicine and coffee capsules, came to about 90 places from late 2024, many of them in this district ([Asia Business Daily](https://view.asiae.co.kr/en/article/2024121613424598173)).
 - **Map.** By eye, a wooden finger post stands by the tree (April 2015 photo). Ours can be a small wooden board on a post beside it.
 - **Notice board.** By eye, boards with hours and events stand at the gate ([December 2026](https://mediahub.seoul.go.kr/archives/2020435)). Ours can be a dark wooden frame with a little tiled roof. That one is ours.
@@ -326,12 +326,9 @@ A snowy tiled roof with a magpie on it, papered doors with light behind them, an
 
 ## Choices in the scene
 
-The picture follows the history of the place more than its present.
-
 1. **Where:** in Bukchon, but in the 1960s and not in any real lane. The evening rule is from 2025, and the page asks for quiet all the same.
-2. **The name:** Bukchon.
-3. **The silk lanterns:** kept, because the scene is the evening before a wedding.
-4. **The sled:** kept, homemade, as people remember it.
-5. **Snow ducks:** not now. They are from 2021.
-6. **Office blocks:** none, because the scene is set before them.
-7. **Letters:** the slips use only words the fonts can write. The Korean on the sticker is drawn as shapes.
+2. **The silk lanterns** are there because it is the evening before a wedding.
+3. **The sled** is homemade, as people remember it.
+4. **No snow ducks.** They are from 2021.
+5. **No office blocks.** The scene is set before them.
+6. **Letters:** the slips use only words the fonts can write. The Korean on the sticker is drawn as shapes.

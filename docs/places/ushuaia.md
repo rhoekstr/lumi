@@ -11,7 +11,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **No torches.** Torches here belong to the ski slopes, to the longest night in June, and to the war vigil in April.
 - **Best spot:** the corner of old wooden houses beside Bahía Encerrada, the enclosed inner bay, looking northeast to east.
 - **Snow is not certain.** Where the airport reported a depth in early July, the middle value was **5 cm** and the most was 35 cm. Winter 2026 had the least snowfall since 1985.
-- **It is July here.** The page says so when you arrive: "It is July here, the middle of winter."
+- **It is July here,** and the page says so when you arrive.
 
 **What makes it different from Reine and Ilulissat.** Those two are a few houses in front of a wide, dark sea. This is a town: hundreds of lights in steps up a hill, under a row of sharp peaks, around a bay about as big as a large pond. The houses have painted tin roofs, cut wooden trim and a little tower. The sky is the southern one. And now and then a house comes by.
 
@@ -96,7 +96,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 | Who or what | True here? | Our view |
 | --- | --- | --- |
 | **An old house on sledges** | **Good, as history.** See "Houses here move" below. By night is ours | **Crosses the whole scene, in place of the train** |
-| Snowplow | **Strong.** After the June 2025 storm, crews worked 10 pm to 5 am on Maipú, San Martín and Garramuño, the streets by this spot ([JCA Noticias](https://jcanoticias.com.ar/ushuaia-operativo-invierno-mas-de-150-trabajadores-municipales-abocados-a-tareas-de-despeje-de-nieve/)) | It crossed the scene until December 27, 2026. Now left out |
+| Snowplow | **Strong.** After the June 2025 storm, crews worked 10 pm to 5 am on Maipú, San Martín and Garramuño, the streets by this spot ([JCA Noticias](https://jcanoticias.com.ar/ushuaia-operativo-invierno-mas-de-150-trabajadores-municipales-abocados-a-tareas-de-despeje-de-nieve/)) | Left out |
 | **A child with skates, and a grown-up** | **Good.** The town's open-air rink is about 140 m away, open until 9 pm ([visitor leaflet, May 2026](https://turismoushuaia.com/wp-content/uploads/2026/05/1-QUE-HACER-HOY-21.05.26.pdf)) | **From door to door**, skates over a shoulder |
 | **Black-crowned night heron** | **Strong.** Hunts [mainly at night](https://en.wikipedia.org/wiki/Black-crowned_night_heron). Seen about 600 m away at 10:12 pm on [August 18, 2026](https://www.inaturalist.org/observations/419183461), and at this bay in July 2025 ([record](https://www.inaturalist.org/observations/302149028)) | **Our animal.** Stands hunched and still at the water, then flies off, a little offended |
 | A small ship | Fair. Ships move behind the causeway ([2015](https://commons.wikimedia.org/wiki/File:Argentina_2015-11-10_%2823542489821%29.jpg)). On a July night: unconfirmed | Lights sliding past, far off. No navy ship, no cruise ship |
@@ -151,9 +151,9 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** Argentina's old street boxes are round iron pillars, first painted bright red. The country ordered 715 of them in 1895 ([La Capital](https://www.lacapitalmdp.com/los-buzones-volvieron-a-vivir/)). By eye, in [Buenos Aires in 2008](https://commons.wikimedia.org/wiki/File:Red_mail_drop_box_Buenos_Aires.jpg): a wide round cap, a slot under it, a black foot. **None confirmed in Ushuaia.** The shape is new for the game and looks fine with a hat of snow. Leave off the post office's name.
+- **Mailbox (not in the scene).** Argentina's old street boxes are round iron pillars, first painted bright red. The country ordered 715 of them in 1895 ([La Capital](https://www.lacapitalmdp.com/los-buzones-volvieron-a-vivir/)). By eye, in [Buenos Aires in 2008](https://commons.wikimedia.org/wiki/File:Red_mail_drop_box_Buenos_Aires.jpg): a wide round cap, a slot under it, a black foot. **None confirmed in Ushuaia.** The shape is new for the game and looks fine with a hat of snow. Leave off the post office's name.
 - **Map.** Ours: a sheet on a plain wooden stand by the path. **No outline of the province or the South Atlantic on it.** Any such map must show the islands one way or the other.
-- **The game's world map** does not draw the islands at all (checked in `web/map/land.js`). Its line for this place used to promise "A little steam train". It now names the house on sledges and the heron.
+- **The game's world map** does not draw the islands at all (checked in `web/map/land.js`). Its line for this place names the house on sledges and the heron.
 - **Notice board.** Ours: a plain board near the yellow house.
 
 ## Clothes
@@ -174,7 +174,7 @@ The words are ordinary Spanish. The first two have Argentine sources. The rest a
 - **People here** are *ushuaienses* (Spanish Wikipedia).
 - **Snow play.** The town has held a snow sculpture contest since the 1990s. It was called off in 2004 for lack of snow, and in 2014 they carved wood instead ([provincial paper](https://legistdf.gob.ar/lp/novedadesip/Asuntos%20Entrados%202018/As.%20N%c2%ba%20124-18.pdf)). We found no page on ordinary snowmen in Ushuaia, but nothing against them.
 
-**The July question.** The other places are set around December 26, so a player may well take this for the same night. That would be wrong: in late December it is summer there, and the sky never gets fully dark (worked out). So one line appears when you arrive:
+**The July question.** The other places are set around December 26, so a player may well take this for the same night. That would be wrong: in late December it is summer there, and the sky never gets fully dark (worked out). So one line appears when you arrive, with no date:
 
 > It is July here, the middle of winter.
 
@@ -203,7 +203,7 @@ Sources are in the sections above unless given.
 **The Yagán and the Selk'nam**
 
 - **They are here.** Argentina's 2022 census counted 189 Yagán, and Chile's in 2024 counted 1,244 ([Wikipedia](https://en.wikipedia.org/wiki/Yahgan_people)). The Yagán community of Ushuaia has had national legal standing since 2021 ([Argentine government](https://www.argentina.gob.ar/node/246050)). **Never write "extinct", "last" or "lost".** They have been [declared dead many times](https://hakaimagazine.com/features/declared-dead-the-yaghan-rise-in-the-land-of-fire/).
-- **The name.** Say Yagán. "Yámana" dates from the missionaries' time and is not the name they use ([Frontiers in Human Dynamics](https://www.frontiersin.org/journals/human-dynamics/articles/10.3389/fhumd.2025.1598249/full)). Other sources differ.
+- **The name.** Say Yagán. "Yámana" dates from the missionaries' time and is not the name they use ([Frontiers in Human Dynamics](https://www.frontiersin.org/journals/human-dynamics/articles/10.3389/fhumd.2025.1598249/full)). Other sources differ, and we have not asked the community.
 - **What was done.** Epidemics after the missions came, and people taken to Europe and put on show (same study). The Selk'nam, to the north, were hunted for bounties. The province keeps November 25 as a day of mourning for that genocide ([MercoPress](https://en.mercopress.com/2021/11/20/tierra-del-fuego-soul-searching-25-november-day-of-selk-nam-indigenous-people-genocide)).
 - **Never as decoration:** body paint, masks, ceremonies, canoes, bark or branch huts, shore fires, harpoons, baskets, carved figures. Yagán leaders have objected to a beer, magnets and street signs that did this (Hakai).
 - **No shore fires, and no joke on "Land of Fire".** The name comes from their fires (general knowledge).
@@ -231,7 +231,6 @@ Sources are in the sections above unless given.
 - **Light.** Orange in the town, white at the port. A tap puts out the lamp by the path, the windows of the two houses, or a quarter of the town, and they come back. **Nothing puts out the lights of the port or the causeway,** because ships steer by them. A tap on the kitchen window of the ochre house sets a glass of hot milk on the sill, and a bar of chocolate sinks into it.
 - **Who passes.** A small wooden house on sledges, its window lit and its chimney smoking, pulled by three neighbors, the first with a lantern. A neighbor with ice skates who goes from door to door, a night heron that lands on the ochre house, a shooting star, a gust that breaks the mirror in the bay, and snow sliding off a roof. No source shows the heron on a roof. No ship sails past.
 - **Sky.** Stars, with Scorpius over the mountains as it stands there at nine in the evening in early July, a little smaller than it would look. No moon, and no southern lights.
-- **On arrival** the page says: "It is July here, the middle of winter."
 
 ## About text
 
@@ -258,7 +257,7 @@ The slips pinned with a round pin are true:
 
 The taped slips are only for fun: the mitten, the snowman's hat and the bench.
 
-No slip is about the Yagán people or the prison. The About text says that this is the home of the Yagán people, who live there now. A slip about them should be read by the Yagán community of Ushuaia first.
+No slip is about the prison, or about the Yagán people. The Yagán community of Ushuaia should read that one first.
 
 ## Sticker
 
@@ -268,7 +267,6 @@ The little tower with snow on its red cap. In its window, the lights of the town
 
 1. **The train:** left out, for the reasons under "The steam train".
 2. **The prison:** nothing on the board.
-3. **July:** one line on arrival, and no date.
-4. **Snow:** deeper than most years, and hardly any fell in 2026. A slip says so.
-5. **Lamps:** orange in the town and white at the port.
-6. **The Malvinas museum and memorial** are both within 500 m. They are left out, for the reasons under "With care", and the game says nothing about them.
+3. **Snow:** deeper than most years, and hardly any fell in 2026. A slip says so.
+4. **Lamps:** orange in the town and white at the port.
+5. **The Malvinas museum and memorial** are both within 500 m. They are left out, for the reasons under "With care", and the game says nothing about them.

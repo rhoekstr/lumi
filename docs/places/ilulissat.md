@@ -235,7 +235,7 @@ The slips pinned with a round pin are true:
 
 The taped slips are only for fun: the room to let, the hot chocolate, the raven and the sled.
 
-No slip talks about winters without snow. The missing snow is a loss there, and a slip about it should have the words of someone from Greenland.
+No slip talks about winters without snow. That one should have the words of someone from Greenland.
 
 ## Sticker
 

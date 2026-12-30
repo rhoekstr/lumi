@@ -4,7 +4,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. Many pages 
 
 ## In short
 
-- **The scene:** electric windows with one switch for the whole town, a pot over embers, and grown-ups on their way home. Some notes below were made before the scene was drawn. Where they differ, on the huts, the blanket, the fire or the rider, "What the scene shows" is right.
+- **The scene:** electric windows with one switch for the whole town, a pot over embers, and grown-ups on their way home. Where older notes below differ, on the huts, the blanket, the fire or the rider, "What the scene shows" is right.
 - **Sad news.** Murder cases in this same small town were reopened in March 2026, and we found no outcome. Nothing on the page hints at them.
 - **The lamps: mostly electric.** The town has had its own power, switched off every night at ten. That is a better story than paraffin, if it is still true. Paraffin lamps are real too, in one home or two.
 - **Cooking fires: not outdoors at nine on a snowy night.** We found no source for that.
@@ -18,7 +18,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. Many pages 
 
 ## What has happened lately
 
-- **Murders in Semonkong.** On March 31, 2026 a newspaper reported that police had reopened a string of killings there, said to be ritual murders, going back to 2017. Some officers are suspected of a cover-up; that is a claim, not a finding. In late March three local men were charged with a killing that took place in February 2026 ([Sunday Express](https://sundayexpress.co.ls/?p=35842), [Lesotho Times, April 2](https://lestimes.com/?p=90136)). We found nothing newer. **So nothing in the scene or on the page hints at this.**
+- **Murders in Semonkong.** On March 31, 2026 a newspaper reported that police had reopened a string of killings there, said to be ritual murders, going back to 2017. Some officers are suspected of a cover-up; that is a claim, not a finding. In late March three local men were charged with a killing that took place in February 2026 ([Sunday Express](https://sundayexpress.co.ls/?p=35842), [Lesotho Times, April 2](https://lestimes.com/?p=90136)). We found nothing newer.
 - **Gangs and blankets.** In May 2024 the government banned a number of *famo* music groups tied to killings, and their blankets with them. Three men got ten years for wearing banned dress ([Al Jazeera](https://www.aljazeera.com/features/2024/11/28/how-south-africas-famo-music-gave-birth-to-lesothos-terrorist-gangs)). Critics call the ban unfair to a national dress ([Freemuse](https://www.freemuse.org/lesotho-famo-music-a-site-of-extreme-violence-and-repression)). See "Clothes".
 - **Hunger.** About 311,000 people were expected to be short of food between October 2026 and March 2027 ([ACAPS](https://www.acaps.org/en/countries/lesotho)). **No jokes about food or empty pots.**
 - **Foot-and-mouth disease.** First confirmed in February 2026, in six districts by March ([LENA](https://www.lena.gov.ls/animals-with-fmd-remain-with-owners-due-to-lack-of-quarantine-facilities/)). An emergency runs until March 2027 (ACAPS). We found no report naming Semonkong. **No herd in the scene.**
@@ -141,7 +141,7 @@ There are three kinds here, and all three belong.
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** Lesotho's post is sent to numbered boxes at a post office: the sample address in the [world postal guide](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lsoEn.pdf) is a P.O. box. We found no street letter box and no post office in Semonkong. **Do not invent a national one.** Ours could be a small tin box with a door, on a wooden post, with no name.
+- **Mailbox (not in the scene).** Lesotho's post is sent to numbered boxes at a post office: the sample address in the [world postal guide](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lsoEn.pdf) is a P.O. box. We found no street letter box and no post office in Semonkong. **Do not invent a national one.** Ours could be a small tin box with a door, on a wooden post, with no name.
 - **Map.** Ours: a sheet on a plain board. No borders on it. Part of Lesotho's old land now lies in South Africa, and that is still argued about (general knowledge).
 - **Notice board.** By eye, the market has hand-painted signs on tin walls ([photo](https://commons.wikimedia.org/wiki/File:Semonkong_Village_market_01.jpg)). A plain wooden board by the road is ours.
 
@@ -212,7 +212,7 @@ Lesotho and South Africa spell the same language differently. **Use Lesotho's sp
 
 **Also leave out:** beer, *famo* music and accordions, initiation, healers, the drowned voices at the falls, and any hint of the murders.
 
-**What we cannot judge from here:** how the blanket is drawn and fastened, the Sesotho on the slips, and the star stories. If you know Semonkong, please tell us.
+**What we cannot judge from here:** whether a cozy night scene feels right in this town after the killings, whether the blanket should be drawn at all and how it is fastened, the Sesotho on the slips, and the star stories. If you know Semonkong, please tell us.
 
 ## About text
 
@@ -249,7 +249,7 @@ A thatched hut with an orange door and a pony, under the Milky Way. It says Semo
 2. **Riders:** one, late home, and two walkers from night school. The rider after dark is ours.
 3. **The blanket:** plain gray, without lines or pattern, on grown-ups who are simply warm in it. Never on the snowman or the sticker.
 4. **The school:** no name, no nun and no picture of it.
-5. **The lights-out trick:** built. The slip says the power company "has long" switched the town off at ten, which stays true if that has changed.
+5. **The lights-out trick:** the slip says the power company "has long" switched the town off at ten, which stays true if that has changed.
 6. **Snow:** the page and a slip both say it is seldom this deep.
 
 **What we could not check.** Any photo at night, or of this spot in snow. A measured snow depth beyond the one report. Whether the power hours still hold after August 2026. School holidays in July. Riders after dark. How the murder cases ended. Lesotho's government site, the British Museum, Daily Sabah and two News Agency pages refused us or did not answer. We found no Sesotho dictionary from Lesotho.

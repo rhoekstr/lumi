@@ -98,7 +98,7 @@ The rest of this page is the research. Where it differs from this section, this 
 - **Sky.** "So deep that it looks black: the stars are steel points" (Cherry-Garrard).
 - **Moon.** None. A thin waning moon, below the horizon from noon until after 1 am (worked out).
 - **Stars at 1 am** (worked out): the Southern Cross high in the west-southwest, Alpha Centauri higher still. The bright middle of the Milky Way stood due north, over the bay, about 40° up. So it belongs on the left.
-- **Midday.** The sun came within about 11° of the horizon, enough for a dim glow (worked out). Taylor saw it that day: light red along the horizon, then indigo, then pale blue. This corrects our earlier note that there was no twilight at all.
+- **Midday.** The sun came within about 11° of the horizon, enough for a dim glow (worked out). Taylor saw it that day: light red along the horizon, then indigo, then pale blue.
 
 ## What could cross
 
@@ -185,7 +185,7 @@ The rest of this page is the research. Where it differs from this section, this 
 
 ## Everyday objects
 
-- **Mailbox (taken out on December 29, 2026).** The real one was the box for unsigned pieces for the *South Polar Times* (Ponting's "Editor's Box"). Ours is a wooden case on a post by the porch.
+- **Mailbox (not in the scene).** The real one was the box for unsigned pieces for the *South Polar Times* (Ponting's "Editor's Box"). Ours is a wooden case on a post by the porch.
 - **Notice board.** Ours: the boards beside the door.
 - **Map.** Ours: a chart inside the lid of a packing case.
 

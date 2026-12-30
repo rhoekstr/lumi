@@ -11,7 +11,7 @@ The best source is a [panorama camera run by Wengen's tourist office](https://we
 - **The peak is the Jungfrau,** seen to the south-southeast. The Eiger is not in the pictures from here.
 - **Snow is not certain.** On December 26, 2026, the meadows were green. In 2024 the same week was deep and white.
 - **No cars, but not silent.** Cog trains, small electric vehicles and a snow groomer with very bright lights.
-- **Our choices:** torches on sledges, the view to the south, and a meadow with an avalanche history. See the end.
+- **Our choices:** torches on sledges, the view to the south, and a meadow with an avalanche history. See "Torches" and "Choices in the scene".
 
 ## Which spot
 
@@ -58,7 +58,7 @@ From the camera on [December 31, 2025, 7 pm](https://archive2.roundshot.com/6604
 
 ## Torches
 
-**The scene shows** five sledges with torches coming down the slope and over the meadow. They are there instead of a snow groomer, because the pictures follow a place's history more than its present. The torches belong to Wengen and so do the sledges. Bringing the two together on a winter night is our addition.
+**The scene shows** five sledges with torches coming down the slope and over the meadow. They pass instead of a snow groomer, because the pictures follow a place's history more than its present. The torches belong to Wengen and so do the sledges. Bringing the two together on a winter night is our addition.
 
 - **The August procession.** On August 1, 2007 a torch and lantern procession went from the Acher to the Eigerhubel behind the village band. The local paper calls it traditional ([Plattform J, August 2, 2007](https://www.plattformj.ch/artikel/78072/)). It is in summer, and people walk.
 - **The ski school's show.** The Swiss ski school lists a "Snow Show" on Mondays from February 1 to 22, 2027, at 8:30 pm, on the Figeler slope at the edge of this meadow. Instructors do tricks to music and colored lights. It is open to everyone. The page does not mention torches ([Guidle](https://www.guidle.com/de/veranstaltungen/sport/wengen/snow-show-schweizer-ski-und-snowboardschule-wengen_AyFWpRx)).

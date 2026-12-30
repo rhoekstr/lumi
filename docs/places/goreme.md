@@ -112,7 +112,7 @@ A dash means that no snow was reported. That is not proof of bare ground.
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** By eye, bright yellow metal, eight-sided, with a pointed roof of overlapping scales, a slot marked MEKTUP ("letter") and a pointed arch pressed into each panel. It stands on the ground ([2015](https://commons.wikimedia.org/wiki/File:PttPostBox.jpg)) or on a post ([2014](https://commons.wikimedia.org/wiki/File:PTT1.JPG)). Nothing shows that these are from Göreme, and we found none there. Leave off the post's badge. The town has a post office (Tucker, page 21).
+- **Mailbox (not in the scene).** By eye, bright yellow metal, eight-sided, with a pointed roof of overlapping scales, a slot marked MEKTUP ("letter") and a pointed arch pressed into each panel. It stands on the ground ([2015](https://commons.wikimedia.org/wiki/File:PttPostBox.jpg)) or on a post ([2014](https://commons.wikimedia.org/wiki/File:PTT1.JPG)). Nothing shows that these are from Göreme, and we found none there. Leave off the post's badge. The town has a post office (Tucker, page 21).
 - **Map.** A board of its own on two posts, ours.
 - **Notice board.** A plain board on two posts, ours. No photo found.
 - **The fountain** could come from the square next door: a white stone slab with a pointed top, one brass tap and a trough. It carries writing we could not read. We left it out.
@@ -211,8 +211,8 @@ Two snowy cones of rock with lit windows, a dovecote, a turquoise door, a stone 
 ## Choices in the scene
 
 1. **The accident at the museum:** nothing in the scene is from the museum, and nothing falls.
-2. **When:** a few generations ago. That makes the oil lamps and the donkey with firewood true again.
-3. **Words:** "rooms cut from rock", not "cave houses".
+2. **When:** a few generations ago.
+3. **Words:** the About text says "rooms cut into the rock". One slip says "cave house", as its source does.
 4. **Snow:** ankle deep, and more than in most years.
 5. **Letters:** no new ones. The slips use only words the fonts can write.
 6. **Hotels:** not in the scene, because it is set before them. No slip about them.

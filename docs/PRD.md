@@ -19,7 +19,7 @@ Lumi began as a prototype of Lapland. Its scene, its northern lights and its sma
 - **The code is MIT. The art is all rights reserved.** `LICENSE-ART.md` says which files are which.
 - **An old paper map** takes you to the other places.
 - **Every place has a travel sticker** to keep.
-- **Drawn with WebGL,** an agreed exception to the usual SVG rule. Stickers and the map stay SVG.
+- **Drawn with WebGL.** Stickers and the map are SVG.
 - **Music comes later.** It is not in the first version.
 
 ## What Lumi is for
@@ -80,8 +80,6 @@ Everything here changes the light and the shadows, not just the picture.
 Open fires go only where people do cook on them, such as the pot over embers in Semonkong. A tap puts one out for a while, like a lantern.
 
 ### Make it cleaner
-
-In practice:
 
 - **One gesture, one meaning.** Tap makes a thing do its trick. Press and drag moves snow. The prototype blurs these on trees, where a tap first makes a snowball and then deletes it.
 - **Nothing looks touchable and then does nothing.** It does what it looks like it does, and you can see that it did: a slide sends a toboggan down. A test checks every place, as far back as the snow goes.
@@ -221,9 +219,9 @@ The five in bold are from the first description of Lumi.
 
 ## What is done, and what is next
 
-All twenty-four places are live, each with its scene, notice board and sticker. Next is music and sound, from Timbrel.
+All twenty-four places are live, each with its scene, notice board and sticker. Next is music and sound.
 
-Every change is tested before it goes live, and somebody looks at the page itself, on a phone's size and a computer's. Tests cannot see a floating cabin. [`CONTRIBUTING.md`](../CONTRIBUTING.md) says how to send a change.
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) says how to send a change, and what is checked.
 
 ## Launch
 

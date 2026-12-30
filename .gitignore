@@ -3,10 +3,9 @@ shots/
 .DS_Store
 *.zip
 
-# Notes and tools for the people and helpers who look after Lumi. CONTRIBUTING.md is for everyone.
-.claude/
-.githooks/
-AGENTS.md
-CLAUDE.local.md
-CLAUDE.md
-notes/
+# Working notes and tools. They stay on the machine they are used on.
+/.claude/
+/AGENTS.md
+/CLAUDE.local.md
+/CLAUDE.md
+/notes/

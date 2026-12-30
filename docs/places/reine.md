@@ -95,7 +95,7 @@ A boat should show a red light on its left side, a green one on its right and wh
 
 ## Mailbox, notice board and map
 
-- **Mailbox (taken out on December 29, 2026).** Norway's post boxes are red, upright metal boxes with a slightly arched top and a slot under a flap, on a wall or a post ([photos](https://commons.wikimedia.org/wiki/Category:Red_post_boxes_in_Norway)). One is photographed wearing a tall cap of snow. Leave off the word "posten", the crown and the horn. **Unconfirmed:** that one stands in Reine now. It must not look like York's: this one is a small box on a post, not set in a wall.
+- **Mailbox (not in the scene).** Norway's post boxes are red, upright metal boxes with a slightly arched top and a slot under a flap, on a wall or a post ([photos](https://commons.wikimedia.org/wiki/Category:Red_post_boxes_in_Norway)). One is photographed wearing a tall cap of snow. Leave off the word "posten", the crown and the horn. **Unconfirmed:** that one stands in Reine now. It must not look like York's: this one is a small box on a post, not set in a wall.
 - **Map.** Reine has a tourist office inside the national park visitor center, listed as open all year ([Visit Lofoten](https://visitlofoten.com/turistinformasjon/)). The village guidelines come with a printed map ([PDF](https://aeco.no/wp-content/uploads/2024/04/reine-new-profile.pdf)). A plain wooden map board by the path is reasonable. **Unconfirmed:** a board on this shore.
 - **Notice board.** The red boards of a boathouse wall, with slips pinned under a small lamp. **Unconfirmed,** but ordinary.
 

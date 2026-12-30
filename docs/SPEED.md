@@ -32,7 +32,7 @@ Frame times are the middle of about 90 frames. They were taken before the snow f
 
 ## Choices from here
 
-1. **Do nothing more for now (suggested).** It runs well on a current iPhone. If an older phone does not, open lumi.awrylabs.com/?speed on it and start from the numbers.
+1. **Do nothing more for now (suggested).** If a phone runs it slowly, open lumi.awrylabs.com/?speed on it and start from the numbers.
 2. **Draw the sky and the glow at half size.** Both are soft, so it should not show. The sky costs about 0.7 ms at desk size. A small job.
 3. **Fewer lights for each point.** Every point goes through every light in use, though it skips the far ones early. That is 3 lights in a quiet Cape Evans, 5 in Reine, 6 in Khövsgöl, Zakopane and Ushuaia, 7 in Suzdal, 8 in Inari and Ilulissat, 9 in Naseby, 10 in York, Wengen, Rothenburg, Bukchon, Namche Bazaar and Srinagar, 11 in Woodstock, Québec City and Semonkong, 12 in Göreme and Imlil, 14 in Xuexiang and Ginzan Onsen, and 16 at most. Xuexiang takes about 0.2 ms longer for each frame at phone size, and 0.6 ms at desk size, with a few more objects too. Sorting the lights by area first might win some of that back. A medium job for a small gain.
 4. **Only redraw what changed.** The view is still, so objects nobody has touched could be kept as a picture. But the lights flicker, and light falls on everything, so less can be kept than it seems. A large job. Not worth it before a phone shows the need.

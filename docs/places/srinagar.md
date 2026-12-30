@@ -9,7 +9,7 @@ Checked on December 27, 2026. Every linked page, book or photo was opened, some 
 - **Old Srinagar roofs were gardens.** Earth over birch bark, with tulips in spring. Tin came later.
 - **In winter the lattice windows were covered with paper.** So a lamp behind one is a soft, glowing sheet.
 - **A lantern on a shikara is our choice.** It is likely, but no source was found.
-- **The scene:** the bank about a hundred years ago, under a full moon. Some notes below were made before the scene was drawn. Where they differ, on the houseboat's angle, the map, the notice board, the owl, the copper pot, the balcony or the stone wall, "What the scene shows" is right.
+- **The scene:** the bank about a hundred years ago, under a full moon. Where older notes below differ, on the houseboat's angle, the map, the notice board, the owl, the copper pot, the balcony or the stone wall, "What the scene shows" is right.
 - **Snow is likely, not certain.** In a weather model, about a third of the years had almost none on December 26.
 
 ## Which spot
@@ -124,7 +124,7 @@ Spare: shopkeepers here once wrote on birch bark and wrapped tea and sugar in it
 
 ## Everyday objects
 
-- **Mailbox (taken out on December 29, 2026).** By eye, outside the floating post office in 2014: a [red iron cylinder with a small domed lid, chained to a post](https://commons.wikimedia.org/wiki/File:Tiya_posting_a_Postcard_to_Grandma_and_Grandad_(14576453654).jpg). Hang ours on the mooring post. No post office name or mark. The floating post office itself opened in 2011 (Wikipedia, Dal Lake), so it is newer than our scene.
+- **Mailbox (not in the scene).** By eye, outside the floating post office in 2014: a [red iron cylinder with a small domed lid, chained to a post](https://commons.wikimedia.org/wiki/File:Tiya_posting_a_Postcard_to_Grandma_and_Grandad_(14576453654).jpg). Hang ours on the mooring post. No post office name or mark. The floating post office itself opened in 2011 (Wikipedia, Dal Lake), so it is newer than our scene.
 - **Map.** Our idea: a painted papier mâché panel with a flower border, hung in the houseboat's porch.
 - **Notice board.** Ours: the plank wall of the old house, under the eaves, with a lamp.
 - **Clothes.** The *pheran* is a loose wool gown with wide sleeves, to the knee or lower, worn by Hindus and Muslims, women and men. Men's are plain, women's often embroidered ([Wikipedia](https://en.wikipedia.org/wiki/Pheran)). By eye, winter ones are [brown or gray checked wool, with a knit cap](https://commons.wikimedia.org/wiki/File:Kashmiri_man_with_his_grand_son.jpg). **A telling detail:** hands pulled inside, one sleeve hanging empty, and a bump in front from the kangri (general knowledge). Ordinary boots.

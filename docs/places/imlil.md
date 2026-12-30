@@ -4,8 +4,8 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 ## In short
 
-- **The scene:** an evening after heavy snow, some decades ago, before the electric light came. Some notes below were made before the scene was drawn. Where they differ, on the spot, the name, the houses, how deep the snow is, lamps, clothes, the mule, dishes or street lamps, "What the scene shows" is right.
-- **The 2023 earthquake** killed nobody in Imlil itself, and visitors are back. But rebuilding goes on in the region, and some people there were still in tents this year. So the houses in the scene are whole and lit, and nothing shakes or falls.
+- **The scene:** an evening after heavy snow, some decades ago, before the electric light came. Where older notes below differ, on the spot, the name, the houses, how deep the snow is, lamps, clothes, the mule, dishes or street lamps, "What the scene shows" is right.
+- **The 2023 earthquake** killed nobody in Imlil itself, and visitors are back. But rebuilding goes on in the region, and some people there were still in tents this year. So the houses in the scene are whole and lit.
 - **Snow is the weak point.** In the last nine years the village was white around December 26 only once, in 2025. On December 26, 2026 it was bare. Going up to Tacheddirt does not help.
 - **Pierced brass lanterns: not found.** The true light is windows, plain lamps by doors, a few street lamps, and a village scattered up a dark slope. A pierced lantern is fair only as one guesthouse ornament.
 - **Best spot:** the edge of the gravel plain just below **Aroumd**, the next village up the valley, **looking north-northeast.**
@@ -158,7 +158,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026):** Moroccan post boxes are bright yellow, on a wall or a post ([Tangier, 2024](https://commons.wikimedia.org/wiki/File:Poste_maroc_postbox_tangier.jpg), [Ait Melloul, 2020](https://commons.wikimedia.org/wiki/File:Postbox_in_Ait_Melloul_2020.jpg)). We found none in Imlil or Aroumd. Use a small plain yellow box on the wall, with no logo and no lettering.
+- **Mailbox (not in the scene):** Moroccan post boxes are bright yellow, on a wall or a post ([Tangier, 2024](https://commons.wikimedia.org/wiki/File:Poste_maroc_postbox_tangier.jpg), [Ait Melloul, 2020](https://commons.wikimedia.org/wiki/File:Postbox_in_Ait_Melloul_2020.jpg)). We found none in Imlil or Aroumd. Use a small plain yellow box on the wall, with no logo and no lettering.
 - **Map board: true.** A national park map board stands about 120 m north of our spot ([map entry](https://www.openstreetmap.org/node/11051496654)).
 - **Notice board: true.** A board on how to prepare for the hike stands beside it, in French and English ([map entry](https://www.openstreetmap.org/node/11051496653)). We read the map entries, not the boards.
 - Draw our own boards, in plain wood. Do not copy the park's.
@@ -167,7 +167,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 - **By eye, Imlil in March 2017:** dark jackets and trousers, and one long dark hooded wool cloak. In the February 2018 snow: dark jacket, cap, boots. Mule drivers: jackets, jeans and a cap ([photo](https://www.flickr.com/photos/40279823@N00/112534652)).
 - **Use:** a padded jacket, wool hat, scarf and boots, in plain colors.
-- The hooded cloak is everyday wear. Small and in the dark it could read as a costume, so the one in the scene is plain.
+- The hooded cloak is everyday wear. Ours is plain, so that it does not read as a costume.
 - **Not:** turbans, veils, jewelry, embroidered dress, tattoos, henna.
 
 ## Names and language
@@ -275,8 +275,6 @@ The taped slips are only for fun: the mule and the snowman, the snowball rules, 
 A mule and someone in a hooded cloak under a brass lantern, with flat-roofed houses and white peaks behind. It says Imlil, High Atlas and Morocco, in the open font El Messiri.
 
 ## Choices in the scene
-
-The picture follows the history of the place more than its present.
 
 1. **Snow:** deep, which happens now and then. The page says it is rare.
 2. **Imlil or Aroumd:** it is called Imlil. The view is made up from both.

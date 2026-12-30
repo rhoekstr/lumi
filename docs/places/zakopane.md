@@ -118,7 +118,7 @@ Worked out from the Polish weather service's daily files for the Zakopane statio
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** By eye, a red metal box on a wall, wider than tall, with a lipped lid, a flap on each side, raised white letters POCZTA ("post") and a round blue badge with a yellow horn ([photo](https://commons.wikimedia.org/wiki/File:Mailbox_in_Poland.jpg)). None was found on the ridge. Hang ours on the house's fence, with no badge.
+- **Mailbox (not in the scene).** By eye, a red metal box on a wall, wider than tall, with a lipped lid, a flap on each side, raised white letters POCZTA ("post") and a round blue badge with a yellow horn ([photo](https://commons.wikimedia.org/wiki/File:Mailbox_in_Poland.jpg)). None was found on the ridge. Hang ours on the house's fence, with no badge.
 - **Map.** A map for visitors is marked by the funicular, about 1 km east ([map](https://www.openstreetmap.org/#map=17/49.3065/19.9333)). Ours can stand on two log posts.
 - **Trail marks.** Three stripes, white, color, white, 9 by 15 cm, on trees and posts. The color does **not** show how hard the path is ([Polish Wikipedia](https://pl.wikipedia.org/wiki/Szlak_turystyczny)). One on a fence post would be true to the country.
 - **Notice board.** A log frame with a little shingle roof fits, but it is ours. No photo was found.
@@ -208,6 +208,6 @@ The gable of a log house under a thick roof of snow. Inside it, Giewont, the tow
 3. **The red lamp on the sleigh** is true, and we kept one small one.
 4. **The ridge, not the clearing.** The clearing by the forest has a bigger Giewont, but the houses would be ours.
 5. **Nothing to build but snowmen.** Nothing found so far belongs only to this place.
-6. **Polish letters.** With them, slips could use words like *okiść* and *bałwan*, and the ridge could have its name.
+6. **Polish letters.** The fonts have almost none yet. With them, slips could use words like *okiść* and *bałwan*, and the ridge could have its name.
 
-A Polish speaker, best from Podhale, could check the slips, and someone who knows harness the bells. Nobody has yet. If you can, please tell us.
+A Polish speaker, best from Podhale, could check the slips, and someone who knows harness could check the bells. Nobody has yet. If you can, please tell us.

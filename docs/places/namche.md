@@ -4,7 +4,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## In short
 
-- **Sad news first.** On August 26, 2026 a glacier collapse sent a flood through north-central Nepal. By December 24, 2026 Nepal counted 4,568 dead. It was about 140 km west of Namche (worked out), not in it. Nothing in the scene falls from a mountain, and nothing floods.
+- **Sad news first.** On August 26, 2026 a glacier collapse sent a flood through north-central Nepal. By December 24, 2026 Nepal counted 4,568 dead. It was about 140 km west of Namche (worked out), not in it. So nothing in the scene falls from a mountain or floods, and the page does not mention it.
 - **Butter lamps: leave them out.** They are offerings, also lit for the dead. They are not street lamps, and not a toy to tap.
 - **The true light is electric,** for years from a small river power plant. A flood broke its dam in 2024, and we could not confirm the repair: orange and white lamps in steps around a dark bowl, under a very big mountain.
 - **A yak train with bells at nine at night: not supported.** Pack trains are real here, by day. Most of the animals are crossbreeds, called *dzopkyo* or *zopkyok*.
@@ -12,7 +12,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **No shooting star and no owl here.** In a book of Sherpa sayings, both mean that someone will die. This matters, because a shooting star is one of the game's usual treats.
 - **Best spot:** a paved lane on the east side of the bowl, looking west to Kongde. We found a photo from this exact point by day and another by night.
 - **Snow is unlikely.** A weather model has snow on the ground on December 26 in 12 of 31 years, and 5 cm or more in only 4.
-- **The scene:** the evening after a rare deep snow, from a yard at the rim of the bowl. Some notes below were made before the scene was drawn. Where they differ, on the lane, the steps or how deep the snow is, "What the scene shows" is right.
+- **The scene:** the evening after a rare deep snow, from a yard at the rim of the bowl. Where older notes below differ, on the lane, the steps or how deep the snow is, "What the scene shows" is right.
 
 **What makes it different from the other mountain places.** Wengen and Zakopane look up from a valley floor. Here you stand on the rim of a bowl and look down on roofs. The lights are below you, the terraces run round like seats in a theater, and the mountain across the valley fills the sky to 22 degrees up.
 
@@ -24,8 +24,6 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Deaths on Everest.** Among those who died in May 2026 was a young guide from Thame ([Everest Chronicle](https://everestchronicle.com/sherpa-climber-dies-on-everest-during-summit-preparations)). **No climbers, no lights on the mountains, no avalanche.**
 - **The missing snow is a worry, not a joke.** "There has been no proper snow this season," a lodge keeper said in [February 2026](https://news.mongabay.com/2026/02/as-nepal-votes-climate-change-is-an-elephant-in-the-room-for-sherpa-community/).
 - **December 2026.** Search results also named two bodies found on the Mera Peak route and a grass fire in the district. The paper's site did not answer, so both are **unconfirmed**. We found nothing about Namche itself, and nothing about unrest or an earthquake, but we could only search what is open to all.
-
-**Care with the flood.** Thousands died in August 2026, and it began with falling ice. So nothing in the scene falls from a mountain or floods, and nothing on the page mentions it.
 
 ## Which spot
 
@@ -106,7 +104,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 **Care with the dog.** After the visitors stopped coming in 2020, hungry packs in Khumbu bit people, and a child was badly hurt. It had eased by [February 2022](https://nepalitimes.com/khumbu-dogs-go-wild-after-tourism-decline). One calm, thick-coated dog is right. No pack, no growl, no chase.
 
-**The crossbreed, by eye and from the sources:** we found no photo that we could be sure showed one. The three animals in the photo above look like yaks: long skirts of hair, curved horns, black or brown, wooden saddles, a bit of red at the ear. A crossbreed would be sleeker (general knowledge). **Ours is drawn that way. If you know these animals, please tell us whether it is right.**
+**The crossbreed, by eye and from the sources:** we found no photo that we could be sure showed one. The three animals in the photo above look like yaks: long skirts of hair, curved horns, black or brown, wooden saddles, a bit of red at the ear. A crossbreed would be sleeker (general knowledge). Ours still has a skirt of long hair and curved horns, so it may look too much like a yak. **If you know these animals, please tell us.**
 
 ## Buildings
 
@@ -148,7 +146,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** Namche has a post office ([on the map](https://www.openstreetmap.org/node/6904613985)). Stamps are sold in shops too, and visitors disagree on whether letters arrive ([Wikivoyage](https://en.wikivoyage.org/wiki/Namche)). In the photo it is a plain plank door with "POST OFFICE" painted on it by hand. **We found no street mailbox.** Ours: a small wooden box with a slot, on the wall by a door. No crest and no claim to be the highest.
+- **Mailbox (not in the scene).** Namche has a post office ([on the map](https://www.openstreetmap.org/node/6904613985)). Stamps are sold in shops too, and visitors disagree on whether letters arrive ([Wikivoyage](https://en.wikivoyage.org/wiki/Namche)). In the photo it is a plain plank door with "POST OFFICE" painted on it by hand. **We found no street mailbox.** Ours: a small wooden box with a slot, on the wall by a door. No crest and no claim to be the highest.
 - **Map.** Ours: a sheet on a wooden stand. Show the bowl, the lanes and the terraces. **No borders, no Tibet, no route to Everest,** and no mark on the stupa, the monastery or Khumbila.
 - **Notice board.** The map marks several information boards around the village. What they look like is unconfirmed. Ours is a plain board under a little tin roof.
 

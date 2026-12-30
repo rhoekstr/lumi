@@ -44,17 +44,17 @@ Read [`docs/PRD.md`](docs/PRD.md) first: it says what Lumi should be, and why. [
 
 **To correct one,** change its notes in `docs/places/` along with the scene or the slip, and give the source.
 
-**To add one,** open an issue before you draw anything, so that we can talk about the place and about the art (see "Whose it is" below). Then:
+**To add one,** open an issue first, about the place and the art (see "Whose it is" below). Then:
 
 1. **Research first.** Write notes in `docs/places/`: the buildings, the lamps, the clothes, the trees, the snow, with a link for each. Say what you could not check. The other places show how.
 2. **Two files in `web/places/`:** the scene with its sticker, and the slips on its notice board. "What a place provides" in [`docs/PROTOTYPE.md`](docs/PROTOTYPE.md) lists what the scene needs, and `web/kit/` has houses, trees, people and animals to use.
 3. **Its picture and spot on the map,** in `web/map/map.js`.
-4. **What makes it a place:** "What makes a place" in [`docs/PRD.md`](docs/PRD.md) is the list to go by.
+4. **Check it** against "What makes a place" in [`docs/PRD.md`](docs/PRD.md).
 
 ## A good pull request
 
 - Does one thing, and says why.
-- Passes `npm test`. After a change in `web/`, `npm run keep` has been run too. GitHub runs the tests again.
+- Passes `npm test`. GitHub runs it again.
 - Has pictures from before and after, on a phone's size and a computer's, if anything on screen changed. Look at them yourself first: tests cannot see a floating cabin.
 - Has a source for every new fact.
 - Adds any new file with art in it to the list in [`LICENSE-ART.md`](LICENSE-ART.md).

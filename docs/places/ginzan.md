@@ -91,7 +91,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 
 ## Mailbox, map and notice board
 
-- **Mailbox (taken out on December 29, 2026).** There is a real one: [red, round, the old pillar kind](https://maedaphotos.com/photos/photos.php?n=144388036815845&p=0), photographed in October 2015 (a copyrighted picture, look only). The standard round box dates from [1949](https://news.allabout.co.jp/articles/o/41229/). Draw a plain red pillar with a domed cap and a slot, a cap of snow, and no postal mark. **It must not look like York's** (wall box), Reine's (small box on a post) or Québec's (tall square box).
+- **Mailbox (not in the scene).** There is a real one: [red, round, the old pillar kind](https://maedaphotos.com/photos/photos.php?n=144388036815845&p=0), photographed in October 2015 (a copyrighted picture, look only). The standard round box dates from [1949](https://news.allabout.co.jp/articles/o/41229/). Draw a plain red pillar with a domed cap and a slot, a cap of snow, and no postal mark. **It must not look like York's** (wall box), Reine's (small box on a post) or Québec's (tall square box).
 - **Map and notice board.** By eye, inns stand dark wooden A-frame boards by their doors. A map board or notice board at the park entrance is **unconfirmed**. A plain dark board under a small tiled roof would fit.
 
 ## Clothes
@@ -175,8 +175,8 @@ A tall inn in snow behind a red bridge, with a double lamp. The name is in Engli
 
 ## Choices in the scene
 
-1. **Opening the bend:** yes, and the page says so.
+1. **The bend** is opened up, and the page says so.
 2. **The umbrella:** one, with many ribs, and never called paper.
-3. **"Gas lamps":** yes. That is what everyone calls them.
+3. **We say "gas lamps",** as everyone does.
 4. **Crowds:** the village has too many visitors in winter, so there are few people about and nothing that says "go".
 5. **The "no entry" sign:** left out. The open place is partly invented.

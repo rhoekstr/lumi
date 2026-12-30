@@ -9,7 +9,7 @@ Checked on December 27, 2026. Every linked page, photo or record was opened, mos
 - **Best spot:** the east edge of the **Ilyinsky meadow**, on the bank of the frozen Kamenka river, looking east to the old Kremlin.
 - **A lucky find:** old Russian mailboxes had a painted envelope instead of words. Ours needs no Russian letters, which the game's fonts lack (checked). Write Russian words in Latin letters.
 - **Snow is likely.** The middle value for December 26 is 20 cm, at Vladimir, 34 km south.
-- **The scene:** a kerosene-lit evening in no particular year, seen from the meadow. Some notes below were made before the scene was drawn. Where they differ, on the mailbox, the map, the notice board, the footbridge, the covered dish, the shutters, the child on a sledge or the partridges, "What the scene shows" is right.
+- **The scene:** a kerosene-lit evening in no particular year, seen from the meadow. Where older notes below differ, on the mailbox, the map, the notice board, the footbridge, the covered dish, the shutters, the child on a sledge or the partridges, "What the scene shows" is right.
 
 ## Which spot
 
@@ -217,5 +217,4 @@ A carved window with a pointed crown. In it are three horses under their bow, an
 
 1. **The houses:** brought to the river bank, and the About text says so.
 2. **The sleigh:** the low farm one, with straw and a striped rug.
-3. **The boot:** in, with its slip.
-4. **Politics:** nothing on the page touches it.
+3. **Politics:** nothing on the page touches it.

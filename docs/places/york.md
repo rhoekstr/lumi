@@ -89,7 +89,7 @@ The scene shows the sundial with its round seat, the curved bench and a row of b
 
 ## Who passes through
 
-**The scene shows** a neighbor with a shopping bag, someone walking a dog, a lamplighter and a hansom cab. The last two are not there now. They are there instead of a cyclist, because the pictures follow a place's history more than its present.
+**The scene shows** a neighbor with a shopping bag, someone walking a dog, a lamplighter and a hansom cab. The last two are from York's past. They pass instead of a cyclist, because the pictures follow a place's history more than its present.
 
 - **Lamplighter: true of the past, not of today.** Lamplighters tended York's gas lamps as the network grew ([York Civic Trust](https://yorkcivictrust.co.uk/news/shining-a-light-on-yorks-overlooked-heritage/)). With 379 gas lamps left in 1958 the job may have lasted until about then, but that is a guess. **Unconfirmed:** when the last one stopped. The long pole with a small flame is how the job was done in general, not a detail from York.
 - **Horse-drawn carriage: true until recently, not now.** The council used to license horse-drawn carriages for a city tour, with a stand at Duncombe Place on the west side of the Minster. Its November 2024 policy says the route and the stand are no longer available ([taxi licensing policy, 14.6](https://www.york.gov.uk/downloads/file/137/hackney-carriage-and-private-hire-licensing-policy-november-2024)). A plan from March 2022 still listed a space for one ([Minster Precinct plan](https://www.york.gov.uk/downloads/file/7535/york-minster-precinct-neighbourhood-plan-referendum-version)). Those were tourist rides, not cabs.

@@ -117,7 +117,7 @@ The taped ones are made up: Found, To the fox, and For sale.
 - **Eating.** *Kulen* is toasted, *bolto* is boiled, *chavid* is a fermented drink. There are three kinds of flour: *tikun*, *murte* and *nolle*. Also bread.
 - **Winter words.** *Puyeme* is a frozen piñón. *Güento* is the piñón peeled as winter ends.
 
-**Storing in pits.** Pits lined with hot stones are sometimes mentioned. I could not confirm that. An article in [Cuadernos de Historia](https://cuadernosdehistoria.uchile.cl/index.php/CDH/article/download/46636/48640/165043) speaks of pits covered with water [search]. **Leave pits out.**
+**Storing in pits.** [A blog quoting the Museum of Patagonia](https://eatingchile.blogspot.com/2009/03/eating-pinones.html) says the seeds were kept for years in pits lined with hot stones. I could not confirm that. An article in [Cuadernos de Historia](https://cuadernosdehistoria.uchile.cl/index.php/CDH/article/download/46636/48640/165043) speaks of pits covered with water [search]. **Leave pits out.**
 
 **What the seed looks like.** One to two centimeters wide, shiny, red-brown, with a mild taste like hazelnut ([Mongabay](https://es.mongabay.com/2024/05/araucaria-arbol-sagrado-memoria-viva-resiste-a-desaparecer/)) [read]. Long and pointed, like a big clove of garlic, and cream-colored when peeled (general knowledge).
 
@@ -220,7 +220,7 @@ The third comes close to a joke about being buried in snow. Drop it if in doubt,
 
 ## Everyday objects
 
-- **Mailbox (taken out on December 29, 2026).** Not found. A plain wooden box on a fence post is ours.
+- **Mailbox (not in the scene).** Not found. A plain wooden box on a fence post is ours.
 - **Notice board.** The barn door, with slips pinned to the planks. Ours.
 - **Map.** Ideas, all ours: painted on the inside of an open shutter of the orange house (Serra confirms the shutters), or on a flour sack hung on the fence.
 - **Bench.** The bent-branch garden bench from the 1930s photo. Real, local, and good for holding snow.
