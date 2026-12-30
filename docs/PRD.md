@@ -27,7 +27,7 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 Robert, December 27, 2026. This settles most questions about places, and wins over anything older in this document or in `docs/places/`.
 
 - **It celebrates cultures, with joy and coziness.** Politics, or something bad that once happened in a place, is no reason to leave the place out.
-- **Show a place's cultural history, not its modern development.** A scene does not have to look like today. When a choice is open, take the older, warmer thing.
+- **Show a place's cultural history, not its modern development.** A scene does not have to look like today. When a choice is open, take the older, warmer thing. Lumi as a whole has no fixed year: lamplight, wood smoke, animals and boats, and no motors.
 - **Generally supported is good enough.** Check facts as well as we can from here. Nobody local has to approve a scene.
 - **The only line is gross or offensive misrepresentation.**
 - **The first ideas for each place were drafts.** Drop or swap them freely.
@@ -77,7 +77,7 @@ Everything here changes the light and the shadows, not just the picture.
 | The map | The paper map opens |
 | The notice board | The travel sticker, to save, and the slips pinned to it, to read |
 
-Open fires are not decided. Suggestion: a tap sends up sparks and the fire flares for a moment.
+Fires answer too. A tap on a chimney, on its smoke or on a stack of wood feeds the fire in that house, and embers fly up. Open fires go only where people do cook on them, such as the pot over embers in Semonkong.
 
 ### Make it cleaner
 
@@ -155,6 +155,7 @@ These are targets. **Nobody has measured it on a real phone yet.** On Robert's M
 - The first picture appears within 2 seconds on a home connection.
 - Only the place you are in is loaded.
 - Drawing stops when the page is hidden.
+- Once it has been opened, it works with no connection. Robert agreed to this on December 29, 2026, and it is not built yet.
 
 ## When things go wrong
 

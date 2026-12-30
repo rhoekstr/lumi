@@ -4,7 +4,7 @@ The PRD says what Lumi should be. This says what to do next, in order. Tick thin
 
 **Now: Step 4 is done, with twenty-four places.** Lumi launched on December 27, 2026 with eleven, and Rothenburg, Ginzan Onsen, Göreme, Bukchon, Imlil, Semonkong, Namche Bazaar, Suzdal, Srinagar, Cape Evans, Naseby, Lonquimay and Kiandra were added the same day. A few checks are left over from the earlier steps.
 
-**On hold since December 28, 2026.** Robert put Lumi aside until a later date. One change came after that, on December 29: the travel stickers moved from the mailboxes to the notice boards, and most mailboxes went. Pick it up at the open line under Step 4 about the other 16 places.
+**On hold since December 28, 2026.** Robert put Lumi aside until a later date. One change came after that, on December 29: the travel stickers moved from the mailboxes to the notice boards, and most mailboxes went. Pick it up at the list under "Settled on December 29, 2026", and at the open line under Step 4 about the other 16 places.
 
 ## Four southern places
 
@@ -17,14 +17,23 @@ Robert picked these on December 27, 2026, in this order. The reasons are in [`SO
 
 ## Waiting for Robert
 
-- [ ] How old should the scenes feel? Suggested: no fixed year, but lamplight, wood smoke, animals and boats, and no motors.
-- [ ] Khövsgöl has no open fires, because fire there belongs in the stove and is sacred. Keep it so? Suggested: yes. Fires go where people do cook on them, such as Semonkong.
-- [x] The map says "Kashmir" for Srinagar, with no country, as suggested. Robert can still change it.
-- [ ] Should people be able to save a picture of their snowman, now that the snow covers it? Suggested: yes.
-- [ ] Should Lumi work with no connection, once it has been opened? Suggested: yes.
-- [ ] It snows while the page is closed too, so a snowman is gone when you come back the next day. Right? Suggested: yes.
-- [ ] Read the slips on the notice boards. Are the jokes yours, and is anything missing?
-- [ ] The icon, a lantern in the snow, and the sharing picture, Inari with a snowman (`web/icon.svg`, `web/share.jpg`). Are they right?
+Nothing. The map says "Kashmir" for Srinagar, with no country, as suggested, and Robert can still change it.
+
+### Settled on December 29, 2026
+
+- **Lumi as a whole has no fixed year.** Lamplight, wood smoke, animals and boats, and no motors. A place may have a time of its own, such as Cape Evans in 1911. Two things in live places have a motor, and are on the list below.
+- **Khövsgöl keeps its fire in the stove,** where it belongs and is sacred. Open fires go where people do cook on them, such as Semonkong.
+- **No saving a picture of your snowman.** Robert finds it not necessary. The sticker is what you take with you.
+- **Lumi should work with no connection,** once it has been opened.
+- **The snow falls while the page is closed too,** so a snowman is gone the next day. It works this way already.
+- **The jokes on the slips are decent, and can be better.**
+- **The icon and the sharing picture are right.**
+
+What that leaves to do, when Lumi is picked up again:
+
+- [ ] Work with no connection, once opened. It must never keep someone on an old version, or mix old and new files
+- [ ] No motors: Naseby's small car, and the outboard on the little boat in Ilulissat. We would keep Wengen's cog train, because no road goes there and a slip is about it
+- [ ] A pass over the jokes on the slips that tape holds. They are never about a people or their culture
 
 ### Settled on December 27, 2026
 
