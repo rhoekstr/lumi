@@ -11,7 +11,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **The true light:** a black lamp post with lantern-shaped lamps, small lamps under the eaves, and warm paper windows.
 - **Children with a sled:** homemade sleds were common in Korean towns. We found none recorded in Bukchon itself. Today's children mostly sled on made slopes, by day.
 - **Snow:** usually none, or a dusting. New snow fell on December 24, 25 or 26 in 10 of the last 30 years. Deep snow is our choice.
-- **Settled:** an open place in Bukchon on a winter night in the 1960s, long before the evening rule. See the end. The notes on Unhyeongung below are kept, but the scene is not set there. Where older advice below differs, on flames, lanterns, the sled, clothes, colors or the link, "What the scene shows" is what we did.
+- **The scene:** an open place in Bukchon on a winter night in the 1960s, long before the evening rule. The notes on Unhyeongung below are kept, but the scene is not set there. Some notes below were made before the scene was drawn. Where they differ, on flames, lanterns, the sled, clothes, colors or the link, "What the scene shows" is right.
 
 ## What has happened lately
 
@@ -87,7 +87,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Where it is seen now:** in visitors' hands on the moonlight tour of Changdeokgung, a palace east of Bukchon, from September 10 to October 17 this year ([Asia Business Daily](https://view.asiae.co.kr/en/article/2026081422331266072)). Not in December.
 - **The one link to this yard in December:** a free solstice day on December 22, 2025, where people could make their own ([city notice](https://mediahub.seoul.go.kr/archives/2016546)). Whether this was repeated in 2026 is unconfirmed.
 
-**Our advice.** Light the place with the lamp post, the paper windows and one small lamp by a door. If Robert wants the color, hang **one** handmade red and blue lantern at the guards' house, and let a slip say where it came from. Not a row, and not on the gates. That one hangs there on December 26 would be our choice, not a fact.
+**For this yard,** the lamp post, the paper windows and one small lamp by a door would be true. One handmade red and blue lantern at the guards' house on December 26 would be a choice, not a fact. A row of them, or any on the gates, would be wrong.
 
 ## What could cross at night
 
@@ -324,12 +324,12 @@ A snowy tiled roof with a magpie on it, papered doors with light behind them, an
 - Any cat, magpie or raccoon dog inside this yard.
 - Whether anything private happened to residents this year. We could only search what is open to all.
 
-## Questions, and how they were settled
+## Choices in the scene
 
-Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, and that the pictures should show the culture's history more than today's building. So:
+The picture follows the history of the place more than its present.
 
-1. **Where?** In Bukchon, but in the 1960s and not in any real lane. The evening rule is from 2025, and the page asks for quiet all the same.
-2. **What is it called?** Bukchon, as in the list.
+1. **Where:** in Bukchon, but in the 1960s and not in any real lane. The evening rule is from 2025, and the page asks for quiet all the same.
+2. **The name:** Bukchon.
 3. **The silk lanterns:** kept, because the scene is the evening before a wedding.
 4. **The sled:** kept, homemade, as people remember it.
 5. **Snow ducks:** not now. They are from 2021.

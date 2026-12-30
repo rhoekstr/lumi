@@ -17,7 +17,6 @@ Then open http://localhost:8000. There is nothing to build.
 To change it, install Node and run this once:
 
 ```
-git config core.hooksPath .githooks
 npm install && npx playwright install chromium
 ```
 
@@ -27,13 +26,14 @@ npm install && npx playwright install chromium
 
 - `web/`: the game
 - [`docs/PRD.md`](docs/PRD.md): what it should be, and why
-- [`docs/PLAN.md`](docs/PLAN.md): the tasks, in order
 - [`docs/places/`](docs/places/): the research behind each place, with its sources
 - [`docs/PROTOTYPE.md`](docs/PROTOTYPE.md): how the code works, and its known faults
-- [`docs/SOUTH.md`](docs/SOUTH.md): southern places that could come next
 - [`docs/SPEED.md`](docs/SPEED.md): where the time goes, and the choices for making it faster
 - `reference/`: the look to aim for, and the faults to fix
-- `.claude/`: the review that runs before every push
+
+## Help make it better
+
+Do you know one of these places? Corrections are very welcome, however small. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to send one, and how to change the code or suggest a place.
 
 ## License
 

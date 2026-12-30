@@ -9,7 +9,7 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 - **Best spot:** the south part of the Terrasse Dufferin, **with the famous hotel behind you.** You see the slide, a striped kiosk, globe lamps, a snowy hill and the river.
 - **Not true in late December:** Bonhomme, the ice canoe race, and sugar season. They belong to February and spring.
 - **Snow is likely, not certain.** On December 24, 2026, it was 12.6 °C with 1 cm on the ground ([record](https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=701S001&datetime=2026-12-24)).
-- **For Robert to decide:** leaving the hotel out, and how the slide should behave. No flags are shown.
+- **The hotel is left out,** and no flags are shown.
 
 ## Which spot
 
@@ -196,12 +196,13 @@ The taped slips are only for fun: the hat, the hot chocolate, whoever sat in fro
 
 The kiosk's striped roof with snow on it. Under it, the river with ice, the lit slide and one rider on a toboggan. No hotel, no flag and no fleur-de-lis.
 
-## Open questions for Robert
+## Choices in the scene
 
-1. **Is it all right to turn our back on the hotel?** We think the slide says "Québec" well enough.
-2. **Globes instead of lanterns: yes or no?** For true lanterns, the scene must move to Place Royale and lose the slide.
-3. **Is the slide right?** Settled: riders come down by themselves, and a tap sends one down.
-4. **May one ship pass on the river?** The ferry crosses out of view, so there is none now.
-5. **Should a slip name the Huron-Wendat Nation?** Only with words that the Nation has checked.
-6. **Who could check this?** A local French speaker for the slips, and the slide's operator for its length and lights.
-7. **Should a slip say that snow is not certain?** On December 24, 2026, there was 1 cm on the ground.
+1. **The hotel** stands behind you. The slide says "Québec" well enough.
+2. **Globes, not lanterns.** They are the terrace's own lamps. For true lanterns the scene would have to move to Place Royale and lose the slide.
+3. **The slide:** riders come down by themselves, and a tap sends one down.
+4. **No ship on the river.** The ferry crosses out of view.
+5. **The Huron-Wendat Nation** is not named on a slip. Words about the Nation should be checked by the Nation first.
+6. **Snow is not certain.** A slip says that there was none on December 26, 2014.
+
+A local French speaker could check the slips, and the slide's operator its length and lights. Nobody has yet. If you can, please tell us.

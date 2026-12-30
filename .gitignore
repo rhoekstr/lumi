@@ -2,4 +2,11 @@ node_modules/
 shots/
 .DS_Store
 *.zip
-.claude/settings.local.json
+
+# Notes and tools for the people and helpers who look after Lumi. CONTRIBUTING.md is for everyone.
+.claude/
+.githooks/
+AGENTS.md
+CLAUDE.local.md
+CLAUDE.md
+notes/

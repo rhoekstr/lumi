@@ -4,8 +4,8 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 ## In short
 
-- **Settled:** an evening after heavy snow, some decades ago, before the electric light came. See the end. Where older advice below differs, on waiting, the spot, the name, the houses, how deep the snow is, lamps, clothes, the mule, dishes or street lamps, "What the scene shows" is what we did.
-- **Should it wait? Yes, for Robert's word, not for an event to pass.** The 2023 earthquake killed nobody in Imlil itself, and visitors are back. But rebuilding goes on in the region, and some people there were still in tents this year.
+- **The scene:** an evening after heavy snow, some decades ago, before the electric light came. Some notes below were made before the scene was drawn. Where they differ, on the spot, the name, the houses, how deep the snow is, lamps, clothes, the mule, dishes or street lamps, "What the scene shows" is right.
+- **The 2023 earthquake** killed nobody in Imlil itself, and visitors are back. But rebuilding goes on in the region, and some people there were still in tents this year. So the houses in the scene are whole and lit, and nothing shakes or falls.
 - **Snow is the weak point.** In the last nine years the village was white around December 26 only once, in 2025. On December 26, 2026 it was bare. Going up to Tacheddirt does not help.
 - **Pierced brass lanterns: not found.** The true light is windows, plain lamps by doors, a few street lamps, and a village scattered up a dark slope. A pierced lantern is fair only as one guesthouse ornament.
 - **Best spot:** the edge of the gravel plain just below **Aroumd**, the next village up the valley, **looking north-northeast.**
@@ -38,7 +38,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 **The village now.** Visitors are coming in numbers this December, and the road has been redone ([Le360, December 12, 2026](https://fr.le360.ma/tourisme/imlil-joyau-du-haut-atlas-seduit-les-visiteurs-par-ses-paysages-et-la-chaleur-de-son-accueil_QYUCGKENZ5ARRCQKIGX23BKEKI/)).
 
-**Would a cozy scene be unkind? Our judgment: no, if it is plain.** The village lives from visitors, and whole, lit houses are what people there have worked for. It would be unkind to show ruins or tents, to joke about shaking or falling, or to look as if nothing happened. The 2018 murders are no reason to wait. They are a reason to look away from the trail and to show no tent.
+**What a cozy scene has to respect.** The village lives from visitors, and whole, lit houses are what people there have worked for. It would be unkind to show ruins or tents, to joke about shaking or falling, or to look as if nothing happened. Because of the 2018 murders, the view looks away from the trail and shows no tent.
 
 ## Which spot
 
@@ -46,7 +46,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 | --- | --- | --- |
 | **Edge of the gravel plain below Aroumd, looking north-northeast** | Level ground, a house at the left, the village up its slope, peaks behind ([March 10, 2017](https://commons.wikimedia.org/wiki/File:Imlil_and_its_valley_and_way_to_Jbel_Toubkal_41.jpg)). Looks away from the Toubkal trail | Not Imlil itself. The biggest mountains are behind you. A minaret is in view |
 | Same plain, looking south | The great snowy wall under Toubkal ([March 2017](https://commons.wikimedia.org/wiki/File:Imlil_and_its_valley_and_way_to_Jbel_Toubkal_37.jpg)) | Few houses. Looks straight up the trail tied to 2018 and to the avalanche |
-| Imlil's main street | The PRD's village ([March 2017](https://commons.wikimedia.org/wiki/File:Imlil_and_its_valley_and_way_to_Jbel_Toubkal_51.jpg)) | Slopes. Cars, shops and signs. No open ground |
+| Imlil's main street | The village itself ([March 2017](https://commons.wikimedia.org/wiki/File:Imlil_and_its_valley_and_way_to_Jbel_Toubkal_51.jpg)) | Slopes. Cars, shops and signs. No open ground |
 | Ball field north of Imlil, 31.1405° N, 7.9211° W | Level, with houses 63 to 100 m away (map) | By the taxi park. Trees hide the view |
 | Tacheddirt, about 2,300 m | Higher and quieter | No snowier near December 26. Few photos |
 
@@ -167,7 +167,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. A few Flick
 
 - **By eye, Imlil in March 2017:** dark jackets and trousers, and one long dark hooded wool cloak. In the February 2018 snow: dark jacket, cap, boots. Mule drivers: jackets, jeans and a cap ([photo](https://www.flickr.com/photos/40279823@N00/112534652)).
 - **Use:** a padded jacket, wool hat, scarf and boots, in plain colors.
-- The hooded cloak is everyday wear. But small and in the dark it could read as a costume, so leave it out unless someone from the valley likes it.
+- The hooded cloak is everyday wear. Small and in the dark it could read as a costume, so the one in the scene is plain.
 - **Not:** turbans, veils, jewelry, embroidered dress, tattoos, henna.
 
 ## Names and language
@@ -220,7 +220,7 @@ Notices 3 and 10 go out of date. Notices 6 to 8 come from a hotel's own book.
 - **No fairy tale.** No glowing bazaar, camels, snake charmers or rows of lanterns.
 - **Not poor and quaint, either.** There are satellite dishes, phones and new concrete. Show one or two.
 - **Private homes and businesses.** Change the details of any real house. Name no hotel, shop or guide.
-- **Someone from the valley** should see the words, the mule and the lantern before launch. That is for Robert to arrange.
+- **If you know the valley,** please tell us whether the words, the mule and the lantern are right. Nobody from there has checked them yet.
 
 ## Before the electric light
 
@@ -274,17 +274,16 @@ The taped slips are only for fun: the mule and the snowman, the snowball rules, 
 
 A mule and someone in a hooded cloak under a brass lantern, with flat-roofed houses and white peaks behind. It says Imlil, High Atlas and Morocco, in the open font El Messiri.
 
-## Questions, and how they were settled
+## Choices in the scene
 
-Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, that sad events do not stop a place being drawn, and that the pictures should show the culture's history more than today's building. So:
+The picture follows the history of the place more than its present.
 
-1. **Draw it now?** Yes.
-2. **Is there enough snow?** Now and then. The page says it is rare.
-3. **Imlil or Aroumd?** Imlil, as in the list. The view is made up from both.
-4. **The lantern:** one, on a post.
-5. **The mule after dark:** kept, always with its person.
-6. **The minaret:** left out.
-7. **The words:** only the ones with a source under "Names and language".
+1. **Snow:** deep, which happens now and then. The page says it is rare.
+2. **Imlil or Aroumd:** it is called Imlil. The view is made up from both.
+3. **The lantern:** one, on a post.
+4. **The mule after dark:** always with its person.
+5. **The minaret:** left out.
+6. **The words:** only the ones with a source under "Names and language".
 
 ## What could not be checked
 

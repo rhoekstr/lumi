@@ -177,7 +177,7 @@ I found no page by a Wolgalu organization about Kiandra itself.
 
 - **Numbers.** About 700 people in the winter of 1860. More than half the district in 1863. **About 75 of 350 in 1900,** or one in five (Smith's estimates). By then their center was a group of buildings at the south edge of town, with two stores.
 - **Fook Ying, known as Tom Ah Yan.** Born in Canton in 1845. Packer, horse breaker, miner, later a storekeeper. He died here in October 1925, aged 80. He and Catherine Wortz, from a village near Heidelberg, had seven children: George, Frank, Barbara, Catherine, Margaret, Mary and Emily (Smith).
-- **Barbara Yan** won the ladies' downhill in 1887 ([Wikipedia](https://en.wikipedia.org/wiki/Skiing_in_Australia), from `SOUTH.md`). Smith and the NMA name the sisters as winners, without that year.
+- **Barbara Yan** won the ladies' downhill in 1887 ([Wikipedia](https://en.wikipedia.org/wiki/Skiing_in_Australia)). Smith and the NMA name the sisters as winners, without that year.
 - **Margaret "Maggie" Yan,** 1878 to 1972. In 1895 the Cooma Express called her "a perfect artist on the shoes". She said she won four years running, after her sister stopped. When a woman asked how someone half Chinese had the cheek to race with white people, she answered: "what was the difference between her and me anyway?" (1966 interview, in Smith).
 - **Frank Yan** won the main downhill in 1896: a gold watch and inlaid hickory skis (NMA).
 - **Separate races.** Ah Fat won "the Chinese race" in 1894. In 1895 it was Ah Foo, then Ah Fun, with Ah Wung and Ah Yen tied (NMA, Smith). The papers treated these as a joke. A special race in the 1860s is often repeated, but Smith says it is very hard to confirm.

@@ -89,7 +89,7 @@ The scene shows the sundial with its round seat, the curved bench and a row of b
 
 ## Who passes through
 
-**The scene shows** a neighbor with a shopping bag, someone walking a dog, a lamplighter and a hansom cab. The last two are not there now. Robert chose them over a cyclist on December 27, 2026: the pictures should follow a place's history more than its present.
+**The scene shows** a neighbor with a shopping bag, someone walking a dog, a lamplighter and a hansom cab. The last two are not there now. They are there instead of a cyclist, because the pictures follow a place's history more than its present.
 
 - **Lamplighter: true of the past, not of today.** Lamplighters tended York's gas lamps as the network grew ([York Civic Trust](https://yorkcivictrust.co.uk/news/shining-a-light-on-yorks-overlooked-heritage/)). With 379 gas lamps left in 1958 the job may have lasted until about then, but that is a guess. **Unconfirmed:** when the last one stopped. The long pole with a small flame is how the job was done in general, not a detail from York.
 - **Horse-drawn carriage: true until recently, not now.** The council used to license horse-drawn carriages for a city tour, with a stand at Duncombe Place on the west side of the Minster. Its November 2024 policy says the route and the stand are no longer available ([taxi licensing policy, 14.6](https://www.york.gov.uk/downloads/file/137/hackney-carriage-and-private-hire-licensing-policy-november-2024)). A plan from March 2022 still listed a space for one ([Minster Precinct plan](https://www.york.gov.uk/downloads/file/7535/york-minster-precinct-neighbourhood-plan-referendum-version)). Those were tourist rides, not cabs.
@@ -163,7 +163,7 @@ The scene shows the sundial with its round seat, the curved bench and a row of b
 ## With care
 
 - **The Shambles.** J. K. Rowling has said it did not inspire Diagon Alley, and that she had never been there. Four wizard-themed shops have opened there since 2017 ([Wikipedia](https://en.wikipedia.org/wiki/The_Shambles)). Using another street avoids the whole question.
-- **Dickens.** No top hats, bonnets, capes, urchins or fake snow-globe shopfronts. The one hansom cab is Robert's choice: see "Who passes through".
+- **Dickens.** No top hats, bonnets, capes, urchins or fake snow-globe shopfronts. The one hansom cab is our choice: see "Who passes through".
 - **The Minster is a working cathedral.** No jokes at its expense. Snowballs should not break or put out the Great East Window.
 - **1190.** About 150 Jewish people died in the massacre at York Castle, where Clifford's Tower now stands ([Wikipedia](https://en.wikipedia.org/wiki/Clifford%27s_Tower)). It is south of here, between the rivers. Keep the tower off the map picture, the sticker and any "castle" joke.
 - **Ghosts.** A walking tour is a true thing. A ghost is not. Do not draw one, and do not use a real person's death as a thrill.

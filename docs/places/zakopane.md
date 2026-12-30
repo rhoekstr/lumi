@@ -9,7 +9,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Best spot:** an open snowfield on the **Gubałówka ridge, looking south.** A log house stands on the left, the town glows in the valley, and Giewont stands behind.
 - **Not true, or not now:** strings of small sleds behind the horses. We found them only in a 1932 photo.
 - **Snow is likely, not certain.** The middle value for December 26 is 14 cm. Ten of the last 60 years had none.
-- **For Robert to decide:** whether to show working horses at all, and whether the sleigh keeps its real red lights.
+- **Our choices:** showing working horses, kindly, and keeping one small red lamp on the sleigh. See the end.
 
 ## Which spot
 
@@ -94,7 +94,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 | An owl | No winter record found for tawny, boreal or pygmy owl. Leave it out |
 | **Carol singers** | True this week. By custom they go from house to house from December 26 to January 6 ([Dzieje.pl](https://dzieje.pl/node/26551)) |
 
-**On the carol singers.** The local form is a comic play: a head shepherd, three young shepherds, an old man and an angel, with painted faces and red cardboard hats ([Dzieje.pl](https://dzieje.pl/node/27325)). The first article ties the paper star to the wider region, Małopolska. Drawn small and unexplained, this is dress as decoration. **We advise no singers.** A slip can explain them, or a lit window can have singing behind it.
+**On the carol singers.** The local form is a comic play: a head shepherd, three young shepherds, an old man and an angel, with painted faces and red cardboard hats ([Dzieje.pl](https://dzieje.pl/node/27325)). The first article ties the paper star to the wider region, Małopolska. Drawn small and unexplained, this is dress as decoration. **So there are no singers.**
 
 ## Snow, cold and wind
 
@@ -201,12 +201,13 @@ The taped slips are only for fun: the lost torch, the soup, the left horse and t
 
 The gable of a log house under a thick roof of snow. Inside it, Giewont, the town's lights, and a sleigh with two torches. No cross and no flag. The driver is left out, to keep it readable when small.
 
-## Open questions for Robert
+## Choices in the scene
 
-1. **Horses: yes or no?** They are in, shown kindly. The other choice is a family with a sledge and torches, and only the sound of bells.
-2. **Should there be a small bonfire** you can feed or poke? It would be honest here. Now windows, lamps and the town light the place when no sleigh is there.
-3. **The red lamp on the sleigh: keep or drop?** It is true, and we kept one small one.
-4. **Ridge or clearing?** We drew the ridge. The clearing by the forest has a bigger Giewont, but the houses would be ours.
-5. **What should you be able to build here?** Nothing found so far belongs only to this place, so there are only snowmen.
-6. **Polish letters.** Should the fonts get them? Then slips could use words like *okiść* and *bałwan*, and the ridge could have its name.
-7. **Who could check this?** A Polish speaker, best from Podhale, for the slips, and someone who knows harness for the bells.
+1. **Horses** are in, shown kindly.
+2. **No bonfire,** though one would be honest here. Windows, lamps and the town light the place when no sleigh is there.
+3. **The red lamp on the sleigh** is true, and we kept one small one.
+4. **The ridge, not the clearing.** The clearing by the forest has a bigger Giewont, but the houses would be ours.
+5. **Nothing to build but snowmen.** Nothing found so far belongs only to this place.
+6. **Polish letters.** With them, slips could use words like *okiść* and *bałwan*, and the ridge could have its name.
+
+A Polish speaker, best from Podhale, could check the slips, and someone who knows harness the bells. Nobody has yet. If you can, please tell us.

@@ -4,14 +4,14 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## In short
 
-- **Sad or disputed news first.** Nothing we found forces this place to wait. Two things need steady care: the Malvinas/Falklands question, which is louder in 2026 than usual, and the Yagán people, whose home this is.
+- **Sad or disputed news first.** Two things need steady care: the Malvinas/Falklands question, which is louder in 2026 than usual, and the Yagán people, whose home this is.
 - **The steam train: leave it out.** It is real and runs in winter, but 7 km west of here, by day only. It was built for a prison and worked by prisoners. It should not be a cozy toy.
-- **What passes instead: an old house on sledges.** People here have moved whole wooden houses across town, one of them on sledges. Robert chose this over a snowplow on December 27, 2026: the pictures should follow a place's history more than its present.
+- **What passes instead: an old house on sledges.** People here have moved whole wooden houses across town, one of them on sledges. The pictures follow a place's history more than its present.
 - **Harbor lights: true, and better than that.** A whole town of street lamps climbs a hillside and lies doubled in a small bay, with the port's floodlights beyond.
 - **No torches.** Torches here belong to the ski slopes, to the longest night in June, and to the war vigil in April.
 - **Best spot:** the corner of old wooden houses beside Bahía Encerrada, the enclosed inner bay, looking northeast to east.
 - **Snow is not certain.** Where the airport reported a depth in early July, the middle value was **5 cm** and the most was 35 cm. Winter 2026 had the least snowfall since 1985.
-- **July needs one plain line on the page.** We suggest: "It is July here, the middle of winter."
+- **It is July here.** The page says so when you arrive: "It is July here, the middle of winter."
 
 **What makes it different from Reine and Ilulissat.** Those two are a few houses in front of a wide, dark sea. This is a town: hundreds of lights in steps up a hill, under a row of sharp peaks, around a bay about as big as a large pond. The houses have painted tin roofs, cut wooden trim and a little tower. The sky is the southern one. And now and then a house comes by.
 
@@ -56,7 +56,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Sun, July 5 (worked out):** up at about 9:57 am, down at about 5:20 pm. At noon it stands only 12 degrees high. Fully dark from about 7:35 pm to 7:40 am.
 - **Stars at 9 pm (worked out):** Scorpius stands high over Monte Olivia with red Antares in it. The brightest part of the Milky Way is to its right. The Southern Cross is very high **behind** you, so it is not in the picture.
 - **Moon at 9 pm on July 5 (worked out).** 2027: none. 2028: almost full, in the east, in view. 2029: none. 2030: thin, in the northwest. Seen from here its face is upside down to a northerner.
-- **No northern lights.** We suggest no southern ones either: we did not look for a source.
+- **No northern lights.** The scene has no southern ones either: we did not look for a source.
 
 ## Lamps and light
 
@@ -73,7 +73,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 **The lamp to touch:** a small lamp on a post by the path, like those planned for the causeway. Touching the far shore could make a few town lights blink on. **Never let a tap put out a harbor light.** Ships steer by them.
 
-**Warm or white?** We suggest mostly orange, as in the photos, with whiter light at the port. The two colors side by side on black water are what belongs to this place.
+**Warm or white?** Mostly orange, as in the photos, with whiter light at the port. The two colors side by side on black water are what belongs to this place.
 
 **Winter events**
 
@@ -89,7 +89,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Its history.** Prisoners were first sent here in 1884. From 1910 a steam line ran along the shore in front of the town, and prisoners cut and hauled the wood it carried. The prison closed in 1947 and the line in 1952. It opened again for visitors in 1994 ([Wikipedia](https://en.wikipedia.org/wiki/Southern_Fuegian_Railway), [the railway](https://www.trendelfindelmundo.com.ar/historia)).
 - **The prison.** More than 500 people in 380 cells. Reporters wrote of disease and no heating. A historian of the prison questions the cheerful ride today, where staff dress as prisoners for photos ([Los Angeles Times, on AOL](https://www.aol.com/news/prison-helped-build-city-end-110019561.html)).
 
-**Should a cozy game show it? Our advice: no.** It would be false for this spot and this hour. And a toy train that toots would make light of forced labor. Zakopane and Wengen already have their own railways. If it is named at all, use one sober slip with no joke in it (spare slip below).
+**So it is not in the scene.** It would be false for this spot and this hour. And a toy train that toots would make light of forced labor.
 
 ## What could cross at night
 
@@ -159,7 +159,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 ## Clothes
 
 - **By eye, near the town in [August 2025](https://commons.wikimedia.org/wiki/File:Ushuaia_-_Personas_haciendo_culipat%C3%ADn.jpg):** dark padded jackets, dark trousers, a knitted hat, a backpack.
-- **Ours:** a bright jacket for the child, a scarf, boots, skates on a lace. A mate gourd in a grown-up's hand would be ordinary in Argentina (general knowledge), but it is easily a cliché. We suggest none.
+- **Ours:** a bright jacket for the child, a scarf, boots, skates on a lace. A mate gourd in a grown-up's hand would be ordinary in Argentina (general knowledge), but it is easily a cliché. So there is none.
 - **Leave out:** gaucho dress, ponchos, prison stripes, uniforms, and anything that hints at Yagán or Selk'nam dress or body paint.
 
 ## Names and language
@@ -170,15 +170,15 @@ The words are ordinary Spanish. The first two have Argentine sources. The rest a
 - ***Muñeco de nieve:*** snowman. A town in Neuquén held a contest under that name in [July 2022](https://www.lmneuquen.com/los-munecos-nieve-mas-divertidos-y-originales-estan-varvarco-n929012).
 - ***Nevada:*** a snowfall ([Wiktionary](https://en.wiktionary.org/wiki/nevada)). ***Nevisca:*** a light one ([Wiktionary](https://en.wiktionary.org/wiki/nevisca)).
 - ***Copo de nieve:*** snowflake ([Wiktionary](https://en.wiktionary.org/wiki/copo)). ***Aguanieve:*** sleet ([Wiktionary](https://en.wiktionary.org/wiki/aguanieve)). ***Escarcha:*** frost ([Wiktionary](https://en.wiktionary.org/wiki/escarcha)).
-- **Ushuaia** is a Yagán name. The sources disagree on its meaning: "deep bay" or "bay that faces west" ([Spanish Wikipedia](https://es.wikipedia.org/wiki/Ushuaia), town management plan). **Say whose word it is, not what it means,** until someone Yagán has been asked.
+- **Ushuaia** is a Yagán name. The sources disagree on its meaning: "deep bay" or "bay that faces west" ([Spanish Wikipedia](https://es.wikipedia.org/wiki/Ushuaia), town management plan). **Say whose word it is, not what it means.** That is for the Yagán people to say.
 - **People here** are *ushuaienses* (Spanish Wikipedia).
 - **Snow play.** The town has held a snow sculpture contest since the 1990s. It was called off in 2004 for lack of snow, and in 2014 they carved wood instead ([provincial paper](https://legistdf.gob.ar/lp/novedadesip/Asuntos%20Entrados%202018/As.%20N%c2%ba%20124-18.pdf)). We found no page on ordinary snowmen in Ushuaia, but nothing against them.
 
-**The July question.** The other places are set around December 26, so a player may well take this for the same night. That would be wrong: in late December it is summer there, and the sky never gets fully dark (worked out). Our suggestion is one line under the place name when you arrive:
+**The July question.** The other places are set around December 26, so a player may well take this for the same night. That would be wrong: in late December it is summer there, and the sky never gets fully dark (worked out). So one line appears when you arrive:
 
 > It is July here, the middle of winter.
 
-The About text can add why: "South of the equator, summer and winter trade places." No Christmas things anywhere in the scene. We think it will please more than confuse.
+The About text adds why: south of the equator, summer and winter trade places. There are no Christmas things anywhere in the scene.
 
 ## True notices
 
@@ -196,14 +196,14 @@ Sources are in the sections above unless given.
 10. Snow that fell in the winter of 1995: 3.70 meters. In 2026: the least since 1985.
 11. The red and white lighthouse is out in the channel. People often take it for the one in the Jules Verne book. It is not ([Wikipedia](https://en.wikipedia.org/wiki/Les_Eclaireurs_Lighthouse)).
 
-**Spares.** Ushuaia is a Yagán word. The Yagán people were here first, and they are here now. / After one big storm the plows were out from ten at night until five in the morning. / Sober, if Robert wants it: "Prisoners built much of this town, and the railway that fed its stoves. The prison closed in 1947."
+**Spares.** Ushuaia is a Yagán word. The Yagán people were here first, and they are here now. / After one big storm the plows were out from ten at night until five in the morning. / Plain, with no joke near it: "Prisoners built much of this town, and the railway that fed its stoves. The prison closed in 1947."
 
 ## With care
 
 **The Yagán and the Selk'nam**
 
 - **They are here.** Argentina's 2022 census counted 189 Yagán, and Chile's in 2024 counted 1,244 ([Wikipedia](https://en.wikipedia.org/wiki/Yahgan_people)). The Yagán community of Ushuaia has had national legal standing since 2021 ([Argentine government](https://www.argentina.gob.ar/node/246050)). **Never write "extinct", "last" or "lost".** They have been [declared dead many times](https://hakaimagazine.com/features/declared-dead-the-yaghan-rise-in-the-land-of-fire/).
-- **The name.** Say Yagán. "Yámana" dates from the missionaries' time and is not the name they use ([Frontiers in Human Dynamics](https://www.frontiersin.org/journals/human-dynamics/articles/10.3389/fhumd.2025.1598249/full)). Other sources differ, so ask before launch.
+- **The name.** Say Yagán. "Yámana" dates from the missionaries' time and is not the name they use ([Frontiers in Human Dynamics](https://www.frontiersin.org/journals/human-dynamics/articles/10.3389/fhumd.2025.1598249/full)). Other sources differ.
 - **What was done.** Epidemics after the missions came, and people taken to Europe and put on show (same study). The Selk'nam, to the north, were hunted for bounties. The province keeps November 25 as a day of mourning for that genocide ([MercoPress](https://en.mercopress.com/2021/11/20/tierra-del-fuego-soul-searching-25-november-day-of-selk-nam-indigenous-people-genocide)).
 - **Never as decoration:** body paint, masks, ceremonies, canoes, bark or branch huts, shore fires, harpoons, baskets, carved figures. Yagán leaders have objected to a beer, magnets and street signs that did this (Hakai).
 - **No shore fires, and no joke on "Land of Fire".** The name comes from their fires (general knowledge).
@@ -222,7 +222,7 @@ Sources are in the sections above unless given.
 - **Missing snow** is a loss, not a joke at anyone's cost. Slips 6 and 10 stay dry.
 - **The two houses are public buildings.** Change some details and use no names on them.
 
-**Only the Yagán community should decide:** whether any Yagán word is used, how the name of the town is explained, and whether the spare slip about them is right. **Someone from Ushuaia should read** the Spanish, the snow, and the prison line.
+**What is for the Yagán community to say:** whether any Yagán word is used, how the name of the town is explained, and what a slip about them would say. If you know Ushuaia, please tell us about the Spanish and the snow too.
 
 ## What the scene shows
 
@@ -258,18 +258,17 @@ The slips pinned with a round pin are true:
 
 The taped slips are only for fun: the mitten, the snowman's hat and the bench.
 
-No slip is about the Yagán people or the prison. The first should wait until the Yagán community of Ushuaia has read it, and Robert has to decide about the second. The About text does say that this is their home.
+No slip is about the Yagán people or the prison. The About text says that this is the home of the Yagán people, who live there now. A slip about them should be read by the Yagán community of Ushuaia first.
 
 ## Sticker
 
 The little tower with snow on its red cap. In its window, the lights of the town doubled in the bay.
 
-## Open questions for Robert
+## Choices in the scene
 
-1. **The train.** The PRD promised it. *We suggest leaving it out, of the picture and of the sounds.*
-2. **The prison.** Say one sober line, or nothing? *We suggest nothing on the board, and one plain sentence in the About text once someone local has read it.*
-3. **July.** One place out of step with the rest. *We suggest the single line above, shown on arrival, and no date.*
-4. **Snow.** Deeper than most years, and hardly any in 2026. *We suggest 15 to 20 cm, and slip 10 to say so.*
-5. **Orange or white lamps?** *We suggest orange in the town and white at the port.*
-6. **The Malvinas museum and memorial** are both within 500 m. *We suggest leaving them out, writing why in this file, and saying nothing in the game.* If that feels too close, the other choice is a made-up corner of the same shore.
-7. **Who reads it before launch?** *We suggest the Yagán community of Ushuaia for anything about them, and one Spanish reader from the town.* Nobody has been contacted.
+1. **The train:** left out, for the reasons under "The steam train".
+2. **The prison:** nothing on the board.
+3. **July:** one line on arrival, and no date.
+4. **Snow:** deeper than most years, and hardly any fell in 2026. A slip says so.
+5. **Lamps:** orange in the town and white at the port.
+6. **The Malvinas museum and memorial** are both within 500 m. They are left out, for the reasons under "With care", and the game says nothing about them.

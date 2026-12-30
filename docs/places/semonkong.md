@@ -4,8 +4,8 @@ Checked on December 27, 2026. Every linked page or photo was opened. Many pages 
 
 ## In short
 
-- **Settled:** draw it now, with its electric windows, one switch for the whole town, a pot over embers, and grown-ups on their way home. See the end. Where older advice below differs, on waiting, the huts, the blanket, the fire, the rider or a local reader, "What the scene shows" is what we did.
-- **Wait, for now.** The snow, the light and the walkers are well supported. But murder cases in this same small town were reopened in March 2026, and we found no outcome. It is safe to sketch. We suggest not launching it until that news has been checked again and someone from Semonkong has read the scene.
+- **The scene:** electric windows with one switch for the whole town, a pot over embers, and grown-ups on their way home. Some notes below were made before the scene was drawn. Where they differ, on the huts, the blanket, the fire or the rider, "What the scene shows" is right.
+- **Sad news.** Murder cases in this same small town were reopened in March 2026, and we found no outcome. Nothing on the page hints at them.
 - **The lamps: mostly electric.** The town has had its own power, switched off every night at ten. That is a better story than paraffin, if it is still true. Paraffin lamps are real too, in one home or two.
 - **Cooking fires: not outdoors at nine on a snowy night.** We found no source for that.
 - **Who passes: shepherds walking home from night school,** with a dog. This is the best find here. Riders in blankets are photographed on this very road, but by day.
@@ -18,7 +18,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. Many pages 
 
 ## What has happened lately
 
-- **Murders in Semonkong.** On March 31, 2026 a newspaper reported that police had reopened a string of killings there, said to be ritual murders, going back to 2017. Some officers are suspected of a cover-up; that is a claim, not a finding. In late March three local men were charged with a killing that took place in February 2026 ([Sunday Express](https://sundayexpress.co.ls/?p=35842), [Lesotho Times, April 2](https://lestimes.com/?p=90136)). We found nothing newer. **A cozy scene of people walking in the dark in this town could hurt someone.** This is our main reason to wait.
+- **Murders in Semonkong.** On March 31, 2026 a newspaper reported that police had reopened a string of killings there, said to be ritual murders, going back to 2017. Some officers are suspected of a cover-up; that is a claim, not a finding. In late March three local men were charged with a killing that took place in February 2026 ([Sunday Express](https://sundayexpress.co.ls/?p=35842), [Lesotho Times, April 2](https://lestimes.com/?p=90136)). We found nothing newer. **So nothing in the scene or on the page hints at this.**
 - **Gangs and blankets.** In May 2024 the government banned a number of *famo* music groups tied to killings, and their blankets with them. Three men got ten years for wearing banned dress ([Al Jazeera](https://www.aljazeera.com/features/2024/11/28/how-south-africas-famo-music-gave-birth-to-lesothos-terrorist-gangs)). Critics call the ban unfair to a national dress ([Freemuse](https://www.freemuse.org/lesotho-famo-music-a-site-of-extreme-violence-and-repression)). See "Clothes".
 - **Hunger.** About 311,000 people were expected to be short of food between October 2026 and March 2027 ([ACAPS](https://www.acaps.org/en/countries/lesotho)). **No jokes about food or empty pots.**
 - **Foot-and-mouth disease.** First confirmed in February 2026, in six districts by March ([LENA](https://www.lena.gov.ls/animals-with-fmd-remain-with-owners-due-to-lack-of-quarantine-facilities/)). An emergency runs until March 2027 (ACAPS). We found no report naming Semonkong. **No herd in the scene.**
@@ -46,7 +46,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. Many pages 
 - **The dirt road,** coming toward you from the right.
 - **A dark conifer** at the right edge.
 
-**Homes with doors.** Nearby there is a row of rooms with about seven wooden doors, and close by a small stone house. We suggest bringing these two into the view. That is a change on purpose.
+**Homes with doors.** Nearby there is a row of rooms with about seven wooden doors, and close by a small stone house. The scene brings these two into the view. That is a change on purpose.
 
 **Room to roll snow.** Good. Open grass, by eye flat, rising only about 6 m in the first 250 m (height model).
 
@@ -61,7 +61,7 @@ All worked out for this spot.
 - **Sun, July 5:** up at about 7:04 am, down at about 5:21 pm. At noon it stands 37 degrees high. Fully dark from about 6:45 pm to 5:40 am.
 - **Stars at 9 pm, looking east.** The bright band of the Milky Way climbs from low in the northeast, on your left, to almost straight overhead. Altair is the one bright star low in the picture, about 19 degrees up and left of the hill. Red Antares and the Scorpion are nearly overhead, too high to draw.
 - **The Southern Cross** is halfway up in the south-southwest, **behind** you. Do not put it in the picture.
-- **Moon at 9 pm on July 5.** 2027: none. 2028: almost full, due east, 57 degrees up. 2029: none. 2030: thin and low in the west, behind you. We suggest none, so that the stars can do the work.
+- **Moon at 9 pm on July 5.** 2027: none. 2028: almost full, due east, 57 degrees up. 2029: none. 2030: thin and low in the west, behind you. The scene has none, so that the stars can do the work.
 - **No northern lights,** and no southern ones.
 
 **What people here have called the stars.** A South African astronomy society page gives Sotho lore: the Cross and its two pointers are giraffes, and the Pleiades are *Selemela* ([ASSA](https://assa.saao.ac.za/astronomy-in-south-africa/ethnoastronomy/)). It treats Sotho, Tswana and Venda together, so ask before using any of it.
@@ -84,9 +84,9 @@ All worked out for this spot.
 
 **The big trick this place can have.** One tap puts out every electric window at once, as happens here at ten. The paraffin lamp stays lit, and the sky fills with stars. Then the windows come back. It should feel like a wonder and never like a joke about poor service.
 
-**Warm or white?** We suggest mixed white windows and one deep orange lamp (worked out, no night photo found).
+**Warm or white?** Mixed white windows and one deep orange lamp (worked out, no night photo found).
 
-**Open fires.** Our first advice for this place was none outside. The scene has one pot over embers. See the end.
+**Open fires.** Cooking outdoors is real by day. The one pot over embers at night, in snow, is ours.
 
 ## What could cross at night
 
@@ -159,7 +159,7 @@ There are three kinds here, and all three belong.
 
 **Not ours to use:** any named design, crowns, maize cobs, crocodiles, shields, anything for initiation or weddings, and any yellow, blue, black or red blanket. Louis Vuitton was criticized in 2017 for using these patterns without the people they belong to (museum). One Mosotho writer argues that Basotho need [a stake in how blankets are made and sold](https://africasacountry.com/2015/07/basotho-blankets-cultural-appropriation).
 
-**How to draw it.** Leaving it out would be odd: it would hide what people really wear in the cold. We suggest **one walker in a plain mid-gray blanket**, no pattern, fastened over the right shoulder, and the other in a padded jacket and wool cap. A hiking guide also says herders wear gray ones ([Drakensberg Hikes](https://drakensberghikes.com/blog/notes-on-basotho-culture-for-hikers-overland-travellers-in-lesotho)). Do this only once a Mosotho reader has agreed. Until then, jackets for both.
+**How to draw it.** Leaving it out would be odd: it would hide what people really wear in the cold. So **one walker has a plain mid-gray blanket**, no pattern, fastened over the right shoulder, and the other a padded jacket and wool cap. A hiking guide also says herders wear gray ones ([Drakensberg Hikes](https://drakensberghikes.com/blog/notes-on-basotho-culture-for-hikers-overland-travellers-in-lesotho)).
 
 **Never** a blanket or grass hat on the snowman, as a thing to collect, on a button, or on a sticker.
 
@@ -212,7 +212,7 @@ Lesotho and South Africa spell the same language differently. **Use Lesotho's sp
 
 **Also leave out:** beer, *famo* music and accordions, initiation, healers, the drowned voices at the falls, and any hint of the murders.
 
-**Only someone from there should decide:** whether the blanket is drawn at all and how it is fastened, the Sesotho on the slips, the star stories, and whether a night scene in this town feels right after the killings.
+**What we cannot judge from here:** how the blanket is drawn and fastened, the Sesotho on the slips, and the star stories. If you know Semonkong, please tell us.
 
 ## About text
 
@@ -243,17 +243,13 @@ The taped slips are only for fun: the snowman's nose, the snowball rules, and th
 
 A thatched hut with an orange door and a pony, under the Milky Way. It says Semonkong and Lesotho, in the open font Marcellus.
 
-## Questions, and how they were settled
+## Choices in the scene
 
-Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, that sad events do not stop a place being drawn, and that the pictures should show the culture's history more than today's building. So:
-
-1. **Now or later?** Now. Nothing on the page hints at the killings.
-2. **A reader from there?** None is sought.
-3. **Lamps and fires:** electric windows, one paraffin lamp, and one pot over embers. Cooking outdoors is real by day. At night in snow it is ours.
-4. **Riders:** one, late home, and two walkers from night school. The rider after dark is ours.
-5. **The blanket:** plain gray, without lines or pattern, on grown-ups who are simply warm in it. Never on the snowman or the sticker.
-6. **The school:** no name, no nun and no picture of it.
-7. **The lights-out trick:** built. The slip says the power company "has long" switched the town off at ten, which stays true if that has changed.
-8. **Snow:** the page and a slip both say it is seldom this deep.
+1. **Lamps and fires:** electric windows, one paraffin lamp, and one pot over embers. Cooking outdoors is real by day. At night in snow it is ours.
+2. **Riders:** one, late home, and two walkers from night school. The rider after dark is ours.
+3. **The blanket:** plain gray, without lines or pattern, on grown-ups who are simply warm in it. Never on the snowman or the sticker.
+4. **The school:** no name, no nun and no picture of it.
+5. **The lights-out trick:** built. The slip says the power company "has long" switched the town off at ten, which stays true if that has changed.
+6. **Snow:** the page and a slip both say it is seldom this deep.
 
 **What we could not check.** Any photo at night, or of this spot in snow. A measured snow depth beyond the one report. Whether the power hours still hold after August 2026. School holidays in July. Riders after dark. How the murder cases ended. Lesotho's government site, the British Museum, Daily Sabah and two News Agency pages refused us or did not answer. We found no Sesotho dictionary from Lesotho.

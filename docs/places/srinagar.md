@@ -9,7 +9,7 @@ Checked on December 27, 2026. Every linked page, book or photo was opened, some 
 - **Old Srinagar roofs were gardens.** Earth over birch bark, with tulips in spring. Tin came later.
 - **In winter the lattice windows were covered with paper.** So a lamp behind one is a soft, glowing sheet.
 - **A lantern on a shikara is our choice.** It is likely, but no source was found.
-- **Settled:** the bank about a hundred years ago, under a full moon. Where older advice below differs, on the houseboat's angle, the map, the notice board, the owl, the copper pot, the balcony or the stone wall, "What the scene shows" is what we did.
+- **The scene:** the bank about a hundred years ago, under a full moon. Some notes below were made before the scene was drawn. Where they differ, on the houseboat's angle, the map, the notice board, the owl, the copper pot, the balcony or the stone wall, "What the scene shows" is right.
 - **Snow is likely, not certain.** In a weather model, about a third of the years had almost none on December 26.
 
 ## Which spot

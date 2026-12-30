@@ -5,7 +5,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 ## In short
 
 - **First, a recent tragedy.** On October 29, 2026 a fairy chimney fell at the entrance to the Göreme Open Air Museum, about 1.5 km from the town center. Three people died and five were hurt. Nothing in the scene is from the museum, and no rock falls in it.
-- **Settled:** the timing, and setting the scene a few generations ago. See the end.
+- **The scene is set a few generations ago.** That makes the oil lamps and the donkey true again.
 - **Oil lamps: true, but old.** A Göreme grandmother told a researcher in the 1990s how she once cooked and sewed by one in her cave house. Old houses in the area have a small stone shelf made for a lamp. Today the light is electric.
 - **A donkey with firewood: old, and not at night.** Donkeys still carried crops here in the late 1990s. We found no dated sign of a working donkey since, and no source for one with firewood after dark.
 - **Best spot:** a lane in the **old quarter on the slope above the town center.** Pale stone houses with flat roofs, at least five doors, and fairy chimneys standing right behind them.
@@ -86,7 +86,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - In the late 1990s families still used donkeys to carry things, and the town was already trying to keep donkeys and carts off the main road (Tucker, pages 107 and 208). One man already missed the times "when people rode donkeys to the garden" (page 213).
 - A photographer noted in 2005 that horse carts were [getting rare](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_6510.jpg). A later travel story speaks of donkey wagons as a [thing of the past](https://geoex.com/blog/goreme-turkey).
 - [Frommer's](https://www.frommers.com/destinations/goreme/) says donkey deliveries are "still common". The page has no date and mentions internet cafes, so we do not trust it for today.
-- **At first we advised no donkey.** The scene is set a few generations ago, so it has one. See the end.
+- **So today a donkey would be wrong.** The scene is set a few generations ago, and has one.
 
 **Dogs.** A big pale dog with a dark face was loose in town in [2011](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_Dog.jpg). Since 2024 the law says strays must be collected and kept in shelters. The province's center grew from 250 to 2,500 places in 2026 ([Hürriyet Daily News](https://www.hurriyetdailynews.com/nevsehir-animal-town-rehomes-150-dogs-this-year-222735)). A dog with a collar, walking beside its person, avoids all of this.
 
@@ -208,13 +208,11 @@ The taped slips are only for fun: the hat, the donkey at the door, and the firew
 
 Two snowy cones of rock with lit windows, a dovecote, a turquoise door, a stone house and a cat. It says Göreme and Cappadocia, in the open font Josefin Sans.
 
-## Questions, and how they were settled
+## Choices in the scene
 
-Robert said on December 27, 2026 that sad events nearby should not stop the game from celebrating a culture, that "generally supported" is enough, that no local readers are needed, and that the pictures should show the culture's history more than today's building. So:
-
-1. **When to add it?** Now, with nothing from the museum and nothing that falls.
-2. **Now or then?** A few generations ago. That makes the oil lamps and the donkey with firewood true again.
-3. **The table's words:** kept, with "rooms cut from rock" for "cave houses".
+1. **The accident at the museum:** nothing in the scene is from the museum, and nothing falls.
+2. **When:** a few generations ago. That makes the oil lamps and the donkey with firewood true again.
+3. **Words:** "rooms cut from rock", not "cave houses".
 4. **Snow:** ankle deep, and more than in most years.
 5. **Letters:** no new ones. The slips use only words the fonts can write.
 6. **Hotels:** not in the scene, because it is set before them. No slip about them.

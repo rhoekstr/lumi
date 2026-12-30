@@ -65,7 +65,7 @@ Five more are optional: `sweep(x, z)`, for ground such as ice, where a tap or a 
 
 ## Known faults
 
-Robert's notes and the drawing faults are in the PRD. These are in the code.
+The PRD has the drawing faults. These are in the code.
 
 - Everything under the pointer is worked out again each time the mouse or the keyboard's hand moves, and twice a second while it rests.
 - A lost graphics context reloads the page, in the same place and with what was built. Loose snow and visitors start over.
@@ -81,4 +81,4 @@ All of it used simulated input. `npm test` repeats part of it. The names of the 
 - **With no connection:** opening a place never visited, an update, an update that arrives half finished, and starting over when files do not fit, in Chromium. All but the half finished update also in Safari on a simulated iPhone, on December 29, 2026.
 - **The first version only,** before the snow and touch code was rewritten: stacking three.
 
-**Not tested:** Safari on a computer, Firefox, a screen reader, older phones, and long sessions. Robert has played it on his iPhone and saw no problem, but nothing was measured there.
+**Not tested:** Safari on a computer, Firefox, a screen reader, older phones, and long sessions. It has been played on an iPhone with no problem seen, but nothing was measured there.

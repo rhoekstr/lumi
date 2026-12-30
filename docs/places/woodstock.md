@@ -5,8 +5,8 @@ Checked on December 26 and 27, 2026. Every linked page or photo was opened. "Unc
 ## In short
 
 - **We look at the Middle Covered Bridge from the edge of the Green,** roughly northwest, with the cream house on the left and the lit star on Mount Tom behind.
-- **It is set today, on a quiet night late in December.** Our first list had kerosene lanterns. No source shows any, so they went. The lamps are electric.
-- **Our first list also had a horse-drawn carriage.** Rides through this bridge are real, but by day, for visitors. No source shows one after dark, so a neighbor on foot crosses instead. Robert may still choose the wagon.
+- **It is set today, on a quiet night late in December.** No source shows kerosene lanterns, so the lamps are electric.
+- **No horse-drawn carriage.** Rides through this bridge are real, but by day, for visitors. No source shows one after dark, so a neighbor on foot crosses instead.
 - **Snow is likely, but not certain.** In late December there is usually some on the ground, about 10 cm. This year there was none on December 24.
 
 ## Which view

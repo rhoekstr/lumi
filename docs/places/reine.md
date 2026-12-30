@@ -6,10 +6,9 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 
 - **Oil lamps: no.** Nothing found supports them today. The night photos opened all show electric light: warm windows, street lamps, quay lights and a red harbor light.
 - **Red cabins doubled in the water: yes, on a rare still night.** Wind averages about 20 mph in December.
-- **A rowing boat coming in late: true of the past, not an everyday sight now.** A small motor fishing boat is. Robert chose the rowing boat on December 27, 2026: the pictures should follow a place's history more than its present.
+- **A rowing boat coming in late: true of the past, not an everyday sight now.** A small motor fishing boat is. The scene has the rowing boat, because the pictures follow a place's history more than its present.
 - **Many of the red cabins are now visitor lodgings,** not fishermen's homes.
 - **The sun does not rise here in late December.** Snow is unreliable, and the sea is normally open.
-- **For Robert to decide:** how much snow to promise, and whether to name the Sámi past.
 
 ## Which spot
 
@@ -169,8 +168,8 @@ The taped slips are only for fun: the mitten, the otter, the carrot, the village
 
 The end of a cabin on poles. Inside, a red cabin with a star in its window stands under Olstinden, and both the cabin and the village are upside down in the water.
 
-## Questions for Robert
+## Still open
 
-1. **Say that snow is not certain?** A slip could read "Some Decembers it rains."
-2. **Mention the Sámi past in a slip?** It is true and little known. A Sámi reader should check the words first.
-3. **Who could check this?** One email to the tourist office in Reine could settle the stars in the windows, the color of the street lamps, the map board and whose lawn it is.
+1. **Snow is not certain here,** and no slip says so yet.
+2. **The Sámi past** is true and little known. A slip about it should be read by a Sámi reader first, so there is none.
+3. **What someone from Reine could tell us:** whether stars hang in the windows, the color of the street lamps, what the map board looks like and whose lawn it is.

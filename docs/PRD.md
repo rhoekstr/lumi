@@ -6,7 +6,7 @@ Lumi means snow in Finnish and Estonian, and it sounds like light. It is a small
 
 There is no score, no timer and no way to lose. It should feel cozy and quaint.
 
-Lumi began as a prototype of Lapland. Robert loved the scene, the northern lights and the small surprises. This document says what to keep, what to fix and how to get to 20 places and more. `docs/PLAN.md` breaks the work into tasks.
+Lumi began as a prototype of Lapland. Its scene, its northern lights and its small surprises set the tone. This document says what Lumi should be, and why.
 
 ## What is decided
 
@@ -24,23 +24,23 @@ Lumi began as a prototype of Lapland. Robert loved the scene, the northern light
 
 ## What Lumi is for
 
-Robert, December 27, 2026. This settles most questions about places, and wins over anything older in this document or in `docs/places/`.
+This settles most questions about places, and wins over anything else in this document or in `docs/places/`.
 
 - **It celebrates cultures, with joy and coziness.** Politics, or something bad that once happened in a place, is no reason to leave the place out.
-- **Show a place's cultural history, not its modern development.** A scene does not have to look like today. When a choice is open, take the older, warmer thing. Lumi as a whole has no fixed year: lamplight, wood smoke, animals and boats, and no motors (agreed December 29, 2026).
-- **Generally supported is good enough.** Check facts as well as we can from here. Nobody local has to approve a scene.
+- **Show a place's cultural history, not its modern development.** A scene does not have to look like today. When a choice is open, take the older, warmer thing. Lumi as a whole has no fixed year: lamplight, wood smoke, animals and boats, and no motors. The exceptions are Wengen's cog train, because no road goes there, and two boats that lie still, in Reine and Ushuaia.
+- **Generally supported is good enough.** Check facts as well as we can from here, note what could not be checked, and welcome corrections from people who know the place.
 - **The only line is gross or offensive misrepresentation.**
 - **The first ideas for each place were drafts.** Drop or swap them freely.
 
 ## The look
 
-A blend of three things: realism, painting and cartoon. Robert turned down a version that was too cartoony and one with brush strokes that were too heavy. The current blend is close, and he wants it **slightly less painted and slightly more realistic**.
+A blend of three things: realism, painting and cartoon. One early version was too cartoony, and one had brush strokes that were too heavy. The current blend is close. The aim is **slightly less painted and slightly more realistic**.
 
 - **Realism leads.** It comes from the light: soft shadows, warm pools on blue snow, haze with distance, snow with real thickness, and fine grain up close.
 - **Painting is a surface texture.** You notice it when you look for it. Faces, windows, lanterns and anything small stay crisp.
 - **Cartoon is only in the shapes.** They are simple enough to read at a glance on a phone.
 
-The engine uses `blend: [.30, .08]`, down from `[.46, .15]` in the prototype. Compare pictures 1 and 2 in `reference/`. Robert has not tuned it yet. Lowering the brush strength exposes flat drawing underneath, so put the effort into light and materials as the paint comes off.
+The engine uses `blend: [.30, .08]`, down from `[.46, .15]` in the prototype. Compare pictures 1 and 2 in `reference/`. It has not been tuned by eye yet. Lowering the brush strength exposes flat drawing underneath, so put the effort into light and materials as the paint comes off.
 
 **The view stays still.** It never follows the mouse or a tilted phone. Depth comes from light, haze, overlap and falling snow.
 
@@ -52,7 +52,7 @@ The engine uses `blend: [.30, .08]`, down from `[.46, .15]` in the prototype. Co
 - **Throw** by flicking. A ball splats on walls, knocks snow off trees and can put out a lantern.
 - **Build a snow lantern,** in Inari only: place a candle and pack snowballs around it. It is hollow, with a way in at the front, gaps between the balls and an open top, so the candle has air and the heat gets out. It glows from inside.
 - **Apart from snowmen, everything you can build or light belongs to the place.** Each place gets something of its own, or nothing.
-- **It stays while you play, and then the snow takes it back.** Two minutes after the last touch, the snow falls thicker and what you made begins to sink into it: tracks first, then loose snowballs, then snowmen and lanterns. After ten minutes the place is as it was, and until then the map marks the places where you have built something. It snows while the page is closed too. Robert asked for about ten minutes, and the rest is our choice.
+- **It stays while you play, and then the snow takes it back.** Two minutes after the last touch, the snow falls thicker and what you made begins to sink into it: tracks first, then loose snowballs, then snowmen and lanterns. After ten minutes the place is as it was, and until then the map marks the places where you have built something. It snows while the page is closed too.
 
 ## Things to touch
 
@@ -81,7 +81,7 @@ Open fires go only where people do cook on them, such as the pot over embers in 
 
 ### Make it cleaner
 
-Robert asked for the interaction to be cleaner. In practice:
+In practice:
 
 - **One gesture, one meaning.** Tap makes a thing do its trick. Press and drag moves snow. The prototype blurs these on trees, where a tap first makes a snowball and then deletes it.
 - **Nothing looks touchable and then does nothing.** It does what it looks like it does, and you can see that it did: a slide sends a toboggan down. A test checks every place, as far back as the snow goes.
@@ -94,7 +94,7 @@ Robert asked for the interaction to be cleaner. In practice:
 
 ## Roofs, and snow on things
 
-Robert singled out the roofs. Picture 3 shows the prototype's faults, first with the paint off and then with snow scooped away. These are the rules that came out of it, and `web/kit/` now does all but the last for any building.
+Roofs matter most. Picture 3 shows the prototype's faults, first with the paint off and then with snow scooped away. These are the rules that came out of it, and `web/kit/` now does all but the last for any building.
 
 - Snow wraps the edge of a roof in one piece, with no gap between the front edge and the slope.
 - Snow has thickness. A scooped patch shows a rim, a shadow inside it and the roof's own material below.
@@ -132,7 +132,7 @@ Each place has a notice board, so that people can learn something about it.
 
 ## Travel stickers
 
-Each place has a sticker in the style of an old luggage label, stuck to its notice board above the slips. Until December 29, 2026 it was in a mailbox. Robert moved it, because a sticker makes no sense in a mailbox, and only the three mailboxes with a slip about them stayed: Suzdal, Wengen and Ilulissat. The Inari one in the prototype is the model: a round label, a ribbon with the name, one strong scene and five or six flat colors.
+Each place has a sticker in the style of an old luggage label, stuck to its notice board above the slips. Only three places have a mailbox, because each has a slip about it: Suzdal, Wengen and Ilulissat. The Inari one in the prototype is the model: a round label, a ribbon with the name, one strong scene and five or six flat colors.
 
 - Each sticker has its own shape, colors and lettering, so a full set looks like a collection.
 - It saves as a picture with a clear background, 1,400 points across.
@@ -148,7 +148,7 @@ Each place has a sticker in the style of an old luggage label, stuck to its noti
 
 ## How it has to run
 
-These are targets. **Nobody has measured it on a real phone yet.** On Robert's Mac, a frame of a quiet scene takes about 5 ms, and 60 frames a second leaves 16.7 ms. `docs/SPEED.md` has the measurements and what could be done next.
+These are targets. **Nobody has measured it on a real phone yet.** On an M4 MacBook, a frame of a quiet scene takes about 5 ms, and 60 frames a second leaves 16.7 ms. `docs/SPEED.md` has the measurements and what could be done next.
 
 - 60 frames a second on a current iPhone and on a laptop without a separate graphics card. Never below 30.
 - If it runs slowly, lower the sharpness first, then thin the falling snow. Never slow the game itself.
@@ -186,11 +186,11 @@ A place is two files: one for the scene and its sticker, and one for its notices
 5. **Four surprises** or more.
 6. **A map object, a notice board and a sticker.**
 7. **Two layouts,** wide and phone.
-8. **It passes the review,** including the visual check at every size.
+8. **Somebody has looked at it,** at every size that `npm run shots` takes.
 
 ### The places
 
-This is Claude's proposal. Robert may swap any of them. The five in bold come from his own first description.
+The five in bold are from the first description of Lumi.
 
 | Place | Lit by | Passing through |
 | --- | --- | --- |
@@ -219,43 +219,21 @@ This is Claude's proposal. Robert may swap any of them. The five in bold come fr
 | Québec City, Canada | Golden hoops of lights over a toboggan slide, and globe lamps | A toboggan, people with hot drinks, an owl |
 | Ushuaia, Argentina | A whole town of lights, doubled in a bay | A house moved on sledges, a neighbor with ice skates, a night heron |
 
-## Order of work
+## What is done, and what is next
 
-Stop at the end of each step and show Robert. The tasks for each step are in `docs/PLAN.md`.
+All twenty-four places are live, each with its scene, notice board and sticker. Next is music and sound, from Timbrel.
 
-**Step 0. Set up.** Publish the early draft. Split the code into small files. Try it on a real iPhone.
-*Done when* it plays on Robert's phone.
-
-**Step 1. Get Lapland right.** The still view, the lighter paint, the roofs, the cleaner interaction and a proper phone layout.
-*Done when* Robert says this is the look. It becomes the standard for every other place.
-
-**Step 2. Xuexiang.** A very different place, with lanterns that swing. It proves that a place needs nothing but its own files, and that the map and random start work.
-*Done when* adding it changed nothing in the engine that names a place.
-
-**Step 3. York, then launch.** Finish keyboard play and the sharing picture.
-*Done when* the launch list below is complete.
-
-**Step 4. The other 17,** Woodstock, Khövsgöl and Reine first, then the rest as they are done. Each can go live by itself.
-
-**Step 5. Music and sound,** from Timbrel. Not before.
-
-## Review every push
-
-**Every push is reviewed before it leaves the machine.** Documents alone get the documentation reviewer. Anything else gets five: errors, robustness, documentation, conciseness and the rendered page. The steps are in `.claude/skills/review-push/`, and a Git hook stops a push that skipped them.
+Every change is tested before it goes live, and somebody looks at the page itself, on a phone's size and a computer's. Tests cannot see a floating cabin. [`CONTRIBUTING.md`](../CONTRIBUTING.md) says how to send a change.
 
 ## Launch
 
 Done on December 27, 2026, with eleven places.
 
 - Take off the early draft label, let search engines in, and leave unbuilt places off the map.
-- Privacy page and project page on awrylabs.com, handled by the session that looks after that site.
+- Privacy page and project page on awrylabs.com.
 - Sharing picture, icon and page description.
 - Working links in the About panel.
 
 ## Not in the first version
 
-Music or sound, an app, playing together, accounts, daytime scenes, moving around inside a scene, and any kind of score.
-
-## Questions for Robert
-
-None are open. The older lists in `docs/places/` were closed on December 27, 2026, as the plan says. New ones go in `docs/PLAN.md`, under "Waiting for Robert".
+Music or sound, an app, playing together, accounts, saving a picture of your snowman, daytime scenes, moving around inside a scene, and any kind of score.

@@ -128,7 +128,7 @@ Ordinary dark winter coats in the 2010 photo. The rest is general knowledge for 
 - **Jewish history** ([town](https://www.rothenburg.de/en/entdecken/zeitreise/juedische-geschichte), [German Wikipedia](https://de.wikipedia.org/wiki/Rothenburg_ob_der_Tauber)). Rabbi Meir of Rothenburg taught here for over 40 years. About 450 to 500 Jewish people were murdered in 1298, at the castle, now the Burggarten. The community was attacked again in 1349 and expelled in 1520. Families came back from 1870. The last 17 Jewish people were driven out in October 1938, weeks before the November pogrom. **Do not set play in the Burggarten, Kapellenplatz, Schrannenplatz, Judengasse or Herrngasse.**
 - **Nazi use of the town.** It was held up as the "most German of German towns", with day trips run by the Nazi leisure organization ([Wikipedia](https://en.wikipedia.org/wiki/Rothenburg_ob_der_Tauber)). So never write "most German", "perfect" or "untouched medieval town".
 - **March 31, 1945.** A US air raid killed 37 to 39 people and destroyed about a third of the old town, mostly in the east (same page, and [German Wikipedia](https://de.wikipedia.org/wiki/Rothenburg_ob_der_Tauber)). Donations from many countries helped rebuild it.
-- **This yard under the Nazis.** **Unconfirmed:** what happened to anyone in the hospital's care in those years. Nothing was found, which is not the same as nothing happened. Ask before launch.
+- **This yard under the Nazis.** **Unconfirmed:** what happened to anyone in the hospital's care in those years. Nothing was found, which is not the same as nothing happened.
 - **People live here.** A care home stands in the yard ([OpenStreetMap](https://www.openstreetmap.org/way/43267149)). No loud horn, no pranks at doors, no snowballs breaking windows.
 - **Crowding.** The town estimates about 1.9 million day visitors a year ([fact sheet, 2022](https://www.rothenburg.de/en/fileadmin/Tourismus/Dateien/Presse/Rothenburg-ob-der-Tauber_-Daten-und-Fakten_2022.pdf)). A quiet corner is kinder than one more Plönlein. Do not tell people to come here at night.
 - **Names to leave off:** the Christmas shop, hotels, bakeries, the hostel, the care home, the post company, the parking sign, and any link to the *Pinocchio* film.
@@ -213,10 +213,10 @@ These came before the scene was drawn. Where they differ from "What the scene sh
 
 **Sticker.** A tall shape following the pointed roof and round tower. Orange, brick red, copper green, night blue. Ribbon: "Rothenburg".
 
-## Open questions for Robert
+## Choices in the scene
 
-1. The Spitalhof instead of the famous Plönlein: is that all right? It is less known, but it is the only one with room to play.
-2. Is it fair to let the watchman cross this yard? Settled: yes. The scene goes with the old and warm choice.
-3. Should the page say that snow in this week is now rare here?
-4. Should the page say anything about 1298 and 1938, or only avoid those places?
-5. May someone write one email to the town archive or tourist office? It could settle the yard's night lighting, the fir and the hospital's history under the Nazis.
+1. **The Spitalhof instead of the famous Plönlein.** It is less known, but it is the only one with room to play.
+2. **The watchman** crosses this yard, because the scene follows the town's history more than its present.
+3. **1298 and 1938:** the scene keeps away from the places where it happened.
+
+**Still open.** No slip says yet that snow in this week is now rare here. The town archive or the tourist office could settle the yard's night lighting, the fir and the hospital's history under the Nazis. Nobody has asked them.

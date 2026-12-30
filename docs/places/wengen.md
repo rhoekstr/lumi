@@ -11,7 +11,7 @@ The best source is a [panorama camera run by Wengen's tourist office](https://we
 - **The peak is the Jungfrau,** seen to the south-southeast. The Eiger is not in the pictures from here.
 - **Snow is not certain.** On December 26, 2026, the meadows were green. In 2024 the same week was deep and white.
 - **No cars, but not silent.** Cog trains, small electric vehicles and a snow groomer with very bright lights.
-- **For Robert to decide:** whether the choices below are right: torches on sledges, the view to the south, and a meadow with an avalanche history.
+- **Our choices:** torches on sledges, the view to the south, and a meadow with an avalanche history. See the end.
 
 ## Which spot
 
@@ -58,7 +58,7 @@ From the camera on [December 31, 2025, 7 pm](https://archive2.roundshot.com/6604
 
 ## Torches
 
-**The scene shows** five sledges with torches coming down the slope and over the meadow. Robert chose them over a snow groomer on December 27, 2026. The torches belong to Wengen and so do the sledges. Bringing the two together on a winter night is our addition.
+**The scene shows** five sledges with torches coming down the slope and over the meadow. They are there instead of a snow groomer, because the pictures follow a place's history more than its present. The torches belong to Wengen and so do the sledges. Bringing the two together on a winter night is our addition.
 
 - **The August procession.** On August 1, 2007 a torch and lantern procession went from the Acher to the Eigerhubel behind the village band. The local paper calls it traditional ([Plattform J, August 2, 2007](https://www.plattformj.ch/artikel/78072/)). It is in summer, and people walk.
 - **The ski school's show.** The Swiss ski school lists a "Snow Show" on Mondays from February 1 to 22, 2027, at 8:30 pm, on the Figeler slope at the edge of this meadow. Instructors do tricks to music and colored lights. It is open to everyone. The page does not mention torches ([Guidle](https://www.guidle.com/de/veranstaltungen/sport/wengen/snow-show-schweizer-ski-und-snowboardschule-wengen_AyFWpRx)).
@@ -186,9 +186,10 @@ The taped slips are only for fun: the ski, the barn, the front torch, the sledge
 
 A chalet's wide roof, with snow on it. Under it, a dark chalet with red shutters and lit windows, smaller chalets and two firs behind it, and the white Jungfrau. No flag, no cross and no skier.
 
-## Open questions for Robert
+## Choices in the scene
 
-1. **Is south right?** The scene looks to the Jungfrau, with more chalets on the slope than are really there. The fullest slope is to the north.
-2. **Too much tidied away?** The rink, the floodlight masts, the covered ski lift for children and the big hotels are left out.
-3. **Is a meadow in an avalanche zone all right for a cozy scene?** People live, ski and skate there every day. Our view is yes, with one plain notice and no slides.
-4. **Who could check this?** One email to the tourist office or the ski school could settle torches in winter, night skiing and the map board. A local should check any dialect.
+1. **Looking south.** The scene looks to the Jungfrau, with more chalets on the slope than are really there. The fullest slope is to the north.
+2. **Tidied away:** the rink, the floodlight masts, the covered ski lift for children and the big hotels.
+3. **A meadow in an avalanche zone.** People live, ski and skate there every day. So there is one plain notice, and no slides.
+
+The tourist office or the ski school could settle torches in winter, night skiing and the map board, and a local could check the dialect. Nobody has been asked. If you know, please tell us.

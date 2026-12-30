@@ -4,7 +4,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## In short
 
-- **Sad news first.** On August 26, 2026 a glacier collapse sent a flood through north-central Nepal. By December 24, 2026 Nepal counted 4,568 dead. It was about 140 km west of Namche (worked out), not in it. Robert decided that this does not stop the place being drawn (see "Questions, and how they were settled").
+- **Sad news first.** On August 26, 2026 a glacier collapse sent a flood through north-central Nepal. By December 24, 2026 Nepal counted 4,568 dead. It was about 140 km west of Namche (worked out), not in it. Nothing in the scene falls from a mountain, and nothing floods.
 - **Butter lamps: leave them out.** They are offerings, also lit for the dead. They are not street lamps, and not a toy to tap.
 - **The true light is electric,** for years from a small river power plant. A flood broke its dam in 2024, and we could not confirm the repair: orange and white lamps in steps around a dark bowl, under a very big mountain.
 - **A yak train with bells at nine at night: not supported.** Pack trains are real here, by day. Most of the animals are crossbreeds, called *dzopkyo* or *zopkyok*.
@@ -12,7 +12,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **No shooting star and no owl here.** In a book of Sherpa sayings, both mean that someone will die. This matters, because a shooting star is one of the game's usual treats.
 - **Best spot:** a paved lane on the east side of the bowl, looking west to Kongde. We found a photo from this exact point by day and another by night.
 - **Snow is unlikely.** A weather model has snow on the ground on December 26 in 12 of 31 years, and 5 cm or more in only 4.
-- **Settled:** the evening after a rare deep snow, from a yard at the rim of the bowl. Where older advice below differs, on waiting, the lane, the steps, how deep the snow is or asking someone about the crossbreed, "What the scene shows" is what we did.
+- **The scene:** the evening after a rare deep snow, from a yard at the rim of the bowl. Some notes below were made before the scene was drawn. Where they differ, on the lane, the steps or how deep the snow is, "What the scene shows" is right.
 
 **What makes it different from the other mountain places.** Wengen and Zakopane look up from a valley floor. Here you stand on the rim of a bowl and look down on roofs. The lights are below you, the terraces run round like seats in a theater, and the mountain across the valley fills the sky to 22 degrees up.
 
@@ -25,7 +25,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **The missing snow is a worry, not a joke.** "There has been no proper snow this season," a lodge keeper said in [February 2026](https://news.mongabay.com/2026/02/as-nepal-votes-climate-change-is-an-elephant-in-the-room-for-sherpa-community/).
 - **December 2026.** Search results also named two bodies found on the Mera Peak route and a grass fire in the district. The paper's site did not answer, so both are **unconfirmed**. We found nothing about Namche itself, and nothing about unrest or an earthquake, but we could only search what is open to all.
 
-**Our view.** Nothing in Namche forces a wait. But the flood was in August 2026, thousands died, and it began with falling ice. A cozy snow game set in Nepal in the winter of 2026 to 2027 could hurt, so nothing in it falls from a mountain or floods. That was our advice to wait. Robert decided to go ahead.
+**Care with the flood.** Thousands died in August 2026, and it began with falling ice. So nothing in the scene falls from a mountain or floods, and nothing on the page mentions it.
 
 ## Which spot
 
@@ -48,7 +48,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 - **Stone steps** climbing to the right beside a wall and a wire fence.
 - **A white plastered house** with green window frames, close on the right.
 
-**Room to roll snow.** Not much. By eye the lane is a few meters wide and tilted, with a drop beyond the fence. **We suggest widening it into a small level yard, borrowed from the playground.** Both are real, 60 m apart. Say so in the notes. A low stone wall at the edge keeps snowballs, and players, out of the village.
+**Room to roll snow.** Not much. By eye the lane is a few meters wide and tilted, with a drop beyond the fence. **The scene widens it into a small level yard, borrowed from the playground.** Both are real, 60 m apart. A low stone wall at the edge keeps snowballs, and players, out of the village.
 
 **On a phone:** from about 240 to 290 degrees you get Kongde, the thickest lights and one house at an edge. That works alone, and better than in most places, because the village is deep rather than wide. The second house can wait for a wide screen.
 
@@ -106,7 +106,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 **Care with the dog.** After the visitors stopped coming in 2020, hungry packs in Khumbu bit people, and a child was badly hurt. It had eased by [February 2022](https://nepalitimes.com/khumbu-dogs-go-wild-after-tourism-decline). One calm, thick-coated dog is right. No pack, no growl, no chase.
 
-**The crossbreed, by eye and from the sources:** we found no photo that we could be sure showed one. The three animals in the photo above look like yaks: long skirts of hair, curved horns, black or brown, wooden saddles, a bit of red at the ear. A crossbreed would be sleeker (general knowledge). **Ask someone who knows before drawing it.**
+**The crossbreed, by eye and from the sources:** we found no photo that we could be sure showed one. The three animals in the photo above look like yaks: long skirts of hair, curved horns, black or brown, wooden saddles, a bit of red at the ear. A crossbreed would be sleeker (general knowledge). **Ours is drawn that way. If you know these animals, please tell us whether it is right.**
 
 ## Buildings
 
@@ -198,7 +198,7 @@ Sherpa is mostly spoken, and spellings differ. These are from one book by Lhakpa
 
 - **Prayer flags** carry holy words. They should not touch the ground or be worn, and old ones are burned, not thrown away ([Wikipedia](https://en.wikipedia.org/wiki/Prayer_flag)). In a game where snow and wind knock things about, that cannot be promised. **Leave them out,** even though real roofs here have them. Flags on local buildings honor Khumbila's god ([Wikipedia](https://en.wikipedia.org/wiki/Mount_Khumbila)).
 - **Stupa, prayer wheels, mani stones:** none in the scene. Five wheels stand in a row by the stream next to the stupa (OpenStreetMap). Nothing a player can tap, spin, throw at or cover in snow. No snowman that looks like a stupa.
-- **If you want one honest sign of them:** a very small, far, unlit white shape, too far to touch. We suggest not even that until someone from Namche has said yes.
+- **Not even a small white shape far off.** The About text says why they are missing.
 - **Boulders.** The map marks one in the village as a [Buddhist shrine](https://www.openstreetmap.org/node/5224347926). Ours stay blank.
 - **Khumbila** is held too holy to climb, and never has been (same page). Do not name it on a slip.
 - **Falling stars and owls.** The 2018 book lists sayings: a falling star means that someone will die in the direction where you saw it, and people say a prayer. An owl's call means a death within the year. Not everyone will hold to this. But leaving both out costs little.
@@ -206,7 +206,7 @@ Sherpa is mostly spoken, and spellings differ. These are from one book by Lhakpa
 **Porters**
 
 - A count near Namche found loads averaging 89 percent of the carrier's own weight, and a fifth of the men carried more than 125 percent. They are often Rai, Tamang, Chhetri or Brahmin, not Sherpa ([Nepali Times, 2012](https://nepalitimes.com/porter-burden)). Before about 2000 many lacked proper clothes and boots, and frostbite was common ([Himalayan Journal, 2008](https://www.himalayanclub.org/hj/64/11/lowland-porters-in-the-solu-khumbu/)).
-- **So nobody in this scene carries a heavy load,** and none is cute. We suggest saying nothing on the board. One plain sentence in the About text would be fair.
+- **So nobody in this scene carries a heavy load,** and none is cute. The page does not mention porters.
 
 **Sherpa people**
 
@@ -215,7 +215,7 @@ Sherpa is mostly spoken, and spellings differ. These are from one book by Lhakpa
 - Many families spend the winter in Kathmandu. The village is quiet, not "abandoned", "lost" or "untouched".
 - Say nothing about Tibet or China.
 
-**Only someone from Namche could say:** whether flags or the stupa may be seen at all, which Sherpa words and spellings are right, whether the shooting star is a real worry, and what the slips say about Sherpa people.
+**What we cannot judge from here:** whether leaving out the flags and the stupa is right, which Sherpa words and spellings are right, how much the shooting star would trouble people, and what the slips say about Sherpa people. If you know Namche, please tell us.
 
 ## About text
 
@@ -245,18 +245,15 @@ The taped slips are only for fun: the lost red roof, the snowball rules, and the
 
 The terraces with their lit windows under Kongde, and the *zopkyok* with its bell. It says Namche Bazaar and Nepal, in the open font Rozha One. No flags and no stupa on it.
 
-## Questions, and how they were settled
+## Choices in the scene
 
-Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, and that sad events do not stop a place being drawn. So:
-
-1. **Now or later?** Now. Nothing on the page touches the flood of August 2026, and nothing falls from the mountain.
-2. **Butter lamps:** dropped for electric light.
-3. **The yak train:** one crossbreed without a load, a neighbor and a dog.
+1. **The flood of August 2026:** nothing on the page touches it, and nothing falls from the mountain.
+2. **Light:** electric, and no butter lamps.
+3. **Who passes:** one crossbreed without a load, a neighbor and a dog, and no yak train.
 4. **The shooting star:** none here. Cloud comes instead.
 5. **Snow:** deeper than most years, and both the page and a slip say so.
 6. **The yard:** joined from two real spots, as listed under "Changed on purpose".
 7. **Stupa and flags:** left out, and the About text says why.
-8. **A reader from there:** none is sought.
 
 ## What we could not check
 

@@ -2,7 +2,7 @@
 
 Checked on December 27, 2026. Nobody has been contacted.
 
-- **Settled:** a night in early July in the 1950s, at the edge of the town.
+- **The scene:** a night in early July in the 1950s, at the edge of the town.
 
 **How each claim is marked.** **[read]** means I read the document's own text. **[eye]** means I looked at the photo and am describing it. **[summary]** means a tool read the page and summed it up. **[search]** means I saw it only in search results and could not open the page. "Worked out" means calculated or reasoned here. "General knowledge" means I have no source.
 
@@ -117,7 +117,7 @@ The taped ones are made up: Found, To the fox, and For sale.
 - **Eating.** *Kulen* is toasted, *bolto* is boiled, *chavid* is a fermented drink. There are three kinds of flour: *tikun*, *murte* and *nolle*. Also bread.
 - **Winter words.** *Puyeme* is a frozen piñón. *Güento* is the piñón peeled as winter ends.
 
-**Storing in pits.** SOUTH.md says pits lined with hot stones. I could not confirm that. An article in [Cuadernos de Historia](https://cuadernosdehistoria.uchile.cl/index.php/CDH/article/download/46636/48640/165043) speaks of pits covered with water [search]. **Leave pits out.**
+**Storing in pits.** Pits lined with hot stones are sometimes mentioned. I could not confirm that. An article in [Cuadernos de Historia](https://cuadernosdehistoria.uchile.cl/index.php/CDH/article/download/46636/48640/165043) speaks of pits covered with water [search]. **Leave pits out.**
 
 **What the seed looks like.** One to two centimeters wide, shiny, red-brown, with a mild taste like hazelnut ([Mongabay](https://es.mongabay.com/2024/05/araucaria-arbol-sagrado-memoria-viva-resiste-a-desaparecer/)) [read]. Long and pointed, like a big clove of garlic, and cream-colored when peeled (general knowledge).
 
@@ -128,7 +128,7 @@ The taped ones are made up: Found, To the fox, and For sale.
 
 This is food in a kitchen, not decoration, so keep it in the kitchen. **I found no photo of the strings.** How long they are and how they hang is our guess. That the pan sits on an iron stove is ours too.
 
-**Drop one old idea.** SOUTH.md suggested a cone that bursts and scatters seeds. The seeds fall in autumn, and the report asks people not to knock them down or shake branches hard, because it hurts the tree.
+**No cone that bursts and scatters seeds.** The seeds fall in autumn, and the report asks people not to knock them down or shake branches hard, because it hurts the tree.
 
 ## The tree
 
@@ -181,7 +181,7 @@ This is food in a kitchen, not decoration, so keep it in the kitchen. **I found 
 Spares:
 - **Neighbors of the trees.** At the end of the 1980s the families of Quinquén, near here, joined with conservation groups to win back their land and stop the cutting of the pewen. Cutting it was banned in 1990. *Plain.* (Mongabay) [read]. Used. The sources do not say they had won their land by then: about 1990 the Supreme Court ruled against them (Cultural Survival).
 - **Up in summer, down in winter.** Herds go up to the high pastures and come home before the snow. *Plain.* (Marchant)
-- **The sun turns back.** Late in June the sun begins its return. *Soften, name the writers, and use only if Robert wants it.*
+- **The sun turns back.** Late in June the sun begins its return. *Soften, and name the writers.*
 
 **Three invented ones, only for fun:**
 - *Invented.* **Found:** one left boot, by the third fence post. It is full of snow. I have not looked further.

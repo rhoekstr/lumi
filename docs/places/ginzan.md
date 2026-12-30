@@ -10,7 +10,6 @@ Checked on December 27, 2026. Every linked page was opened. "Unconfirmed" means 
 - **The famous street has no open ground.** It is a narrow path, a river in a stone channel, and another narrow path. The honest open snow is at the top end, by the entrance to the park.
 - **Snow is likely, not certain.** The normal depth nearby on December 27 is 44 cm. Today it is 5 cm.
 - **This village has too many visitors in winter** and limits who comes in.
-- **Settled:** the spot, the bend, the umbrella and the crowds. See the end.
 
 ## Which spot
 
@@ -174,12 +173,10 @@ The taped slips are only for fun: the two snowmen, the thanks for clearing the p
 
 A tall inn in snow behind a red bridge, with a double lamp. The name is in English and in Japanese, 銀山温泉, both in the open font Kaisei Tokumin.
 
-## Questions, and how they were settled
-
-Robert said on December 27, 2026 that "generally supported" is enough, that no local readers are needed, and that the pictures should show the culture more than today's building. So:
+## Choices in the scene
 
 1. **Opening the bend:** yes, and the page says so.
 2. **The umbrella:** one, with many ribs, and never called paper.
 3. **"Gas lamps":** yes. That is what everyone calls them.
-4. **The right village?** Yes, with few people about and nothing that says "go".
+4. **Crowds:** the village has too many visitors in winter, so there are few people about and nothing that says "go".
 5. **The "no entry" sign:** left out. The open place is partly invented.

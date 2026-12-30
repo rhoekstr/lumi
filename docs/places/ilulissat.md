@@ -4,9 +4,9 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 ## In short
 
-- **Sad or disputed news first.** We found no recent disaster in the town and **nothing that stops it being drawn now.** Two things need care. The United States pressed to take over Greenland, with a crisis in January 2026. A defense agreement followed, and both parliaments have backed it. And in January 2026 there was **no snow in Ilulissat and no ice in the bay** ([AP, in Daily Sabah](https://www.dailysabah.com/life/environment/greenland-dog-sledder-faces-winter-without-ice-as-climate-warms/amp)).
+- **Sad or disputed news first.** We found no recent disaster in the town and two things that need care. The United States pressed to take over Greenland, with a crisis in January 2026. A defense agreement followed, and both parliaments have backed it. And in January 2026 there was **no snow in Ilulissat and no ice in the bay** ([AP, in Daily Sabah](https://www.dailysabah.com/life/environment/greenland-dog-sledder-faces-winter-without-ice-as-climate-warms/amp)).
 - **Paper stars: true.** They are **orange**, and they hang from the first Sunday of Advent to January 6. This is the light of the scene.
-- **A dog sled: true to the town, not to this spot at night.** Sleds run in late December, on tours outside town, if there is snow. We found nothing that shows one crossing a meadow in town after dark. **Our advice: do not send one through.**
+- **A dog sled: true to the town, not to this spot at night.** Sleds run in late December, on tours outside town, if there is snow. We found nothing that shows one crossing a meadow in town after dark. **So none passes here.**
 - **Best spot:** the open meadow beside Zion's Church, looking west-southwest over Disko Bay. A yellow house, houses up on the rock, and icebergs behind.
 - **Snow:** the town's old station had snow on December 26 in all 21 years from 1961 to 1981, usually about **35 cm**. Nobody has published a measured depth since.
 - **No sun at all.** On December 26 it stays below the horizon. It is fully dark from about 6:40 pm.
@@ -97,7 +97,7 @@ Checked on December 27, 2026. Every linked page or photo was opened. "Unconfirme
 
 **Numbers are falling:** from 25,000 to 13,000 in Greenland in 20 years (NPR).
 
-**Our advice.** Lean an empty sled against the yellow house, uprights standing out of the snow. Let dogs be heard once, far off, if at all. Many families still own a sled (guide's blog), so a parked one is fair. One beside this house is our choice.
+**In the scene,** an empty sled is parked, uprights standing out of the snow. Many families still own a sled (guide's blog), so a parked one is fair. One beside this house is our choice.
 
 ## What could cross at night
 
@@ -201,7 +201,7 @@ Slip 5 says "used to", because the custom is dying out.
 - **Church, chapel and graves.** Never a target, never a trick.
 - **Private homes.** The yellow house is somebody's. Change its details and give it no number.
 
-**Only someone from there should decide:** whether the words are right, whether a parked sled looks natural there, what may be said about the missing snow, and where the star comes from.
+**What we cannot judge from here:** whether the words are right, whether a parked sled looks natural there, how to speak of the missing snow, and where the star comes from. If you know Ilulissat, please tell us.
 
 ## What the scene shows
 
@@ -235,15 +235,15 @@ The slips pinned with a round pin are true:
 
 The taped slips are only for fun: the room to let, the hot chocolate, the raven and the sled.
 
-No slip talks about winters without snow yet. That one should wait until someone from Greenland has read it.
+No slip talks about winters without snow. The missing snow is a loss there, and a slip about it should have the words of someone from Greenland.
 
 ## Sticker
 
 A seven-pointed orange star in a white window frame on a yellow wall, with an iceberg and its reflection behind.
 
-## Open questions for Robert
+## Choices in the scene
 
-1. **The dog sled.** The map used to promise one passing through. It now stands empty and parked, and the raven and the boat pass instead. *Keep it so?*
-2. **Snow.** We drew about 35 cm, but in January 2026 there was none. *Should a plain slip say so, once someone from Greenland has read it?*
-3. **The church** is the town's most photographed building and stands just outside the view. *Leave it out?*
-4. **The words** *iluliaq*, *ulloriaq* and *aput* come from Wiktionary. *Who from Greenland could read the page before launch?* Nobody has been contacted.
+1. **The dog sled** stands empty and parked. A raven and a boat pass instead.
+2. **Snow.** About 35 cm, as was normal in the 1960s and 1970s. In January 2026 there was none.
+3. **The church** is the town's most photographed building. It stands just outside the view.
+4. **The words** *iluliaq*, *ulloriaq* and *aput* come from Wiktionary. Nobody who speaks Greenlandic has checked them yet.
