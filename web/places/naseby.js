@@ -492,7 +492,7 @@ export default {
   picture:
     'A short street of old shops in deep snow under the Milky Way, with a small clock over one of them, a red tin reading room across from it, and a lane of dark ice between them for curling.',
   about: {
-    text: 'This is Naseby, in Central Otago, on a night in early July in the 1930s. The dam where people curled has been brought down the hill to the street, and the buildings are painted in today’s red and green. To see more of the town:',
+    text: 'This is Naseby, in Central Otago, on a night in early July in the 1930s. The dam where people curled has been brought down the hill to the street, and the red and green are today’s. To see more of the town:',
     links: [['Heritage New Zealand on Naseby', 'https://www.heritage.org.nz/list-details/7365/Naseby%20Historic%20Area']]
   },
   sticker,

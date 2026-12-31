@@ -502,7 +502,7 @@ noscript {
   }
   #about .two {
     grid-column: 2;
-    grid-row: 4;
+    grid-row: 5;
     align-self: end;
     margin-bottom: 8px;
   }
@@ -513,10 +513,11 @@ noscript {
     margin-top: 0;
   }
   #about #place {
-    grid-row: 2 / 4;
+    grid-row: 2 / 5; /* down beside the links, so that a long text does not push the left side apart */
     grid-column: 2;
   }
   #about .post > ul {
+    grid-row: 4 / 6;
     margin-bottom: 8px;
   }
   #about li a {

@@ -63,4 +63,4 @@ A change goes live at [lumi.awrylabs.com](https://lumi.awrylabs.com/) soon after
 
 ## Whose it is
 
-The code is [MIT](LICENSE), and so is any code you send. The scenes, stickers and map are all rights reserved, as [`LICENSE-ART.md`](LICENSE-ART.md) says. If you would like to draw something for Lumi, ask first, so that we agree on how it may be used before you spend an evening on it.
+The code is [MIT](LICENSE), and so is any code you send. The art is all rights reserved, as [`LICENSE-ART.md`](LICENSE-ART.md) says. If you would like to draw something for Lumi, ask first, so that we agree on how it may be used before you spend an evening on it.

@@ -37,4 +37,4 @@ Do you know one of these places? Corrections are very welcome, however small. [`
 
 ## License
 
-The code is [MIT](LICENSE). The scenes, stickers and map are all rights reserved. [LICENSE-ART.md](LICENSE-ART.md) says which files are which.
+The code is [MIT](LICENSE). The art is all rights reserved. [LICENSE-ART.md](LICENSE-ART.md) says which files are which.

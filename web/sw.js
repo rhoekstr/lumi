@@ -141,7 +141,7 @@ const FILES = {
   'places/namche-notices.js': 'Nuc7UtLQU36whJFoDbP2MjEDdwDjeeh34t663P8JtH8=',
   'places/namche.js': 'HAK1vpn0p0BgvmqRH7YNY98kNzqRTCqyWMq+RCOFfgE=',
   'places/naseby-notices.js': 'D033Y0svFZ0A/JkdzS9IwV2kWKvoX3Z5VIwwKp2yIAs=',
-  'places/naseby.js': 'zaTIKj8vJDHuzgwO+E954rsZe1gsIOxQSYhNIaKaiqY=',
+  'places/naseby.js': 'M8gPGspR+0QsSrzdac1OnE1YKo0Aqt2hjOfNyOEB/4w=',
   'places/quebec-notices.js': '1aTs01uRosUI/MvS/bL8GNBikSPFjZ2bbKjM/b/Oz/o=',
   'places/quebec.js': 'KbBvrU3uu9wGXPAPbtN/j8A/Qf67XwDb+vhSWRCuVzI=',
   'places/reine-notices.js': 'SxTXFu3pMsX66N9hw76M+burMKkzCkIAcgCuyNGzTPM=',
@@ -168,5 +168,5 @@ const FILES = {
   'places/zakopane.js': 'vtg7JLyktqi4lFucQ7ckiSrB0QrUXKxdZvjhfk5tBy0=',
   'save-picture.js': 'VwTWFctAYHZerQuQiADN1eRWpMJCF/2bNfP79rP1zKg=',
   'speed.js': 'w9eFvXvA6zEpOMXP5GnbnkClQJX+TuP72SAWhKpwN3A=',
-  'style.css': 'MRmwzUgRCM4moaGfX8RT76EKO9ZpzTOoYkFZuXMJz/E='
+  'style.css': 'XSoKQvhR0gnS5ejXUyjwbgk9DzcPSVImgwSGOZAoLD4='
 };
