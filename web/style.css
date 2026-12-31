@@ -513,15 +513,13 @@ noscript {
     margin-top: 0;
   }
   #about #place {
-    grid-row: 2 / 5; /* down beside the links, so that a long text does not push the left side apart */
+    grid-row: 2 / 5; /* down beside the links, which gives a long text more room */
     grid-column: 2;
   }
   #about .post > ul {
     grid-row: 4 / 6;
+    align-self: start;
     margin-bottom: 8px;
-  }
-  #about li a {
-    min-height: 44px;
   }
   #hint {
     max-width: 88vw;

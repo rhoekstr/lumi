@@ -168,5 +168,5 @@ const FILES = {
   'places/zakopane.js': 'vtg7JLyktqi4lFucQ7ckiSrB0QrUXKxdZvjhfk5tBy0=',
   'save-picture.js': 'VwTWFctAYHZerQuQiADN1eRWpMJCF/2bNfP79rP1zKg=',
   'speed.js': 'w9eFvXvA6zEpOMXP5GnbnkClQJX+TuP72SAWhKpwN3A=',
-  'style.css': 'XSoKQvhR0gnS5ejXUyjwbgk9DzcPSVImgwSGOZAoLD4='
+  'style.css': 'XmeiaBcjjawgAY4nl+KpvbWsyFokcYzRfnq3P3vPn6s='
 };
