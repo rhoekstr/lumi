@@ -121,7 +121,7 @@ describe('with no connection', { concurrency: 3, skip: off }, () => {
   test('a fault in something that a browser extension adds is not taken for one of ours', async t => {
     const { page, go } = await visit(t);
     let opened = 0;
-    page.on('load', () => opened++);
+    page.on('request', r => { if (r.isNavigationRequest()) opened++; });
     await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { const s = document.createElement('script'); s.textContent = 'not a script'; document.head.append(s); }));
     assert.deepEqual(await go('inari'), ['Inari, Finnish Lapland', true]);
     assert.equal(opened, 1);
@@ -131,7 +131,7 @@ describe('with no connection', { concurrency: 3, skip: off }, () => {
     const { page, site, change } = await visit(t);
     change('map/map.js', /^/, 'null.x;');
     let opened = 0;
-    page.on('load', () => opened++);
+    page.on('request', r => { if (r.isNavigationRequest()) opened++; }); // the second try can come before the first has finished loading
     await page.goto(`${site.url}?place=inari`);
     await until(() => page.locator('#fail').isVisible(), 'it says that Lumi did not load');
     await page.waitForTimeout(1000);
