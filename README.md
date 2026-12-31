@@ -4,7 +4,7 @@ A small, free web game about playing in the snow by lantern light, in real place
 
 **Play it at [lumi.awrylabs.com](https://lumi.awrylabs.com/).** It has twenty-four places so far: Inari in Finnish Lapland, Xuexiang in northeast China, York in England, Woodstock in Vermont, Khövsgöl in Mongolia, Reine in Norway, Wengen in Switzerland, Québec City in Canada, Zakopane in Poland, Ilulissat in Greenland, Ushuaia in Argentina, Rothenburg in Germany, Ginzan Onsen in Japan, Göreme in Turkey, Bukchon in Seoul, South Korea, Imlil in Morocco, Semonkong in Lesotho, Namche Bazaar in Nepal, Suzdal in Russia, Srinagar in the Kashmir Valley, Cape Evans in Antarctica, Naseby in New Zealand, Lonquimay in Chile, and Kiandra in Australia. More are on the way. Play with a finger, a mouse or the keyboard.
 
-No account, no ads, no tracking. What you build stays on your device until the snow covers it, about ten minutes after you last play there. It is deleted then, or the next time you open Lumi after that. The last place you were in stays there too, and so does Lumi itself, so that it opens with no connection.
+Everything Lumi saves stays on your device: what you build, the last place you were in, and the game itself, so it opens with no connection. Snow covers what you build about ten minutes after you last play there, and it is deleted then or the next time you open Lumi. No account, no ads, no tracking.
 
 ## Run it
 
@@ -37,4 +37,4 @@ Do you know one of these places? Corrections are very welcome, however small. [`
 
 ## License
 
-The code is [MIT](LICENSE). The art is not: the scenes, stickers and map are all rights reserved. [LICENSE-ART.md](LICENSE-ART.md) says which files are which.
+The code is [MIT](LICENSE). The scenes, stickers and map are all rights reserved. [LICENSE-ART.md](LICENSE-ART.md) says which files are which.

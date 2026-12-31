@@ -58,7 +58,7 @@ The rest of this page is the research. Where it differs from this section, this 
 
 **Small houses.** Low walls of plaster over mud, hipped or gabled iron roofs, small-paned windows [eye, [2023](https://commons.wikimedia.org/wiki/File:Old_cottages_in_Leven_Street,_Naseby.jpg)]. A gold prospector's cottage in [1940](https://kura.aucklandlibraries.govt.nz/digital/collection/photos/id/401060) is rough flat stones with a fat iron stovepipe. A crumbling mud wall stands near a lamp in [another 1940 photo](https://kura.aucklandlibraries.govt.nz/digital/collection/photos/id/401205).
 
-**Best three for the picture:** the watchmaker, the newspaper office and the hotel, in a row. The red tin reading room makes a warm fourth on the other side. **Use today's green and red,** and say in the text that the old colors are not known.
+**Best three for the picture:** the watchmaker, the newspaper office and the hotel, in a row. The red tin reading room makes a warm fourth on the other side. **Use today's green and red,** and say in the text that they are today's.
 
 **Verandahs.** By eye, some shops had plain sloping iron ones on thin posts ([about 1905](https://collections.tepapa.govt.nz/object/321613)). The watchmaker and newspaper office had none.
 

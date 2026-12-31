@@ -4,7 +4,7 @@ Thank you for looking in. Lumi is a small game about real places, and it gets be
 
 ## If you know one of the places
 
-You are the person we most want to hear from. Everything here was researched from a distance, and as far as we know nobody who lives there has read it yet. A wrong word, a lamp that never looked like that, a custom told badly, something that should not be in a game at all: please say so.
+You are the person we most want to hear from. Everything here was researched from a distance. A wrong word, a lamp that never looked like that, a custom told badly, something that should not be in a game at all: please say so.
 
 [Open an issue](https://github.com/rhoekstr/lumi/issues) in any language, or write to coffee@awrylabs.com. You don't need to know any code, and "this feels wrong" is enough to start with. A source helps if you have one, and so does "my grandmother did it this way".
 
@@ -63,4 +63,4 @@ A change goes live at [lumi.awrylabs.com](https://lumi.awrylabs.com/) soon after
 
 ## Whose it is
 
-The code is [MIT](LICENSE), and so is any code you send. The art is not: scenes, stickers and the map are all rights reserved, as [`LICENSE-ART.md`](LICENSE-ART.md) says. If you would like to draw something for Lumi, ask first, so that we agree on how it may be used before you spend an evening on it.
+The code is [MIT](LICENSE), and so is any code you send. The scenes, stickers and map are all rights reserved, as [`LICENSE-ART.md`](LICENSE-ART.md) says. If you would like to draw something for Lumi, ask first, so that we agree on how it may be used before you spend an evening on it.

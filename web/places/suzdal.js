@@ -643,7 +643,7 @@ export default {
   picture:
     'A snowy meadow at night with two carved wooden houses, and across a frozen river a little log church, a white cathedral with five blue domes, a long white house and a tall bell tower.', // prettier-ignore
   about: {
-    text: 'Suzdal is a small old town in Russia, first named in the chronicles under the year 1024. The white cathedral across the river was begun in the 1220s, and gold stars cover the blue domes. The river is the Kamenka, frozen hard. Both carved houses really stand in Suzdal, but not here, so we brought them to the bank. It is an evening lit by kerosene, in no particular year.', // prettier-ignore
+    text: 'Suzdal is a small old town in Russia, first named in the chronicles under the year 1024. The white cathedral across the river was begun in the 1220s, and gold stars cover the blue domes. The river is the Kamenka, frozen hard. Both carved houses stand elsewhere in Suzdal, and are brought together here on the bank. It is an evening lit by kerosene, in no particular year.', // prettier-ignore
     links: [['Photos of the Suzdal Kremlin', 'https://commons.wikimedia.org/wiki/Category:Suzdal_Kremlin']]
   },
   sticker,
